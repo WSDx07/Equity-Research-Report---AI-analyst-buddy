@@ -1,221 +1,381 @@
 # Equity Research Desk
 
-A Python prototype that gathers SEC filing data, calculates financial facts, and runs an equity research workflow. Research, financial, advisory, and manager roles contribute to a report that is then checked by a verifier. A local browser interface and a command-line interface are available.
+A local Python app for an equity research workflow. It collects SEC filings, calculates selected financial measures, asks a Purdue GenAI Studio model to draft research sections, runs a verifier, prepares a worksheet, and saves a final report.
 
-## Team ownership and join
+The app has a local browser page and a command-line entry point. A normal ticker run needs a working internet connection, a Purdue GenAI Studio API key, and an SEC User-Agent value. Live runs make SEC and model requests. These requests may count against your plan.
 
-**We own:** the spinoff factor check. **Our join:** `one_desk.py` runs the seeker for `screen` input, then pick, the agent team, worksheet, and hook; ticker input goes through pick, team, worksheet, and hook using the latest saved seeker registry when available. The worksheet is a pipeline step after the team report, not a tool called by an analyst role.
+## Start here: Windows
 
-## Lab 09 - Prove It Together status (November 17, 2026)
+Follow these steps from a new clone. Run every PowerShell command from the repository folder unless a step says otherwise.
 
-The Checkpoint 3 draft is `docs/checkpoint3_draft.md`. Its member roles are proposed assignments for review, and `Team 3` is a working label; confirm the Brightspace team name and member responsibilities before submission. The AI-partner NVDA and HD run folders are under `one_desk_runs/`; both have reports and offline replay proofs, and the NVDA run has the completed three-column comparison. A second automated Manager semantic review was not rerun for either partner report; the saved source review is manual.
+### 1. Get the project
 
-The current TSN/GEV record is `runs/live/Week 11-16to11-22/Shlok_TSN_GEV/report.md`. TSN's view is computed, but it was recorded 32.94 hours after filing and after the first post-filing close, so it is outside the 24-hour window. The GEV worksheet now cites its original Form 10 and Information Statement for the 1:4 distribution ratio; it is not a response to GEV's latest earnings release. The Lab 09 files remain local and uncommitted; no Brightspace upload is recorded here.
+If Git is installed, clone the team repository:
 
-## Setup
+~~~powershell
+git -c core.longpaths=true clone https://github.com/WSDx07/Equity-Research-Report---AI-analyst-buddy.git
+Set-Location .\Equity-Research-Report---AI-analyst-buddy
+git config core.longpaths true
+~~~
 
-You need Python 3.12, network access, a Purdue GenAI Studio API key, and an SEC user agent that identifies you and includes contact information. Model and data requests may incur charges.
+The long-path setting is local to this repository. It is needed because the project contains deeply nested saved-run files. If Git is not installed, open the [team repository](https://github.com/WSDx07/Equity-Research-Report---AI-analyst-buddy), select **Code**, select **Download ZIP**, and extract the ZIP into a short folder such as C:\src. Then open PowerShell in the extracted repository folder.
 
-From the repository folder in PowerShell (Windows):
+Confirm that this folder contains files such as README.md, requirements.txt, desk_ui.py, and one_desk.py:
 
-```powershell
+~~~powershell
+Get-ChildItem
+~~~
+
+### 2. Install Python 3.12
+
+The project uses Python 3.12. Install a Python 3.12.x release from [Python.org for Windows](https://www.python.org/downloads/windows/). In the installer, enable the Python Launcher for Windows if the installer offers that option. The Python launcher lets you select Python 3.12 when another Python version is also installed. See the [Python 3.12 Windows instructions](https://docs.python.org/3.12/using/windows.html).
+
+Open a new PowerShell window so it sees the completed installation. Return to the repository folder. For example, replace the path below with the folder where you cloned or extracted the project:
+
+~~~powershell
+Set-Location "C:\path\to\Equity-Research-Report---AI-analyst-buddy"
+py -3.12 --version
+~~~
+
+The output must start with Python 3.12. If PowerShell says that py is not recognized, install Python 3.12 again and enable its launcher. You can also use the full path to python.exe. For the standard per-user installer location, try:
+
+~~~powershell
+$python312 = "$env:LocalAppData\Programs\Python\Python312\python.exe"
+& $python312 --version
+~~~
+
+If Python is installed in a different folder, change the value of $python312 to that installation's full path.
+
+### 3. Create the project environment and install packages
+
+The virtual environment keeps this project's packages separate from other Python projects. Use the Python 3.12 launcher:
+
+~~~powershell
 py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe --version
+~~~
+
+The last command should show Python 3.12. Use .\.venv\Scripts\python.exe for the commands in this README. You do not need to activate the environment.
+
+If py is unavailable but the full path worked in Step 2, create the environment with that same interpreter instead:
+
+~~~powershell
+$python312 = "C:\full\path\to\python.exe"
+& $python312 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+~~~
+
+Replace C:\full\path\to\python.exe with the actual path to your Python 3.12 executable.
+
+### 4. Create and fill in the private settings file
+
+Copy the example settings file, then open the copy in Notepad:
+
+~~~powershell
 Copy-Item .env.example .env
-```
+notepad .env
+~~~
 
-From the repository folder in Terminal (macOS or Linux):
+Set the two required values:
 
-```bash
+Replace the value after each equals sign. Keep each setting on one line.
+
+| Setting | Required? | What to enter |
+| --- | --- | --- |
+| PURDUE_API_KEY | Yes | Your private API key from Purdue GenAI Studio. |
+| SEC_USER_AGENT | Yes | Your name and a working email address, for example: Your Name your.name@university.edu. |
+
+To create a Purdue GenAI Studio API key, sign in with an active account, open your account menu, select **Settings**, then **Account**, and expand **API Keys**. Create a key and copy it into PURDUE_API_KEY. See the [Purdue GenAI Studio API guide](https://docs.rcac.purdue.edu/services/genai/api/). If you cannot access GenAI Studio or create a key, request access from the course or service administrator. The app cannot create an API key for you.
+
+The SEC User-Agent identifies your requests to SEC data services. Use your name and email address. See [SEC guidance for accessing EDGAR data](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data).
+
+The other settings in .env.example are optional for the standard ticker run:
+
+| Setting | When to use it |
+| --- | --- |
+| PURDUE_MODEL | Leave blank to use the app default, gpt-oss:120b. If that model is not available to your account, enter a model ID available to you in GenAI Studio. See [Purdue hosted models](https://docs.rcac.purdue.edu/services/genai/models/). |
+| FINDATA_API_KEY | Optional Financial Datasets cross-check. Without it, the report records that this cross-check is unavailable. |
+| LSEG_APP_KEY | Optional LSEG Workspace access for price-related features. A normal ticker run does not require it. See Optional: install LSEG Workspace and its Python library below. |
+| OPENAI_API_KEY | Only for the separate research_analyst.py script. The standard app does not require it. |
+
+Keep .env private. Do not paste keys into chat, reports, screenshots, or source files. Git ignores .env, but still check before sharing or publishing files.
+
+### 5. Start the browser app
+
+Start the local app with:
+
+~~~powershell
+.\.venv\Scripts\python.exe desk_ui.py
+~~~
+
+The terminal prints the local address and the app tries to open it in your browser. If it does not open, go to:
+
+~~~text
+http://127.0.0.1:8765/
+~~~
+
+In the **Ticker or screen** field, enter a ticker such as MSFT, then select **Run the joined desk**. If you enter screen, the seeker runs and the desk uses its top-ranked ticker when one is established. Keep the PowerShell window open while the app works. The server is available on this computer only. Press Ctrl+C in the PowerShell window to stop it.
+
+### Command-line option
+
+You can run the same joined desk without opening the browser:
+
+~~~powershell
+.\.venv\Scripts\python.exe one_desk.py MSFT
+~~~
+
+Replace MSFT with the ticker you want. The word screen starts the optional spinoff screening workflow:
+
+~~~powershell
+.\.venv\Scripts\python.exe one_desk.py screen
+~~~
+
+To set a different screen start date, replace the example date with a date in YYYY-MM-DD format:
+
+~~~powershell
+.\.venv\Scripts\python.exe one_desk.py screen --screen-start "YYYY-MM-DD"
+~~~
+
+A screen can take much longer than a ticker run. Price-related screen results may be unavailable without LSEG Workspace access.
+
+## What happens during a ticker run
+
+For a ticker, the joined desk runs the agent team, worksheet, and final report hook. It may also use the latest saved spinoff registry. The app saves each run in a new folder under one_desk_runs. The folder name begins with the ticker and includes the run time.
+
+Look for final_report.md in that run folder. The folder also contains the team report, worksheet, verifier output, inputs, and run.json. In the browser, use **Saved report and worksheet** and **Open saved run** to reopen a saved result. If a pipeline step fails, the app stops and preserves the run folder and failure details. Read the terminal output and run.json to see which step failed.
+
+The hook checks selected report and worksheet claims. It does not prove that every claim is correct. Review the report, filing citations, units, dates, and verifier findings before using it. A recommendation is not evidence that it will outperform a benchmark.
+
+Model stages can take several minutes. Keep the terminal open and wait for the final report path and the hook result. CrewAI may ask whether to share an execution trace. A trace can include prompts, inputs, and outputs. The default answer is No; leave it unanswered or choose N to keep it local. Choosing Y uploads the trace to CrewAI.
+
+## Optional: install LSEG Workspace and its Python library
+
+Skip this section for a standard ticker report. The joined screen uses LSEG for price lookups. Price-based worksheet comparisons also need LSEG data. Without LSEG access, those values can be unavailable and screened names can remain unranked.
+
+This project uses the LSEG desktop session. The LSEG Workspace desktop app must be installed, signed in, and running on the same computer as the Python app. Workspace in a web browser is not enough for this connection. See LSEG's [Data Library session guide](https://developers.lseg.com/en/article-catalog/article/configuration-process).
+
+### 1. Get LSEG Workspace Desktop
+
+Use LSEG's [Workspace download page](https://www.lseg.com/en/data-analytics/products/workspace/download-workspace) to download and install Workspace for Windows or macOS. Sign in with an account that has Workspace Desktop and the required data permissions. Desktop access depends on your organization's LSEG subscription. If you cannot download or sign in, ask your school's LSEG administrator or account contact. A web-only Workspace account does not satisfy this app's desktop-session requirement.
+
+### 2. Create an LSEG App Key
+
+Open Workspace Desktop and sign in. Search for APPKEY and open App Key Generator. Register an app key for the LSEG Data Platform/Data Library. If the generator asks which API to register, choose the EDP API option. See LSEG's [App Key steps](https://community.developers.lseg.com/discussion/133019/how-to-get-app-key/p1) and [Python quick-start guide](https://developers.lseg.com/en/api-catalog/lseg-data-platform/lseg-data-library-for-python/quick-start/getting-started-with-python). If APPKEY is unavailable or your account cannot register a key, ask your LSEG administrator. Do not send the key to anyone or add it to source code.
+
+### 3. Install the Python library in the separate LSEG environment
+
+Do not install lseg-data in the main .venv. The joined desk checks a separate environment at this path, and the separate environment keeps LSEG packages apart from the main app's packages.
+
+From PowerShell, create and install the separate environment:
+
+~~~powershell
+$lsegEnv = Join-Path $env:USERPROFILE ".codex\venvs\us-spinoff-lseg"
+py -3.12 -m venv $lsegEnv
+$lsegPython = Join-Path $lsegEnv "Scripts\python.exe"
+& $lsegPython -m pip install --upgrade pip
+& $lsegPython -m pip install lseg-data
+& $lsegPython -c "import lseg.data as ld; print(ld.__version__)"
+~~~
+
+The last command should print the installed library version. If py is not available, create the environment with your Python 3.12 executable's full path. For the standard per-user installation, use:
+
+~~~powershell
+$python312 = "$env:LocalAppData\Programs\Python\Python312\python.exe"
+& $python312 -m venv $lsegEnv
+~~~
+
+If Python is installed in a different folder, set $python312 to that full path.
+
+The LSEG library is a separate pip package named lseg-data. See LSEG's [installation and troubleshooting guide](https://developers.lseg.com/en/article-catalog/article/troubleshooting-workspace-session-connections--part-2--verifying).
+
+### 4. Add the App Key to .env
+
+Open .env in Notepad and set LSEG_APP_KEY to the key you created:
+
+~~~text
+LSEG_APP_KEY=your_private_app_key
+~~~
+
+Replace the example value with your key. Keep the key private. Do not commit .env.
+
+### 5. Run the screen
+
+Start Workspace Desktop and sign in before starting a screen. Then run the joined desk from the browser page with screen, or use:
+
+~~~powershell
+.\.venv\Scripts\python.exe one_desk.py screen
+~~~
+
+The report states which price source and assumptions it used. Connecting to LSEG does not independently verify that an instrument is regular-way or that a price field is an exchange-official close. Review the report's source notes.
+
+On macOS, create the same separate environment under your home folder:
+
+~~~bash
+lseg_env="$HOME/.codex/venvs/us-spinoff-lseg"
+python3.12 -m venv "$lseg_env"
+"$lseg_env/bin/python" -m pip install --upgrade pip
+"$lseg_env/bin/python" -m pip install lseg-data
+"$lseg_env/bin/python" -c "import lseg.data as ld; print(ld.__version__)"
+~~~
+
+The LSEG download page provides desktop installers for Windows and macOS. This project's integration uses a desktop Workspace session; Linux is not listed as a supported desktop installation in that download page.
+
+## Optional: replay a saved run
+
+Replay checks saved outputs. It does not fetch new filings or make a new research run. Replace PASTE_RUN_FOLDER with the exact folder name inside one_desk_runs:
+
+~~~powershell
+.\.venv\Scripts\python.exe one_desk.py --replay ".\one_desk_runs\PASTE_RUN_FOLDER"
+~~~
+
+To check an edited copy of a final report, first copy final_report.md to seeded-copy-final-report.md inside the same run folder. Then run:
+
+~~~powershell
+.\.venv\Scripts\python.exe one_desk.py --check-copy ".\one_desk_runs\PASTE_RUN_FOLDER\seeded-copy-final-report.md"
+~~~
+
+Replay and copy checks use saved files. They do not establish that a live run succeeds.
+
+## Troubleshooting
+
+### py is not recognized, or it starts the wrong Python version
+
+Install Python 3.12 and enable the Python Launcher for Windows. Check the available installations with:
+
+~~~powershell
+py -0p
+py -3.12 --version
+~~~
+
+If the launcher is not available, set $python312 to the full path of the Python 3.12 executable and use it to create .venv, as shown in Step 3. Always use .\.venv\Scripts\python.exe after creating the environment.
+
+### Git reports that a file name is too long
+
+Use the clone command in Step 1, which enables Git's long-path support for the clone. If you downloaded the ZIP instead, extract it to a shorter path such as C:\src\Equity-Research-Report---AI-analyst-buddy.
+
+### A package such as crewai is missing
+
+Install the project requirements using the virtual-environment interpreter:
+
+~~~powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+~~~
+
+Do not use a different system Python to run the app. A different interpreter may not have the project packages installed.
+
+### The app says PURDUE_API_KEY is missing, invalid, or unauthorized
+
+Open .env and check that PURDUE_API_KEY contains your current key. Do not include placeholder text or angle brackets. If the key is rejected, create or verify the key in GenAI Studio. If you set PURDUE_MODEL, check that its model ID is available to your account.
+
+### SEC requests fail
+
+Check that SEC_USER_AGENT has your name and a working email address. Confirm that the computer has internet access. If the request still fails, read the error in the terminal and retry later.
+
+### The browser page does not open
+
+Leave the server running in PowerShell and open http://127.0.0.1:8765/ yourself. If another program is already using port 8765, stop that program and start the app again.
+
+### A run failed partway through
+
+Do not delete the run folder. Open its run.json and read the terminal error. The folder preserves the output from completed steps. Fix the reported setup or connection issue before starting a new run.
+
+## macOS and Linux
+
+Use Python 3.12 and run these commands from the repository folder:
+
+~~~bash
+python3.12 --version
 python3.12 -m venv .venv
+.venv/bin/python -m pip install --upgrade pip
 .venv/bin/python -m pip install -r requirements.txt
 cp .env.example .env
-```
+nano .env
+~~~
 
-On macOS and Linux, every command below that starts with `.\.venv\Scripts\python.exe` runs as `.venv/bin/python` instead, and paths use `/` in place of `\`. Example: `.venv/bin/python one_desk.py YOUR_TICKER`. If `python3.12` is not found, install Python 3.12 from python.org or Homebrew first.
+Fill in PURDUE_API_KEY and SEC_USER_AGENT as described above. Then start the browser app:
 
-LSEG is optional. Without LSEG Workspace and the `lseg-data` library, the desk still runs end to end: the agent team, worksheet, and hook finish, and price-based worksheet comparisons say `not computed`. Leave `LSEG_APP_KEY` empty in `.env` in that case.
-
-Open `.env` in a text editor. Set `PURDUE_API_KEY` and replace `SEC_USER_AGENT` with your name and email address. Optionally set `PURDUE_MODEL` and `FINDATA_API_KEY`; without the latter, the Financial Datasets cross-check is recorded as unavailable. Keep `.env` private. The desk reads its settings from this file.
-
-## Run the desk
-
-Start the browser interface:
-
-```powershell
-.\.venv\Scripts\python.exe desk_ui.py
-```
-
-```bash
+~~~bash
 .venv/bin/python desk_ui.py
-```
+~~~
 
-Open <http://127.0.0.1:8765/> if it does not open automatically. Enter a ticker or `screen`. Keep the terminal open while the desk runs; press Ctrl+C to stop the server.
+Open http://127.0.0.1:8765/ if it does not open automatically. Keep the terminal open and press Ctrl+C to stop the server. For a command-line ticker run, use:
 
-The joined desk runs these parts in code order: seeker when you enter `screen`, ticker pick, agent team, worksheet skill, and output hook. It saves them under one folder in `one_desk_runs/<TICKER>_<start-time>/`. The screen uses the latest report produced by that seeker run. It starts with the configured window unless you set `--screen-start`.
+~~~bash
+.venv/bin/python one_desk.py MSFT
+~~~
 
-```powershell
-.\.venv\Scripts\python.exe one_desk.py YOUR_TICKER
-.\.venv\Scripts\python.exe one_desk.py screen
-.\.venv\Scripts\python.exe one_desk.py --replay ".\one_desk_runs\YOUR_TICKER_<timestamp>"
-.\.venv\Scripts\python.exe one_desk.py --check-copy ".\one_desk_runs\YOUR_TICKER_<timestamp>\seeded-copy-final-report.md"
-.\.venv\Scripts\python.exe one_desk.py --finish-empty-screen ".\one_desk_runs\SCREEN_<timestamp>"
-```
+## Other project commands
 
-Replace `YOUR_TICKER` with a ticker and replace the replay path with a saved run folder. Replay checks the saved outputs, prints the saved final report, and does not fetch filings. To check an edited copy, first copy that run's `final_report.md` to `seeded-copy-final-report.md` inside the same run folder. `--check-copy` runs the hook on that copy and reports a refused numeric claim by report line, filing, and section. The first report line lists the filings read. Each part prints its elapsed seconds. If a ticker is absent from the selected seeker registry, its spinoff sections say `not applicable`; the team and worksheet continue. A failed part stops the command and keeps its run folder. Worksheet source collection reuses matching filing text already saved by the team.
+These commands are not needed to start the browser app.
 
-For an offline replay check, run:
-
-```powershell
-.\.venv\Scripts\python.exe scripts\replay_offline.py ".\one_desk_runs\YOUR_TICKER_<timestamp>"
-```
-
-It blocks socket and DNS calls, requires the saved final report to match the replay output, and writes a proof JSON and output capture in the run folder.
-
-The integrated command completed a live COST run on November 16, 2026, and offline replay passed. COST was absent from the seeker registry, so the spinoff worksheet path correctly reported `not applicable` and checked zero Form 4 filings. The team, worksheet, and hook took 183.16, 4.19, and 0.10 seconds. The final report lists the 10-K, 10-Q, and 8-K it read on its first line. The hook passed, and the Lab 05 page loaded the saved run's report and worksheet.
-
-The pipeline completed, but the report needs review before use: its verifier output has 14 unsupported marks and 23 correct marks. Worksheet market prices and reader data were unavailable, so related comparisons are `not computed`. Replay the saved run with the command above; replay does not fetch filings.
-
-A VYLR ticker run also completed in `one_desk_runs/VYLR_2026-11-16_16-56-52_060202_-0500/`. The final report's first line lists the 10-Q, 8-K, and Form 10 accessions. The worksheet reused the saved 8-K. VYLR was absent from the selected seeker registry, so spinoff fields were `not applicable`, while the team and worksheet continued. The saved team report is included unchanged; it does not contain numeric counterparts for the worksheet's historical amounts. Two worksheet inputs were checked against the Form 10: USD 575 million net income at line 19762 and USD 806 million depreciation at line 19990. These are historical Seed Business combined-statement figures, not post-spin standalone results.
-
-The later VYLR run in `one_desk_runs/VYLR_2026-11-16_20-17-13_428177_-0500/` also passed replay while socket connections and DNS lookups were blocked. Its saved replay proof records the report hash and confirms there were no network attempts. A copy with after-tax earnings changed from 575 to 576 USD millions was refused at final-report line 116: `576 is not in VYLR_Form 10_0001193125-26-396054.txt, Combined Statements of Operations`. The original report was unchanged. The copied report and hook output are saved in that run folder.
-
-Screen progress streams to the terminal. The seeker retries truncated SEC responses up to three total attempts and prints a retry notice. If all attempts fail, it stops and keeps the run folder. After the ranking-reader updates, a complete screen inspected registrant 170 of 170 in 2,375.44 seconds and returned no ranked name. Vylor remained in-window but unranked because size and insider inputs were unavailable. The report and registry are saved in `one_desk_runs/SCREEN_2026-11-16_20-16-45_506614_-0500/seeker/`. The saved Vylor data gives 667,303,030 shares as of November 5, filed November 12; USD 71.80 close on November 16; estimated market cap USD 47,912,357,554; and expected insider ownership of about 0.1385% from 924,111 / 667,196,000. The insider figure is a pre-spin expectation dated August 31, not verified current ownership. All 136 seeker tests passed.
-
-If the seeker completes and its ranked section says `None established.`, pick, agent team, and worksheet are marked `not applicable`. The first complete 170-registrant screen reached that branch but then failed while finalizing. Its saved SEC outputs were kept. Finish that saved screen without running the seeker again with `.\.venv\Scripts\python.exe one_desk.py --finish-empty-screen ".\one_desk_runs\SCREEN_2026-11-16_20-16-45_506614_-0500"`. The command writes the filing list, final report, and successful `run.json`, then applies the hook. The recovered run passed offline replay with zero network attempts; its proof is `replay-offline-proof.json` in the same folder.
-
-The older team-only command remains available for a stand-alone run:
-
-```powershell
-.\.venv\Scripts\python.exe desk_flow.py MSFT --peers AAPL GOOGL --price 400
-```
-
-Replace the example ticker, peers, and price. The supplied price is an unverified user input. The workflow saves its inputs, intermediate outputs, and reports under `equity_research_runs/`.
-
-For a newly listed company without a 10-K, the desk can use its Form 10 information statement and 10-Q when available. It keeps annual 10-K figures unavailable rather than treating quarterly figures as annual. Review the verifier's findings and filing sources before relying on a report.
-
-To verify a saved run again:
-
-```powershell
-.\.venv\Scripts\python.exe desk_flow.py --verify-only "C:\path\to\saved\run"
-```
-
-This creates a new verification subfolder. See [the flow guide](docs/DESK_FLOW.md) for the workflow, cross-check, and verifier limitations. The separate source-text research agent is described in [its guide](docs/RESEARCH_ANALYST.md).
-
-## Run the other scripts
-
-Run these commands from the repository folder in PowerShell, after completing setup above.
+The command examples below use the Windows virtual-environment path. On macOS or Linux, replace .\.venv\Scripts\python.exe with .venv/bin/python.
 
 ### Run one SEC data step
 
-The data desk runs one step at a time and needs `SEC_USER_AGENT` in `.env`. For example, to look up a ticker:
+The data desk needs SEC_USER_AGENT in .env. Replace 1 with a step number from the table:
 
-```powershell
+~~~powershell
 .\.venv\Scripts\python.exe equity_research_data_desk.py MSFT --step 1
-```
-
-Replace `1` with the step you need:
+~~~
 
 | Step | Action |
 | --- | --- |
-| 1 | Resolve the ticker to a company and CIK |
+| 1 | Resolve a ticker to a company and CIK |
 | 2 | Select recent filings |
 | 3 | Download filings and convert them to text |
 | 4 | Select annual XBRL facts |
 | 5 | Calculate ratios and free cash flow |
 | 6 | Find quarterly revenue and diluted EPS in the earnings release |
-| 7 | Retrieve peer facts; provide peers with `--peers AAPL GOOGL` |
+| 7 | Retrieve peer facts; provide peers with --peers AAPL GOOGL |
 
-Some steps fetch data needed for that step. The data desk does not run the full report without `--step`; use `desk_flow.py` for that.
+### Run the separate source-text research agent
 
-### Run the separate research agent
+This script reads source text from a JSON file. It does not fetch sources. Follow [the research agent guide](docs/RESEARCH_ANALYST.md), set OPENAI_API_KEY in .env, and run:
 
-Create a `sources.json` file with dated source text as shown in the [research agent guide](docs/RESEARCH_ANALYST.md). Set `OPENAI_API_KEY` in `.env` or your environment, then run:
-
-```powershell
+~~~powershell
 .\.venv\Scripts\python.exe research_analyst.py sources.json --output research_brief.json
-```
+~~~
 
-The agent analyzes the text supplied in the JSON file; it does not fetch sources itself. It writes the result to `research_brief.json` if validation succeeds.
+### Run the older team-only workflow
 
-### Run the legacy environment check
+The integrated browser and one_desk.py command are the recommended way to run the full joined desk. The older desk_flow.py command runs a team-only workflow:
 
-```powershell
-.\.venv\Scripts\python.exe scripts\check_env.py
-```
+~~~powershell
+.\.venv\Scripts\python.exe desk_flow.py MSFT --peers AAPL GOOGL --price 400
+~~~
 
-This prints the SEC user agent and the first four characters of the legacy `API_KEY` and `FINDATA_API_KEY` values. It does not check `PURDUE_API_KEY` or validate whether a key works. Avoid sharing its output.
+Replace the ticker, peer tickers, and price. The supplied price is an unverified user input. See [the flow guide](docs/DESK_FLOW.md) for the workflow and its limitations.
 
-The files in `equity_desk/` are supporting Python modules. The entry-point scripts import them automatically; they are not intended to be run on their own.
+### Spinoff seeker and worksheet guides
 
-## Spinoff seeker
+The joined desk's screen option is described above. For the separate seeker and worksheet procedures, use the included [spinoff seeker guide](.agents/skills/us-spinoff-seeker/SKILL.md), [worksheet guide](.agents/skills/us-spinoff-worksheet/SKILL.md), and [worksheet rules](docs/lab07_worksheet_rules.md). These optional workflows can need LSEG Workspace access and a separate LSEG library setup. They are not needed for a standard ticker run.
 
-The seeker skill is included in .agents/skills/us-spinoff-seeker/, so GitHub receives the instructions, scripts, and tests with this project. The local desk page runs this project copy. spinoff_factors.json sets the 90-day window and user-selected thresholds: market capitalization at or below USD 2 billion, decline of at least 15% from the first post-distribution close, and insider ownership of at least 5%. Each active factor is worth 25 points; analyst coverage has weight 0 until a verified data source is available.
+## Run the offline test suite
 
-The report identifies its index date, search limits, missing sources, and unranked names. The search starts with the year before the requested start date. The SEC filing extractors cover limited formats, so the report is a screen and can miss filings or facts. The LSEG close path uses the user's stated `TR.CLOSEPRICE(Adjusted=0)` and primary RIC assumptions; the report discloses the remaining limits. Missing active factors leave a company unranked. The report ends with `screens, not recommendations`.
+From the repository folder, run:
 
-Run the standalone seeker from PowerShell with a distribution start date. The joined desk's `screen` option runs it with the configured window. To run the seeker by itself:
-
-```powershell
-& "$env:USERPROFILE\.codex\venvs\us-spinoff-lseg\Scripts\python.exe" .\.agents\skills\us-spinoff-seeker\scripts\seeker.py --start 2025-11-13 --config .\spinoff_factors.json --env .\.env --output .\spinoff_runs
-```
-
-Run the skill tests:
-
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s .\.agents\skills\us-spinoff-seeker\scripts -p "test_*.py"
-```
-
-Keep .env private. The isolated LSEG Python environment is machine-specific; on another computer, install the LSEG library there and set the SEC User-Agent and LSEG App Key in its local .env.
-
-## Lab 07 worksheet
-
-Our team chose to own the spinoff factor check; the [initial protocol](docs/factor_check_protocol.md) and synthetic demonstration are in place, and the historical WRDS check remains to be built.
-
-The local Week 4 reports for Shlok (TTWO/VYLR), Sam (Sagard/HONA), and Ryan (LCID/REZI) are under `runs/live/`; the folders disclose missing figures and late filing windows. No commit or push was made. Lab 07 pre-work is in the repository. The worksheet skill is `.agents/skills/us-spinoff-worksheet/`; its `SKILL.md` gives the source-collection, LSEG reader, calculation, save, validation, and hit-rate-table commands. The input rules are in `docs/lab07_worksheet_rules.md`, and the qualitative persona is `personas/investment_advisor.md`.
-
-The seeker close reader now also returns daily share volume. Its official reader requires listing evidence and an exchange spot check; its candidate reader is explicitly unverified. The worksheet hook definition is configured in `.codex/hooks.json` and has been trusted. A live PostToolUse check blocked an altered worksheet and allowed the corrected copy. A live Stop event with an erroneous worksheet has not been observed.
-
-The worksheet values owner cash flow as equity directly because the course formula starts with after-tax earnings. Do not call that result firm or enterprise value, or add cash and subtract debt from it. Report cash, debt, and liabilities as separate sourced facts. The rules file contains the formulas, thresholds, missing-data behavior, and conviction conditions.
-
-The Vylor team run and a dated worksheet now exist. The latest is [the Vylor worksheet](equity_research_runs/Vylor_Inc_2026-11-14_01-08-41_219149_-0500/worksheet-20261114-025135-330558.md). It includes pro forma financing assumptions and conditional separation obligations, but diluted share counts and several filing facts remain unestablished; affected per-share values and the Take-Two live view remain `not computed`. The Vylor research report's verifier recorded unresolved unsupported and incorrect claims, so review its sources before relying on it.
-
-LSEG bars were obtained with `TR.CLOSEPRICE(Adjusted=0)` under the user's stated interpretation of that field. The report discloses that an independent exchange-price comparison was not completed. The local files in `%TEMP%` are licensed reader data and are not included in the repository. Vylor volume is from the selected NYSE instrument, not necessarily consolidated market volume.
-
-For the live hit-rate table, run `.\.venv\Scripts\python.exe .\.agents\skills\us-spinoff-worksheet\scripts\hit_rate_table.py --runs ".\runs\live"`. For practice, replace the folder with `.\runs\practice`. The command rereads available reader files but does not refresh them; keep one view record per run folder. The saved Take-Two release is a practice record marked `after`, with a view of `not computed`. The Week 11-16to11-22 folder now contains a TSN view, but it was recorded 32.94 hours after filing and after the first post-filing close, so it is not a qualifying 24-hour event-window observation.
-
-Run the focused closes-reader tests from the repository root:
-
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s .\.agents\skills\us-spinoff-seeker\scripts -p "test_closes_reader.py"
-```
-
-`run_worksheet.py` collects sources, extracts supported facts, calculates in code, makes one qualitative model request, and saves a dated worksheet. It now renders numeric markers and checks the rendered file before saving it. The extractor covers limited filing formats and records gaps; a guard pass is not proof that source context, reporting tags, units, or every spelled-out number are correct. The project page's saved-run selector opens a run's report and latest dated worksheet together. A separately reviewed Vylor worksheet corrects an unsupported model comparison and adds filing-backed financing facts; future generated worksheets only include facts the automatic reader establishes. The hook's live Stop behavior on an erroneous worksheet and its source-check limitations remain open. The hit-rate table reads saved live views only; it does not validate investment performance. Vylor is the selected spinoff company, with the partner's agreement; Take-Two is the separate live-release company.
-
-## Tests
-
-Run the local test suite from the repository folder:
-
-```powershell
+~~~powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests
-```
+~~~
 
-## Repository layout
+These tests do not run a live research desk. A passing test suite does not confirm that your API key, SEC connection, model access, or live report generation works.
 
-| Path | Contents |
+## Project files
+
+| Path | Purpose |
 | --- | --- |
-| `desk_ui.py`, `desk_ui/` | Main browser interface and page |
-| `one_desk.py` | Joined desk command, fixed pipeline, saved-run replay, and hook checks |
-| `desk_flow.py` | Main command-line workflow |
-| `equity_research_data_desk.py` | SEC data collection; also supports individual steps from the command line |
-| `research_analyst.py` | Separate research agent for supplied source text |
-| `equity_desk/` | Supporting modules for roles, calculations, filing excerpts, and verification |
-| `scripts/` | Extra utilities, including the legacy environment check |
-| `roles/` | Role instructions used by the workflow |
-| `tests/` | Local tests |
-| `docs/` | Guides, prior reports, and reference material |
-| `equity_research_runs/` | Saved desk runs |
-| `one_desk_runs/` | Saved joined-desk runs, seeker inputs, team run, worksheet, and final report |
-| `verifier_trials/` | Saved verifier trials |
+| desk_ui.py and desk_ui/ | Local browser app |
+| one_desk.py | Joined desk command, run folders, replay, and checks |
+| desk_flow.py | Team-only equity research workflow |
+| equity_research_data_desk.py | SEC data collection |
+| research_analyst.py | Separate research agent for supplied source text |
+| equity_desk/ | Supporting Python modules |
+| .agents/skills/us-spinoff-seeker/ | Included spinoff screening workflow |
+| .agents/skills/us-spinoff-worksheet/ | Included worksheet workflow |
+| tests/ | Offline unit tests |
+| docs/ | Workflow guides, worksheet rules, and reference material |
 
-New generated runs and trials are ignored by Git; files already tracked remain tracked. The desk is a prototype: its verifier does not check every possible numerical claim, and its model only sees selected filing excerpts. Review the report and its sources independently. A recommendation is not evidence of future investment performance.
+The spinoff seeker is a screen, not an investment recommendation. It can miss filings or facts because its extractors support limited filing formats. Worksheet outputs can contain missing facts or unresolved evidence gaps. Review original SEC filings and all report sources independently.
