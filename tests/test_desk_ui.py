@@ -105,7 +105,7 @@ class DeskUiTest(unittest.TestCase):
             server.shutdown(); server.server_close(); thread.join()
 
     def test_validation_and_argument_safety(self):
-        self.assertEqual(desk_ui.validate({"ticker":"abc", "peers":"def, ghi", "price":"12.50"}), ("ABC", ["DEF", "GHI"], "12.50"))
+        self.assertEqual(desk_ui.validate({"ticker":"abc", "peers":"def, ghi", "price":"12.50"}), ("ABC", ["DEF", "GHI"], "12.50", "equity"))
         for payload in ({"ticker":"ABC;whoami"}, {"ticker":"ABC", "price":"-1"}, {"ticker":"ABC", "peers":"DEF;X"}):
             with self.assertRaises(ValueError):
                 desk_ui.validate(payload)
@@ -147,7 +147,7 @@ class DeskUiTest(unittest.TestCase):
         thread.start()
         url = f"http://127.0.0.1:{server.server_port}"
         try:
-            self.assertIn(b"Equity Research Desk", urlopen(url, timeout=5).read())
+            self.assertIn(b"Equity &amp; Bond Research Desk", urlopen(url, timeout=5).read())
             request = Request(url + "/api/jobs", data=json.dumps({"ticker":"ABC;bad"}).encode(), headers={"Content-Type":"application/json", "Origin":url})
             with self.assertRaises(HTTPError) as error:
                 urlopen(request, timeout=5)

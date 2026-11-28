@@ -591,6 +591,22 @@ def check_report_copy(report_copy: Path) -> None:
 
 def main() -> int:
     configure_console_output()
+    argv = sys.argv[1:]
+    if argv and argv[0].casefold() == "bond":
+        parser = argparse.ArgumentParser(description="Build a sourced issuer bond repayment-risk report.")
+        parser.add_argument("mode", choices=["bond"])
+        parser.add_argument("ticker", help="Issuer SEC ticker symbol")
+        args = parser.parse_args(argv)
+        try:
+            from bond_risk import run as run_bond_risk
+            if not TICKER.fullmatch(args.ticker.upper()):
+                parser.error("ticker must use letters, numbers, dots, or hyphens")
+            path = run_bond_risk(args.ticker.upper())
+            print(f"Bond risk report: {path}", flush=True)
+            return 0
+        except Exception as exc:
+            print(f"Bond risk run failed: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
+            return 1
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ticker", nargs="?", help="Ticker or screen")
     parser.add_argument("--screen-start", help="Start date for the screen; defaults to the configured window")

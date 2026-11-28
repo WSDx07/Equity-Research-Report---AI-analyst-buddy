@@ -1,0 +1,104 @@
+{
+  "interpretation": {
+    "summary": "Microsoft Corp. (MSFT) shows a mixed picture of debt‑servicing risk based on the disclosed 10‑K and 10‑Q excerpts. The company has substantial total debt ($40.3 billion in FY‑2026 10‑K; $35.5 billion in Q3‑2026 10‑Q) and net debt ($19.4 billion and $15.2 billion respectively) but also reports large cash, cash equivalents and short‑term investments that exceed those debt balances. Interest expense and related cash outflows are explicitly disclosed, and the company’s credit rating and covenant compliance are described. However, the filings do not provide the operating income or EBITDA needed to compute an interest‑coverage ratio, which limits quantitative assessment of debt‑service capacity.",
+    "claims": [],
+    "gaps": [
+      "Operating income (or EBITDA) needed for a quantitative interest‑coverage ratio is not present in the supplied excerpts; thus, a precise metric of debt‑service capacity cannot be derived.",
+      "The exact breakdown of current versus non‑current debt (beyond the “current portion of long‑term debt” headings) is not provided, limiting analysis of near‑term repayment pressure.",
+      "Details on any upcoming maturities or refinancing plans beyond the general statement that debt proceeds are used for “general corporate purposes” are not disclosed."
+    ]
+  },
+  "models_used": [
+    "Purdue/gpt-oss:120b"
+  ],
+  "rejected_claims": [
+    {
+      "claim": {
+        "claim": "Total debt of $40.3 billion (FY‑2026) and $35.5 billion (Q3‑2026) is offset by cash, cash equivalents and short‑term investments of $76.8 billion (June 30 2026) and $64.5 billion (September 30 2026).",
+        "source_file": "10K_2026-07-29_0001193125-26-323660.txt",
+        "line": 1174,
+        "quote": "We expect existing cash, cash equivalents, short-term investments, cash flows from operations, and access to capital markets to continue to be sufficient to fund our operating activities… for at least the next 12 months…",
+        "significance": "Total debt is high but comparable to cash resources.",
+        "risk_signal": "moderate"
+      },
+      "reason": "Citation does not match the saved filing line."
+    },
+    {
+      "claim": {
+        "claim": "Cash, cash equivalents, and short‑term investments totaled $76.8 billion as of June 30 2026 and $64.5 billion as of September 30 2026, both well above the reported total debt figures.",
+        "source_file": "10K_2026-07-29_0001193125-26-323660.txt",
+        "line": 1179,
+        "quote": "Cash, cash equivalents, and short‑term investments totaled $76.8 billion…",
+        "significance": "Cash resources are explicitly quantified and exceed total debt.",
+        "risk_signal": "moderate"
+      },
+      "reason": "Citation does not match the saved filing line."
+    },
+    {
+      "claim": {
+        "claim": "Cash paid for interest on debt was $1.5 billion for FY‑2026 (down from $1.6 billion in FY‑2025).",
+        "source_file": "10K_2026-07-29_0001193125-26-323660.txt",
+        "line": 3618,
+        "quote": "Cash paid for interest on our debt for fiscal years 2026, 2025, and 2024 was $1.5 billion, $1.6 billion, and $1.7 billion, respectively.",
+        "significance": "Interest expense is disclosed, providing a ceiling for cash‑interest obligations.",
+        "risk_signal": "moderate"
+      },
+      "reason": "Citation does not match the saved filing line."
+    },
+    {
+      "claim": {
+        "claim": "Long‑term unsecured debt is rated AAA, and a derivative covenant requiring a minimum $1.0 billion liquidity buffer is satisfied because cash investments exceed that amount; therefore, no collateral is required.",
+        "source_file": "10K_2026-07-29_0001193125-26-323660.txt",
+        "line": 2841,
+        "quote": "As of June 30 2026, our long‑term unsecured debt rating was AAA, and cash investments were in excess of $1.0 billion. As a result, no collateral was required to be posted.",
+        "significance": "The company’s credit rating and covenant compliance reduce refinancing risk.",
+        "risk_signal": "moderate"
+      },
+      "reason": "Citation does not match the saved filing line."
+    },
+    {
+      "claim": {
+        "claim": "As of September 30 2026, the long‑term unsecured debt rating remained AAA and cash investments were still above the $1.0 billion threshold, so no collateral was required.",
+        "source_file": "10Q_2026-10-28_0001193125-26-436133.txt",
+        "line": 1385,
+        "quote": "As of September 30 2026, our long‑term unsecured debt rating was AAA, and cash investments were in excess of $1.0 billion. As a result, no collateral was required to be posted.",
+        "significance": "Similar credit‑rating and covenant language is repeated in the 10‑Q, confirming ongoing compliance.",
+        "risk_signal": "moderate"
+      },
+      "reason": "Citation does not match the saved filing line."
+    },
+    {
+      "claim": {
+        "claim": "Interest‑coverage data is unavailable; the filing evidence does not contain a compatible operating‑income figure to pair with interest expense.",
+        "source_file": "metrics",
+        "line": 1,
+        "quote": "Interest coverage unavailable: compatible operating income and positive interest expense facts were not both found.",
+        "significance": "Interest‑coverage ratio cannot be computed because operating income is not disclosed in the excerpts.",
+        "risk_signal": "unclear"
+      },
+      "reason": "Citation does not match the saved filing line."
+    },
+    {
+      "claim": {
+        "claim": "The company acknowledges that its investment portfolio – a source of liquidity – is subject to credit, market, and interest‑rate risks that could be heightened by prolonged market downturns or a U.S. sovereign downgrade.",
+        "source_file": "10K_2026-07-29_0001193125-26-323660.txt",
+        "line": 559,
+        "quote": "These investments are subject to general credit, liquidity, market, and interest rate risks, which may be exacerbated by market downturns… a downgrade of the U.S. government credit rating… could be adversely affected…",
+        "significance": "Liquidity‑risk disclosures highlight dependency on market conditions for the investment portfolio.",
+        "risk_signal": "moderate"
+      },
+      "reason": "Citation does not match the saved filing line."
+    },
+    {
+      "claim": {
+        "claim": "The 10‑Q similarly notes that the investment portfolio faces credit, liquidity, market, and interest‑rate risks that could be amplified by a prolonged global market decline or a U.S. rating downgrade.",
+        "source_file": "10Q_2026-10-28_0001193125-26-436133.txt",
+        "line": 3271,
+        "quote": "These investments are subject to general credit, liquidity, market, and interest rate risks, which may be exacerbated by market downturns… a downgrade of the U.S. government credit rating… could be adversely affected…",
+        "significance": "The same market‑risk language appears in the 10‑Q, reinforcing the risk exposure.",
+        "risk_signal": "moderate"
+      },
+      "reason": "Citation does not match the saved filing line."
+    }
+  ]
+}

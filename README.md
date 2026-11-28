@@ -141,6 +141,18 @@ To set a different screen start date, replace the example date with a date in YY
 
 A screen can take much longer than a ticker run. Price-related screen results may be unavailable without LSEG Workspace access.
 
+### Extra feature: bond repayment-risk lens
+
+To assess an issuer's ability to service its debt from SEC filings, choose **Bond repayment risk** in the browser, or run:
+
+~~~powershell
+.\.venv\Scripts\python.exe one_desk.py bond MSFT
+~~~
+
+Replace `MSFT` with the issuer ticker. This lens collects the latest available 10-K and 10-Q, calculates compatible debt, net debt, and interest-coverage measures when their inputs are present, and asks the configured Purdue model to interpret selected filing lines. Each displayed model claim must pass an exact quote and line check. The run is saved under `one_desk_runs` with its filings, facts, calculations, evidence, model audit, and `bond_risk_report.md`. You can reopen saved bond reports in the browser.
+
+This report assesses the issuer, not a specific bond. It does not provide bond prices, yields, ratings, credit advice, or a recommendation to trade. Missing inputs remain unavailable. Maturity dates and bond terms appear only when a filing excerpt supports them.
+
 ## What happens during a ticker run
 
 For a ticker, the joined desk runs the agent team, worksheet, and final report hook. It may also use the latest saved spinoff registry. The app saves each run in a new folder under one_desk_runs. The folder name begins with the ticker and includes the run time.

@@ -1,0 +1,115 @@
+{
+  "company": {
+    "ticker": "MSFT",
+    "name": "MICROSOFT CORP",
+    "cik": 789019
+  },
+  "as_of": "2026-11-28",
+  "retrieved_at": "2026-11-28T16:15:42.739529-05:00",
+  "submissions_url": "https://data.sec.gov/submissions/CIK0000789019.json",
+  "companyfacts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+  "filings": [
+    {
+      "form": "10-K",
+      "filed": "2026-07-29",
+      "period_end": "2026-06-30",
+      "accession": "0001193125-26-323660",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "file": "10K_2026-07-29_0001193125-26-323660.txt"
+    },
+    {
+      "form": "10-Q",
+      "filed": "2026-10-28",
+      "period_end": "2026-09-30",
+      "accession": "0001193125-26-436133",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm",
+      "file": "10Q_2026-10-28_0001193125-26-436133.txt"
+    }
+  ],
+  "metrics_by_filing": {
+    "10-K": {
+      "debt_noncurrent": {
+        "tag": "us-gaap:LongTermDebtNoncurrent",
+        "value": "31067000000",
+        "unit": "USD",
+        "start": null,
+        "end": "2026-06-30",
+        "filed": "2026-07-29",
+        "accession": "0001193125-26-323660",
+        "form": "10-K"
+      },
+      "debt_current": {
+        "tag": "us-gaap:LongTermDebtCurrent",
+        "value": "9227000000",
+        "unit": "USD",
+        "start": null,
+        "end": "2026-06-30",
+        "filed": "2026-07-29",
+        "accession": "0001193125-26-323660",
+        "form": "10-K"
+      },
+      "cash": {
+        "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+        "value": "20935000000",
+        "unit": "USD",
+        "start": null,
+        "end": "2026-06-30",
+        "filed": "2026-07-29",
+        "accession": "0001193125-26-323660",
+        "form": "10-K"
+      },
+      "operating_income": {
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "value": "155237000000",
+        "unit": "USD",
+        "start": "2025-07-01",
+        "end": "2026-06-30",
+        "filed": "2026-07-29",
+        "accession": "0001193125-26-323660",
+        "form": "10-K"
+      }
+    },
+    "10-Q": {
+      "debt_noncurrent": {
+        "tag": "us-gaap:LongTermDebtNoncurrent",
+        "value": "31090000000",
+        "unit": "USD",
+        "start": null,
+        "end": "2026-09-30",
+        "filed": "2026-10-28",
+        "accession": "0001193125-26-436133",
+        "form": "10-Q"
+      },
+      "debt_current": {
+        "tag": "us-gaap:LongTermDebtCurrent",
+        "value": "4391000000",
+        "unit": "USD",
+        "start": null,
+        "end": "2026-09-30",
+        "filed": "2026-10-28",
+        "accession": "0001193125-26-436133",
+        "form": "10-Q"
+      },
+      "cash": {
+        "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+        "value": "20281000000",
+        "unit": "USD",
+        "start": null,
+        "end": "2026-09-30",
+        "filed": "2026-10-28",
+        "accession": "0001193125-26-436133",
+        "form": "10-Q"
+      },
+      "operating_income": {
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "value": "45915000000",
+        "unit": "USD",
+        "start": "2026-07-01",
+        "end": "2026-09-30",
+        "filed": "2026-10-28",
+        "accession": "0001193125-26-436133",
+        "form": "10-Q"
+      }
+    }
+  }
+}

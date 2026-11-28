@@ -26,7 +26,7 @@ LSEG_PYTHON = next((p for p in (_LSEG_VENV / "Scripts" / "python.exe", _LSEG_VEN
 PAGE = ROOT / "desk_ui" / "index.html"
 TICKER = re.compile(r"^[A-Z0-9][A-Z0-9.\-]{0,14}$")
 ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
-NODES = re.compile(r"^(?:Step \d+ started|Research Analyst|Financial Analyst|Investment Advisor|Strategy Manager|Verifier|Financial Datasets cross-check)")
+NODES = re.compile(r"^(?:Step \d+ started|Research Analyst|Financial Analyst|Investment Advisor|Strategy Manager|Verifier|Financial Datasets cross-check|Bond risk)")
 renderer = MarkdownIt("commonmark", {"html": False}).enable("table")
 jobs: dict[str, dict] = {}
 lock = threading.Lock()
@@ -123,7 +123,7 @@ def execute_spinoff(job_id: str, start: str) -> None:
             jobs[job_id].update(status="error", error=str(exc))
 
 
-def validate(payload: dict) -> tuple[str, list[str], str | None]:
+def validate(payload: dict) -> tuple[str, list[str], str | None, str]:
     if not isinstance(payload, dict):
         raise ValueError("Enter a ticker.")
     ticker = str(payload.get("ticker", "")).strip().upper()
@@ -141,11 +141,17 @@ def validate(payload: dict) -> tuple[str, list[str], str | None]:
                 raise ValueError
         except (InvalidOperation, ValueError):
             raise ValueError("Enter a price greater than zero.") from None
-    return ticker, peers, raw_price or None
+    mode = str(payload.get("mode", "equity")).strip().lower()
+    if mode not in {"equity", "bond"}:
+        raise ValueError("Choose Equity Research or Bond Risk.")
+    if mode == "bond" and ticker.casefold() == "screen":
+        raise ValueError("Bond Risk needs one company ticker; it cannot run a screen.")
+    return ticker, peers, raw_price or None, mode
 
 
-def execute(job_id: str, ticker: str, peers: list[str], price: str | None) -> None:
-    command = [sys.executable, "-u", str(ROOT / "one_desk.py"), ticker]
+def execute(job_id: str, ticker: str, peers: list[str], price: str | None, mode: str = "equity") -> None:
+    command = [sys.executable, "-u", str(ROOT / "one_desk.py")]
+    command += (["bond", ticker] if mode == "bond" else [ticker])
     env = os.environ.copy()
     env["PYTHONUTF8"] = "1"
     env["PYTHONUNBUFFERED"] = "1"
@@ -165,13 +171,16 @@ def execute(job_id: str, ticker: str, peers: list[str], price: str | None) -> No
                     jobs[job_id]["events"].append(clean)
             if clean.startswith("Final report:"):
                 report_path = clean.removeprefix("Final report:").strip()
+            elif clean.startswith("Bond risk report:"):
+                report_path = clean.removeprefix("Bond risk report:").strip()
         code = process.wait()
         if code != 0:
             raise RuntimeError("The desk stopped before the report was ready. " + " ".join(last_lines[-4:])[:800])
         if not report_path or report_path == "None":
             raise RuntimeError("The desk did not return a verified report. " + " ".join(last_lines[-4:])[:800])
         path = Path(report_path).resolve()
-        if not path.is_relative_to(RUNS) or path.name != "final_report.md" or not path.is_file():
+        expected_name = "bond_risk_report.md" if mode == "bond" else "final_report.md"
+        if not path.is_relative_to(RUNS) or path.name != expected_name or not path.is_file():
             raise RuntimeError("The reported output file is missing or outside the run folder.")
         report = path.read_text(encoding="utf-8")
         with lock:
@@ -179,6 +188,26 @@ def execute(job_id: str, ticker: str, peers: list[str], price: str | None) -> No
     except (OSError, RuntimeError, UnicodeError) as exc:
         with lock:
             jobs[job_id].update(status="error", error=str(exc))
+
+
+def saved_bond_reports() -> list[dict]:
+    reports = []
+    if RUNS.is_dir():
+        for run in sorted(RUNS.iterdir(), reverse=True):
+            report = run / "bond_risk_report.md"
+            if run.is_dir() and run.resolve().is_relative_to(RUNS) and report.is_file() and report.resolve().is_relative_to(run.resolve()):
+                reports.append({"id": run.name})
+    return reports
+
+
+def saved_bond_report(run_id: str) -> dict:
+    if not re.fullmatch(r"BOND_[A-Z0-9.\-]+_\d{4}-\d{2}-\d{2}_.+", run_id):
+        raise ValueError("Saved bond report not found.")
+    run = (RUNS / run_id).resolve()
+    report = run / "bond_risk_report.md"
+    if not run.is_relative_to(RUNS) or not report.is_file() or not report.resolve().is_relative_to(run):
+        raise ValueError("Saved bond report not found.")
+    return {"report_html": renderer.render(report.read_text(encoding="utf-8")), "report_path": str(report)}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -203,6 +232,14 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(data)
         elif path == "/api/saved-worksheets":
             self.send_json(200, {"runs": saved_worksheets()})
+        elif path == "/api/saved-bond-reports":
+            self.send_json(200, {"runs": saved_bond_reports()})
+        elif path.startswith("/api/saved-bond-reports/"):
+            run_id = unquote(path.removeprefix("/api/saved-bond-reports/"))
+            try:
+                self.send_json(200, saved_bond_report(run_id))
+            except (ValueError, OSError, UnicodeError):
+                self.send_json(404, {"error": "Saved bond report not found."})
         elif path.startswith("/api/saved-worksheets/"):
             run_id = unquote(path.removeprefix("/api/saved-worksheets/"))
             try:
@@ -245,7 +282,10 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_json(409, {"error": "A run is already in progress. Wait for it to finish."})
                 return
             jobs[job_id] = {"status": "running", "events": []}
-        threading.Thread(target=executor, args=(job_id, *args), daemon=True).start()
+        call_args = (job_id, *args)
+        if args[-1] == "equity":
+            call_args = call_args[:-1]
+        threading.Thread(target=executor, args=call_args, daemon=True).start()
         self.send_json(202, {"job_id": job_id})
 
 
