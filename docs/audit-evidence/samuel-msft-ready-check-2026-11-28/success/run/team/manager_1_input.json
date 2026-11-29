@@ -1,0 +1,439 @@
+{
+  "task": "Check all five sections for completeness and consistency; assign issues to each specialist. For each role independently inspect its Insight and the supplied release first paragraph. Fail if the Insight is missing or its claim only restates a figure from that paragraph; consider metric, period, and meaning, not just matching numbers. Use unassessed if the paragraph or evidence is insufficient.",
+  "context": {
+    "sections": [
+      "Overview",
+      "Market Positioning and Growth Outlook",
+      "Valuation Insights",
+      "Future Developments and Strategic Recommendations",
+      "Investment Recommendation"
+    ],
+    "research": {
+      "claims": [
+        {
+          "section": "Overview",
+          "claim": "The company offers a wide‑ranging set of technology solutions that emphasize security, trust and innovation across multiple domains.",
+          "document": "10-K",
+          "line": 154,
+          "quote": "We develop and support a broad portfolio of technology solutions for individuals and businesses, focusing on secure, trusted, and innovative platforms and applications that meet evolving customer needs across AI, cloud computing, productivity and collaboration, and personal computing."
+        },
+        {
+          "section": "Overview",
+          "claim": "Its cloud platform is positioned as an integrated, open and cost‑efficient foundation for customer workloads.",
+          "document": "10-K",
+          "line": 165,
+          "quote": "The Microsoft Cloud provides integration across the technology stack while offering openness, improving time to value, reducing costs, and increasing agility."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "The productivity suite faces competition from a broad set of vendors spanning traditional software to AI‑first players.",
+          "document": "10-K",
+          "line": 226,
+          "quote": "Competitors to Office include software and global application vendors, web-based and mobile application companies, AI‑first application companies, as well as local application developers."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Its public cloud contends with both large hyperscalers and open‑source alternatives.",
+          "document": "10-K",
+          "line": 249,
+          "quote": "Azure faces diverse competition from cloud service providers and open‑source offerings."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Recent results show strong growth in the Azure segment.",
+          "document": "EX-99.1",
+          "line": 72,
+          "quote": "Azure revenue increased 48%"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Management signals continued emphasis on expanding AI capabilities within the cloud portfolio.",
+          "document": "10-K",
+          "line": 176,
+          "quote": "We are focused on helping customers use the breadth and depth of the Microsoft Cloud to get the most value out of their digital spend while leading the AI platform wave across our solution areas."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "The strategy entails large capital commitments that are exposed to demand, technology, competition and regulatory risk.",
+          "document": "10-K",
+          "line": 419,
+          "quote": "Our cloud and AI strategy requires substantial investments and depends on evolving customer demand, technological developments, competitive dynamics, and regulatory conditions, any of which could adversely affect our business, financial condition, and results of operations."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Partnerships with external AI providers are a key component of the AI roadmap.",
+          "document": "10-K",
+          "line": 425,
+          "quote": "Our AI strategy also depends in part on strategic relationships with third parties that provide technologies, models, products, and services that enhance our offerings."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "The commercial productivity suite is being repositioned around AI‑driven functionality.",
+          "document": "10-K",
+          "line": 316,
+          "quote": "Microsoft 365 Commercial is an AI‑powered business and productivity solutions platform that brings together Office, Windows, Microsoft 365 Copilot, and Enterprise Mobility + Security to help organizations empower their employees."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Recent earnings release highlights accelerating cloud revenue growth.",
+          "document": "EX-99.1",
+          "line": 21,
+          "quote": "We delivered a strong start to the fiscal year with Microsoft Cloud revenue of $63.9 billion, with growth accelerating to 30% (up 31% in constant currency) year‑over‑year."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "The fastest‑growing cloud component is Azure, suggesting a focal point for future investment.",
+          "document": "EX-99.1",
+          "line": 72,
+          "quote": "Azure revenue increased 48%"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Significant personnel resources are allocated to R&D, supporting continued innovation.",
+          "document": "10-K",
+          "line": 311,
+          "quote": "Our headcount includes 77,000 in product research and development."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Capital allocation includes sizable shareholder returns.",
+          "document": "EX-99.1",
+          "line": 473,
+          "quote": "The company returned $10.2 billion to shareholders in the form of dividends and share repurchases in the first quarter of fiscal year 2027."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Management declares an enterprise‑wide AI investment program.",
+          "document": "10-K",
+          "line": 409,
+          "quote": "We are investing in AI across the entire company and infusing AI capabilities into our offerings."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Risks associated with the AI/cloud investment program are explicitly disclosed.",
+          "document": "10-K",
+          "line": 419,
+          "quote": "Our cloud and AI strategy requires substantial investments and depends on evolving customer demand, technological developments, competitive dynamics, and regulatory conditions, any of which could adversely affect our business, financial condition, and results of operations."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Security threats are identified as a material risk to revenue and brand.",
+          "document": "10-K",
+          "line": 447,
+          "quote": "Cyberattacks and security vulnerabilities could lead to reduced revenue, increased costs, liability claims, or harm to our reputation or competitive position."
+        }
+      ],
+      "gaps": [
+        "The filing does not contain a quantitative forecast of FY‑27 cloud revenue, so a specific growth target cannot be quoted.",
+        "No explicit statement describes a timeline for the rollout of the next‑generation AI model platform; the filing only references ongoing investment.",
+        "The 10‑K does not provide a concrete plan for mitigating supply‑chain component shortages beyond general statements about expanding supplier capacity.",
+        "There is no direct evidence of a competitive advantage in the gaming segment beyond generic statements; the filing mentions competition but does not quantify market share.",
+        "While the earnings release lists overall revenue figures, it does not break down growth drivers beyond Azure and Microsoft 365, leaving the specific impact of newer products (e.g., Copilot) undocumented."
+      ],
+      "insight": ""
+    },
+    "financial": {
+      "observations": [
+        "The company reported higher total revenue, operating income, net income and diluted earnings per share for the most recent fiscal year compared with the prior year, indicating continued growth across its core businesses.",
+        "Operating income showed a notable increase, reflecting strong performance in both the productivity and cloud segments as described in the filing.",
+        "Net income benefited from gains related to investments in OpenAI during the current period, while the prior period experienced a loss from the same investment, highlighting the material impact of that strategic partnership.",
+        "Diluted earnings per share rose year over year, driven by higher net income and the company’s share repurchase activities.",
+        "Cash provided by operating activities increased, supporting the company’s ability to fund capital expenditures, dividends and share repurchases.",
+        "Long‑term debt levels declined, improving the balance between debt and equity.",
+        "Free cash flow for the year was positive, underscoring solid cash generation after accounting for property and equipment spending.",
+        "The quarterly release for the most recent quarter communicated revenue, operating income and net income growth on a GAAP basis, and also provided non‑GAAP adjustments related to OpenAI.",
+        "The release includes a statement that the quarter’s results exceeded expectations for revenue, operating income and earnings per share.",
+        "No peer data were supplied, so peer‑company comparisons cannot be made.",
+        "A market price for the common stock and the corresponding earnings denominator were not provided, therefore valuation multiples cannot be computed."
+      ],
+      "gaps": [
+        "The filing does not contain a quoted market price or earnings per share denominator needed to calculate price‑to‑earnings or other valuation multiples.",
+        "Peer financial information is missing, limiting any peer‑relative analysis."
+      ],
+      "insight": "Insight: Operating income was boosted by a favorable foreign currency effect — 10-K line 818: \"Revenue and operating income both included a favorable foreign currency impact of 2%.\""
+    },
+    "advisor": {
+      "recommendation": "Buy",
+      "thesis": "Microsoft’s strategy of integrating AI throughout a secure, open cloud platform drives accelerating Azure growth and reinforces its high‑margin operating profile. Strong cash generation and a low debt ratio provide flexibility to fund continued innovation while returning value to shareholders. The combination of a trusted productivity suite, expanding AI capabilities and disciplined financial fundamentals supports an outlook of sustained upside, provided that execution risks are managed.",
+      "deciding_metric": "operating_margin_percent",
+      "risks": [
+        "Capital intensity of AI and cloud expansion could strain cash flow if demand lags",
+        "Supply‑chain and component shortages may delay infrastructure growth",
+        "Cybersecurity incidents could impair reputation and drive costs",
+        "Intense competition across cloud, AI and productivity suites may pressure pricing",
+        "Evolving regulatory regimes around data, AI and competition could increase compliance burdens"
+      ],
+      "insight": ""
+    },
+    "release_first_paragraph": {
+      "status": "candidate",
+      "document": "EX-99.1",
+      "line": 9,
+      "text": "REDMOND, Wash. — October 28, 2026 — Microsoft Corp. today announced the following results for the quarter ended September 30, 2026, as compared to the corresponding period of last fiscal year:",
+      "limitation": "Saved text has no original HTML paragraph boundaries; confirm this is the release's first paragraph."
+    },
+    "facts": {
+      "company": {
+        "ticker": "MSFT",
+        "name": "MICROSOFT CORP",
+        "cik": 789019,
+        "source": "https://www.sec.gov/files/company_tickers.json"
+      },
+      "as_of": "2026-11-28",
+      "retrieved_at": "2026-11-28T20:08:53.416564-05:00",
+      "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+      "fiscal_year_end": "2026-06-30",
+      "prior_fiscal_year_end": "2025-06-30",
+      "preferred_10k_accession": "0001193125-26-323660",
+      "concepts": {
+        "total_revenue": {
+          "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "unit": "USD",
+          "current": {
+            "val": 331839000000,
+            "start": "2025-07-01",
+            "end": "2026-06-30",
+            "accn": "0001193125-26-323660",
+            "filed": "2026-07-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 281724000000,
+            "start": "2024-07-01",
+            "end": "2025-06-30",
+            "accn": "0001193125-26-323660",
+            "filed": "2026-07-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "operating_income": {
+          "tag": "us-gaap:OperatingIncomeLoss",
+          "unit": "USD",
+          "current": {
+            "val": 155237000000,
+            "start": "2025-07-01",
+            "end": "2026-06-30",
+            "accn": "0001193125-26-323660",
+            "filed": "2026-07-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 128528000000,
+            "start": "2024-07-01",
+            "end": "2025-06-30",
+            "accn": "0001193125-26-323660",
+            "filed": "2026-07-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "net_income": {
+          "tag": "us-gaap:NetIncomeLoss",
+          "unit": "USD",
+          "current": {
+            "val": 133749000000,
+            "start": "2025-07-01",
+            "end": "2026-06-30",
+            "accn": "0001193125-26-323660",
+            "filed": "2026-07-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 101832000000,
+            "start": "2024-07-01",
+            "end": "2025-06-30",
+            "accn": "0001193125-26-323660",
+            "filed": "2026-07-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "diluted_eps": {
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "unit": "USD/shares",
+          "current": {
+            "val": 17.95,
+            "start": "2025-07-01",
+            "end": "2026-06-30",
+            "accn": "0001193125-26-323660",
+            "filed": "2026-07-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 13.64,
+            "start": "2024-07-01",
+            "end": "2025-06-30",
+            "accn": "0001193125-26-323660",
+            "filed": "2026-07-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "stockholders_equity": {
+          "tag": "us-gaap:StockholdersEquity",
+          "unit": "USD",
+          "current": {
+            "val": 442387000000,
+            "end": "2026-06-30",
+            "accn": "0001193125-26-323660",
+            "filed": "2026-07-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 343479000000,
+            "end": "2025-06-30",
+            "accn": "0001193125-26-323660",
+            "filed": "2026-07-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "long_term_debt_noncurrent": {
+          "tag": "us-gaap:LongTermDebtNoncurrent",
+          "unit": "USD",
+          "current": {
+            "val": 31067000000,
+            "end": "2026-06-30",
+            "accn": "0001193125-26-323660",
+            "filed": "2026-07-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 40152000000,
+            "end": "2025-06-30",
+            "accn": "0001193125-26-323660",
+            "filed": "2026-07-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "long_term_debt_current": {
+          "tag": "us-gaap:LongTermDebtCurrent",
+          "unit": "USD",
+          "current": {
+            "val": 9227000000,
+            "end": "2026-06-30",
+            "accn": "0001193125-26-323660",
+            "filed": "2026-07-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 2999000000,
+            "end": "2025-06-30",
+            "accn": "0001193125-26-323660",
+            "filed": "2026-07-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "cash_from_operations": {
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "unit": "USD",
+          "current": {
+            "val": 182935000000,
+            "start": "2025-07-01",
+            "end": "2026-06-30",
+            "accn": "0001193125-26-323660",
+            "filed": "2026-07-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 136162000000,
+            "start": "2024-07-01",
+            "end": "2025-06-30",
+            "accn": "0001193125-26-323660",
+            "filed": "2026-07-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "additions_to_property_and_equipment": {
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "unit": "USD",
+          "current": {
+            "val": 115948000000,
+            "start": "2025-07-01",
+            "end": "2026-06-30",
+            "accn": "0001193125-26-323660",
+            "filed": "2026-07-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 64551000000,
+            "start": "2024-07-01",
+            "end": "2025-06-30",
+            "accn": "0001193125-26-323660",
+            "filed": "2026-07-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        }
+      }
+    },
+    "calculator_results": {
+      "revenue_growth_percent": "17.78868679984665843165651489",
+      "operating_margin_percent": "46.78081840892722073053498835",
+      "return_on_average_equity_percent": "34.03862745048137977721392706",
+      "debt_to_equity": "0.09108314665666034490163589798",
+      "free_cash_flow_usd": "66987000000",
+      "price_to_earnings": null,
+      "inputs": {
+        "price_usd_per_share": null,
+        "price_date": null,
+        "price_source": null,
+        "debt_tag": "us-gaap:LongTermDebtNoncurrent"
+      }
+    },
+    "financialdatasets_crosscheck": {
+      "status": "unavailable",
+      "reason": "FINDATA_API_KEY is missing or empty in .env",
+      "analysis_date": "2026-11-28",
+      "rows": []
+    },
+    "automatic_checks": {
+      "research_issues": [
+        "Claim 3 has an invalid or non-verbatim document line and quote.",
+        "Claim 4 has an invalid or non-verbatim document line and quote.",
+        "Claim 9 has an invalid or non-verbatim document line and quote.",
+        "Claim 10 has an invalid or non-verbatim document line and quote.",
+        "Claim 12 has an invalid or non-verbatim document line and quote.",
+        "Claim 13 has an invalid or non-verbatim document line and quote.",
+        "Claim 16 has an invalid or non-verbatim document line and quote.",
+        "No Insight line was supplied."
+      ],
+      "financial_issues": [],
+      "advisor_issues": [
+        "No Insight line was supplied."
+      ]
+    }
+  },
+  "expected_output": "Return issue lists by role and unresolved overall issues. Set research_insight, financial_insight and advisor_insight to objects with status pass, fail or unassessed and a reason."
+}

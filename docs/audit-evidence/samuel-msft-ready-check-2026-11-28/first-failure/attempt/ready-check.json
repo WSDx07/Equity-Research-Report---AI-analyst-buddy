@@ -1,0 +1,69 @@
+{
+  "runner": "Samuel Parfait",
+  "company": "Microsoft",
+  "ticker": "MSFT",
+  "date": "2026-11-26",
+  "started_at": "2026-11-26T21:34:28.098345-05:00",
+  "actual_tested_commit": "7586b901e28e5df1dd8043a60d2bcb923db8326f",
+  "expected_commit": "7586b901e28e5df1dd8043a60d2bcb923db8326f",
+  "fresh_clone_path": "C:\\Users\\samue\\Downloads\\T3ready",
+  "exact_command": ".\\.venv\\Scripts\\python.exe one_desk.py MSFT",
+  "outcome": "execution_failed",
+  "workflow_exit_code": 1,
+  "workflow_launches": 1,
+  "log_path": "C:\\Users\\samue\\Downloads\\T3ready-ready-checks\\MSFT_20261126_213428_098345_-0500\\MSFT_console.log",
+  "report_path": null,
+  "run_paths": [
+    "C:\\Users\\samue\\Downloads\\T3ready\\one_desk_runs\\MSFT_2026-11-26_21-34-28_391207_-0500"
+  ],
+  "private_settings_status": {
+    "PURDUE_API_KEY": "populated; not a recognized placeholder; no separate authentication check",
+    "SEC_USER_AGENT": "populated; not a recognized placeholder; no separate authentication check"
+  },
+  "credential_values_recorded": false,
+  "encoding_workaround_added": false,
+  "inherited_encoding_setting_presence": {
+    "PYTHONUTF8": false,
+    "PYTHONIOENCODING": false
+  },
+  "verifier_completed": false,
+  "internal_worksheet_validation_completed": false,
+  "last_stage": "Error: PartFailure: agent team: UnicodeEncodeError: 'charmap' codec can't encode characters in position 0-29: character maps to <undefined>",
+  "previous_setup_assistance": {
+    "record_path": "C:\\Users\\samue\\Downloads\\T3ready-setup-20261126-launcher.txt",
+    "summary": [
+      "README py command was unavailable.",
+      "Official per-user launcher was installed; uv-managed Python was not discovered.",
+      "Separate official per-user Python 3.12.10 was installed with standard registration; no manual registry edits.",
+      "Fresh .venv and README requirements installation were assisted; pip check and timezone sanity check passed.",
+      "Private .env template created without copying credentials.",
+      "An earlier MSFT preflight was blocked before execution by missing/template private settings; user has since populated them."
+    ]
+  },
+  "further_help_needed": [
+    "A documented Windows console-encoding solution is needed before a separately authorized new attempt. No fix, extra flag, environment override, package install, or retry was applied."
+  ],
+  "unresolved_findings": [
+    "The README command failed while one_desk.py printed agent-team output through the Windows CP1252 encoder (one_desk.py line 308).",
+    "No final report, Verifier result, worksheet, or internal worksheet-validation result was produced by this attempt.",
+    "No report accuracy assessment could be performed.",
+    "Private settings passed presence/placeholder checks only; provider authentication validity was not established by this failure.",
+    "Prior Python setup required assistance; no unassisted ready pass or weekly-live-record eligibility is claimed."
+  ],
+  "unassisted_ready_pass_claimed": false,
+  "weekly_live_record_eligibility_claimed": false,
+  "workflow_retried": false,
+  "lifecycle_hooks_enabled": false,
+  "report_accuracy_status": "not independently reviewed",
+  "pid": 9596,
+  "finished_at": "2026-11-26T21:35:14.108690-05:00",
+  "sanitized_error": "PartFailure: agent team: UnicodeEncodeError: 'charmap' codec can't encode characters in position 0-29: character maps to <undefined>",
+  "failed_part": "agent team",
+  "last_completed_stage": "ticker pick; no agent-team completion",
+  "preserved_evidence_files": [
+    "C:\\Users\\samue\\Downloads\\T3ready\\one_desk_runs\\MSFT_2026-11-26_21-34-28_391207_-0500\\run.json",
+    "C:\\Users\\samue\\Downloads\\T3ready\\one_desk_runs\\MSFT_2026-11-26_21-34-28_391207_-0500\\seeker\\registry-2026-11-13_22-39-11_137090_-0500_ddc00b3d.json"
+  ],
+  "active_desk_processes_after_completion": 0,
+  "further_encoding_help_applied": false
+}

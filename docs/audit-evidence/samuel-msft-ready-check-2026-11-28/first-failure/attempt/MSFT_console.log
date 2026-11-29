@@ -1,0 +1,12 @@
+Runner: Samuel Parfait; tested commit: 7586b901e28e5df1dd8043a60d2bcb923db8326f
+Exact README command: .\.venv\Scripts\python.exe one_desk.py MSFT
+No encoding flags or environment changes applied to the desk process.
+Desk process ID: 9596
+Part seeker: not applicable
+Part seeker: 0.00 seconds
+Part pick: 0.00 seconds
+FAILED part agent team: UnicodeEncodeError: 'charmap' codec can't encode characters in position 0-29: character maps to <undefined>
+Part agent team: 45.66 seconds
+Error: PartFailure: agent team: UnicodeEncodeError: 'charmap' codec can't encode characters in position 0-29: character maps to <undefined>
+Workflow exit code: 1
+Outcome: execution_failed
