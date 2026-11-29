@@ -1,0 +1,73 @@
+Ready-check setup assistance record
+Recorded at: 2026-11-26T17:23:55.7956231-05:00
+Runner: Samuel Parfait
+Fresh clone: C:\Users\samue\Downloads\T3ready
+Prepared commit: 7586b901e28e5df1dd8043a60d2bcb923db8326f
+Status: SETUP NEEDED ASSISTANCE; NO READY PASS CLAIMED.
+Reason: The README starts Windows setup with py -3.12, but py was unavailable.
+Checks: no launcher command in process PATH; no py.exe in user/machine PATH entries or checked standard launcher/Python installation locations; no Python launcher uninstall record; no registered Windows Python InstallPath entry found.
+Existing uv-managed Python 3.12 installation and virtual environments were not changed.
+Official installer identified: https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe
+Official option documentation: https://docs.python.org/3.12/using/windows.html#installing-without-ui
+Guidance: user may run the official installer with LauncherOnly=1 InstallLauncherAllUsers=0 AssociateFiles=0 to install only a per-user launcher.
+Pending: installation, a new-shell launcher/PATH check, and py -3.12 --version. Existing uv-managed Python may not be discovered automatically because no Python registration was found.
+No installer was downloaded or executed. No PATH or registry settings were changed.
+No project files changed; no dependencies installed; no desk or model calls run; no commit or push performed.
+This assistance must be disclosed in any later course ready-check audit. A later successful run must not be described as an unaided README-only pass.
+Launcher-only installation and fresh-process discovery
+Recorded at: 2026-11-26T17:31:20.5182158-05:00
+Official installer downloaded from https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe
+Installer saved to C:\Users\samue\Downloads\python-3.12.10-amd64.exe
+SHA-256: 67B5635E80EA51072B87941312D00EC8927C4DB9BA18938F7AD2D27B328B95FB
+Windows Authenticode signature: Valid; signer Python Software Foundation.
+Executed options: LauncherOnly=1 InstallLauncherAllUsers=0 AssociateFiles=0, with quiet/no-restart execution and an installer log.
+Installation exit code: 0.
+Installer log: C:\Users\samue\Downloads\T3ready-launcher-install-20261126-172944.log
+Installed per-user launcher: C:\Users\samue\AppData\Local\Programs\Python\Launcher\py.exe; version 3.12.10.
+Discovery ran in a fresh PowerShell process using persisted machine/user PATH values. Runtime auto-install was disabled for the check; no persistent PATH edit was made manually.
+py -0p: No installed Pythons found! Exit code 0.
+py -3.12 --version: No installed Python found! Exit code 112.
+Outcome: launcher installed successfully; existing uv-managed Python 3.12 was NOT discovered. STOPPED as requested. No replacement runtime installed; no manual Python registration entries or other discovery workaround applied.
+Preservation check: SHA-256 hashes of the existing Python 3.12 executable and configuration/executable files for three existing virtual environments (seven files total) match the pre-install fingerprints.
+Ready check remains SETUP NEEDED ASSISTANCE; NO READY PASS CLAIMED.
+No dependency setup or desk run, model calls, project-code edits, commits, or pushes.
+Official per-user runtime installation
+Recorded at: 2026-11-26T19:27:19.0667543-05:00
+User authorized a separate official Python 3.12 runtime after launcher-only discovery failed.
+Previously verified Python.org installer rechecked: valid Python Software Foundation signature; SHA-256 unchanged.
+Options: InstallAllUsers=0 TargetDir=C:\Users\samue\AppData\Local\Programs\Python\Python312 LauncherOnly=0 Include_launcher=1 InstallLauncherAllUsers=0 AssociateFiles=0 PrependPath=0 Include_test=0.
+Standard installer registration requested; no manual registry editing.
+Installer exit code: 0
+Installer log: C:\Users\samue\Downloads\T3ready-runtime-install-20261126-192536.log
+Ready status: assisted setup only; discovery/dependency checks pending; no desk run or ready pass.
+Runtime discovery after official installation
+Recorded at: 2026-11-26T19:27:47.0764209-05:00
+Fresh PowerShell process, saved Windows machine/user PATH, no runtime auto-install.
+Commands: py -0p; py -3.12 --version
+ -V:3.12 *        C:\Users\samue\AppData\Local\Programs\Python\Python312\python.exe
+Python 3.12.10
+Combined discovery exit code: 0
+Dependency setup started: 2026-11-26T19:28:33.843302-05:00
+README command: .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+New environment created with py -3.12 -m venv .venv; base Python 3.12.10 in the new official per-user installation. No previous environment copied.
+UTF-8 sanitized installation log: C:\Users\samue\Downloads\T3ready-requirements-20261126-192833.log
+Dependency setup finished: 2026-11-26T19:38:14.383065-05:00
+Pip exit code: 0
+Status remains assisted setup; no desk run or ready pass.
+
+Fresh-clone dependency and private-template setup
+Recorded at: 2026-11-26T19:38:52.5632777-05:00
+Fresh clone: C:\Users\samue\Downloads\T3ready
+Commit: 7586b901e28e5df1dd8043a60d2bcb923db8326f
+README commands used: py -3.12 -m venv .venv; .\.venv\Scripts\python.exe -m pip install -r requirements.txt; Copy-Item .env.example .env (only if absent).
+Declared requirements installed successfully with pip exit code 0. Dependency versions and requirements.txt were not changed. tzdata was installed transitively through WRDS/pandas, not added as an extra requirement.
+Requirements log: C:\Users\samue\Downloads\T3ready-requirements-20261126-192833.log
+Additional consistency check: pip check exit code 0.
+Isolated environment/base-version and America/New_York timezone sanity check exit code: 0. No application/provider modules imported by this check.
+.env and .venv are ignored and untracked. No credentials displayed or copied. Private field status:
+PURDUE_API_KEY : empty; fill privately
+SEC_USER_AGENT : template placeholder; replace privately
+Required private fields: PURDUE_API_KEY and SEC_USER_AGENT. PURDUE_MODEL and FINDATA_API_KEY are optional; LSEG_APP_KEY is optional for LSEG use. OPENAI_API_KEY is only for the separate research_analyst.py program.
+No README/application-code edits, lifecycle-hook enablement, desk runs, model calls, commits or pushes.
+STATUS: ASSISTED SETUP COMPLETED; PRIVATE CREDENTIALS AND A USER-CHOSEN COMPANY STILL REQUIRED. NO READY PASS CLAIMED. The desk has not been run.
+Final preservation check at 2026-11-26T19:39:26.5439950-05:00: SHA-256 fingerprints for all seven protected existing runtime/environment files match the pre-install baseline. Existing uv-managed runtime and three existing virtual environments were not repointed or replaced.

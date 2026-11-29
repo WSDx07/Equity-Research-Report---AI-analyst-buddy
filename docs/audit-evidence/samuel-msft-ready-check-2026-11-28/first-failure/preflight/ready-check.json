@@ -1,0 +1,61 @@
+{
+  "runner": "Samuel Parfait",
+  "company": "Microsoft",
+  "ticker": "MSFT",
+  "date": "2026-11-26",
+  "recorded_at": "2026-11-26T21:21:44.464196-05:00",
+  "expected_tested_commit": "7586b901e28e5df1dd8043a60d2bcb923db8326f",
+  "actual_checked_commit": "7586b901e28e5df1dd8043a60d2bcb923db8326f",
+  "fresh_clone_path": "C:\\Users\\samue\\Downloads\\T3ready",
+  "exact_command": ".\\.venv\\Scripts\\python.exe one_desk.py MSFT",
+  "command_executed": false,
+  "workflow_launches": 0,
+  "outcome": "blocked_before_execution",
+  "reason": "Required private settings are incomplete: PURDUE_API_KEY is missing or empty; SEC_USER_AGENT is the template placeholder.",
+  "preflight_exit_code": 1,
+  "workflow_exit_code": null,
+  "report_path": null,
+  "log_path": "C:\\Users\\samue\\Downloads\\T3ready-ready-checks\\MSFT_20261126_212144_464196_-0500\\MSFT_preflight.log",
+  "log_scope": "preflight only; no desk console output",
+  "verifier": {
+    "started": false,
+    "completed": false
+  },
+  "internal_worksheet_validation": {
+    "started": false,
+    "completed": false
+  },
+  "private_settings_status": {
+    "PURDUE_API_KEY": "missing_or_empty",
+    "SEC_USER_AGENT": "template_placeholder"
+  },
+  "credential_values_recorded": false,
+  "encoding_overrides_added": false,
+  "inherited_encoding_setting_presence": {
+    "PYTHONUTF8": false,
+    "PYTHONIOENCODING": false
+  },
+  "previous_setup_assistance": {
+    "record_path": "C:\\Users\\samue\\Downloads\\T3ready-setup-20261126-launcher.txt",
+    "summary": [
+      "README py command was unavailable.",
+      "Per-user Windows launcher installed from verified official Python.org installer; it initially could not discover uv-managed Python.",
+      "A separate official per-user Python 3.12.10 runtime was installed with standard registration; existing runtimes and environments preserved.",
+      "README environment creation and requirements installation were assisted; pip check passed.",
+      "The private .env template was created without copying credentials."
+    ]
+  },
+  "further_help_needed": [
+    "User must fill both required settings privately in T3ready/.env before a run can start."
+  ],
+  "unresolved_findings": [
+    "No desk execution or report accuracy assessment occurred.",
+    "No Verifier or worksheet-validation result exists for MSFT.",
+    "Private-setting presence is not credential validity; no provider request was made."
+  ],
+  "unassisted_ready_pass_claimed": false,
+  "weekly_live_record_eligibility_claimed": false,
+  "workflow_retried": false,
+  "model_calls": 0,
+  "lifecycle_hooks_enabled": false
+}

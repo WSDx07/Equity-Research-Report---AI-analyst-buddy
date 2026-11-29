@@ -1,0 +1,39 @@
+{
+  "research_issues": [
+    "Claim 3 (Market Positioning – productivity suite competition) has an invalid or non‑verbatim document line and quote.",
+    "Claim 4 (Market Positioning – Azure competition) has an invalid or non‑verbatim document line and quote.",
+    "Claim 9 (Future Developments – AI‑driven productivity suite) has an invalid or non‑verbatim document line and quote.",
+    "Claim 10 (Future Developments – accelerating cloud revenue growth) has an invalid or non‑verbatim document line and quote.",
+    "Claim 12 (Future Developments – personnel resources for R&D) has an invalid or non‑verbatim document line and quote.",
+    "Claim 13 (Future Developments – shareholder returns) has an invalid or non‑verbatim document line and quote.",
+    "Claim 16 (Future Developments – security threats) has an invalid or non‑verbatim document line and quote.",
+    "No Insight line was supplied for the Research role.",
+    "Valuation Insights section is completely missing – no claims, data points, or analysis were provided.",
+    "Research gaps listed in the source (e.g., no FY‑27 cloud revenue forecast, no timeline for next‑gen AI model rollout, no supply‑chain mitigation plan, no quantified gaming‑segment advantage, no breakdown of newer‑product impact) remain unaddressed."
+  ],
+  "financial_issues": [
+    "No market price for the common stock was supplied, preventing calculation of PE or other valuation multiples.",
+    "No peer‑company financial data were supplied, limiting peer‑relative analysis."
+  ],
+  "advisor_issues": [
+    "No Insight line was supplied for the Advisor role."
+  ],
+  "overall_issues": [
+    "Research role: multiple claim citation errors, missing Insight, and absent Valuation Insights section.",
+    "Financial role: insufficient pricing data to compute valuation multiples; peer data absent.",
+    "Advisor role: missing Insight line.",
+    "Unaddressed research gaps (quantitative FY‑27 cloud forecast, AI model rollout timeline, supply‑chain mitigation, gaming‑segment advantage, impact of newer products)."
+  ],
+  "research_insight": {
+    "status": "fail",
+    "reason": "Insight field is empty; required to provide a non‑trivial analytical statement supported by evidence."
+  },
+  "financial_insight": {
+    "status": "pass",
+    "reason": "Insight about a favorable foreign‑currency impact on operating income is a substantive observation and is supported by the 10‑K (line 818)."
+  },
+  "advisor_insight": {
+    "status": "fail",
+    "reason": "Insight field is empty; advisor must supply a distinct analytical observation."
+  }
+}

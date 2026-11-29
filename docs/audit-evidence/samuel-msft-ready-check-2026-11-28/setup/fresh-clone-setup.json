@@ -1,0 +1,114 @@
+{
+  "prepared_for": "Samuel Parfait",
+  "date": "2026-11-28",
+  "started_at": "2026-11-28T19:07:34.941955-05:00",
+  "fresh_clone_path": "C:\\Users\\samue\\Downloads\\T3ready2",
+  "expected_reviewed_commit": "db9cf6680c446a596c82d53cdbf06a0fe2e9a134",
+  "actual_cloned_commit": "db9cf6680c446a596c82d53cdbf06a0fe2e9a134",
+  "branch": "main",
+  "windows_git_longpaths": true,
+  "readme": "README.md from the cloned commit",
+  "python_already_installed": true,
+  "python_runtime_installed_this_preparation": false,
+  "existing_environment_reused": false,
+  "log_path": "C:\\Users\\samue\\Downloads\\T3ready2-setup-20261128.log",
+  "commands": [
+    {
+      "command": "py -3.12 --version",
+      "started_at": "2026-11-28T19:07:34.947662-05:00",
+      "exit_code": 0,
+      "finished_at": "2026-11-28T19:07:35.035103-05:00"
+    },
+    {
+      "command": "py -3.12 -m venv .venv",
+      "started_at": "2026-11-28T19:07:35.035103-05:00",
+      "exit_code": 0,
+      "finished_at": "2026-11-28T19:08:14.959404-05:00"
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -m pip install --upgrade pip",
+      "started_at": "2026-11-28T19:08:14.959404-05:00",
+      "exit_code": 0,
+      "finished_at": "2026-11-28T19:08:52.177798-05:00"
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt",
+      "started_at": "2026-11-28T19:08:52.177798-05:00",
+      "exit_code": 0,
+      "finished_at": "2026-11-28T19:19:43.341532-05:00"
+    },
+    {
+      "command": ".\\.venv\\Scripts\\python.exe --version",
+      "started_at": "2026-11-28T19:19:43.343549-05:00",
+      "exit_code": 0,
+      "finished_at": "2026-11-28T19:19:43.603398-05:00"
+    },
+    {
+      "command": "Copy-Item .env.example .env (template only, if absent)",
+      "exit_code": 0
+    }
+  ],
+  "status": "stopped_at_private_env_entry",
+  "ready_pass_claimed": false,
+  "desk_run_started": false,
+  "lifecycle_hooks_enabled": false,
+  "credentials_copied": false,
+  "credentials_displayed": false,
+  "prior_setup_assistance": {
+    "record_path": "C:\\Users\\samue\\Downloads\\T3ready-setup-20261126-launcher.txt",
+    "disclosure": [
+      "The earlier README py command was unavailable.",
+      "Official launcher installation alone did not discover uv-managed Python.",
+      "A separate official per-user Python 3.12.10 runtime was installed with standard registration; existing runtimes/environments were preserved.",
+      "Earlier T3ready setup was assisted and its failed MSFT attempt/evidence remain preserved.",
+      "The current preparation uses the already-installed runtime and follows the updated cloned README; it is not a completed or unassisted ready-check run."
+    ]
+  },
+  "capture": "UTF-8 log only; no encoding overrides or extra flags passed to the setup commands",
+  "shell_path_note": "Setup shell uses saved Windows machine/user PATH, matching the README instruction to open a new PowerShell window; no persistent PATH change.",
+  "active_command": null,
+  "active_process_id": null,
+  "env_template_created": true,
+  "finished_at": "2026-11-28T19:19:43.638461-05:00",
+  "required_private_fields": [
+    "PURDUE_API_KEY",
+    "SEC_USER_AGENT"
+  ],
+  "final_checks": {
+    "checked_at": "2026-11-28T19:20:26.795603-05:00",
+    "tracked_checkout_clean": true,
+    "env_and_venv_ignored": true,
+    "env_and_venv_untracked": true,
+    "env_matches_example_no_private_values_entered": true,
+    "ignore_rules": [
+      ".gitignore:1:.env\t.env",
+      ".gitignore:2:.venv/\t.venv/Scripts/python.exe"
+    ],
+    "preservation_checks": {
+      "Team3": {
+        "head_unchanged": true,
+        "status_unchanged": true,
+        "index_unchanged": true,
+        "saved_files_unchanged": true
+      },
+      "T3ready": {
+        "head_unchanged": true,
+        "status_unchanged": true,
+        "index_unchanged": true,
+        "saved_files_unchanged": true
+      },
+      "T3utf8": {
+        "head_unchanged": true,
+        "status_unchanged": true,
+        "index_unchanged": true,
+        "saved_files_unchanged": true
+      },
+      "failed_checks_unchanged": true,
+      "earlier_setup_record_unchanged": true
+    },
+    "no_application_or_readme_edits": true,
+    "no_desk_run_or_model_calls": true,
+    "no_hooks_enabled": true,
+    "no_commits_or_pushes": true
+  }
+}
