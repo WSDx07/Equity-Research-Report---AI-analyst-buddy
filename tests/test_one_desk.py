@@ -9,6 +9,40 @@ import one_desk
 
 
 class EmptyScreenTest(unittest.TestCase):
+    def test_synthetic_ticker_report_adds_unavailable_flags_without_extra_stages(self):
+        # SYNTHETIC saved evidence; no live data, providers, or worksheet execution.
+        with tempfile.TemporaryDirectory() as tmp:
+            calls = []
+            original_marks = '[{"mark": "correct", "reason": "SYNTHETIC"}]\n'
+
+            def synthetic_command(label, command, **kwargs):
+                calls.append(label)
+                if label == "agent team":
+                    team = Path(command[command.index("--run-dir") + 1])
+                    team.mkdir()
+                    (team / "facts.json").write_text('{"company":{"ticker":"SYN","cik":1},"concepts":{}}', encoding="utf-8")
+                    (team / "verified_report.md").write_text("SYNTHETIC verified report.\n", encoding="utf-8")
+                    (team / "verifier_output.json").write_text(original_marks, encoding="utf-8")
+                    return f"Verified report: {team / 'verified_report.md'}\n", 0.0
+                team = Path(command[command.index("--run") + 1])
+                worksheet = team / "worksheet.md"
+                worksheet.write_text("SYNTHETIC worksheet.\n", encoding="utf-8")
+                return f"Worksheet: {worksheet}\n", 0.0
+
+            with patch.object(one_desk, "RUNS", Path(tmp)), patch.object(one_desk, "latest_registry", return_value=None), \
+                    patch.object(one_desk, "run_command", side_effect=synthetic_command), \
+                    patch.object(one_desk, "worksheet_hook") as validation:
+                report = one_desk.run("SYN", None)
+            text = report.read_text(encoding="utf-8")
+            self.assertEqual(calls, ["agent team", "worksheet"])
+            self.assertEqual(text.count("## Financial flags"), 1)
+            self.assertEqual(text.count("Unavailable: insufficient evidence"), 3)
+            self.assertLess(text.index("## Financial flags"), text.index("## Worksheet view"))
+            self.assertIn("SYNTHETIC verified report.\n", text)
+            self.assertEqual((report.parent / "team/verifier_output.json").read_text(encoding="utf-8"), original_marks)
+            self.assertTrue((report.parent / "team/financial_flags.json").is_file())
+            validation.assert_called_once()
+
     def test_empty_screen_saves_report_marks_ticker_stages_na_and_replays(self):
         with tempfile.TemporaryDirectory() as tmp:
             runs = Path(tmp).resolve()

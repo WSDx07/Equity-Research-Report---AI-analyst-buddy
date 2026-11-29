@@ -27,6 +27,7 @@ CONCEPTS = {
     "net_income": (["NetIncomeLoss", "ProfitLoss"], "USD", True),
     "diluted_eps": (["EarningsPerShareDiluted"], "USD/shares", True),
     "stockholders_equity": (["StockholdersEquity"], "USD", False),
+    "cash_and_cash_equivalents": (["CashAndCashEquivalentsAtCarryingValue"], "USD", False),
     "long_term_debt_noncurrent": (["LongTermDebtNoncurrent", "LongTermDebt"], "USD", False),
     "long_term_debt_current": (["LongTermDebtCurrent"], "USD", False),
     "cash_from_operations": (["NetCashProvidedByUsedInOperatingActivities", "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"], "USD", True),
