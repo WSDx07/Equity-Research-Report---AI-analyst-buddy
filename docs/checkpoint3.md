@@ -51,6 +51,16 @@ The team owns the spinoff factor check. The initial protocol is in the [factor-c
 - **Sam — Spinoff factor check:** maintain `spinoff_factors.json`, `docs/factor_check_protocol.md`, and the supporting seeker registry evidence; document which factor inputs are sourced, missing, or unverified.
 - **Ryan — Worksheet and validation:** maintain the worksheet guard and hook configuration in `.agents/skills/us-spinoff-worksheet/` and `.codex/hooks.json`; run offline replay checks and save their proof files.
 
+## Samuel's MSFT fresh-clone test - November 28, 2026
+
+Samuel Parfait is a teammate not identified as a README author in the reviewed Git author history through tested commit `db9cf6680c446a596c82d53cdbf06a0fe2e9a134`; this is a limited history finding, not a claim about all contributions or identities.
+
+From the fresh clone `C:\Users\samue\Downloads\T3ready2`, Samuel ran the documented command `.\.venv\Scripts\python.exe one_desk.py MSFT` on November 28, 2026, 20:07:53-20:11:55 Eastern. It exited **0**, produced a report, completed the Verifier, and passed internal worksheet and final-report validation. See the [audit entry and report links](audits.md) and [saved attempt record](audit-evidence/samuel-msft-ready-check-2026-11-28/success/attempt/ready-check.json).
+
+Python was already installed following earlier assisted setup. Clone/environment setup and private-setting checks were assisted. No additional runtime fixes or encoding workarounds were needed during the successful run. The [first failed attempt and its evidence](audit-evidence/samuel-msft-ready-check-2026-11-28/first-failure/attempt/ready-check.json) remain preserved.
+
+Successful execution does not establish report accuracy or instructor-determined ready eligibility. Original marks remain **26 Correct, 11 Unsupported, 2 Wrong**. The [separate offline findings review](reports/MSFT-findings-review-2026-11-28.md) groups the flagged claims, identifies citation defects and Verifier false alarms, and leaves unresolved evidence gaps explicit. It is not new model verification or human sign-off. Valuation, margin of safety, view, and conviction remain **not computed**. No wholly unassisted setup, fully resolved report, or ready pass is claimed.
+
 ## Live record so far
 
 The local records are under [runs/live/](../runs/live/). Times are Eastern. The response window is 24 hours after EDGAR acceptance. A commit inside that window does not by itself establish that a view was made before the market reaction. Commit times below come from repository history when available; a dash means a time was not established.
