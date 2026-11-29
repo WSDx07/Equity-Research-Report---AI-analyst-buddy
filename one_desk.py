@@ -13,6 +13,8 @@ import traceback
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+from equity_desk.financial_flags import from_saved_facts, render_financial_flags
+
 ROOT = Path(__file__).resolve().parent
 RUNS = ROOT / "one_desk_runs"
 SPINOFF_RUNS = ROOT / "spinoff_runs"
@@ -475,7 +477,9 @@ def run(ticker_arg: str, screen_start: str | None) -> Path:
                                    seeker_read_log)
         first_line = "Filings read: " + (", ".join(filing_list) if filing_list else "none identified")
         report_path = run_dir / "final_report.md"
-        final_text = first_line + "\n\n# Verified agent-team report\n\n" + verified.read_text(encoding="utf-8").rstrip() + "\n\n## Worksheet view\n\n" + worksheet.read_text(encoding="utf-8")
+        financial_flags = from_saved_facts(team / "facts.json", source_file="team/facts.json")
+        (team / "financial_flags.json").write_text(json.dumps(financial_flags, indent=2) + "\n", encoding="utf-8")
+        final_text = first_line + "\n\n# Verified agent-team report\n\n" + verified.read_text(encoding="utf-8").rstrip() + "\n\n" + render_financial_flags(financial_flags) + "\n## Worksheet view\n\n" + worksheet.read_text(encoding="utf-8")
         report_path.write_text(final_text, encoding="utf-8")
         current_part = "hook"
         hook_started = time.perf_counter()

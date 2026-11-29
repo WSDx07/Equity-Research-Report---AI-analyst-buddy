@@ -1,0 +1,17 @@
+# Offline financial-flags demonstration - MSFT
+
+Generated November 28, 2026 from a COPY of saved evidence. Not a new live run, human sign-off, or model verification. No SEC, LSEG, or provider requests. The original report, marks, and facts remain unchanged.
+
+Source: the successful MSFT run MSFT_2026-11-28_20-07-54_208365_-0500 at tested commit db9cf6680c446a596c82d53cdbf06a0fe2e9a134. See [copied facts](facts.json), [results](financial_flags.json), [copy provenance](provenance.json), and [feature description](../../financial_red_flags.md). The saved facts have analysis date November 28, 2026 and annual balance dates June 30, 2026 and June 30, 2025.
+
+## Financial flags
+
+Investigation flags only: they do not prove financial distress or imply Buy/Sell. No flag applies only to the checked metric and dates. This is distinct from bond repayment risk and is not model verification.
+Deterministic saved-fact calculations, added after model verification; original Verifier marks do not cover this section.
+Analysis date: 2026-11-28. Balance comparisons use the dates below, not an assumed live balance.
+
+| Metric | Status | Calculation and evidence |
+|---|---|---|
+| Negative free cash flow | No flag on checked metric | operating cash flow - normalized capex outflow; 182935000000 - 115948000000 = 66987000000 USD; Investigate operating cash flow, working capital, and capex; no cause has been established.; cash_from_operations.current = 182935000000 USD, 2025-07-01 to 2026-06-30; us-gaap:NetCashProvidedByUsedInOperatingActivities; definition us-gaap:NetCashProvidedByUsedInOperatingActivities; coverage consolidated; accession 0001193125-26-323660, filed 2026-07-29; additions_to_property_and_equipment.current = 115948000000 USD, 2025-07-01 to 2026-06-30; us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; definition us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; coverage consolidated; accession 0001193125-26-323660, filed 2026-07-29; positive_outflow -&gt; capex outflow 115948000000 USD [Saved structured facts](<facts.json>) |
+| Declining cash | Unavailable: insufficient evidence | current cash - prior cash; Result not computed.; Missing cash_and_cash_equivalents.prior; missing values are not zero.  |
+| Rising debt (defined coverage) | No flag on checked metric | current (noncurrent + current debt) - prior (noncurrent + current debt); (current noncurrent + current portion) - (prior noncurrent + current portion): 40294000000 - 43151000000 = -2857000000 USD; Current plus noncurrent long-term debt only; excludes other short-term borrowings, leases, guarantees, and other obligations.; long_term_debt_noncurrent.prior = 40152000000 USD, as of 2025-06-30; us-gaap:LongTermDebtNoncurrent; definition us-gaap:LongTermDebtNoncurrent; coverage consolidated; accession 0001193125-26-323660, filed 2026-07-29; long_term_debt_current.prior = 2999000000 USD, as of 2025-06-30; us-gaap:LongTermDebtCurrent; definition us-gaap:LongTermDebtCurrent; coverage consolidated; accession 0001193125-26-323660, filed 2026-07-29; long_term_debt_noncurrent.current = 31067000000 USD, as of 2026-06-30; us-gaap:LongTermDebtNoncurrent; definition us-gaap:LongTermDebtNoncurrent; coverage consolidated; accession 0001193125-26-323660, filed 2026-07-29; long_term_debt_current.current = 9227000000 USD, as of 2026-06-30; us-gaap:LongTermDebtCurrent; definition us-gaap:LongTermDebtCurrent; coverage consolidated; accession 0001193125-26-323660, filed 2026-07-29 [Saved structured facts](<facts.json>) |
