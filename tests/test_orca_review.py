@@ -63,7 +63,8 @@ class OrcaReviewTest(unittest.TestCase):
         self.write("config.py", 'PURDUE_API_KEY = "your-key-goes-here"\n')
         head = self.commit("placeholder", "2026-12-01T09:00:00-05:00")
         self.assertEqual(self.review(head).failures, [])
-        self.write("config.py", 'PURDUE_API_KEY = "abcd1234efgh5678ijkl"\n')
+        fake = "abcd1234" + "efgh5678ijkl"  # built at run time so this file does not trip the check
+        self.write("config.py", f'PURDUE_API_KEY = "{fake}"\n')
         head = self.commit("real", "2026-12-01T09:05:00-05:00")
         self.assertTrue(any("PURDUE_API_KEY" in item for item in self.review(head).failures))
 
