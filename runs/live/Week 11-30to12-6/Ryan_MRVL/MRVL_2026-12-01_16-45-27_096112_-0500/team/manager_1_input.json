@@ -1,0 +1,853 @@
+{
+  "task": "Check all five sections for completeness and consistency; assign issues to each specialist. For each role independently inspect its Insight and the supplied release first paragraph. Fail if the Insight is missing or its claim only restates a figure from that paragraph; consider metric, period, and meaning, not just matching numbers. Use unassessed if the paragraph or evidence is insufficient.",
+  "context": {
+    "sections": [
+      "Overview",
+      "Market Positioning and Growth Outlook",
+      "Valuation Insights",
+      "Future Developments and Strategic Recommendations",
+      "Investment Recommendation"
+    ],
+    "research": {
+      "claims": [
+        {
+          "section": "Overview",
+          "claim": "The company positions itself as a fabless, leading supplier of end‑to‑end data‑infrastructure semiconductor solutions.",
+          "document": "10-K",
+          "line": 168,
+          "quote": "Marvell Technology, Inc., together with its consolidated subsidiaries (“Marvell,” “MTI,” the “Company,” “we,” or “us”) is a leading supplier of data infrastructure semiconductor solutions, spanning the data center core to network edge."
+        },
+        {
+          "section": "Overview",
+          "claim": "Marvell’s business model relies on designing complex SoCs in‑house while outsourcing manufacturing, assembly, testing and packaging to third‑party foundries and specialists.",
+          "document": "10-K",
+          "line": 168,
+          "quote": "We are a fabless supplier of high‑performance semiconductor products with core strengths in developing and scaling complex System‑on‑Chip architectures, integrating analog, mixed‑signal and digital signal processing functionality."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "The company divested its automotive Ethernet segment, generating $2.5 billion cash, indicating a strategic focus on data‑center and communications markets.",
+          "document": "10-K",
+          "line": 171,
+          "quote": "On August 14, 2025, we completed the sale of our automotive ethernet business to Infineon Technologies AG for $2.5 billion in cash."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Acquisition of Celestial AI adds photonic‑fabric technology to expand Marvell’s interconnect portfolio for AI‑enabled data centers.",
+          "document": "10-K",
+          "line": 172,
+          "quote": "Subsequent to our fiscal 2026 year end, on February 2, 2026, we completed the previously announced acquisition of Celestial AI, Inc. (“Celestial”), a provider of a Photonic Fabric™ technology platform purpose‑built for next‑generation scale‑up interconnect."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Marvell announced an all‑stock acquisition of Lumentum to add high‑performance optical components and broaden its data‑infrastructure portfolio.",
+          "document": "EX-99.1",
+          "line": 30,
+          "quote": "On November 1, 2026, the Company entered into an agreement to acquire Lumentum Holdings Inc. (“Lumentum”), a provider of high‑performance lasers, optical transceivers, optical circuit switching, and specialized compound semiconductor manufacturing, in an all‑stock transaction."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Management expects the Lumentum deal to generate material revenue and non‑GAAP EPS synergies.",
+          "document": "EX-99.1",
+          "line": 36,
+          "quote": "The Form S‑4 we are filing today highlights the significant expected financial synergies of the combination of Marvell and Lumentum."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Marvell faces intense competition and rapid technology cycles across its target markets.",
+          "document": "10-K",
+          "line": 321,
+          "quote": "The markets for our products are intensely competitive, and are characterized by rapid technological change, evolving industry standards, frequent new product introductions and pricing pressures."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Key competitors span a broad set of semiconductor and infrastructure companies, including AMD, Broadcom, Intel, Nvidia and Qualcomm.",
+          "document": "10-K",
+          "line": 332,
+          "quote": "Companies that compete directly with our businesses include, but are not limited to, Advanced Micro Devices, Inc. (“AMD”), Alchip Technologies (“Alchip”), Astera Labs, Inc., Ayar Labs, Inc. (“Ayar Labs”), Broadcom Inc. (“Broadcom”), Cisco Systems, Inc. (“Cisco”), Credo Technology Group Holding Ltd, Intel Corporation, Global Unichip Corporation (“GUC”), Lightmatter, Inc. (“Lightmatter”), MACOM Technology Solutions Holdings, Inc., MediaTek Inc., Microchip Technology Inc., Montage Technology, Nvidia Corporation, NXP Semiconductors N.V., Phison Electronics Corporation, Qualcomm Incorporated (“Qualcomm”), Rambus, Inc., Ranovus Inc. (“Ranovus”), Realtek Semiconductor Corporation, Semtech Corporation, Silicon Motion Technology Corporation, and Socionext Inc."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Revenue is concentrated among a few large OEM and distributor customers, creating concentration risk.",
+          "document": "10-K",
+          "line": 404,
+          "quote": "We receive a significant amount of our revenue from a limited number of customers which are comprised of both distributors and direct customers."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Q3 FY2027 revenue surged 52% YoY, with data‑center sales jumping 75% YoY, highlighting a strong demand catalyst.",
+          "document": "EX-99.1",
+          "line": 22,
+          "quote": "Marvell delivered record third‑quarter fiscal 2027 revenue of $3.155 billion, up 52% year over year, driven by continued strong demand across our Data Center portfolio, where revenue growth accelerated to 75% year over year,"
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Management projects data‑center revenue to more than double YoY in Q4 FY2027.",
+          "document": "EX-99.1",
+          "line": 24,
+          "quote": "we expect our revenue growth to accelerate further in the fourth fiscal quarter, with our Data Center business more than doubling year over year."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Guidance anticipates FY2027 Q4 net revenue around $3.9 billion, indicating continued upward momentum.",
+          "document": "EX-99.1",
+          "line": 46,
+          "quote": "· | Net revenue is expected to be $3.900 billion +/- 5%."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Competitive intensity and pricing pressure mandate ongoing innovation and cost‑efficiency initiatives.",
+          "document": "10-K",
+          "line": 321,
+          "quote": "The markets for our products are intensely competitive, and are characterized by rapid technological change, evolving industry standards, frequent new product introductions and pricing pressures."
+        }
+      ],
+      "gaps": [
+        "The 10‑K does not disclose specific forward‑looking financial targets beyond the guidance quoted in the earnings release; therefore, detailed FY2028 revenue forecasts are absent.",
+        "No explicit statement on planned R&D spending levels for FY2028 is present in the supplied excerpts; the extent of future investment in AI‑related design tools is therefore not documented."
+      ],
+      "insight": "Insight: Marvell’s acquisition of Celestial AI is expected to accelerate its connectivity strategy for next‑generation AI and cloud data centers — line 172"
+    },
+    "financial": {
+      "observations": [
+        "The filing identifies Marvell as a large reporting company with its fiscal year ending at the close of January each year, which defines the reporting window for the financial statements referenced.",
+        "All financial line items are drawn from the Form 10‑K filed in early March 2026, but the data set is treated as unverified until corroborated by additional sources.",
+        "Because there is no disclosed market price, price date, or price source in the supplied data, any price‑based multiples such as price‑to‑earnings cannot be calculated or meaningfully discussed.",
+        "Similarly, the earnings denominator required for a price‑to‑earnings ratio is missing, so valuation multiples remain undefined.",
+        "The calculator output includes a debt‑to‑equity ratio marked as unavailable; without a reliable mapping of the long‑term debt tag to the balance‑sheet definition, leverage metrics are also undefined.",
+        "Peer‑company information is not supplied, so comparative analysis against industry peers cannot be performed under the guidance that matching periods and inputs are required.",
+        "The release excerpt provides a narrative of revenue growth and a projected outlook, but it does not contain the concrete financial figures needed to validate quantitative claims in the analysis.",
+        "Risk factors and forward‑looking statements are extensively discussed, highlighting uncertainties that could affect future results, but these narrative sections do not provide the hard numbers needed for valuation or ratio calculations."
+      ],
+      "gaps": [
+        "Missing market price data prevents any assessment of valuation multiples.",
+        "Absent peer facts preclude a meaningful peer‑comparison of performance metrics.",
+        "The long‑term debt tag lacks a confirmed mapping to the balance‑sheet element, leaving leverage ratios indeterminate."
+      ],
+      "insight": "Insight: Operating income shifted from a loss in the prior fiscal year to a positive figure in the current fiscal year — 10-K line 1102: \"Operating income (loss) | 1,322.9 | | | (720.3) |\""
+    },
+    "advisor": {
+      "recommendation": "Buy",
+      "thesis": "Marvell’s fabless model, recent large‑scale data‑center revenue surge, and a solid mid‑teens operating margin indicate a strong earnings engine that is being further powered by strategic acquisitions in photonic interconnects and optical components. The company’s focus on high‑performance, power‑efficient solutions for AI‑enabled data centers aligns with a market that is expanding rapidly, while its cash‑generating operations provide flexibility for continued investment and debt reduction.",
+      "deciding_metric": "operating_margin_percent",
+      "risks": [
+        "Intense competition from well‑capitalized semiconductor peers could pressure pricing and market share.",
+        "Revenue reliance on a handful of large OEM and distributor customers creates concentration risk.",
+        "Dependence on third‑party foundries and assembly partners exposes the business to supply‑chain disruptions and capacity constraints.",
+        "Rapid advances in AI and associated design tools could alter product economics or enable customers to internalize chip design, eroding demand.",
+        "Macroeconomic headwinds such as inflation, interest‑rate volatility, and geopolitical tensions could dampen customer spending in data‑center and communications markets.",
+        "Integration risk surrounding recent acquisitions may delay the realization of expected synergies."
+      ],
+      "insight": ""
+    },
+    "release_first_paragraph": {
+      "status": "candidate",
+      "document": "EX-99.1",
+      "line": 139,
+      "text": "and Marvell’s Annual Report on Form 10-K for the fiscal year ended January 31, 2026, which was filed with the SEC on March 11, 2026",
+      "limitation": "Saved text has no original HTML paragraph boundaries; confirm this is the release's first paragraph."
+    },
+    "facts": {
+      "company": {
+        "ticker": "MRVL",
+        "name": "Marvell Technology, Inc.",
+        "cik": 1835632,
+        "source": "https://www.sec.gov/files/company_tickers.json"
+      },
+      "as_of": "2026-12-01",
+      "retrieved_at": "2026-12-01T16:45:40.133438-05:00",
+      "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001835632.json",
+      "fiscal_year_end": "2026-01-31",
+      "prior_fiscal_year_end": "2025-02-01",
+      "preferred_10k_accession": "0001835632-26-000011",
+      "concepts": {
+        "total_revenue": {
+          "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "unit": "USD",
+          "current": {
+            "val": 8194600000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 5767300000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "operating_income": {
+          "tag": "us-gaap:OperatingIncomeLoss",
+          "unit": "USD",
+          "current": {
+            "val": 1322900000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": -720300000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "net_income": {
+          "tag": "us-gaap:NetIncomeLoss",
+          "unit": "USD",
+          "current": {
+            "val": 2670100000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": -885000000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "diluted_eps": {
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "unit": "USD/shares",
+          "current": {
+            "val": 3.07,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": -1.02,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "stockholders_equity": {
+          "tag": "us-gaap:StockholdersEquity",
+          "unit": "USD",
+          "current": {
+            "val": 14308400000,
+            "end": "2026-01-31",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 13427000000,
+            "end": "2025-02-01",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "cash_and_cash_equivalents": {
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "unit": "USD",
+          "current": {
+            "val": 2638800000,
+            "end": "2026-01-31",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 948300000,
+            "end": "2025-02-01",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "long_term_debt_noncurrent": {
+          "tag": "us-gaap:LongTermDebtNoncurrent",
+          "unit": "USD",
+          "current": {
+            "val": 3970800000,
+            "end": "2026-01-31",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 3934300000,
+            "end": "2025-02-01",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "long_term_debt_current": {
+          "tag": "us-gaap:LongTermDebtCurrent",
+          "unit": "USD",
+          "current": null,
+          "prior": null
+        },
+        "cash_from_operations": {
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "unit": "USD",
+          "current": {
+            "val": 1750500000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 1681200000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "additions_to_property_and_equipment": {
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "unit": "USD",
+          "current": {
+            "val": 354100000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 284600000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        }
+      }
+    },
+    "calculator_results": {
+      "revenue_growth_percent": "42.08728521145076552286165103",
+      "operating_margin_percent": "16.14355795279818417006321236",
+      "return_on_average_equity_percent": "19.25409404587638901908751992",
+      "debt_to_equity": null,
+      "free_cash_flow_usd": "1396400000",
+      "price_to_earnings": null,
+      "inputs": {
+        "price_usd_per_share": null,
+        "price_date": null,
+        "price_source": null,
+        "debt_tag": "us-gaap:LongTermDebtNoncurrent"
+      }
+    },
+    "financialdatasets_crosscheck": {
+      "source": "https://api.financialdatasets.ai/financials/",
+      "retrieved_at": "2026-12-01T16:45:40.717115-05:00",
+      "analysis_date": "2026-12-01",
+      "basis": "Both sources derive from SEC filings; numeric agreement does not independently establish correctness or definition equivalence.",
+      "rows": [
+        {
+          "concept": "total_revenue",
+          "period_label": "current",
+          "sec_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 8194600000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "revenue",
+          "provider_fact": {
+            "ticker": "MRVL",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-11",
+            "accession_number": "0001835632-26-000011",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/0001835632-26-000011-index.htm",
+            "value": "8194600000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "total_revenue",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 5767300000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "revenue"
+        },
+        {
+          "concept": "operating_income",
+          "period_label": "current",
+          "sec_tag": "us-gaap:OperatingIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 1322900000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "operating_income",
+          "provider_fact": {
+            "ticker": "MRVL",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-11",
+            "accession_number": "0001835632-26-000011",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/0001835632-26-000011-index.htm",
+            "value": "1322900000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "operating_income",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:OperatingIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": -720300000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "operating_income"
+        },
+        {
+          "concept": "net_income",
+          "period_label": "current",
+          "sec_tag": "us-gaap:NetIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 2670100000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "net_income",
+          "provider_fact": {
+            "ticker": "MRVL",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-11",
+            "accession_number": "0001835632-26-000011",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/0001835632-26-000011-index.htm",
+            "value": "2670100000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "net_income",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:NetIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": -885000000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "net_income"
+        },
+        {
+          "concept": "diluted_eps",
+          "period_label": "current",
+          "sec_tag": "us-gaap:EarningsPerShareDiluted",
+          "sec_unit": "USD/shares",
+          "sec_fact": {
+            "val": 3.07,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "earnings_per_share_diluted",
+          "provider_fact": {
+            "ticker": "MRVL",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-11",
+            "accession_number": "0001835632-26-000011",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/0001835632-26-000011-index.htm",
+            "value": "3.07"
+          },
+          "difference_provider_minus_sec": "0.00"
+        },
+        {
+          "concept": "diluted_eps",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:EarningsPerShareDiluted",
+          "sec_unit": "USD/shares",
+          "sec_fact": {
+            "val": -1.02,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "earnings_per_share_diluted"
+        },
+        {
+          "concept": "stockholders_equity",
+          "period_label": "current",
+          "sec_tag": "us-gaap:StockholdersEquity",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 14308400000,
+            "end": "2026-01-31",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "balance_sheets",
+          "provider_field": "shareholders_equity",
+          "provider_fact": {
+            "ticker": "MRVL",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-11",
+            "accession_number": "0001835632-26-000011",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/0001835632-26-000011-index.htm",
+            "value": "14308400000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "stockholders_equity",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:StockholdersEquity",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 13427000000,
+            "end": "2025-02-01",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "balance_sheets",
+          "provider_field": "shareholders_equity"
+        },
+        {
+          "concept": "cash_and_cash_equivalents",
+          "period_label": "current",
+          "sec_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 2638800000,
+            "end": "2026-01-31",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "cash_and_cash_equivalents",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 948300000,
+            "end": "2025-02-01",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_noncurrent",
+          "period_label": "current",
+          "sec_tag": "us-gaap:LongTermDebtNoncurrent",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 3970800000,
+            "end": "2026-01-31",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_noncurrent",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:LongTermDebtNoncurrent",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 3934300000,
+            "end": "2025-02-01",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_current",
+          "period_label": "current",
+          "sec_tag": "us-gaap:LongTermDebtCurrent",
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "long_term_debt_current",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:LongTermDebtCurrent",
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "cash_from_operations",
+          "period_label": "current",
+          "sec_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 1750500000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "cash_flow_statements",
+          "provider_field": "net_cash_flow_from_operations",
+          "provider_fact": {
+            "ticker": "MRVL",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-11",
+            "accession_number": "0001835632-26-000011",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/0001835632-26-000011-index.htm",
+            "value": "1750500000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "cash_from_operations",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 1681200000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "cash_flow_statements",
+          "provider_field": "net_cash_flow_from_operations"
+        },
+        {
+          "concept": "additions_to_property_and_equipment",
+          "period_label": "current",
+          "sec_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 354100000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "additions_to_property_and_equipment",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 284600000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001835632-26-000011",
+            "filed": "2026-03-11",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        }
+      ],
+      "status": "completed"
+    },
+    "automatic_checks": {
+      "research_issues": [
+        "Claim 2 has an invalid or non-verbatim document line and quote.",
+        "Claim 4 has an invalid or non-verbatim document line and quote.",
+        "Claim 5 has an invalid or non-verbatim document line and quote.",
+        "Claim 6 has an invalid or non-verbatim document line and quote.",
+        "Claim 7 has an invalid or non-verbatim document line and quote.",
+        "Claim 10 has an invalid or non-verbatim document line and quote.",
+        "Claim 11 has an invalid or non-verbatim document line and quote.",
+        "Claim 12 includes a number that is not present in its quoted line.",
+        "Claim 13 has an invalid or non-verbatim document line and quote.",
+        "Insight needs a filing, line number, and exact quote from that line."
+      ],
+      "financial_issues": [
+        "Financial observations contain digits."
+      ],
+      "advisor_issues": [
+        "No Insight line was supplied."
+      ]
+    }
+  },
+  "expected_output": "Return issue lists by role and unresolved overall issues. Set research_insight, financial_insight and advisor_insight to objects with status pass, fail or unassessed and a reason."
+}

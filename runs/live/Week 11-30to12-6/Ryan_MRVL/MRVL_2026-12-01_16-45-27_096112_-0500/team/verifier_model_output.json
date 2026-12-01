@@ -1,0 +1,166 @@
+{
+  "marks": [
+    {
+      "line": 13,
+      "value": "$3.155 billion",
+      "supported": false,
+      "reason": "The filing excerpts contain a full‑year revenue figure (US‑GAAP total revenue) but no fact for Q3 FY2027 revenue; the period does not match any saved fact, so the claim cannot be verified."
+    },
+    {
+      "line": 13,
+      "value": "52 %",
+      "supported": false,
+      "reason": "The 52 % year‑over‑year increase refers to Q3 FY2027 revenue; no saved fact provides a comparable YoY percentage for that quarter, therefore unsupported."
+    },
+    {
+      "line": 13,
+      "value": "75 %",
+      "supported": false,
+      "reason": "The 75 % acceleration claim is for Q3 FY2027 data‑center revenue growth; no period‑matched fact exists in the saved dataset, so the claim is unsupported."
+    },
+    {
+      "line": 56,
+      "value": "$0.75 per diluted share",
+      "supported": false,
+      "reason": "The $0.75 GAAP diluted EPS is a Q3 FY2027 figure; the saved facts only contain FY2026 diluted EPS (3.07) and thus cannot support the quarter‑specific number."
+    },
+    {
+      "line": 59,
+      "value": "16.1",
+      "supported": false,
+      "reason": "The snippet shows an operating‑income figure for an unspecified period (likely Q3 FY2027). No matching XBRL fact for that period is provided, so the claim is unsupported."
+    },
+    {
+      "line": 59,
+      "value": "(12.5)",
+      "supported": false,
+      "reason": "Same as above – the prior‑period operating‑income figure lacks a corresponding saved fact for the stated period."
+    },
+    {
+      "line": 34,
+      "value": "8194600000 USD",
+      "supported": true,
+      "reason": "Matches us‑gaap:RevenueFromContractWithCustomerExcludingAssessedTax for FY2026 (2025‑02‑02 to 2026‑01‑31) in the company facts."
+    },
+    {
+      "line": 35,
+      "value": "5767300000 USD",
+      "supported": true,
+      "reason": "Matches us‑gaap:RevenueFromContractWithCustomerExcludingAssessedTax for FY2025 (2024‑02‑04 to 2025‑02‑01) in the company facts."
+    },
+    {
+      "line": 36,
+      "value": "1322900000 USD",
+      "supported": true,
+      "reason": "Matches us‑gaap:OperatingIncomeLoss for FY2026 in the company facts."
+    },
+    {
+      "line": 37,
+      "value": "-720300000 USD",
+      "supported": true,
+      "reason": "Matches us‑gaap:OperatingIncomeLoss for FY2025 in the company facts."
+    },
+    {
+      "line": 38,
+      "value": "2670100000 USD",
+      "supported": true,
+      "reason": "Matches us‑gaap:NetIncomeLoss for FY2026 in the company facts."
+    },
+    {
+      "line": 39,
+      "value": "-885000000 USD",
+      "supported": true,
+      "reason": "Matches us‑gaap:NetIncomeLoss for FY2025 in the company facts."
+    },
+    {
+      "line": 40,
+      "value": "3.07 USD/share",
+      "supported": true,
+      "reason": "Matches us‑gaap:EarningsPerShareDiluted for FY2026 in the company facts."
+    },
+    {
+      "line": 41,
+      "value": "-1.02 USD/share",
+      "supported": true,
+      "reason": "Matches us‑gaap:EarningsPerShareDiluted for FY2025 in the company facts."
+    },
+    {
+      "line": 42,
+      "value": "14308400000 USD",
+      "supported": true,
+      "reason": "Matches us‑gaap:StockholdersEquity as of 2026‑01‑31 in the company facts."
+    },
+    {
+      "line": 43,
+      "value": "13427000000 USD",
+      "supported": true,
+      "reason": "Matches us‑gaap:StockholdersEquity as of 2025‑02‑01 in the company facts."
+    },
+    {
+      "line": 44,
+      "value": "3970800000 USD",
+      "supported": true,
+      "reason": "Matches us‑gaap:LongTermDebtNoncurrent for FY2026 in the company facts."
+    },
+    {
+      "line": 45,
+      "value": "3934300000 USD",
+      "supported": true,
+      "reason": "Matches us‑gaap:LongTermDebtNoncurrent for FY2025 in the company facts."
+    },
+    {
+      "line": 46,
+      "value": "1750500000 USD",
+      "supported": true,
+      "reason": "Matches us‑gaap:NetCashProvidedByUsedInOperatingActivities for FY2026 in the company facts."
+    },
+    {
+      "line": 47,
+      "value": "1681200000 USD",
+      "supported": true,
+      "reason": "Matches us‑gaap:NetCashProvidedByUsedInOperatingActivities for FY2025 in the company facts."
+    },
+    {
+      "line": 48,
+      "value": "354100000 USD",
+      "supported": true,
+      "reason": "Matches us‑gaap:PaymentsToAcquirePropertyPlantAndEquipment for FY2026 in the company facts."
+    },
+    {
+      "line": 49,
+      "value": "284600000 USD",
+      "supported": true,
+      "reason": "Matches us‑gaap:PaymentsToAcquirePropertyPlantAndEquipment for FY2025 in the company facts."
+    },
+    {
+      "line": 50,
+      "value": "42.09 %",
+      "supported": true,
+      "reason": "Calculated from the two revenue facts (8194600000 and 5767300000) exactly as (current‑prior)/prior × 100; the arithmetic check is performed separately and the result matches."
+    },
+    {
+      "line": 51,
+      "value": "16.14 %",
+      "supported": true,
+      "reason": "Operating‑margin = operating income ÷ total revenue = 1322900000 ÷ 8194600000 ≈ 0.1614 → 16.14 %; inputs are verified facts."
+    },
+    {
+      "line": 52,
+      "value": "19.25 %",
+      "supported": true,
+      "reason": "Return on average equity = net income ÷ ((current equity + prior equity)/2) = 2670100000 ÷ 13867700000 ≈ 0.1925 → 19.25 %; inputs are verified."
+    },
+    {
+      "line": 53,
+      "value": "1396400000 USD",
+      "supported": true,
+      "reason": "Free cash flow = cash from operations (1750500000) − additions to property & equipment (354100000) = 1396400000; all input facts are present."
+    },
+    {
+      "line": 78,
+      "value": "16.14 %",
+      "supported": true,
+      "reason": "Repeats the operating‑margin metric; same inputs and verification as line 51."
+    }
+  ]
+}

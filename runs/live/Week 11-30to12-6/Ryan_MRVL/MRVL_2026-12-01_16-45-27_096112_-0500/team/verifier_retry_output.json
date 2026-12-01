@@ -1,0 +1,52 @@
+{
+  "marks": [
+    {
+      "line": 12,
+      "value": "$3.155 billion",
+      "supported": false,
+      "reason": "The claim cites EX‑99.1 (third‑quarter FY 2027) but the saved XBRL facts only cover the full fiscal year ending 2026‑01‑31; no fact for Q3 2027 revenue exists."
+    },
+    {
+      "line": 12,
+      "value": "52 %",
+      "supported": false,
+      "reason": "The 52 % growth figure is from the same EX‑99.1 press‑release; there is no matching percentage fact for the quarter in the saved filing data."
+    },
+    {
+      "line": 12,
+      "value": "75 %",
+      "supported": false,
+      "reason": "The 75 % acceleration claim appears in the press‑release excerpt; no saved XBRL fact for that metric and period."
+    },
+    {
+      "line": 55,
+      "value": "$0.75 per diluted share",
+      "supported": false,
+      "reason": "The quoted GAAP diluted EPS for Q3 FY 2027 is not present in the saved FY 2026 facts; only FY 2026 diluted EPS ($3.07) is available."
+    },
+    {
+      "line": 55,
+      "value": "$1.025 billion",
+      "supported": false,
+      "reason": "GAAP net income for Q3 FY 2027 is not supplied in the stored facts; only FY 2026 net income ($2.670 billion) is recorded."
+    },
+    {
+      "line": 55,
+      "value": "$1.11 per diluted share",
+      "supported": false,
+      "reason": "Non‑GAAP diluted EPS for Q3 FY 2027 is not covered by any saved fact; the only diluted EPS fact is FY 2026."
+    },
+    {
+      "line": 59,
+      "value": "16.1",
+      "supported": false,
+      "reason": "The operating‑income figure (16.1) comes from EX‑99.1 line 857, a quarterly release; no matching operating‑income fact for that period is in the saved data."
+    },
+    {
+      "line": 59,
+      "value": "-12.5",
+      "supported": false,
+      "reason": "The prior‑period operating‑loss figure (‑12.5) is also from the quarterly press release and lacks a supporting XBRL fact."
+    }
+  ]
+}

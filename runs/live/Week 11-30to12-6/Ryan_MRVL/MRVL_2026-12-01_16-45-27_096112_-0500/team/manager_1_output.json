@@ -1,0 +1,40 @@
+{
+  "research_issues": [
+    "Claim 2 has an invalid or non‑verbatim document line and quote.",
+    "Claim 4 has an invalid or non‑verbatim document line and quote.",
+    "Claim 5 has an invalid or non‑verbatim document line and quote.",
+    "Claim 6 has an invalid or non‑verbatim document line and quote.",
+    "Claim 7 has an invalid or non‑verbatim document line and quote.",
+    "Claim 10 has an invalid or non‑verbatim document line and quote.",
+    "Claim 11 has an invalid or non‑verbatim document line and quote.",
+    "Claim 12 includes a number that is not present in its quoted line.",
+    "Claim 13 has an invalid or non‑verbatim document line and quote.",
+    "Research insight is missing a filing reference, line number, and exact quoted text.",
+    "Valuation Insights section is absent – no claims, narrative, or data supplied.",
+    "Investment Recommendation section is absent – no recommendation narrative or supporting analysis supplied."
+  ],
+  "financial_issues": [
+    "Financial observations contain digits, violating the no‑digit observation rule."
+  ],
+  "advisor_issues": [
+    "Advisor insight field is empty – no insight line, filing, or quote provided."
+  ],
+  "overall_issues": [
+    "Several research claims cannot be verified because the cited line numbers or quotations do not match source documents.",
+    "Key sections (Valuation Insights, Investment Recommendation) are missing, preventing a complete five‑section report.",
+    "Financial insight observations violate formatting rules.",
+    "Advisor insight is missing entirely."
+  ],
+  "research_insight": {
+    "status": "fail",
+    "reason": "Missing required filing reference, line number, and exact quoted text; current statement is a paraphrase."
+  },
+  "financial_insight": {
+    "status": "unassessed",
+    "reason": ""
+  },
+  "advisor_insight": {
+    "status": "unassessed",
+    "reason": ""
+  }
+}
