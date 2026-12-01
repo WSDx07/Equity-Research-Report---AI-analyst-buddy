@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "ticker": "RBRK",
+  "company_name": "Rubrik, Inc.",
+  "cik": "0001943896",
+  "as_of": "2026-12-01",
+  "prepared_at": "2026-12-01T13:48:25.104100+00:00",
+  "saved_run": "/Users/blackfox440/orca/projects/Team3-desk/one_desk_runs/RBRK_2026-12-01_08-44-42_936498_-0500/team",
+  "facts_file": "/Users/blackfox440/orca/projects/Team3-desk/one_desk_runs/RBRK_2026-12-01_08-44-42_936498_-0500/team/facts.json",
+  "filings_file": "/Users/blackfox440/orca/projects/Team3-desk/one_desk_runs/RBRK_2026-12-01_08-44-42_936498_-0500/team/filings.json",
+  "registry_file": "/Users/blackfox440/orca/projects/Team3-desk/one_desk_runs/RBRK_2026-12-01_08-44-42_936498_-0500/seeker/registry-2026-11-16_20-16-50_178773_-0500_2c71aff8.json",
+  "registry_present": false,
+  "registry_facts": {},
+  "parent_cik": null,
+  "distribution_date": null,
+  "registration_accession": null,
+  "distribution_filing_documents": [],
+  "live_release": {
+    "run": "/Users/blackfox440/orca/projects/Team3-desk/one_desk_runs/RBRK_2026-12-01_08-44-42_936498_-0500/team",
+    "ticker": "RBRK",
+    "cik": "0001943896",
+    "form": "8-K",
+    "filing_date": "2026-11-30",
+    "accession": "000194389626000063",
+    "filing_time": {
+      "value": "2026-11-30T21:09:11+00:00",
+      "source": "SEC submissions acceptanceDateTime"
+    },
+    "documents": [
+      {
+        "form": "live_release_8-K",
+        "accession": "000194389626000063",
+        "name": "RBRK_8-K_0001943896-26-000063.txt",
+        "url": "saved agent-team filing",
+        "path": "worksheet_sources_20261201_084824/saved_000194389626000063_RBRK_8-K_0001943896-26-000063.txt",
+        "kind": "reused saved filing"
+      }
+    ]
+  },
+  "live_run_source_files": [],
+  "run_filing_texts": [
+    "RBRK_10-K_0001943896-26-000013.txt",
+    "RBRK_10-K_0001943896-26-000013.txt",
+    "RBRK_10-Q_0001943896-26-000060.txt",
+    "RBRK_10-Q_0001943896-26-000060.txt"
+  ],
+  "first_company_filings_after_spin": [],
+  "parent_filings_after_spin": [],
+  "saved_source_documents": [
+    {
+      "form": "live_release_8-K",
+      "accession": "000194389626000063",
+      "name": "RBRK_8-K_0001943896-26-000063.txt",
+      "url": "saved agent-team filing",
+      "path": "worksheet_sources_20261201_084824/saved_000194389626000063_RBRK_8-K_0001943896-26-000063.txt",
+      "kind": "reused saved filing"
+    }
+  ],
+  "form4_purchase_transactions": 0,
+  "form4_purchase_file": "/Users/blackfox440/orca/projects/Team3-desk/one_desk_runs/RBRK_2026-12-01_08-44-42_936498_-0500/team/worksheet_sources_20261201_084824/form4_purchases.json",
+  "form4_coverage": {
+    "filing_count_checked": 0,
+    "first_filing_date": null,
+    "last_filing_date": null,
+    "scope": "Form 4 filings in the saved run filing list, through the saved run analysis date"
+  },
+  "errors": [],
+  "limitations": [
+    "This command collects and saves sources only; it does not extract worksheet facts, calculate values, call a model, or create a report.",
+    "A missing or conflicting fact stays not known. Registry presence is distinct from an absent CIK entry.",
+    "The saved agent run may not include every filing. The worksheet must state the saved filing-list coverage."
+  ]
+}

@@ -1,0 +1,846 @@
+{
+  "task": "Check all five sections for completeness and consistency; assign issues to each specialist. For each role independently inspect its Insight and the supplied release first paragraph. Fail if the Insight is missing or its claim only restates a figure from that paragraph; consider metric, period, and meaning, not just matching numbers. Use unassessed if the paragraph or evidence is insufficient.",
+  "context": {
+    "sections": [
+      "Overview",
+      "Market Positioning and Growth Outlook",
+      "Valuation Insights",
+      "Future Developments and Strategic Recommendations",
+      "Investment Recommendation"
+    ],
+    "research": {
+      "claims": [
+        {
+          "section": "Overview",
+          "claim": "Rubrik’s core business is a cloud‑native SaaS platform (Rubrik Security Cloud) that secures data across enterprise, cloud, SaaS, unstructured data, and identity providers using Zero Trust design principles.",
+          "document": "10-K",
+          "line": 186,
+          "quote": "We built the Rubrik Security Cloud (“RSC”) suite with Zero Trust design principles to secure data across enterprise, cloud, SaaS, unstructured data, and identity providers."
+        },
+        {
+          "section": "Overview",
+          "claim": "The company primarily sells subscriptions through a land‑and‑expand model, landing new customers on any of five data types and expanding as customers’ data volumes and applications grow.",
+          "document": "10-K",
+          "line": 192,
+          "quote": "We primarily sell subscriptions to RSC through our sales team and partner network by employing a land and expand sales strategy."
+        },
+        {
+          "section": "Overview",
+          "claim": "Rubrik has transitioned to a SaaS‑dominant revenue mix, with the majority of revenue now derived from subscription contracts.",
+          "document": "10-K",
+          "line": 399,
+          "quote": "We have largely completed both the transition of sales of Rubrik‑branded Appliances ... and the transition for new and existing customers to sales of RSC in fiscal 2026, we expect our subscription revenue to continue to benefit ..."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Management expects the market for data security and AI solutions to grow, and that the company’s revenue and subscription ARR will benefit from that expansion.",
+          "document": "10-K",
+          "line": 142,
+          "quote": "the growth rate of the market in which we compete"
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Rubrik asserts its platform is unique in the market and not aware of competitors taking a comparable Zero Trust data security approach.",
+          "document": "10-K",
+          "line": 303,
+          "quote": "We believe the Rubrik Platform is unique and we are not aware of other companies that take a similar approach to deliver cyber resilience and accelerate enterprise AI transformation."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Third‑quarter fiscal 2027 subscription ARR grew 32% year‑over‑year to $1.78 billion, and the number of customers with ≥$100 k ARR rose 22% YoY.",
+          "document": "EX-99.1",
+          "line": 11,
+          "quote": "Third quarter subscription ARR grew 32% year-over-year to $1.78 billion"
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "International revenue increased from $250.4 million in FY 2025 to $364.5 million in FY 2026, showing geographic expansion.",
+          "document": "10-K",
+          "line": 234,
+          "quote": "We grew our international revenue from such regions from $250.4 million in fiscal year ended 2025 to $364.5 million in fiscal year ended 2026."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Risk factors note that rapid recent growth may not be indicative of future growth, highlighting uncertainty around sustaining momentum.",
+          "document": "10-K",
+          "line": 164,
+          "quote": "Our recent rapid growth may not be indicative of our future growth."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Management plans to continue investing in RSC and RAC, expand the product suite, and pursue new AI‑driven capabilities, especially generative AI for data security.",
+          "document": "10-K",
+          "line": 226,
+          "quote": "Continuing to grow our SaaS solutions... we plan to continue to invest in the development of RSC and RAC, building additional products on top of our platform."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "The company intends to expand globally, deepen partnerships, and pursue strategic acquisitions to broaden its addressable market.",
+          "document": "10-K",
+          "line": 234,
+          "quote": "Expanding our global footprint... we have invested in research and development, sales and marketing, and customer support across EMEA and Asia‑Pacific regions..."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Rubrik launched Rubrik Agent Cloud (RAC) in February 2026 as a commercial AI operations platform, indicating a concrete product rollout.",
+          "document": "10-K",
+          "line": 205,
+          "quote": "Rubrik Agent Cloud. Designed to provide a comprehensive AI operations platform that can dynamically monitor, control, and remediate agentic actions. ... It became commercially available in February 2026."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Management announced several AI‑related initiatives in Q3 2027, including Project Hourglass partnerships, Rubrik MCP, and private preview of Code Guardian, evidencing ongoing innovation.",
+          "document": "EX-99.1",
+          "line": 27,
+          "quote": "Announced the expansion of Project Hourglass, adding AHEAD, Trace3, and WWT as partners to deliver Rubrik Code Guardian, powered by Anthropic’s Claude, alongside Rubrik Agent Cloud..."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Rubrik relies on a limited number of contract manufacturers for commodity servers, creating supply‑chain risk; management notes potential impacts from chip shortages and component shortages.",
+          "document": "10-K",
+          "line": 172,
+          "quote": "The limited number of contract manufacturers ... are susceptible to supply chain disruptions and have recently experienced shortages of key components for their servers..."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Judgment: To mitigate supply‑chain risk, Rubrik should diversify its hardware sourcing or deepen strategic agreements with existing manufacturers, thereby reducing exposure to component shortages.",
+          "document": "10-K",
+          "line": 172,
+          "quote": "The limited number of contract manufacturers ... are susceptible to supply chain disruptions and have recently experienced shortages of key components for their servers..."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Judgment: Emphasizing the Zero Trust architecture and expanding AI‑driven threat analytics could strengthen the differentiated positioning Rubrik claims, helping to address the competitive uncertainty noted in risk factors.",
+          "document": "10-K",
+          "line": 203,
+          "quote": "Identity Security. Delivers visibility, continuous monitoring, risk remediation, attack rollback and orchestrated recovery across identity services providers."
+        }
+      ],
+      "gaps": [
+        "No direct evidence was found quantifying the size of the overall data‑security market or the share Rubrik currently holds.",
+        "The 10‑K excerpt does not contain a forward‑looking quantitative revenue target beyond the fiscal‑year outlook in the press release; therefore specific future revenue projections cannot be cited here."
+      ],
+      "insight": "Insight: Rubrik’s platform combines time‑series data and metadata into a self‑describing data model that powers AI‑driven threat analytics and pre‑emptive recovery — 10‑K line 208: \"Time‑Series Data and Metadata. We design our platform to manage time‑series data and metadata as core assets.\""
+    },
+    "financial": {
+      "observations": [
+        "The company reports that total revenue for the most recent fiscal year increased substantially relative to the prior year, while operating loss narrowed and net loss contracted, indicating an improving top‑line and a move toward operating leverage.",
+        "Diluted earnings per share shifted to a less negative figure compared with the prior year, suggesting progress toward profitability on a per‑share basis.",
+        "Cash and cash equivalents rose during the year, and the cash‑flow statement shows that cash generated from operating activities was positive, which reinforces the view of improving liquidity.",
+        "Stockholders’ equity remains negative, reflecting accumulated deficits, and the balance sheet does not include a disclosed amount for current long‑term debt, leaving the debt profile partially unverified.",
+        "The quarterly press release for the third quarter of the following fiscal year emphasizes continued subscription ARR growth, higher subscription contribution margins and positive free cash flow, underscoring the strategic focus on subscription‑based revenue.",
+        "Both the 10‑K and the press release contain forward‑looking statements that are subject to the usual risk disclosures, and the company identifies a range of operational, market and regulatory uncertainties that could affect future results.",
+        "Definitions: \"Total revenue\" is measured as revenue from contracts with customers excluding assessed tax; \"Operating income\" reflects earnings before interest and taxes; \"Diluted EPS\" is earnings per diluted share. All figures pertain to the fiscal year ending at the end of January.",
+        "Limitations: No market price, price date, or price source is provided, so valuation multiples (such as price‑to‑earnings) cannot be calculated. Peer‑company data is absent, precluding comparative benchmarking. Certain balance‑sheet items (e.g., current portion of long‑term debt) are unavailable, limiting a full assessment of leverage."
+      ],
+      "gaps": [
+        "Missing market price and earnings denominator prevents any valuation analysis.",
+        "Absence of peer financial metrics eliminates the possibility of a direct peer comparison.",
+        "The filing does not disclose a current long‑term debt amount, creating an incomplete view of the capital structure."
+      ],
+      "insight": "Insight: Operating cash flow was positive for the fiscal year, indicating the company generated cash from operations — 10-K line 1250: \"Net cash provided by (used in) operating activities | $ | 282,908 | | $ | 48,228 | | $ | (4,518)\""
+    },
+    "advisor": {
+      "recommendation": "Hold",
+      "thesis": "Rubrik’s cloud‑native SaaS platform is gaining traction, with subscription revenue expanding and cash generation turning positive, but operating efficiency remains weak as reflected by a negative operating margin, and the company faces supply‑chain and market‑growth uncertainties that temper confidence in sustained upside.",
+      "deciding_metric": "operating_margin_percent",
+      "risks": [
+        "Supply‑chain dependence on a limited set of contract manufacturers could disrupt product delivery.",
+        "Rapid recent growth may not be repeatable, creating volatility in future revenue trends.",
+        "Intense competition and emerging AI regulatory risk could limit market adoption."
+      ],
+      "insight": "Insight: Third quarter subscription ARR grew 32% year‑over‑year to $1.78 billion — EX-99.1 line 11: \"Third quarter subscription ARR grew 32% year-over-year to $1.78 billion\""
+    },
+    "release_first_paragraph": {
+      "status": "candidate",
+      "document": "EX-99.1",
+      "line": 14,
+      "text": "Palo Alto, California, November 30, 2026 – Rubrik, Inc. (NYSE: RBRK), the Security and AI Operations company, today announced financial results for the third quarter of fiscal year 2027, ended October 31, 2026.",
+      "limitation": "Saved text has no original HTML paragraph boundaries; confirm this is the release's first paragraph."
+    },
+    "facts": {
+      "company": {
+        "ticker": "RBRK",
+        "name": "Rubrik, Inc.",
+        "cik": 1943896,
+        "source": "https://www.sec.gov/files/company_tickers.json"
+      },
+      "as_of": "2026-12-01",
+      "retrieved_at": "2026-12-01T08:44:50.224271-05:00",
+      "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001943896.json",
+      "fiscal_year_end": "2026-01-31",
+      "prior_fiscal_year_end": "2025-01-31",
+      "preferred_10k_accession": "0001943896-26-000013",
+      "concepts": {
+        "total_revenue": {
+          "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "unit": "USD",
+          "current": {
+            "val": 1316191000,
+            "start": "2025-02-01",
+            "end": "2026-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 886544000,
+            "start": "2024-02-01",
+            "end": "2025-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "operating_income": {
+          "tag": "us-gaap:OperatingIncomeLoss",
+          "unit": "USD",
+          "current": {
+            "val": -345416000,
+            "start": "2025-02-01",
+            "end": "2026-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": -1134032000,
+            "start": "2024-02-01",
+            "end": "2025-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "net_income": {
+          "tag": "us-gaap:NetIncomeLoss",
+          "unit": "USD",
+          "current": {
+            "val": -348828000,
+            "start": "2025-02-01",
+            "end": "2026-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": -1154820000,
+            "start": "2024-02-01",
+            "end": "2025-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "diluted_eps": {
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "unit": "USD/shares",
+          "current": {
+            "val": -1.78,
+            "start": "2025-02-01",
+            "end": "2026-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": -7.48,
+            "start": "2024-02-01",
+            "end": "2025-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "stockholders_equity": {
+          "tag": "us-gaap:StockholdersEquity",
+          "unit": "USD",
+          "current": {
+            "val": -519562000,
+            "end": "2026-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": -553734000,
+            "end": "2025-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "cash_and_cash_equivalents": {
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "unit": "USD",
+          "current": {
+            "val": 380196000,
+            "end": "2026-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 186331000,
+            "end": "2025-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "long_term_debt_noncurrent": {
+          "tag": "us-gaap:LongTermDebtNoncurrent",
+          "unit": "USD",
+          "current": null,
+          "prior": {
+            "val": 322341000,
+            "end": "2025-01-31",
+            "accn": "0001943896-25-000012",
+            "filed": "2025-03-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "long_term_debt_current": {
+          "tag": null,
+          "unit": "USD",
+          "current": null,
+          "prior": null
+        },
+        "cash_from_operations": {
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "unit": "USD",
+          "current": {
+            "val": 282908000,
+            "start": "2025-02-01",
+            "end": "2026-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 48228000,
+            "start": "2024-02-01",
+            "end": "2025-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "additions_to_property_and_equipment": {
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "unit": "USD",
+          "current": {
+            "val": 29631000,
+            "start": "2025-02-01",
+            "end": "2026-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 16885000,
+            "start": "2024-02-01",
+            "end": "2025-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        }
+      }
+    },
+    "calculator_results": {
+      "revenue_growth_percent": "48.46313324550163330866826689",
+      "operating_margin_percent": "-26.24360750073507568430417774",
+      "return_on_average_equity_percent": "65.00126712481924837137192350",
+      "debt_to_equity": null,
+      "free_cash_flow_usd": "253277000",
+      "price_to_earnings": null,
+      "inputs": {
+        "price_usd_per_share": null,
+        "price_date": null,
+        "price_source": null,
+        "debt_tag": "us-gaap:LongTermDebtNoncurrent"
+      }
+    },
+    "financialdatasets_crosscheck": {
+      "source": "https://api.financialdatasets.ai/financials/",
+      "retrieved_at": "2026-12-01T08:44:50.680041-05:00",
+      "analysis_date": "2026-12-01",
+      "basis": "Both sources derive from SEC filings; numeric agreement does not independently establish correctness or definition equivalence.",
+      "rows": [
+        {
+          "concept": "total_revenue",
+          "period_label": "current",
+          "sec_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 1316191000,
+            "start": "2025-02-01",
+            "end": "2026-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "revenue",
+          "provider_fact": {
+            "ticker": "RBRK",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-19",
+            "accession_number": "0001943896-26-000013",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000013/0001943896-26-000013-index.htm",
+            "value": "1316191000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "total_revenue",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 886544000,
+            "start": "2024-02-01",
+            "end": "2025-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "revenue"
+        },
+        {
+          "concept": "operating_income",
+          "period_label": "current",
+          "sec_tag": "us-gaap:OperatingIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": -345416000,
+            "start": "2025-02-01",
+            "end": "2026-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "operating_income",
+          "provider_fact": {
+            "ticker": "RBRK",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-19",
+            "accession_number": "0001943896-26-000013",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000013/0001943896-26-000013-index.htm",
+            "value": "-345416000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "operating_income",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:OperatingIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": -1134032000,
+            "start": "2024-02-01",
+            "end": "2025-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "operating_income"
+        },
+        {
+          "concept": "net_income",
+          "period_label": "current",
+          "sec_tag": "us-gaap:NetIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": -348828000,
+            "start": "2025-02-01",
+            "end": "2026-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "net_income",
+          "provider_fact": {
+            "ticker": "RBRK",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-19",
+            "accession_number": "0001943896-26-000013",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000013/0001943896-26-000013-index.htm",
+            "value": "-348828000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "net_income",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:NetIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": -1154820000,
+            "start": "2024-02-01",
+            "end": "2025-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "net_income"
+        },
+        {
+          "concept": "diluted_eps",
+          "period_label": "current",
+          "sec_tag": "us-gaap:EarningsPerShareDiluted",
+          "sec_unit": "USD/shares",
+          "sec_fact": {
+            "val": -1.78,
+            "start": "2025-02-01",
+            "end": "2026-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "earnings_per_share_diluted",
+          "provider_fact": {
+            "ticker": "RBRK",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-19",
+            "accession_number": "0001943896-26-000013",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000013/0001943896-26-000013-index.htm",
+            "value": "-1.78"
+          },
+          "difference_provider_minus_sec": "0.00"
+        },
+        {
+          "concept": "diluted_eps",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:EarningsPerShareDiluted",
+          "sec_unit": "USD/shares",
+          "sec_fact": {
+            "val": -7.48,
+            "start": "2024-02-01",
+            "end": "2025-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "earnings_per_share_diluted"
+        },
+        {
+          "concept": "stockholders_equity",
+          "period_label": "current",
+          "sec_tag": "us-gaap:StockholdersEquity",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": -519562000,
+            "end": "2026-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "balance_sheets",
+          "provider_field": "shareholders_equity",
+          "provider_fact": {
+            "ticker": "RBRK",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-19",
+            "accession_number": "0001943896-26-000013",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000013/0001943896-26-000013-index.htm",
+            "value": "-519562000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "stockholders_equity",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:StockholdersEquity",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": -553734000,
+            "end": "2025-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "balance_sheets",
+          "provider_field": "shareholders_equity"
+        },
+        {
+          "concept": "cash_and_cash_equivalents",
+          "period_label": "current",
+          "sec_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 380196000,
+            "end": "2026-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "cash_and_cash_equivalents",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 186331000,
+            "end": "2025-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_noncurrent",
+          "period_label": "current",
+          "sec_tag": "us-gaap:LongTermDebtNoncurrent",
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "long_term_debt_noncurrent",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:LongTermDebtNoncurrent",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 322341000,
+            "end": "2025-01-31",
+            "accn": "0001943896-25-000012",
+            "filed": "2025-03-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_current",
+          "period_label": "current",
+          "sec_tag": null,
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "long_term_debt_current",
+          "period_label": "prior",
+          "sec_tag": null,
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "cash_from_operations",
+          "period_label": "current",
+          "sec_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 282908000,
+            "start": "2025-02-01",
+            "end": "2026-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "cash_flow_statements",
+          "provider_field": "net_cash_flow_from_operations",
+          "provider_fact": {
+            "ticker": "RBRK",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-19",
+            "accession_number": "0001943896-26-000013",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1943896/000194389626000013/0001943896-26-000013-index.htm",
+            "value": "282908000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "cash_from_operations",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 48228000,
+            "start": "2024-02-01",
+            "end": "2025-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "cash_flow_statements",
+          "provider_field": "net_cash_flow_from_operations"
+        },
+        {
+          "concept": "additions_to_property_and_equipment",
+          "period_label": "current",
+          "sec_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 29631000,
+            "start": "2025-02-01",
+            "end": "2026-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "additions_to_property_and_equipment",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 16885000,
+            "start": "2024-02-01",
+            "end": "2025-01-31",
+            "accn": "0001943896-26-000013",
+            "filed": "2026-03-19",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        }
+      ],
+      "status": "completed"
+    },
+    "automatic_checks": {
+      "research_issues": [
+        "Claim 3 has an invalid or non-verbatim document line and quote.",
+        "Claim 5 has an invalid or non-verbatim document line and quote.",
+        "Claim 6 includes a number that is not present in its quoted line.",
+        "Claim 9 has an invalid or non-verbatim document line and quote.",
+        "Claim 10 has an invalid or non-verbatim document line and quote.",
+        "Claim 11 has an invalid or non-verbatim document line and quote.",
+        "Claim 12 has an invalid or non-verbatim document line and quote.",
+        "Claim 13 has an invalid or non-verbatim document line and quote.",
+        "Claim 14 has an invalid or non-verbatim document line and quote."
+      ],
+      "financial_issues": [
+        "Insight needs a filing, line number, and exact quote from that line.",
+        "Financial observations contain digits."
+      ],
+      "advisor_issues": []
+    }
+  },
+  "expected_output": "Return issue lists by role and unresolved overall issues. Set research_insight, financial_insight and advisor_insight to objects with status pass, fail or unassessed and a reason."
+}
