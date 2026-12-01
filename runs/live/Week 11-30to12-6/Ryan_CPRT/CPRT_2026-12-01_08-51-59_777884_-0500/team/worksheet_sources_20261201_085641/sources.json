@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "ticker": "CPRT",
+  "company_name": "COPART INC",
+  "cik": "0000900075",
+  "as_of": "2026-12-01",
+  "prepared_at": "2026-12-01T13:56:41.803454+00:00",
+  "saved_run": "/Users/blackfox440/orca/projects/Team3-desk-revtag/one_desk_runs/CPRT_2026-12-01_08-51-59_777884_-0500/team",
+  "facts_file": "/Users/blackfox440/orca/projects/Team3-desk-revtag/one_desk_runs/CPRT_2026-12-01_08-51-59_777884_-0500/team/facts.json",
+  "filings_file": "/Users/blackfox440/orca/projects/Team3-desk-revtag/one_desk_runs/CPRT_2026-12-01_08-51-59_777884_-0500/team/filings.json",
+  "registry_file": "/Users/blackfox440/orca/projects/Team3-desk-revtag/one_desk_runs/CPRT_2026-12-01_08-51-59_777884_-0500/seeker/registry-2026-11-13_22-39-11_137090_-0500_ddc00b3d.json",
+  "registry_present": false,
+  "registry_facts": {},
+  "parent_cik": null,
+  "distribution_date": null,
+  "registration_accession": null,
+  "distribution_filing_documents": [],
+  "live_release": {
+    "run": "/Users/blackfox440/orca/projects/Team3-desk-revtag/one_desk_runs/CPRT_2026-12-01_08-51-59_777884_-0500/team",
+    "ticker": "CPRT",
+    "cik": "0000900075",
+    "form": "8-K",
+    "filing_date": "2026-12-01",
+    "accession": "000119312526482831",
+    "filing_time": {
+      "value": "2026-12-01T11:30:40+00:00",
+      "source": "SEC submissions acceptanceDateTime"
+    },
+    "documents": [
+      {
+        "form": "live_release_8-K",
+        "accession": "000119312526482831",
+        "name": "CPRT_8-K_0001193125-26-482831.txt",
+        "url": "saved agent-team filing",
+        "path": "worksheet_sources_20261201_085641/saved_000119312526482831_CPRT_8-K_0001193125-26-482831.txt",
+        "kind": "reused saved filing"
+      }
+    ]
+  },
+  "live_run_source_files": [],
+  "run_filing_texts": [
+    "CPRT_10-K_0001193125-26-405731.txt",
+    "CPRT_10-K_0001193125-26-405731.txt",
+    "CPRT_10-Q_0001193125-26-245578.txt",
+    "CPRT_10-Q_0001193125-26-245578.txt"
+  ],
+  "first_company_filings_after_spin": [],
+  "parent_filings_after_spin": [],
+  "saved_source_documents": [
+    {
+      "form": "live_release_8-K",
+      "accession": "000119312526482831",
+      "name": "CPRT_8-K_0001193125-26-482831.txt",
+      "url": "saved agent-team filing",
+      "path": "worksheet_sources_20261201_085641/saved_000119312526482831_CPRT_8-K_0001193125-26-482831.txt",
+      "kind": "reused saved filing"
+    }
+  ],
+  "form4_purchase_transactions": 0,
+  "form4_purchase_file": "/Users/blackfox440/orca/projects/Team3-desk-revtag/one_desk_runs/CPRT_2026-12-01_08-51-59_777884_-0500/team/worksheet_sources_20261201_085641/form4_purchases.json",
+  "form4_coverage": {
+    "filing_count_checked": 0,
+    "first_filing_date": null,
+    "last_filing_date": null,
+    "scope": "Form 4 filings in the saved run filing list, through the saved run analysis date"
+  },
+  "errors": [],
+  "limitations": [
+    "This command collects and saves sources only; it does not extract worksheet facts, calculate values, call a model, or create a report.",
+    "A missing or conflicting fact stays not known. Registry presence is distinct from an absent CIK entry.",
+    "The saved agent run may not include every filing. The worksheet must state the saved filing-list coverage."
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "marks": [
+    {
+      "line": 10,
+      "value": "$4.7 billion",
+      "supported": true,
+      "reason": "The FY2026 total revenue fact is 4,666,209,000 USD (≈ $4.666 billion) which rounds to $4.7 billion as stated."
+    },
+    {
+      "line": 10,
+      "value": "$1.7 billion",
+      "supported": true,
+      "reason": "The FY2026 operating income fact is 1,652,590,000 USD (≈ $1.653 billion) which rounds to $1.7 billion as stated."
+    },
+    {
+      "line": 11,
+      "value": "79%",
+      "supported": false,
+      "reason": "No saved XBRL fact or filing excerpt provides the percentage of vehicles sourced from insurance sellers, so the claim cannot be verified."
+    },
+    {
+      "line": 59,
+      "value": "$0.35",
+      "supported": false,
+      "reason": "Quarter‑specific diluted EPS for Q1 FY2027 is not present in the saved company facts; only FY figures are available."
+    },
+    {
+      "line": 59,
+      "value": "$0.41",
+      "supported": false,
+      "reason": "Same as above – no fact for the prior‑year quarterly EPS."
+    },
+    {
+      "line": 59,
+      "value": "(14.6)%",
+      "supported": false,
+      "reason": "The percentage change is derived from the quarterly EPS numbers, which are not in the saved facts; therefore the claim is unsupported."
+    },
+    {
+      "line": 69,
+      "value": "$32 million",
+      "supported": false,
+      "reason": "The ACV acquisition revenue figure is only mentioned in the EX‑99.1 excerpt; no XBRL fact with matching period/tag exists to corroborate it."
+    },
+    {
+      "line": 69,
+      "value": "$21 million",
+      "supported": false,
+      "reason": "Operating expense figure for ACV acquisition lacks a corresponding saved fact."
+    },
+    {
+      "line": 69,
+      "value": "$12 million",
+      "supported": false,
+      "reason": "General‑and‑administrative expense figure for ACV acquisition lacks a corresponding saved fact."
+    },
+    {
+      "line": 41,
+      "value": "4666209000 USD",
+      "supported": true,
+      "reason": "Matches the company fact us‑gaap:RevenueFromContractWithCustomerIncludingAssessedTax for FY2026 (2025‑08‑01 to 2026‑07‑31)."
+    },
+    {
+      "line": 42,
+      "value": "4646958000 USD",
+      "supported": true,
+      "reason": "Matches the prior‑year company fact us‑gaap:RevenueFromContractWithCustomerIncludingAssessedTax for FY2025 (2024‑08‑01 to 2025‑07‑31)."
+    },
+    {
+      "line": 43,
+      "value": "1652590000 USD",
+      "supported": true,
+      "reason": "Matches the company fact us‑gaap:OperatingIncomeLoss for FY2026."
+    },
+    {
+      "line": 44,
+      "value": "1696714000 USD",
+      "supported": true,
+      "reason": "Matches the prior‑year company fact us‑gaap:OperatingIncomeLoss for FY2025."
+    },
+    {
+      "line": 45,
+      "value": "1484270000 USD",
+      "supported": true,
+      "reason": "Matches the company fact us‑gaap:NetIncomeLoss for FY2026."
+    },
+    {
+      "line": 46,
+      "value": "1552449000 USD",
+      "supported": true,
+      "reason": "Matches the prior‑year company fact us‑gaap:NetIncomeLoss for FY2025."
+    },
+    {
+      "line": 47,
+      "value": "1.55 USD/share",
+      "supported": true,
+      "reason": "Matches the company fact us‑gaap:EarningsPerShareDiluted for FY2026."
+    },
+    {
+      "line": 48,
+      "value": "1.59 USD/share",
+      "supported": true,
+      "reason": "Matches the prior‑year company fact us‑gaap:EarningsPerShareDiluted for FY2025."
+    },
+    {
+      "line": 49,
+      "value": "1604492000 USD",
+      "supported": true,
+      "reason": "Matches the company fact us‑gaap:NetCashProvidedByUsedInOperatingActivities for FY2026."
+    },
+    {
+      "line": 50,
+      "value": "1799750000 USD",
+      "supported": true,
+      "reason": "Matches the prior‑year company fact us‑gaap:NetCashProvidedByUsedInOperatingActivities for FY2025."
+    },
+    {
+      "line": 51,
+      "value": "337363000 USD",
+      "supported": true,
+      "reason": "Matches the company fact us‑gaap:PaymentsToAcquirePropertyPlantAndEquipment for FY2026."
+    },
+    {
+      "line": 52,
+      "value": "568990000 USD",
+      "supported": true,
+      "reason": "Matches the prior‑year company fact us‑gaap:PaymentsToAcquirePropertyPlantAndEquipment for FY2025."
+    },
+    {
+      "line": 53,
+      "value": "0.41 %",
+      "supported": true,
+      "reason": "Calculated from the two revenue facts (4666209000 USD and 4646958000 USD) yields 0.414 % → 0.41 % as reported."
+    },
+    {
+      "line": 54,
+      "value": "35.42 %",
+      "supported": true,
+      "reason": "Operating income 1,652,590,000 USD divided by revenue 4,666,209,000 USD = 35.42 %."
+    },
+    {
+      "line": 55,
+      "value": "1267129000 USD",
+      "supported": true,
+      "reason": "Cash from operations 1,604,492,000 USD minus property‑and‑equipment additions 337,363,000 USD equals 1,267,129,000 USD."
+    },
+    {
+      "line": 88,
+      "value": "35.42 %",
+      "supported": true,
+      "reason": "Same calculation as line 54; matches the operating‑margin fact derived from FY2026 operating income and revenue."
+    }
+  ]
+}

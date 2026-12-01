@@ -1,0 +1,749 @@
+{
+  "task": "Check all five sections for completeness and consistency; assign issues to each specialist. For each role independently inspect its Insight and the supplied release first paragraph. Fail if the Insight is missing or its claim only restates a figure from that paragraph; consider metric, period, and meaning, not just matching numbers. Use unassessed if the paragraph or evidence is insufficient.",
+  "context": {
+    "sections": [
+      "Overview",
+      "Market Positioning and Growth Outlook",
+      "Valuation Insights",
+      "Future Developments and Strategic Recommendations",
+      "Investment Recommendation"
+    ],
+    "research": {
+      "claims": [
+        {
+          "section": "Overview",
+          "claim": "Copart is a global provider of online vehicle auctions and remarketing services operating in 11 countries.",
+          "document": "10-K",
+          "line": 194,
+          "quote": "We are a leading global provider of online auctions and vehicle remarketing services with operations in the United States (“U.S.”), the United Kingdom (“U.K.”), Germany, Brazil, Canada, the United Arab Emirates (“U.A.E.”), Spain, Finland, Oman, the Republic of Ireland, and Bahrain."
+        },
+        {
+          "section": "Overview",
+          "claim": "The core seller base consists mainly of insurance companies, supplying roughly 80% of processed vehicles.",
+          "document": "10-K",
+          "line": 197,
+          "quote": "We obtained 79%, 81%, and 81% of the total number of vehicles processed during fiscal 2026, 2025, and 2024, respectively, from insurance company sellers."
+        },
+        {
+          "section": "Overview",
+          "claim": "Revenue is generated primarily from auction‑related transaction fees and, in select markets, from purchasing and reselling vehicles on a principal basis.",
+          "document": "10-K",
+          "line": 200,
+          "quote": "In the U.S., Canada, Brazil, the Republic of Ireland, Finland, the U.A.E., Oman, and Bahrain, we sell vehicles primarily as an agent and derive revenue primarily from auction and auction-related sales transaction fees charged for vehicle remarketing services as well as fees for services subsequent to the auction, such as delivery and storage."
+        },
+        {
+          "section": "Overview",
+          "claim": "Service‑revenue fees are recognized as net revenue at the time of auction and do not include the gross vehicle selling price.",
+          "document": "10-K",
+          "line": 221,
+          "quote": "These fees are recognized as net revenue (not gross vehicle selling price) at the time of auction in the amount of such fees charged."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Management asserts that the virtual auction platform expands the buyer pool and lifts realized prices.",
+          "document": "10-K",
+          "line": 202,
+          "quote": "We believe our virtual auction platform increases the pool of available buyers for each sale, which brings added competition and an increase in the amount that buyers are willing to pay for vehicles."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Copart claims to offer the most comprehensive service set in the remarketing industry.",
+          "document": "10-K",
+          "line": 204,
+          "quote": "We believe that we offer the highest level of service in the auction and vehicle remarketing industry and have established our leading market position by:"
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "The company maintains a buyer database of roughly one million registered members worldwide.",
+          "document": "10-K",
+          "line": 412,
+          "quote": "We maintain a database of approximately 1 million registered members (“buyers”) in the vehicle dismantling and recycling, rebuilding, used vehicle dealer and export industries, as well as members that are a part of the general public, where applicable."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Growth strategy focuses on international insurance‑vehicle remarketing, whole‑car volume expansion, and technology‑enabled services.",
+          "document": "10-K",
+          "line": 250,
+          "quote": "Our growth strategy is to increase revenues and profitability by, among other things, (i) expanding our insurance vehicle remarketing business internationally; (ii) increasing our whole-car vehicle volumes and related services; (iii) developing and providing technology-enabled services to our vehicle sellers, buyers, and other customers."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Expansion will be pursued both organically and through acquisitions or development of complementary businesses.",
+          "document": "10-K",
+          "line": 251,
+          "quote": "We intend to pursue these strategies through both organic growth, primarily within our core insurance business, and inorganically through the development or acquisition of complementary businesses and facilities."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Copart has signed a Merger Agreement to acquire ACV Auctions for $10.50 per share, expected to close by year‑end 2026.",
+          "document": "10-K",
+          "line": 256,
+          "quote": "we entered into an Agreement and Plan of Merger (the “Merger Agreement”) with ACV Auctions Inc., a Delaware corporation (“ACV”), and Apple Merger Sub, Inc., a Delaware corporation and our wholly owned subsidiary (“Merger Sub”) to acquire all of ACV’s outstanding shares of common stock for $10.50 per share, net to the seller in cash, ... and we expect to complete such acquisition by the end of the calendar year."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Management plans to deploy its proprietary auction technologies to all foreign operations, a step that carries integration risk.",
+          "document": "10-K",
+          "line": 456,
+          "quote": "Among other things, we plan to ultimately deploy our proprietary auction technologies at all of our foreign operations, and we cannot predict whether this deployment will be successful or will result in increases in the revenues or operating efficiencies of any acquired companies relative to their historic operating performance."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "The company is developing a proprietary enterprise operating system (G2 mesh) to support international expansion, but acknowledges design and deployment risk.",
+          "document": "10-K",
+          "line": 607,
+          "quote": "We have developed a proprietary enterprise operating system to address our international expansion needs. The ongoing design, development, and implementation of our enterprise operating systems carries certain risks, including the risk of significant design or deployment errors causing disruptions, delays or deficiencies, which may make our website and services unavailable."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Judgment: Prioritizing successful integration of the ACV acquisition and rapid rollout of its online platform could accelerate whole‑car volume growth and enhance buyer reach.",
+          "document": "10-K",
+          "line": 256,
+          "quote": "we entered into an Agreement and Plan of Merger (the “Merger Agreement”) with ACV Auctions Inc., ... and we expect to complete such acquisition by the end of the calendar year."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Gap: The filing does not provide quantitative forecasts for post‑merger revenue contribution, so the magnitude of the expected uplift remains unsupported.",
+          "document": "10-K",
+          "line": 0,
+          "quote": ""
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Gap: No direct evidence is provided on how the company will mitigate cybersecurity threats beyond the general statements in the risk factors, leaving the effectiveness of planned defenses unclear.",
+          "document": "10-K",
+          "line": 490,
+          "quote": "Our security measures may also be breached due to employee error, malfeasance, insufficiency, or defective design."
+        }
+      ],
+      "gaps": [
+        "The 10‑K does not disclose specific timing or dollar impact for the expansion of the proprietary enterprise operating system; any benefit remains speculative.",
+        "The earnings release (EX‑99.1) provides quarterly revenue and earnings numbers but does not elaborate on strategic initiatives beyond the ACV acquisition, leaving a gap in forward‑looking operational detail."
+      ],
+      "insight": "Insight: Copart believes its virtual auction platform expands the buyer pool and lifts transaction prices — 10-K line 202: \"We believe our virtual auction platform increases the pool of available buyers for each sale, which brings added competition and an increase in the amount that buyers are willing to pay for vehicles.\""
+    },
+    "financial": {
+      "observations": [
+        "The annual report filed on Form 10‑K presents a modest rise in total revenue compared with the prior year and shows operating income and net income each moving slightly lower, resulting in a modest dip in diluted earnings per share.",
+        "Cash generated from operating activities remains strong, providing ample liquidity to fund ongoing acquisitions and capital expenditures.",
+        "Free cash flow calculated from the disclosed cash flow figures is positive, indicating the company is generating cash after accounting for investments in property and equipment.",
+        "The operating margin, derived from operating income relative to revenue, remains comfortably high for the business model, reflecting efficient cost management despite a slight compression in gross profit during the quarter.",
+        "The quarter‑ended press release reports an increase in revenue year‑over‑year, while net income and earnings per share declined, and it highlights the integration of a recent acquisition that contributed additional revenue and expenses for a short period.",
+        "Non‑GAAP operating income and net income are presented after excluding acquisition‑related costs, showing a more favorable profitability picture when those integration expenses are removed.",
+        "The company’s strategy emphasizes continued growth through acquisitions, international expansion, and technology‑enabled services, with recent commentary noting a pending merger that could further broaden its market presence."
+      ],
+      "gaps": [
+        "The filing does not provide a disclosed amount for stockholders’ equity, preventing calculation of return on equity or leverage ratios.",
+        "Long‑term debt figures are absent from the extracted facts, limiting assessment of the company’s debt load and related coverage metrics.",
+        "No market price for the common stock nor the date of such price is supplied, so valuation multiples such as price‑to‑earnings cannot be computed.",
+        "Peer data is not supplied, so relative performance benchmarking against comparable companies cannot be performed."
+      ],
+      "insight": "Insight: Copart’s revenue is diversified with no single customer contributing over ten percent of total — 10‑K line 405: \"No single customer accounted for more than 10% of our consolidated revenues for fiscal 2026, 2025, or 2024 and our business does not depend on any particular customer to remain profitable.\""
+    },
+    "advisor": {
+      "recommendation": "Hold",
+      "thesis": "Copart operates a leading global online auction platform that serves a diversified set of buyers and primarily insurance‑driven sellers. The business generates strong net margins and robust cash flow, providing a solid foundation for continued profitability. Management is pursuing growth through an overseas expansion strategy and the pending acquisition of a complementary auction competitor, which could broaden market reach but also introduces integration and technology‑deployment risk. Given the sturdy profitability profile tempered by modest top‑line growth and execution uncertainty, a neutral stance is justified.",
+      "deciding_metric": "operating_margin_percent",
+      "risks": [
+        "Execution risk around the integration of the ACV acquisition and rollout of proprietary auction technology in foreign markets.",
+        "Potential headwinds from regulatory, cybersecurity and environmental compliance across multiple jurisdictions.",
+        "Reliance on a concentrated pool of insurance sellers for vehicle supply, which could be disrupted by contractual changes or market shifts.",
+        "Exposure to debt covenants and financing conditions that could limit strategic flexibility."
+      ],
+      "insight": "Insight: Copart obtains roughly eight‑nine tenths of its processed vehicles from insurance company sellers — 10‑K line 197: \"We obtained 79%, 81%, and 81% of the total number of vehicles processed during fiscal 2026, 2025, and 2024, respectively, from insurance company sellers.\""
+    },
+    "release_first_paragraph": {
+      "status": "candidate",
+      "document": "EX-99.1",
+      "line": 11,
+      "text": "Dallas, Texas December 1, 2026 — Copart, Inc. (NASDAQ: CPRT) today reported financial results for the quarter ended October 31, 2026.",
+      "limitation": "Saved text has no original HTML paragraph boundaries; confirm this is the release's first paragraph."
+    },
+    "facts": {
+      "company": {
+        "ticker": "CPRT",
+        "name": "COPART INC",
+        "cik": 900075,
+        "source": "https://www.sec.gov/files/company_tickers.json"
+      },
+      "as_of": "2026-12-01",
+      "retrieved_at": "2026-12-01T08:52:07.219676-05:00",
+      "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000900075.json",
+      "fiscal_year_end": "2026-07-31",
+      "prior_fiscal_year_end": "2025-07-31",
+      "preferred_10k_accession": "0001193125-26-405731",
+      "concepts": {
+        "total_revenue": {
+          "tag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+          "unit": "USD",
+          "current": {
+            "val": 4666209000,
+            "start": "2025-08-01",
+            "end": "2026-07-31",
+            "accn": "0001193125-26-405731",
+            "filed": "2026-09-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 4646958000,
+            "start": "2024-08-01",
+            "end": "2025-07-31",
+            "accn": "0001193125-26-405731",
+            "filed": "2026-09-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "operating_income": {
+          "tag": "us-gaap:OperatingIncomeLoss",
+          "unit": "USD",
+          "current": {
+            "val": 1652590000,
+            "start": "2025-08-01",
+            "end": "2026-07-31",
+            "accn": "0001193125-26-405731",
+            "filed": "2026-09-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 1696714000,
+            "start": "2024-08-01",
+            "end": "2025-07-31",
+            "accn": "0001193125-26-405731",
+            "filed": "2026-09-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "net_income": {
+          "tag": "us-gaap:NetIncomeLoss",
+          "unit": "USD",
+          "current": {
+            "val": 1484270000,
+            "start": "2025-08-01",
+            "end": "2026-07-31",
+            "accn": "0001193125-26-405731",
+            "filed": "2026-09-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 1552449000,
+            "start": "2024-08-01",
+            "end": "2025-07-31",
+            "accn": "0001193125-26-405731",
+            "filed": "2026-09-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "diluted_eps": {
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "unit": "USD/shares",
+          "current": {
+            "val": 1.55,
+            "start": "2025-08-01",
+            "end": "2026-07-31",
+            "accn": "0001193125-26-405731",
+            "filed": "2026-09-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 1.59,
+            "start": "2024-08-01",
+            "end": "2025-07-31",
+            "accn": "0001193125-26-405731",
+            "filed": "2026-09-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "stockholders_equity": {
+          "tag": "us-gaap:StockholdersEquity",
+          "unit": "USD",
+          "current": null,
+          "prior": null
+        },
+        "cash_and_cash_equivalents": {
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "unit": "USD",
+          "current": null,
+          "prior": null
+        },
+        "long_term_debt_noncurrent": {
+          "tag": "us-gaap:LongTermDebt",
+          "unit": "USD",
+          "current": null,
+          "prior": null
+        },
+        "long_term_debt_current": {
+          "tag": null,
+          "unit": "USD",
+          "current": null,
+          "prior": null
+        },
+        "cash_from_operations": {
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "unit": "USD",
+          "current": {
+            "val": 1604492000,
+            "start": "2025-08-01",
+            "end": "2026-07-31",
+            "accn": "0001193125-26-405731",
+            "filed": "2026-09-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 1799750000,
+            "start": "2024-08-01",
+            "end": "2025-07-31",
+            "accn": "0001193125-26-405731",
+            "filed": "2026-09-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "additions_to_property_and_equipment": {
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "unit": "USD",
+          "current": {
+            "val": 337363000,
+            "start": "2025-08-01",
+            "end": "2026-07-31",
+            "accn": "0001193125-26-405731",
+            "filed": "2026-09-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 568990000,
+            "start": "2024-08-01",
+            "end": "2025-07-31",
+            "accn": "0001193125-26-405731",
+            "filed": "2026-09-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        }
+      }
+    },
+    "calculator_results": {
+      "revenue_growth_percent": "0.4142710134242659391369579841",
+      "operating_margin_percent": "35.41611616624973292023567740",
+      "return_on_average_equity_percent": null,
+      "debt_to_equity": null,
+      "free_cash_flow_usd": "1267129000",
+      "price_to_earnings": null,
+      "inputs": {
+        "price_usd_per_share": null,
+        "price_date": null,
+        "price_source": null,
+        "debt_tag": "us-gaap:LongTermDebt"
+      }
+    },
+    "financialdatasets_crosscheck": {
+      "source": "https://api.financialdatasets.ai/financials/",
+      "retrieved_at": "2026-12-01T08:52:07.722799-05:00",
+      "analysis_date": "2026-12-01",
+      "basis": "Both sources derive from SEC filings; numeric agreement does not independently establish correctness or definition equivalence.",
+      "rows": [
+        {
+          "concept": "total_revenue",
+          "period_label": "current",
+          "sec_tag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 4666209000,
+            "start": "2025-08-01",
+            "end": "2026-07-31",
+            "accn": "0001193125-26-405731",
+            "filed": "2026-09-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "revenue",
+          "provider_fact": {
+            "ticker": "CPRT",
+            "report_period": "2026-07-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-09-28",
+            "accession_number": "0001193125-26-405731",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/0000900075/000119312526405731/cprt-20260731.htm",
+            "value": "4666209000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "total_revenue",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 4646958000,
+            "start": "2024-08-01",
+            "end": "2025-07-31",
+            "accn": "0001193125-26-405731",
+            "filed": "2026-09-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "revenue"
+        },
+        {
+          "concept": "operating_income",
+          "period_label": "current",
+          "sec_tag": "us-gaap:OperatingIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 1652590000,
+            "start": "2025-08-01",
+            "end": "2026-07-31",
+            "accn": "0001193125-26-405731",
+            "filed": "2026-09-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "operating_income",
+          "provider_fact": {
+            "ticker": "CPRT",
+            "report_period": "2026-07-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-09-28",
+            "accession_number": "0001193125-26-405731",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/0000900075/000119312526405731/cprt-20260731.htm",
+            "value": "1652590000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "operating_income",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:OperatingIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 1696714000,
+            "start": "2024-08-01",
+            "end": "2025-07-31",
+            "accn": "0001193125-26-405731",
+            "filed": "2026-09-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "operating_income"
+        },
+        {
+          "concept": "net_income",
+          "period_label": "current",
+          "sec_tag": "us-gaap:NetIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 1484270000,
+            "start": "2025-08-01",
+            "end": "2026-07-31",
+            "accn": "0001193125-26-405731",
+            "filed": "2026-09-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "net_income",
+          "provider_fact": {
+            "ticker": "CPRT",
+            "report_period": "2026-07-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-09-28",
+            "accession_number": "0001193125-26-405731",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/0000900075/000119312526405731/cprt-20260731.htm",
+            "value": "1484270000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "net_income",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:NetIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 1552449000,
+            "start": "2024-08-01",
+            "end": "2025-07-31",
+            "accn": "0001193125-26-405731",
+            "filed": "2026-09-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "net_income"
+        },
+        {
+          "concept": "diluted_eps",
+          "period_label": "current",
+          "sec_tag": "us-gaap:EarningsPerShareDiluted",
+          "sec_unit": "USD/shares",
+          "sec_fact": {
+            "val": 1.55,
+            "start": "2025-08-01",
+            "end": "2026-07-31",
+            "accn": "0001193125-26-405731",
+            "filed": "2026-09-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "earnings_per_share_diluted",
+          "provider_fact": {
+            "ticker": "CPRT",
+            "report_period": "2026-07-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-09-28",
+            "accession_number": "0001193125-26-405731",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/0000900075/000119312526405731/cprt-20260731.htm",
+            "value": "1.55"
+          },
+          "difference_provider_minus_sec": "0.00"
+        },
+        {
+          "concept": "diluted_eps",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:EarningsPerShareDiluted",
+          "sec_unit": "USD/shares",
+          "sec_fact": {
+            "val": 1.59,
+            "start": "2024-08-01",
+            "end": "2025-07-31",
+            "accn": "0001193125-26-405731",
+            "filed": "2026-09-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "earnings_per_share_diluted"
+        },
+        {
+          "concept": "stockholders_equity",
+          "period_label": "current",
+          "sec_tag": "us-gaap:StockholdersEquity",
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "stockholders_equity",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:StockholdersEquity",
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "cash_and_cash_equivalents",
+          "period_label": "current",
+          "sec_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "cash_and_cash_equivalents",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "long_term_debt_noncurrent",
+          "period_label": "current",
+          "sec_tag": "us-gaap:LongTermDebt",
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "long_term_debt_noncurrent",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:LongTermDebt",
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "long_term_debt_current",
+          "period_label": "current",
+          "sec_tag": null,
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "long_term_debt_current",
+          "period_label": "prior",
+          "sec_tag": null,
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "cash_from_operations",
+          "period_label": "current",
+          "sec_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 1604492000,
+            "start": "2025-08-01",
+            "end": "2026-07-31",
+            "accn": "0001193125-26-405731",
+            "filed": "2026-09-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "cash_flow_statements",
+          "provider_field": "net_cash_flow_from_operations",
+          "provider_fact": {
+            "ticker": "CPRT",
+            "report_period": "2026-07-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-09-28",
+            "accession_number": "0001193125-26-405731",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/0000900075/000119312526405731/cprt-20260731.htm",
+            "value": "1604492000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "cash_from_operations",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 1799750000,
+            "start": "2024-08-01",
+            "end": "2025-07-31",
+            "accn": "0001193125-26-405731",
+            "filed": "2026-09-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "cash_flow_statements",
+          "provider_field": "net_cash_flow_from_operations"
+        },
+        {
+          "concept": "additions_to_property_and_equipment",
+          "period_label": "current",
+          "sec_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 337363000,
+            "start": "2025-08-01",
+            "end": "2026-07-31",
+            "accn": "0001193125-26-405731",
+            "filed": "2026-09-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "additions_to_property_and_equipment",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 568990000,
+            "start": "2024-08-01",
+            "end": "2025-07-31",
+            "accn": "0001193125-26-405731",
+            "filed": "2026-09-29",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        }
+      ],
+      "status": "completed"
+    },
+    "automatic_checks": {
+      "research_issues": [
+        "Claim 1 includes a number that is not present in its quoted line.",
+        "Claim 2 includes a number that is not present in its quoted line.",
+        "Claim 8 has an invalid or non-verbatim document line and quote.",
+        "Claim 10 has an invalid or non-verbatim document line and quote.",
+        "Claim 13 has an invalid or non-verbatim document line and quote.",
+        "Claim 14 has an invalid or non-verbatim document line and quote.",
+        "Claim 15 has an invalid or non-verbatim document line and quote."
+      ],
+      "financial_issues": [
+        "Financial observations contain digits."
+      ],
+      "advisor_issues": []
+    }
+  },
+  "expected_output": "Return issue lists by role and unresolved overall issues. Set research_insight, financial_insight and advisor_insight to objects with status pass, fail or unassessed and a reason."
+}

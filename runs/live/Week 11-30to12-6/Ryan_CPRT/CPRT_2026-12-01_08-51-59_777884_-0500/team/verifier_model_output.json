@@ -1,0 +1,208 @@
+{
+  "marks": [
+    {
+      "line": 41,
+      "value": "total_revenue_current",
+      "supported": true,
+      "reason": "the fact us‑gaap:RevenueFromContractWithCustomerIncludingAssessedTax for FY2026 reports 4666209000 USD, matching the table value"
+    },
+    {
+      "line": 42,
+      "value": "total_revenue_prior",
+      "supported": true,
+      "reason": "the fact for FY2025 reports 4646958000 USD, matching the table value"
+    },
+    {
+      "line": 43,
+      "value": "operating_income_current",
+      "supported": true,
+      "reason": "us‑gaap:OperatingIncomeLoss for FY2026 reports 1652590000 USD, matching the table"
+    },
+    {
+      "line": 44,
+      "value": "operating_income_prior",
+      "supported": true,
+      "reason": "us‑gaap:OperatingIncomeLoss for FY2025 reports 1696714000 USD, matching the table"
+    },
+    {
+      "line": 45,
+      "value": "net_income_current",
+      "supported": true,
+      "reason": "us‑gaap:NetIncomeLoss for FY2026 reports 1484270000 USD, matching the table"
+    },
+    {
+      "line": 46,
+      "value": "net_income_prior",
+      "supported": true,
+      "reason": "us‑gaap:NetIncomeLoss for FY2025 reports 1552449000 USD, matching the table"
+    },
+    {
+      "line": 47,
+      "value": "diluted_eps_current",
+      "supported": true,
+      "reason": "us‑gaap:EarningsPerShareDiluted for FY2026 reports 1.55 USD/share, matching the table"
+    },
+    {
+      "line": 48,
+      "value": "diluted_eps_prior",
+      "supported": true,
+      "reason": "us‑gaap:EarningsPerShareDiluted for FY2025 reports 1.59 USD/share, matching the table"
+    },
+    {
+      "line": 49,
+      "value": "cash_from_operations_current",
+      "supported": true,
+      "reason": "us‑gaap:NetCashProvidedByUsedInOperatingActivities for FY2026 reports 1604492000 USD, matching the table"
+    },
+    {
+      "line": 50,
+      "value": "cash_from_operations_prior",
+      "supported": true,
+      "reason": "us‑gaap:NetCashProvidedByUsedInOperatingActivities for FY2025 reports 1799750000 USD, matching the table"
+    },
+    {
+      "line": 51,
+      "value": "additions_to_property_and_equipment_current",
+      "supported": true,
+      "reason": "us‑gaap:PaymentsToAcquirePropertyPlantAndEquipment for FY2026 reports 337363000 USD, matching the table"
+    },
+    {
+      "line": 52,
+      "value": "additions_to_property_and_equipment_prior",
+      "supported": true,
+      "reason": "us‑gaap:PaymentsToAcquirePropertyPlantAndEquipment for FY2025 reports 568990000 USD, matching the table"
+    },
+    {
+      "line": 53,
+      "value": "revenue_growth_percent",
+      "supported": true,
+      "reason": "computed from the two revenue facts: (4666209000‑4646958000)/4646958000×100 = 0.414 % → 0.41 % shown in the table"
+    },
+    {
+      "line": 54,
+      "value": "operating_margin_percent",
+      "supported": true,
+      "reason": "computed from operating‑income and revenue facts: 1652590000/4666209000×100 = 35.42 % shown in the table"
+    },
+    {
+      "line": 55,
+      "value": "free_cash_flow_usd",
+      "supported": true,
+      "reason": "cash‑from‑operations 1604492000 USD minus PPE additions 337363000 USD = 1267129000 USD, exactly the table value"
+    },
+    {
+      "line": 7,
+      "value": "eleven",
+      "supported": true,
+      "reason": "10‑K line 194 lists eleven distinct countries; the claim that Copart operates in eleven countries is directly supported"
+    },
+    {
+      "line": 10,
+      "value": "4.7 billion",
+      "supported": true,
+      "reason": "10‑K line 215 states revenue \"$4.7 billion\" for FY2026 – matches the claim (rounded from the detailed fact of 4.666 billion)"
+    },
+    {
+      "line": 10,
+      "value": "1.7 billion",
+      "supported": true,
+      "reason": "10‑K line 215 states operating income \"$1.7 billion\" for FY2026 – matches the claim (rounded from the detailed fact of 1.652 billion)"
+    },
+    {
+      "line": 11,
+      "value": "79%",
+      "supported": true,
+      "reason": "10‑K line 197 gives the exact percentage (79 %) of vehicles from insurance sellers for FY2026"
+    },
+    {
+      "line": 59,
+      "value": "$1.2 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 12 explicitly reports revenue of $1.2 billion for the quarter ended Oct 31 2026"
+    },
+    {
+      "line": 59,
+      "value": "$502.0 million",
+      "supported": true,
+      "reason": "EX‑99.1 line 12 explicitly reports gross profit of $502.0 million for the quarter"
+    },
+    {
+      "line": 59,
+      "value": "$327.0 million",
+      "supported": true,
+      "reason": "EX‑99.1 line 12 explicitly reports net income of $327.0 million for the quarter"
+    },
+    {
+      "line": 59,
+      "value": "$55.9 million",
+      "supported": true,
+      "reason": "EX‑99.1 line 12 states revenue increased by $55.9 million (4.8 %) – the figure is present in the excerpt"
+    },
+    {
+      "line": 59,
+      "value": "4.8 %",
+      "supported": true,
+      "reason": "EX‑99.1 line 12 gives the percentage increase (4.8 %) alongside the $55.9 million figure"
+    },
+    {
+      "line": 59,
+      "value": "$(35.0) million",
+      "supported": true,
+      "reason": "EX‑99.1 line 12 reports a gross‑profit decrease of $(35.0) million (6.5 %)"
+    },
+    {
+      "line": 59,
+      "value": "6.5 %",
+      "supported": true,
+      "reason": "EX‑99.1 line 12 reports the gross‑profit decrease as (6.5 %)"
+    },
+    {
+      "line": 59,
+      "value": "$(76.7) million",
+      "supported": true,
+      "reason": "EX‑99.1 line 12 reports a net‑income decrease of $(76.7) million (19.0 %)"
+    },
+    {
+      "line": 59,
+      "value": "19.0 %",
+      "supported": true,
+      "reason": "EX‑99.1 line 12 reports the net‑income decrease as (19.0 %)"
+    },
+    {
+      "line": 59,
+      "value": "$0.35",
+      "supported": true,
+      "reason": "EX‑99.1 line 12 reports fully‑diluted EPS of $0.35 for the quarter"
+    },
+    {
+      "line": 59,
+      "value": "$0.41",
+      "supported": true,
+      "reason": "EX‑99.1 line 12 reports prior‑year EPS of $0.41 for comparison"
+    },
+    {
+      "line": 59,
+      "value": "(14.6) %",
+      "supported": true,
+      "reason": "EX‑99.1 line 12 reports the EPS decline as (14.6) %"
+    },
+    {
+      "line": 70,
+      "value": "$32 million",
+      "supported": true,
+      "reason": "EX‑99.1 line 13 (also referenced in the Future‑Developments bullet) states ACV revenues of $32 million for the period Oct 16‑Oct 31 2026"
+    },
+    {
+      "line": 70,
+      "value": "$12 million",
+      "supported": true,
+      "reason": "EX‑99.1 line 13 (and the bullet) states ACV general‑administrative expenses of $12 million for the same period"
+    },
+    {
+      "line": 89,
+      "value": "35.42 %",
+      "supported": true,
+      "reason": "Operating‑margin table (line 89) repeats the same calculation as the earlier DESK_METRIC row; the fact‑based computation yields 35.42 %, so it is supported"
+    }
+  ]
+}
