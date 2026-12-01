@@ -1,0 +1,85 @@
+# Orca review bot: rule checks on every pull request, and on every push to
+# main that adds a live record. No model calls and no secrets are needed.
+# Script: scripts/orca_review.py
+name: Orca review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+    paths: ["runs/live/**"]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: orca-review-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        if: github.event_name == 'pull_request'
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install packages
+        if: github.event_name == 'pull_request'
+        run: python -m pip install -r requirements.txt
+
+      - name: Offline tests
+        id: tests
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        run: python -m unittest discover -s tests 2>&1 | tee tests.log; exit ${PIPESTATUS[0]}
+
+      - name: Rule checks
+        id: review
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.sha }}
+          TESTS: ${{ steps.tests.outcome }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            base="$PR_BASE"; head="$PR_HEAD"
+          else
+            base="$PUSH_BEFORE"; head="$PUSH_AFTER"
+            if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; then base="$head^"; fi
+          fi
+          case "$TESTS" in success) tests=passed ;; failure) tests=failed ;; *) tests=skipped ;; esac
+          set +e
+          python3 scripts/orca_review.py --base "$base" --head "$head" --out review.md --tests "$tests" --tests-log tests.log
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat review.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Post or update the PR comment
+        if: github.event_name == 'pull_request'
+        continue-on-error: true  # a PR from a fork has a read-only token
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          id=$(gh api "repos/$REPO/issues/$PR/comments" --paginate \
+                 --jq '.[] | select(.body | startswith("<!-- orca-review -->")) | .id' | tail -1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$id" -F body=@review.md > /dev/null
+          else
+            gh api -X POST "repos/$REPO/issues/$PR/comments" -F body=@review.md > /dev/null
+          fi
+
+      - name: Result
+        run: exit ${{ steps.review.outputs.code }}
