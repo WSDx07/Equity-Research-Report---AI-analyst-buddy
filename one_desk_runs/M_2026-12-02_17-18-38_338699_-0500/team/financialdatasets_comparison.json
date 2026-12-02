@@ -1,0 +1,419 @@
+{
+  "source": "https://api.financialdatasets.ai/financials/",
+  "retrieved_at": "2026-12-02T17:19:36.924271-05:00",
+  "analysis_date": "2026-12-02",
+  "basis": "Both sources derive from SEC filings; numeric agreement does not independently establish correctness or definition equivalence.",
+  "rows": [
+    {
+      "concept": "total_revenue",
+      "period_label": "current",
+      "sec_tag": "us-gaap:Revenues",
+      "sec_unit": "USD",
+      "sec_fact": {
+        "val": 22621000000,
+        "start": "2025-02-02",
+        "end": "2026-01-31",
+        "accn": "0001628280-26-021721",
+        "filed": "2026-03-27",
+        "form": "10-K",
+        "fy": 2025,
+        "fp": "FY"
+      },
+      "status": "numeric_match",
+      "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+      "provider_statement": "income_statements",
+      "provider_field": "revenue",
+      "provider_fact": {
+        "ticker": "M",
+        "report_period": "2026-01-31",
+        "period": "annual",
+        "currency": "USD",
+        "filing_date": "2026-03-27",
+        "accession_number": "0001628280-26-021721",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/794367/000162828026021721/0001628280-26-021721-index.htm",
+        "value": "22621000000.0"
+      },
+      "difference_provider_minus_sec": "0.0"
+    },
+    {
+      "concept": "total_revenue",
+      "period_label": "prior",
+      "sec_tag": "us-gaap:Revenues",
+      "sec_unit": "USD",
+      "sec_fact": {
+        "val": 23006000000,
+        "start": "2024-02-04",
+        "end": "2025-02-01",
+        "accn": "0001628280-26-021721",
+        "filed": "2026-03-27",
+        "form": "10-K",
+        "fy": 2025,
+        "fp": "FY"
+      },
+      "status": "not_comparable",
+      "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+      "provider_statement": "income_statements",
+      "provider_field": "revenue"
+    },
+    {
+      "concept": "operating_income",
+      "period_label": "current",
+      "sec_tag": "us-gaap:OperatingIncomeLoss",
+      "sec_unit": "USD",
+      "sec_fact": {
+        "val": 1030000000,
+        "start": "2025-02-02",
+        "end": "2026-01-31",
+        "accn": "0001628280-26-021721",
+        "filed": "2026-03-27",
+        "form": "10-K",
+        "fy": 2025,
+        "fp": "FY"
+      },
+      "status": "numeric_match",
+      "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+      "provider_statement": "income_statements",
+      "provider_field": "operating_income",
+      "provider_fact": {
+        "ticker": "M",
+        "report_period": "2026-01-31",
+        "period": "annual",
+        "currency": "USD",
+        "filing_date": "2026-03-27",
+        "accession_number": "0001628280-26-021721",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/794367/000162828026021721/0001628280-26-021721-index.htm",
+        "value": "1030000000.0"
+      },
+      "difference_provider_minus_sec": "0.0"
+    },
+    {
+      "concept": "operating_income",
+      "period_label": "prior",
+      "sec_tag": "us-gaap:OperatingIncomeLoss",
+      "sec_unit": "USD",
+      "sec_fact": {
+        "val": 909000000,
+        "start": "2024-02-04",
+        "end": "2025-02-01",
+        "accn": "0001628280-26-021721",
+        "filed": "2026-03-27",
+        "form": "10-K",
+        "fy": 2025,
+        "fp": "FY"
+      },
+      "status": "not_comparable",
+      "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+      "provider_statement": "income_statements",
+      "provider_field": "operating_income"
+    },
+    {
+      "concept": "net_income",
+      "period_label": "current",
+      "sec_tag": "us-gaap:NetIncomeLoss",
+      "sec_unit": "USD",
+      "sec_fact": {
+        "val": 642000000,
+        "start": "2025-02-02",
+        "end": "2026-01-31",
+        "accn": "0001628280-26-021721",
+        "filed": "2026-03-27",
+        "form": "10-K",
+        "fy": 2025,
+        "fp": "FY"
+      },
+      "status": "numeric_match",
+      "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+      "provider_statement": "income_statements",
+      "provider_field": "net_income",
+      "provider_fact": {
+        "ticker": "M",
+        "report_period": "2026-01-31",
+        "period": "annual",
+        "currency": "USD",
+        "filing_date": "2026-03-27",
+        "accession_number": "0001628280-26-021721",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/794367/000162828026021721/0001628280-26-021721-index.htm",
+        "value": "642000000.0"
+      },
+      "difference_provider_minus_sec": "0.0"
+    },
+    {
+      "concept": "net_income",
+      "period_label": "prior",
+      "sec_tag": "us-gaap:NetIncomeLoss",
+      "sec_unit": "USD",
+      "sec_fact": {
+        "val": 582000000,
+        "start": "2024-02-04",
+        "end": "2025-02-01",
+        "accn": "0001628280-26-021721",
+        "filed": "2026-03-27",
+        "form": "10-K",
+        "fy": 2025,
+        "fp": "FY"
+      },
+      "status": "not_comparable",
+      "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+      "provider_statement": "income_statements",
+      "provider_field": "net_income"
+    },
+    {
+      "concept": "diluted_eps",
+      "period_label": "current",
+      "sec_tag": "us-gaap:EarningsPerShareDiluted",
+      "sec_unit": "USD/shares",
+      "sec_fact": {
+        "val": 2.32,
+        "start": "2025-02-02",
+        "end": "2026-01-31",
+        "accn": "0001628280-26-021721",
+        "filed": "2026-03-27",
+        "form": "10-K",
+        "fy": 2025,
+        "fp": "FY"
+      },
+      "status": "numeric_match",
+      "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+      "provider_statement": "income_statements",
+      "provider_field": "earnings_per_share_diluted",
+      "provider_fact": {
+        "ticker": "M",
+        "report_period": "2026-01-31",
+        "period": "annual",
+        "currency": "USD",
+        "filing_date": "2026-03-27",
+        "accession_number": "0001628280-26-021721",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/794367/000162828026021721/0001628280-26-021721-index.htm",
+        "value": "2.32"
+      },
+      "difference_provider_minus_sec": "0.00"
+    },
+    {
+      "concept": "diluted_eps",
+      "period_label": "prior",
+      "sec_tag": "us-gaap:EarningsPerShareDiluted",
+      "sec_unit": "USD/shares",
+      "sec_fact": {
+        "val": 2.07,
+        "start": "2024-02-04",
+        "end": "2025-02-01",
+        "accn": "0001628280-26-021721",
+        "filed": "2026-03-27",
+        "form": "10-K",
+        "fy": 2025,
+        "fp": "FY"
+      },
+      "status": "not_comparable",
+      "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+      "provider_statement": "income_statements",
+      "provider_field": "earnings_per_share_diluted"
+    },
+    {
+      "concept": "stockholders_equity",
+      "period_label": "current",
+      "sec_tag": "us-gaap:StockholdersEquity",
+      "sec_unit": "USD",
+      "sec_fact": {
+        "val": 4860000000,
+        "end": "2026-01-31",
+        "accn": "0001628280-26-021721",
+        "filed": "2026-03-27",
+        "form": "10-K",
+        "fy": 2025,
+        "fp": "FY"
+      },
+      "status": "numeric_match",
+      "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+      "provider_statement": "balance_sheets",
+      "provider_field": "shareholders_equity",
+      "provider_fact": {
+        "ticker": "M",
+        "report_period": "2026-01-31",
+        "period": "annual",
+        "currency": "USD",
+        "filing_date": "2026-03-27",
+        "accession_number": "0001628280-26-021721",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/794367/000162828026021721/0001628280-26-021721-index.htm",
+        "value": "4860000000.0"
+      },
+      "difference_provider_minus_sec": "0.0"
+    },
+    {
+      "concept": "stockholders_equity",
+      "period_label": "prior",
+      "sec_tag": "us-gaap:StockholdersEquity",
+      "sec_unit": "USD",
+      "sec_fact": {
+        "val": 4552000000,
+        "end": "2025-02-01",
+        "accn": "0001628280-26-021721",
+        "filed": "2026-03-27",
+        "form": "10-K",
+        "fy": 2025,
+        "fp": "FY"
+      },
+      "status": "not_comparable",
+      "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+      "provider_statement": "balance_sheets",
+      "provider_field": "shareholders_equity"
+    },
+    {
+      "concept": "cash_and_cash_equivalents",
+      "period_label": "current",
+      "sec_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+      "sec_unit": "USD",
+      "sec_fact": {
+        "val": 1246000000,
+        "end": "2026-01-31",
+        "accn": "0001628280-26-021721",
+        "filed": "2026-03-27",
+        "form": "10-K",
+        "fy": 2025,
+        "fp": "FY"
+      },
+      "status": "not_comparable",
+      "reason": "No safe mapping for this SEC tag and provider field."
+    },
+    {
+      "concept": "cash_and_cash_equivalents",
+      "period_label": "prior",
+      "sec_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+      "sec_unit": "USD",
+      "sec_fact": {
+        "val": 1306000000,
+        "end": "2025-02-01",
+        "accn": "0001628280-26-021721",
+        "filed": "2026-03-27",
+        "form": "10-K",
+        "fy": 2025,
+        "fp": "FY"
+      },
+      "status": "not_comparable",
+      "reason": "No safe mapping for this SEC tag and provider field."
+    },
+    {
+      "concept": "long_term_debt_noncurrent",
+      "period_label": "current",
+      "sec_tag": "us-gaap:LongTermDebt",
+      "sec_unit": "USD",
+      "sec_fact": null,
+      "status": "not_comparable",
+      "reason": "SEC fact is unavailable."
+    },
+    {
+      "concept": "long_term_debt_noncurrent",
+      "period_label": "prior",
+      "sec_tag": "us-gaap:LongTermDebt",
+      "sec_unit": "USD",
+      "sec_fact": null,
+      "status": "not_comparable",
+      "reason": "SEC fact is unavailable."
+    },
+    {
+      "concept": "long_term_debt_current",
+      "period_label": "current",
+      "sec_tag": null,
+      "sec_unit": "USD",
+      "sec_fact": null,
+      "status": "not_comparable",
+      "reason": "SEC fact is unavailable."
+    },
+    {
+      "concept": "long_term_debt_current",
+      "period_label": "prior",
+      "sec_tag": null,
+      "sec_unit": "USD",
+      "sec_fact": null,
+      "status": "not_comparable",
+      "reason": "SEC fact is unavailable."
+    },
+    {
+      "concept": "cash_from_operations",
+      "period_label": "current",
+      "sec_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "sec_unit": "USD",
+      "sec_fact": {
+        "val": 1430000000,
+        "start": "2025-02-02",
+        "end": "2026-01-31",
+        "accn": "0001628280-26-021721",
+        "filed": "2026-03-27",
+        "form": "10-K",
+        "fy": 2025,
+        "fp": "FY"
+      },
+      "status": "numeric_match",
+      "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+      "provider_statement": "cash_flow_statements",
+      "provider_field": "net_cash_flow_from_operations",
+      "provider_fact": {
+        "ticker": "M",
+        "report_period": "2026-01-31",
+        "period": "annual",
+        "currency": "USD",
+        "filing_date": "2026-03-27",
+        "accession_number": "0001628280-26-021721",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/794367/000162828026021721/0001628280-26-021721-index.htm",
+        "value": "1430000000.0"
+      },
+      "difference_provider_minus_sec": "0.0"
+    },
+    {
+      "concept": "cash_from_operations",
+      "period_label": "prior",
+      "sec_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+      "sec_unit": "USD",
+      "sec_fact": {
+        "val": 1278000000,
+        "start": "2024-02-04",
+        "end": "2025-02-01",
+        "accn": "0001628280-26-021721",
+        "filed": "2026-03-27",
+        "form": "10-K",
+        "fy": 2025,
+        "fp": "FY"
+      },
+      "status": "not_comparable",
+      "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+      "provider_statement": "cash_flow_statements",
+      "provider_field": "net_cash_flow_from_operations"
+    },
+    {
+      "concept": "additions_to_property_and_equipment",
+      "period_label": "current",
+      "sec_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "sec_unit": "USD",
+      "sec_fact": {
+        "val": 373000000,
+        "start": "2025-02-02",
+        "end": "2026-01-31",
+        "accn": "0001628280-26-021721",
+        "filed": "2026-03-27",
+        "form": "10-K",
+        "fy": 2025,
+        "fp": "FY"
+      },
+      "status": "not_comparable",
+      "reason": "No safe mapping for this SEC tag and provider field."
+    },
+    {
+      "concept": "additions_to_property_and_equipment",
+      "period_label": "prior",
+      "sec_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+      "sec_unit": "USD",
+      "sec_fact": {
+        "val": 518000000,
+        "start": "2024-02-04",
+        "end": "2025-02-01",
+        "accn": "0001628280-26-021721",
+        "filed": "2026-03-27",
+        "form": "10-K",
+        "fy": 2025,
+        "fp": "FY"
+      },
+      "status": "not_comparable",
+      "reason": "No safe mapping for this SEC tag and provider field."
+    }
+  ],
+  "status": "completed"
+}

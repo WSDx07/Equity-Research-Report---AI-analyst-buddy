@@ -1,0 +1,112 @@
+{
+  "marks": [
+    {
+      "line": 49,
+      "value": "22621000000 USD",
+      "supported": true,
+      "reason": "Matches XBRL fact us‑gaap:Revenues (current) with value 22,621,000,000 USD for period 2025‑02‑02 to 2026‑01‑31."
+    },
+    {
+      "line": 50,
+      "value": "23006000000 USD",
+      "supported": true,
+      "reason": "Matches XBRL fact us‑gaap:Revenues (prior) with value 23,006,000,000 USD for period 2024‑02‑04 to 2025‑02‑01."
+    },
+    {
+      "line": 51,
+      "value": "1030000000 USD",
+      "supported": true,
+      "reason": "Matches XBRL fact us‑gaap:OperatingIncomeLoss (current) with value 1,030,000,000 USD for period 2025‑02‑02 to 2026‑01‑31."
+    },
+    {
+      "line": 52,
+      "value": "909000000 USD",
+      "supported": true,
+      "reason": "Matches XBRL fact us‑gaap:OperatingIncomeLoss (prior) with value 909,000,000 USD for period 2024‑02‑04 to 2025‑02‑01."
+    },
+    {
+      "line": 53,
+      "value": "642000000 USD",
+      "supported": true,
+      "reason": "Matches XBRL fact us‑gaap:NetIncomeLoss (current) with value 642,000,000 USD for period 2025‑02‑02 to 2026‑01‑31."
+    },
+    {
+      "line": 54,
+      "value": "582000000 USD",
+      "supported": true,
+      "reason": "Matches XBRL fact us‑gaap:NetIncomeLoss (prior) with value 582,000,000 USD for period 2024‑02‑04 to 2025‑02‑01."
+    },
+    {
+      "line": 55,
+      "value": "2.32 USD/share",
+      "supported": true,
+      "reason": "Matches XBRL fact us‑gaap:EarningsPerShareDiluted (current) with value 2.32 USD per share for period 2025‑02‑02 to 2026‑01‑31."
+    },
+    {
+      "line": 56,
+      "value": "2.07 USD/share",
+      "supported": true,
+      "reason": "Matches XBRL fact us‑gaap:EarningsPerShareDiluted (prior) with value 2.07 USD per share for period 2024‑02‑04 to 2025‑02‑01."
+    },
+    {
+      "line": 57,
+      "value": "4860000000 USD",
+      "supported": true,
+      "reason": "Matches XBRL fact us‑gaap:StockholdersEquity (current) with value 4,860,000,000 USD as of 2026‑01‑31."
+    },
+    {
+      "line": 58,
+      "value": "4552000000 USD",
+      "supported": true,
+      "reason": "Matches XBRL fact us‑gaap:StockholdersEquity (prior) with value 4,552,000,000 USD as of 2025‑02‑01."
+    },
+    {
+      "line": 59,
+      "value": "1430000000 USD",
+      "supported": true,
+      "reason": "Matches XBRL fact us‑gaap:NetCashProvidedByUsedInOperatingActivities (current) with value 1,430,000,000 USD for period 2025‑02‑02 to 2026‑01‑31."
+    },
+    {
+      "line": 60,
+      "value": "1278000000 USD",
+      "supported": true,
+      "reason": "Matches XBRL fact us‑gaap:NetCashProvidedByUsedInOperatingActivities (prior) with value 1,278,000,000 USD for period 2024‑02‑04 to 2025‑02‑01."
+    },
+    {
+      "line": 61,
+      "value": "373000000 USD",
+      "supported": true,
+      "reason": "Matches XBRL fact us‑gaap:PaymentsToAcquirePropertyPlantAndEquipment (current) with value 373,000,000 USD for period 2025‑02‑02 to 2026‑01‑31."
+    },
+    {
+      "line": 62,
+      "value": "518000000 USD",
+      "supported": true,
+      "reason": "Matches XBRL fact us‑gaap:PaymentsToAcquirePropertyPlantAndEquipment (prior) with value 518,000,000 USD for period 2024‑02‑04 to 2025‑02‑01."
+    },
+    {
+      "line": 63,
+      "value": "-1.67 %",
+      "supported": true,
+      "reason": "Revenue‑growth calculation ((22,621,000,000 – 23,006,000,000) / 23,006,000,000) × 100 = –1.67 %; inputs are verified XBRL facts."
+    },
+    {
+      "line": 64,
+      "value": "4.55 %",
+      "supported": true,
+      "reason": "Operating‑margin calculation (1,030,000,000 / 22,621,000,000) × 100 = 4.55 %; inputs are verified XBRL facts."
+    },
+    {
+      "line": 65,
+      "value": "13.64 %",
+      "supported": true,
+      "reason": "Return‑on‑average‑equity calculation 642,000,000 / ((4,860,000,000 + 4,552,000,000)/2) × 100 = 13.64 %; inputs are verified XBRL facts."
+    },
+    {
+      "line": 66,
+      "value": "1057000000 USD",
+      "supported": true,
+      "reason": "Free‑cash‑flow calculation 1,430,000,000 – 373,000,000 = 1,057,000,000 USD; inputs are verified XBRL facts."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "member": "Shlok",
+  "ticker": "M",
+  "analysis_date": "2026-12-02",
+  "filing_accession": "0001628280-26-076604",
+  "filing_time": "2026-12-02T07:04:48-05:00",
+  "view_time": "2026-12-02T17:24:17.048334-05:00",
+  "view_direction": "not computed",
+  "commit_time": null,
+  "verifier_counts": {
+    "correct": 19,
+    "unsupported": 13,
+    "wrong": 2
+  },
+  "source_run": "one_desk_runs\\M_2026-12-02_17-18-38_338699_-0500",
+  "user_supplied_post_filing_close": {
+    "value_usd": "20.97",
+    "date": "2026-12-02",
+    "source": "LSEG, verified by user",
+    "price_type": "regular-session close, user confirmed",
+    "independent_exchange_comparison": "not available",
+    "local_reader_export": "not available"
+  },
+  "user_supplied_pre_filing_close": {
+    "value_usd": "24.84",
+    "date": "2026-12-01",
+    "source": "LSEG, verified by user",
+    "independent_exchange_comparison": "not available",
+    "local_reader_export": "not available"
+  },
+  "subsequent_review": {
+    "view_time": "2026-12-02T17:31:47-05:00",
+    "direction": "more than price",
+    "low_case_value_per_share_usd": "47.20680725120236773954864965",
+    "margin_of_safety_percent": "90.04350745250550619786090841",
+    "post_filing_price_reaction_percent": "-15.57971014492753623188405797",
+    "after_first_post_filing_close": true,
+    "conviction": "low",
+    "limitations": "Unknown debt covenants; liquidity not established; LSEG prices verified by user, without a local reader export or independent exchange comparison"
+  }
+}

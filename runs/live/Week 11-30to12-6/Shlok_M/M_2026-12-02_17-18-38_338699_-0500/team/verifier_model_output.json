@@ -1,0 +1,40 @@
+{
+  "marks": [
+    {
+      "line": 7,
+      "value": "665",
+      "supported": false,
+      "reason": "The claim cites 10‑K line 146, but the provided 10‑K excerpt does not contain the store count and there is no XBRL fact for store numbers, so the number cannot be verified."
+    },
+    {
+      "line": 13,
+      "value": "1.0%",
+      "supported": true,
+      "reason": "EX‑99.1 excerpt line 15 reads “Macy’s, Inc. comparable sales1 rose 1.0% …”, matching the reported figure."
+    },
+    {
+      "line": 14,
+      "value": "1.2% to 1.6%",
+      "supported": false,
+      "reason": "The claim refers to EX‑99.1 line 64, but the excerpt supplied for EX‑99.1 does not contain that line, so the range cannot be confirmed."
+    },
+    {
+      "line": 70,
+      "value": "130 basis points to 42.5%",
+      "supported": true,
+      "reason": "EX‑99.1 line 35 includes “SG&A expense increased 130 basis points to 42.5%”, exactly matching the claim."
+    },
+    {
+      "line": 71,
+      "value": "$0.06 and $(0.06)",
+      "supported": true,
+      "reason": "EX‑99.1 line 37 states “GAAP EPS was $0.06 and Adjusted diluted EPS was $(0.06)”, confirming both numbers."
+    },
+    {
+      "line": 75,
+      "value": "1.2% - 1.6% and 7.9% - 8.1%",
+      "supported": true,
+      "reason": "EX‑99.1 line 20 reads “raised its full year 2026 outlook for comparable sales growth to 1.2% - 1.6% and Adjusted EBITDA … to 7.9% - 8.1%”, matching the claim."
+    }
+  ]
+}
