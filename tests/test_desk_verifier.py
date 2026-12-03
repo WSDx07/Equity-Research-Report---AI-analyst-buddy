@@ -167,6 +167,16 @@ class VerifierTest(unittest.TestCase):
         self.assertTrue(structured_semantic_lookup(amounts, 8, "0.1721", "ratio").supported)
         self.assertIsNone(structured_semantic_lookup(amounts, 7, "303154", "%"))
 
+    def test_semantic_lookup_reads_scale_words_and_narrow_spaces(self):
+        # Seen in a NOC test run on Dec. 2, 2026.
+        marks = [SemanticMark(line=25, value="$149 million", supported=True, reason="Matched"),
+                 SemanticMark(line=27, value="14 %", supported=True, reason="Matched")]
+        self.assertTrue(semantic_lookup(marks, 25, "149").supported)
+        self.assertTrue(semantic_lookup(marks, 27, "14%").supported)
+        self.assertIsNone(semantic_lookup(marks, 25, "150"))
+        self.assertIsNone(semantic_lookup(marks, 27, "14"))
+        self.assertTrue(semantic_lookup([SemanticMark(line=12, value="40 percent", supported=True, reason="Matched")], 12, "40%").supported)
+
     def test_exact_fact_and_wrong_value(self):
         facts = {"concepts": {"revenue": {"tag": "us-gaap:Revenue", "unit": "USD", "current": {"val": 1200, "end": "2025-12-31", "filed": "2026-02-01"}, "prior": None}}}
         base = "- revenue: {} USD; tag us-gaap:Revenue; period end 2025-12-31; filed 2026-02-01."
