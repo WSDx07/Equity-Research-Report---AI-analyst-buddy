@@ -235,6 +235,9 @@ def run(ticker, as_of=None, run_dir=None, rating_file=None, competitor=None):
             'Distress phrase matches require review; absence of matches does not establish a clean history.']}
         bond._json(folder / 'review.json', review)
         report = render(company, cutoff, clean, metrics, calculations, flags, review, ratings, distress, search)
+        from equity_desk.macro_news import build as build_macro_news
+        print('Credit desk: gathering macro and company-development evidence...', flush=True)
+        report += '\n' + build_macro_news(folder, company, cutoff, report, 'credit', client=client)
         report += '\n[Three-perspective credit review](credit_perspectives.md). The team verifier did not verify this review.\n'
         (folder / 'credit_report.md').write_text(report, encoding='utf-8')
         (folder / 'credit_report_original.md').write_text(report, encoding='utf-8')

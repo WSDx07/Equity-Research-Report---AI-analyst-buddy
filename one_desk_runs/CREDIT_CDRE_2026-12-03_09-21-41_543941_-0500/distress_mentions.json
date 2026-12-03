@@ -1,0 +1,69 @@
+{
+  "status": "complete",
+  "start": "2001-01-01",
+  "end": "2026-12-03",
+  "total_hits": 3,
+  "scanned": [
+    {
+      "file": "distress_history/0001558370-23-003915_cdre-20221231x10k.htm.txt",
+      "filed": "2023-03-15",
+      "form": "10-K",
+      "document_type": "10-K",
+      "accession": "0001558370-23-003915",
+      "url": "https://www.sec.gov/Archives/edgar/data/1860543/000155837023003915/cdre-20221231x10k.htm"
+    },
+    {
+      "file": "distress_history/0001558370-22-003423_cdre-20211231x10k.htm.txt",
+      "filed": "2022-03-11",
+      "form": "10-K",
+      "document_type": "10-K",
+      "accession": "0001558370-22-003423",
+      "url": "https://www.sec.gov/Archives/edgar/data/1860543/000155837022003423/cdre-20211231x10k.htm"
+    },
+    {
+      "file": "distress_history/0001410578-21-000455_cdre-20210930x10q.htm.txt",
+      "filed": "2021-12-02",
+      "form": "10-Q",
+      "document_type": "10-Q",
+      "accession": "0001410578-21-000455",
+      "url": "https://www.sec.gov/Archives/edgar/data/1860543/000141057821000455/cdre-20210930x10q.htm"
+    }
+  ],
+  "mentions": [
+    {
+      "file": "distress_history/0001558370-23-003915_cdre-20221231x10k.htm.txt",
+      "line": 1020,
+      "text": "Loss on extinguishment of debt. Loss on extinguishment of debt consists primarily of recorded losses associated with debt restructuring.",
+      "filed": "2023-03-15",
+      "form": "10-K",
+      "document_type": "10-K",
+      "accession": "0001558370-23-003915",
+      "url": "https://www.sec.gov/Archives/edgar/data/1860543/000155837023003915/cdre-20221231x10k.htm"
+    },
+    {
+      "file": "distress_history/0001558370-22-003423_cdre-20211231x10k.htm.txt",
+      "line": 979,
+      "text": "Loss on extinguishment of debt. Loss on extinguishment of debt consists primarily of recorded losses associated with debt restructuring.",
+      "filed": "2022-03-11",
+      "form": "10-K",
+      "document_type": "10-K",
+      "accession": "0001558370-22-003423",
+      "url": "https://www.sec.gov/Archives/edgar/data/1860543/000155837022003423/cdre-20211231x10k.htm"
+    },
+    {
+      "file": "distress_history/0001410578-21-000455_cdre-20210930x10q.htm.txt",
+      "line": 3023,
+      "text": "Loss on extinguishment of debt. Loss on extinguishment of debt consists primarily of recorded losses associated with debt restructuring.",
+      "filed": "2021-12-02",
+      "form": "10-Q",
+      "document_type": "10-Q",
+      "accession": "0001410578-21-000455",
+      "url": "https://www.sec.gov/Archives/edgar/data/1860543/000141057821000455/cdre-20210930x10q.htm"
+    }
+  ],
+  "errors": [],
+  "max_hits_fetched": 15,
+  "query": "\"filed for bankruptcy\" OR \"filed for chapter 11\" OR \"defaulted on\" OR \"substantial doubt\" OR \"unable to continue as a going concern\" OR \"debt restructuring\"",
+  "search_url": "https://efts.sec.gov/LATEST/search-index?q=%22filed+for+bankruptcy%22+OR+%22filed+for+chapter+11%22+OR+%22defaulted+on%22+OR+%22substantial+doubt%22+OR+%22unable+to+continue+as+a+going+concern%22+OR+%22debt+restructuring%22&ciks=0001860543&dateRange=custom&startdt=2001-01-01&enddt=2026-12-03&forms=10-K%2C10-Q%2C8-K&size=100",
+  "total_relation": "eq"
+}

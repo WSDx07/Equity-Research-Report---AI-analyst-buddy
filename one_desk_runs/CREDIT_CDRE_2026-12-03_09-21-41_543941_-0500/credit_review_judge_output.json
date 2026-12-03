@@ -1,0 +1,174 @@
+{
+  "takeaway": {
+    "kind": "judgment",
+    "text": "The evidence shows Cadre’s cash cushion is modest and has slipped while defined debt has risen, limiting the margin of safety for meeting upcoming obligations.",
+    "source_file": "financial_flags.json",
+    "quote": "        }\n      ],\n      \"value\": \"-2035000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"122898000 - 124933000 = -2035000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+    "evidence_id": "E069",
+    "evidence_ids": []
+  },
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Cash and cash equivalents were $122.898 million at 2025‑12‑31.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"122898000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-03-10\",\n",
+      "evidence_id": "E013",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Defined long‑term debt (current + non‑current) was $307.253 million at 2025‑12‑31.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": \"307253000\",\n    \"net_debt_usd\": \"184355000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": null,\n",
+      "evidence_id": "E036",
+      "evidence_ids": []
+    },
+    {
+      "kind": "calculation",
+      "text": "Operating cash flow exceeded capital spending by $56.849 million for FY‑2025 ( $63.705 million – $6.856 million ).",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"56849000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"63705000 - 6856000 = 56849000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+      "evidence_id": "E057",
+      "evidence_ids": [
+        "E023",
+        "E028"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Cash declined $2.035 million (‑1.6 %) from 2024‑12‑31 ($124.933 million) to 2025‑12‑31 ($122.898 million).",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-2035000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"122898000 - 124933000 = -2035000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E069",
+      "evidence_ids": [
+        "E059",
+        "E013"
+      ]
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The company CFO’s claim that the liquidity cushion remains strong is not fully supported; cash fell modestly while debt rose $84.05 million year‑over‑year, and the filing provides no interest‑expense data, so an interest‑coverage ratio cannot be verified.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-2035000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"122898000 - 124933000 = -2035000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E069",
+      "evidence_ids": [
+        "E071",
+        "E076",
+        "E036"
+      ]
+    },
+    {
+      "kind": "unverifiable",
+      "text": "The rival CFO states that cash dropped to $63.92 million by 2026‑09‑30 (a ≈ 48 % fall). The 10‑Q filing lists the cash figure, but no evidence ID for that amount is present in the catalog, making the specific magnitude unverifiable.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "If cash continues to fall while defined debt climbs (to $369.48 million in 2026‑Q3), the net‑debt position will worsen, increasing exposure to higher interest rates and refinancing risk.",
+      "source_file": "calculations.json",
+      "quote": "  },\n  \"10-Q\": {\n    \"defined_debt_usd\": \"369478000\",\n    \"net_debt_usd\": \"305562000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": null,\n",
+      "evidence_id": "E041",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "The absence of disclosed interest expense and debt maturity schedules prevents assessment of the company’s ability to meet scheduled interest and principal payments, creating uncertainty around future cash‑flow adequacy.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What is the interest expense for FY‑2025 and the nine‑month period ended 2026‑09‑30, required to compute an interest‑coverage ratio? (evidence ID unavailable) (kind: unverifiable)",
+    "What are the maturities and amortization schedule of the $369.48 million defined debt, and how much principal is due in the next 12‑24 months? (evidence ID unavailable) (kind: unverifiable)",
+    "Are there any off‑balance‑sheet obligations (e.g., operating leases, contingent liabilities) that could further strain cash resources? (evidence ID unavailable) (kind: unverifiable)",
+    "kind\": \"unresolved_question\"",
+    "kind\": \"unresolved_question\"",
+    "kind\": \"unresolved_question\"",
+    "evidence_id\": \"\"",
+    "evidence_id\": \"\"",
+    "evidence_id\": \"\"",
+    "text\": \"What is the interest expense for FY‑2025 and the nine‑month period ended 2026‑09‑30, required to compute an interest‑coverage ratio?\"",
+    "text\": \"What are the maturities and amortization schedule of the $369.48 million defined debt, and how much principal is due in the next 12‑24 months?\"",
+    "text\": \"Are there any off‑balance‑sheet obligations (e.g., operating leases, contingent liabilities) that could further strain cash resources?\"",
+    "kind\": \"unresolved_question\"",
+    "kind\": \"unresolved_question\"",
+    "kind\": \"unresolved_question\"",
+    "evidence_id\": \"\"",
+    "evidence_id\": \"\"",
+    "evidence_id\": \"\"",
+    "text\": \"What is the interest expense for FY‑2025 and the nine‑month period ended 2026‑09‑30, required to compute an interest‑coverage ratio?\"",
+    "text\": \"What are the maturities and amortization schedule of the $369.48 million defined debt, and how much principal is due in the next 12‑24 months?\"",
+    "text\": \"Are there any off‑balance‑sheet obligations (e.g., operating leases, contingent liabilities) that could further strain cash resources?\"",
+    "kind\": \"unresolved_question\"",
+    "kind\": \"unresolved_question\"",
+    "kind\": \"unresolved_question\"",
+    "evidence_id\": \"\"",
+    "evidence_id\": \"\"",
+    "evidence_id\": \"\"",
+    "text\": \"What is the interest expense for FY‑2025 and the nine‑month period ended 2026‑09‑30, required to compute an interest‑coverage ratio?\"",
+    "text\": \"What are the maturities and amortization schedule of the $369.48 million defined debt, and how much principal is due in the next 12‑24 months?\"",
+    "text\": \"Are there any off‑balance‑sheet obligations (e.g., operating leases, contingent liabilities) that could further strain cash resources?\"",
+    "kind\": \"unresolved_question\"",
+    "kind\": \"unresolved_question\"",
+    "kind\": \"unresolved_question\"",
+    "evidence_id\": \"\"",
+    "evidence_id\": \"\"",
+    "evidence_id\": \"\"",
+    "text\": \"What is the interest expense for FY‑2025 and the nine‑month period ended 2026‑09‑30, required to compute an interest‑coverage ratio?\"",
+    "text\": \"What are the maturities and amortization schedule of the $369.48 million defined debt, and how much principal is due in the next 12‑24 months?\"",
+    "text\": \"Are there any off‑balance‑sheet obligations (e.g., operating leases, contingent liabilities) that could further strain cash resources?\"",
+    "kind\": \"unresolved_question\"",
+    "kind\": \"unresolved_question\"",
+    "kind\": \"unresolved_question\"",
+    "evidence_id\": \"\"",
+    "evidence_id\": \"\"",
+    "evidence_id\": \"\"",
+    "text\": \"What is the interest expense for FY‑2025 and the nine‑month period ended 2026‑09‑30, required to compute an interest‑coverage ratio?\"",
+    "text\": \"What are the maturities and amortization schedule of the $369.48 million defined debt, and how much principal is due in the next 12‑24 months?\"",
+    "text\": \"Are there any off‑balance‑sheet obligations (e.g., operating leases, contingent liabilities) that could further strain cash resources?\"",
+    "kind\": \"unresolved_question\"",
+    "kind\": \"unresolved_question\"",
+    "kind\": \"unresolved_question\"",
+    "evidence_id\": \"\"",
+    "evidence_id\": \"\"",
+    "evidence_id\": \"\"",
+    "text\": \"What is the interest expense for FY‑2025 and the nine‑month period ended 2026‑09‑30, required to compute an interest‑coverage ratio?\"",
+    "text\": \"What are the maturities and amortization schedule of the $369.48 million defined debt, and how much principal is due in the next 12‑24 months?\"",
+    "text\": \"Are there any off‑balance‑sheet obligations (e.g., operating leases, contingent liabilities) that could further strain cash resources?\"",
+    "kind\": \"unresolved_question\"",
+    "kind\": \"unresolved_question\"",
+    "kind\": \"unresolved_question\"",
+    "evidence_id\": \"\"",
+    "evidence_id\": \"\"",
+    "evidence_id\": \"\"",
+    "text\": \"What is the interest expense for FY‑2025 and the nine‑month period ended 2026‑09‑30, required to compute an interest‑coverage ratio?\"",
+    "text\": \"What are the maturities and amortization schedule of the $369.48 million defined debt, and how much principal is due in the next 12‑24 months?\"",
+    "text\": \"Are there any off‑balance‑sheet obligations (e.g., operating leases, contingent liabilities) that could further strain cash resources?\"",
+    "kind\": \"unresolved_question\"",
+    "kind\": \"unresolved_question\"",
+    "kind\": \"unresolved_question\"",
+    "evidence_id\": \"\"",
+    "evidence_id\": \"\"",
+    "evidence_id\": \"\"",
+    "text\": \"What is the interest expense for FY‑2025 and the nine‑month period ended 2026‑09‑30, required to compute an interest‑coverage ratio?\"",
+    "text\": \"What are the maturities and amortization schedule of the $369.48 million defined debt, and how much principal is due in the next 12‑24 months?\"",
+    "text\": \"Are there any off‑balance‑sheet obligations (e.g., operating leases, contingent liabilities) that could further strain cash resources?\"",
+    "kind\": \"unresolved_question\"",
+    "kind\": \"unresolved_question\"",
+    "kind\": \"unresolved_question\"",
+    "evidence_id\": \"\"",
+    "evidence_id\": \"\"",
+    "evidence_id\": \"\"",
+    "overall_judgment\": "
+  ]
+}

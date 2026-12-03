@@ -13,7 +13,7 @@ from decimal import Decimal, InvalidOperation
 from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 from markdown_it import MarkdownIt
 
@@ -26,10 +26,32 @@ LSEG_PYTHON = next((p for p in (_LSEG_VENV / "Scripts" / "python.exe", _LSEG_VEN
 PAGE = ROOT / "desk_ui" / "index.html"
 TICKER = re.compile(r"^[A-Z0-9][A-Z0-9.\-]{0,14}$")
 ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
-NODES = re.compile(r"^(?:Step \d+ started|Research Analyst|Financial Analyst|Investment Advisor|Strategy Manager|Verifier|Financial Datasets cross-check|Bond risk)")
+NODES = re.compile(r"^(?:Step \d+ started|Research Analyst|Financial Analyst|Investment Advisor|Strategy Manager|Verifier|Financial Datasets cross-check|Credit desk:|Credit review:|Gathering macro)")
 renderer = MarkdownIt("commonmark", {"html": False}).enable("table")
 jobs: dict[str, dict] = {}
 lock = threading.Lock()
+
+
+def render_report(text: str, report_path: Path) -> str:
+    """Route relative evidence links through the local run-file endpoint."""
+    tokens = renderer.parse(text)
+    for token in tokens:
+        for child in token.children or []:
+            if child.type != 'link_open':
+                continue
+            href = child.attrGet('href') or ''
+            parsed = urlsplit(href)
+            if parsed.scheme or parsed.netloc or not parsed.path or parsed.path.startswith('/'):
+                continue
+            target = (report_path.parent / unquote(parsed.path)).resolve()
+            report_run = report_path.resolve().relative_to(RUNS).parts[0]
+            if not target.is_relative_to(RUNS / report_run):
+                continue
+            relative = target.relative_to(RUNS)
+            if len(relative.parts) < 2:
+                continue
+            child.attrSet('href', '/api/run-files/' + '/'.join(quote(part, safe='') for part in relative.parts))
+    return renderer.renderer.render(tokens, renderer.options, {})
 
 
 def saved_worksheets() -> list[dict]:
@@ -63,8 +85,8 @@ def saved_worksheet(run_id: str) -> dict:
     report_text = report.read_text(encoding='utf-8')
     marker = "## Worksheet view\n\n"
     team_report = report_text.split(marker, 1)[0] if marker in report_text else report_text
-    return {'report_html': renderer.render(team_report),
-            'worksheet_html': renderer.render(worksheet.read_text(encoding='utf-8')),
+    return {'report_html': render_report(team_report, report),
+            'worksheet_html': render_report(worksheet.read_text(encoding='utf-8'), worksheet),
             'report_path': str(report), 'worksheet_path': str(worksheet)}
 
 
@@ -142,16 +164,18 @@ def validate(payload: dict) -> tuple[str, list[str], str | None, str]:
         except (InvalidOperation, ValueError):
             raise ValueError("Enter a price greater than zero.") from None
     mode = str(payload.get("mode", "equity")).strip().lower()
-    if mode not in {"equity", "bond"}:
-        raise ValueError("Choose Equity Research or Bond Risk.")
-    if mode == "bond" and ticker.casefold() == "screen":
-        raise ValueError("Bond Risk needs one company ticker; it cannot run a screen.")
+    if mode not in {"equity", "credit", "equity_credit"}:
+        raise ValueError("Choose Equity Research, Credit Desk, or both.")
+    if mode == "credit" and ticker.casefold() == "screen":
+        raise ValueError("Credit Desk needs one company ticker; it cannot run a screen.")
     return ticker, peers, raw_price or None, mode
 
 
 def execute(job_id: str, ticker: str, peers: list[str], price: str | None, mode: str = "equity") -> None:
-    command = [sys.executable, "-u", str(ROOT / "one_desk.py")]
-    command += (["bond", ticker] if mode == "bond" else [ticker])
+    script = "credit_desk.py" if mode == "credit" else "one_desk.py"
+    command = [sys.executable, "-u", str(ROOT / script), ticker]
+    if mode == "equity_credit":
+        command.append("--include-credit")
     env = os.environ.copy()
     env["PYTHONUTF8"] = "1"
     env["PYTHONUNBUFFERED"] = "1"
@@ -171,43 +195,44 @@ def execute(job_id: str, ticker: str, peers: list[str], price: str | None, mode:
                     jobs[job_id]["events"].append(clean)
             if clean.startswith("Final report:"):
                 report_path = clean.removeprefix("Final report:").strip()
-            elif clean.startswith("Bond risk report:"):
-                report_path = clean.removeprefix("Bond risk report:").strip()
+            elif clean.startswith("Credit report:"):
+                report_path = clean.removeprefix("Credit report:").strip()
         code = process.wait()
         if code != 0:
             raise RuntimeError("The desk stopped before the report was ready. " + " ".join(last_lines[-4:])[:800])
         if not report_path or report_path == "None":
             raise RuntimeError("The desk did not return a verified report. " + " ".join(last_lines[-4:])[:800])
         path = Path(report_path).resolve()
-        expected_name = "bond_risk_report.md" if mode == "bond" else "final_report.md"
+        expected_name = "credit_report.md" if mode == "credit" else "final_report.md"
         if not path.is_relative_to(RUNS) or path.name != expected_name or not path.is_file():
             raise RuntimeError("The reported output file is missing or outside the run folder.")
         report = path.read_text(encoding="utf-8")
         with lock:
-            jobs[job_id].update(status="complete", report_html=renderer.render(report), report_path=str(path))
+            jobs[job_id].update(status="complete", report_html=render_report(report, path), report_path=str(path))
     except (OSError, RuntimeError, UnicodeError) as exc:
         with lock:
             jobs[job_id].update(status="error", error=str(exc))
 
 
-def saved_bond_reports() -> list[dict]:
+def saved_credit_reports() -> list[dict]:
     reports = []
     if RUNS.is_dir():
         for run in sorted(RUNS.iterdir(), reverse=True):
-            report = run / "bond_risk_report.md"
-            if run.is_dir() and run.resolve().is_relative_to(RUNS) and report.is_file() and report.resolve().is_relative_to(run.resolve()):
+            report = run / "credit_report.md"
+            if (run.name.startswith("CREDIT_") and run.is_dir() and run.resolve().is_relative_to(RUNS)
+                    and report.is_file() and report.resolve().is_relative_to(run.resolve())):
                 reports.append({"id": run.name})
     return reports
 
 
-def saved_bond_report(run_id: str) -> dict:
-    if not re.fullmatch(r"BOND_[A-Z0-9.\-]+_\d{4}-\d{2}-\d{2}_.+", run_id):
-        raise ValueError("Saved bond report not found.")
+def saved_credit_report(run_id: str) -> dict:
+    if not re.fullmatch(r"CREDIT_[A-Z0-9.\-]+_\d{4}-\d{2}-\d{2}_.+", run_id):
+        raise ValueError("Saved credit report not found.")
     run = (RUNS / run_id).resolve()
-    report = run / "bond_risk_report.md"
+    report = run / "credit_report.md"
     if not run.is_relative_to(RUNS) or not report.is_file() or not report.resolve().is_relative_to(run):
-        raise ValueError("Saved bond report not found.")
-    return {"report_html": renderer.render(report.read_text(encoding="utf-8")), "report_path": str(report)}
+        raise ValueError("Saved credit report not found.")
+    return {"report_html": render_report(report.read_text(encoding="utf-8"), report), "report_path": str(report)}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -232,20 +257,42 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(data)
         elif path == "/api/saved-worksheets":
             self.send_json(200, {"runs": saved_worksheets()})
-        elif path == "/api/saved-bond-reports":
-            self.send_json(200, {"runs": saved_bond_reports()})
-        elif path.startswith("/api/saved-bond-reports/"):
-            run_id = unquote(path.removeprefix("/api/saved-bond-reports/"))
+        elif path == "/api/saved-credit-reports":
+            self.send_json(200, {"runs": saved_credit_reports()})
+        elif path.startswith("/api/saved-credit-reports/"):
+            run_id = unquote(path.removeprefix("/api/saved-credit-reports/"))
             try:
-                self.send_json(200, saved_bond_report(run_id))
+                self.send_json(200, saved_credit_report(run_id))
             except (ValueError, OSError, UnicodeError):
-                self.send_json(404, {"error": "Saved bond report not found."})
+                self.send_json(404, {"error": "Saved credit report not found."})
         elif path.startswith("/api/saved-worksheets/"):
             run_id = unquote(path.removeprefix("/api/saved-worksheets/"))
             try:
                 self.send_json(200, saved_worksheet(run_id))
             except (ValueError, OSError, UnicodeError):
                 self.send_json(404, {"error": "Saved worksheet run not found."})
+        elif path.startswith("/api/run-files/"):
+            relative = unquote(path.removeprefix("/api/run-files/"))
+            parts = Path(relative).parts
+            if len(parts) < 2 or any(part in ("..", ".") for part in parts):
+                self.send_error(404)
+                return
+            run = (RUNS / parts[0]).resolve()
+            target = (run.joinpath(*parts[1:])).resolve()
+            if not run.is_relative_to(RUNS) or not target.is_relative_to(run) or not target.is_file():
+                self.send_error(404)
+                return
+            try:
+                data = target.read_bytes()
+            except OSError:
+                self.send_error(404)
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
         elif path.startswith("/api/jobs/"):
             job_id = path.removeprefix("/api/jobs/")
             with lock:

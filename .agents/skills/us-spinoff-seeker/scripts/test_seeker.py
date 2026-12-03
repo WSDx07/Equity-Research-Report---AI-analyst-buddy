@@ -103,6 +103,18 @@ class Rules(unittest.TestCase):
         r['spinoff_evidence']['date']='2023-12-31'
         self.assertTrue(seeker.is_dropped(r))
 
+    def test_same_filing_distribution_overrides_missing_information_statement(self):
+        record={'rejection':{'reason':'no information statement','filing':'folder','date':'2024-01-01'},
+                'spinoff_evidence':{'filing':'document','date':'2024-01-01'}}
+        self.assertFalse(seeker.is_dropped(record))
+
+    def test_parent_sentence_requires_named_company_and_keeps_conflicts(self):
+        text="Our parent company is Fictional Holdings Inc. Our parent company is Other Holdings Corp."
+        found=seeker.extract_labeled_evidence(text,'filing')
+        self.assertEqual([x['value'] for x in found['parent']],['Fictional Holdings Inc','Other Holdings Corp'])
+        self.assertNotIn('parent',seeker.extract_labeled_facts(text,'filing'))
+        self.assertNotIn('parent',seeker.extract_labeled_evidence('Our parent company is unknown.','filing'))
+
     def test_stage_and_window_boundaries(self):
         self.assertEqual(seeker.stage({}, date(2024,2,1), 30), 'registered')
         self.assertEqual(seeker.stage({'listing': True}, date(2024,2,1), 30), 'listing approved')
@@ -759,12 +771,17 @@ Directors and executive officers as a group (12 persons)
             class Views: EQUITY_QUOTES='equities'
             def search(self,**kwargs): return Frame([{'TickerSymbol':'TEST','RIC':'TEST.N','IsPrimaryRIC':True,'AssetState':'AC','ExchangeName':'Example'}])
         class Workspace:
-            def __init__(self): self.discovery=Discovery()
-            def get_data(self,**kwargs): return Frame([{'Date':'2024-01-02','Close Price':'9'},{'Date':'2024-01-03','Close Price':'10'},{'Date':'2024-01-04','Close Price':'8'}])
+            def __init__(self): self.discovery=Discovery(); self.calls=[]
+            def get_data(self,**kwargs):
+                self.calls.append(kwargs)
+                rows=[{'Date':'2024-01-02','Close Price':None},{'Date':'2024-01-03','Close Price':'10'},{'Date':'2024-01-04','Close Price':'8'}]
+                return Frame([row for row in rows if row['Date'] >= kwargs['parameters']['SDate']])
         record={'cik':'1','distribution_date':seeker.fact('2024-01-02','filing','section')}
         data={'x':{'cik_str':1,'ticker':'TEST'}}
+        workspace=Workspace()
         with patch('closes_reader.completed_close_end',return_value='2024-01-04'), patch.object(seeker,'fetch_companyfacts',return_value={}):
-            snapshot=seeker.WorkspaceLiveProvider(Workspace(),None,data)(record,date(2024,1,4))
+            snapshot=seeker.WorkspaceLiveProvider(workspace,None,data)(record,date(2024,1,4))
+        self.assertEqual(workspace.calls[0]['parameters']['SDate'],'2024-01-03')
         self.assertEqual(snapshot['first']['date'],'2024-01-03')
         self.assertEqual(snapshot['last']['date'],'2024-01-04')
         self.assertTrue(snapshot['first']['verified_first'])

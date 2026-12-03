@@ -165,7 +165,7 @@ The terminal prints the local address and the app tries to open it in your brows
 http://127.0.0.1:8765/
 ~~~
 
-In the **Ticker or screen** field, enter a ticker such as MSFT, then select **Run the joined desk**. If you enter screen, the seeker runs and the desk uses its top-ranked ticker when one is established. Keep the PowerShell window open while the app works. The server is available on this computer only. Press Ctrl+C in the PowerShell window to stop it.
+Choose **Equity research**, **Credit Desk**, or **Equity + Credit Desk**, enter a ticker such as MSFT, and start the run. The Credit Desk option runs the full standalone credit report; the combined option adds that report to the equity report. The page can reopen saved equity and credit reports. Enter `screen` in an equity mode to run the seeker and use its top-ranked ticker when one is established. Keep the terminal open while the app works. The server is available on this computer only. Press Ctrl+C in the terminal to stop it.
 
 ### Command-line option
 

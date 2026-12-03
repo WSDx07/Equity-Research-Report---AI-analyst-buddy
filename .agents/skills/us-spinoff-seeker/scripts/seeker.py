@@ -249,6 +249,11 @@ def extract_labeled_evidence(text,filing):
             val=val.zfill(10)
         elif val.lower() in {'unknown','none','n/a','to be announced'}: continue
         found.setdefault(key,[]).append({'value':val,'filing':filing,'section':label,'quote':line.strip()})
+    # A common registration-statement sentence also identifies the parent.
+    pattern=r"\b(?i:our parent company is)\s+([A-Z][A-Za-z0-9&'(), -]{1,100}?\s+(?:Inc|Incorporated|Corp|Corporation|Company|Co|LLC|L\.P))\b\.?"
+    for match in re.finditer(pattern,text):
+        found.setdefault('parent',[]).append({'value':match.group(1).strip(), 'filing':filing,
+                                               'section':'Parent company statement','quote':match.group(0)})
     return found
 
 def extract_labeled_facts(text,filing):
@@ -344,7 +349,7 @@ def is_dropped(record):
     rejection=record.get('rejection')
     if not rejection or not rejection.get('reason') or not rejection.get('filing'): return False
     evidence=record.get('spinoff_evidence') or {}
-    return not (evidence.get('filing') and evidence.get('date','')>rejection.get('date',''))
+    return not (evidence.get('filing') and evidence.get('date') and rejection.get('date') and evidence['date']>=rejection['date'])
 
 def rejection_from_evidence(evidence):
     kind=evidence.get('kind')
@@ -947,7 +952,7 @@ class WorkspaceLiveProvider:
         if not distribution: raise ValueError('Distribution date unavailable')
         end=completed_close_end(today.isoformat(),datetime.now(EASTERN))
         if date.fromisoformat(end)<=date.fromisoformat(distribution): raise ValueError('No completed post-distribution close')
-        rows=WorkspaceCandidateReader(self.workspace).daily_closes(str(quotes[0]['RIC']),distribution,end)
+        rows=WorkspaceCandidateReader(self.workspace).daily_closes(str(quotes[0]['RIC']),(date.fromisoformat(distribution)+timedelta(days=1)).isoformat(),end)
         eligible=[row for row in rows if date.fromisoformat(row['date'])>date.fromisoformat(distribution)]
         source='LSEG TR.CLOSEPRICE(Adjusted=0); primary RIC and regular-way status based on supplied LSEG assumptions'
         def priced(row): return {'date':row['date'],'close':row['close'],'when_issued':False,'basis':'official_unadjusted','source':source}

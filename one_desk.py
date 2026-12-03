@@ -479,6 +479,15 @@ def run(ticker_arg: str, screen_start: str | None, include_credit: bool = False,
         report_path = run_dir / "final_report.md"
         financial_flags = from_saved_facts(team / "facts.json", source_file="team/facts.json")
         (team / "financial_flags.json").write_text(json.dumps(financial_flags, indent=2) + "\n", encoding="utf-8")
+        from equity_desk.macro_news import build as build_macro_news
+        company_facts = json.loads((team / "facts.json").read_text(encoding="utf-8"))
+        company = company_facts.get("company") or {}
+        baseline = verified.read_text(encoding="utf-8")
+        if company.get("name") and company.get("cik"):
+            print("Gathering macro and company-development evidence...", flush=True)
+            macro_section = build_macro_news(run_dir, company, company_facts.get("as_of") or date.today().isoformat(), baseline, "equity")
+        else:
+            macro_section = "## Macro conditions, company developments, and decision impact\n\nUnavailable: company identity is incomplete; the existing decision is unchanged.\n"
         credit_section = ""
         if include_credit:
             current_part = "credit desk"
@@ -494,7 +503,7 @@ def run(ticker_arg: str, screen_start: str | None, include_credit: bool = False,
             credit_text = credit_report.read_text(encoding="utf-8")
             credit_text = re.sub(r'\]\((<?)(?!https?://)([^)>]+)(>?)\)', r'](\1credit/\2\3)', credit_text)
             credit_section = "\n## Credit Challenge Desk\n\n" + credit_text + "\n"
-        final_text = first_line + "\n\n# Verified agent-team report\n\n" + verified.read_text(encoding="utf-8").rstrip() + "\n\n" + render_financial_flags(financial_flags) + credit_section + "\n## Worksheet view\n\n" + worksheet.read_text(encoding="utf-8")
+        final_text = first_line + "\n\n# Verified agent-team report\n\n" + verified.read_text(encoding="utf-8").rstrip() + "\n\n" + render_financial_flags(financial_flags) + "\n" + macro_section + credit_section + "\n## Worksheet view\n\n" + worksheet.read_text(encoding="utf-8")
         report_path.write_text(final_text, encoding="utf-8")
         current_part = "hook"
         hook_started = time.perf_counter()

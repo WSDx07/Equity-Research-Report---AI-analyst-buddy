@@ -1,0 +1,99 @@
+{
+  "takeaway": {
+    "kind": "fact",
+    "text": "Evidence shows cash is falling while defined debt is rising, eroding the liquidity cushion and creating uncertainty about Cadre’s ability to meet upcoming obligations.",
+    "source_file": "financial_flags.json",
+    "quote": "        }\n      ],\n      \"value\": \"-2035000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"122898000 - 124933000 = -2035000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+    "evidence_id": "E069",
+    "evidence_ids": []
+  },
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Cash and cash equivalents fell from $124.93 million at 2024‑12‑31 to $122.90 million at 2025‑12‑31, a $2.04 million decline, indicating a shrinking liquidity buffer.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-2035000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"122898000 - 124933000 = -2035000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E069",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Defined long‑term debt increased from $307.25 million (2025‑12‑31) to $369.48 million (2026‑09‑30), a rise of $62.23 million that weakens the net‑debt position.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": \"307253000\",\n    \"net_debt_usd\": \"184355000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": null,\n",
+      "evidence_id": "E036",
+      "evidence_ids": [
+        "E041"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Operating cash flow exceeded capital expenditures in both periods (2025: $63.70 million – $6.86 million = $56.85 million; 2026 Q3: $67.58 million – $9.20 million = $58.38 million), but the filings disclose no detail on cash used for debt service or other obligations.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"56849000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"63705000 - 6856000 = 56849000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+      "evidence_id": "E057",
+      "evidence_ids": [
+        "E043"
+      ]
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The company’s assertion that operating cash flow comfortably covers its debt burden is unsupported because interest expense and scheduled principal repayments are not disclosed for the same periods; the interest‑coverage metric is reported as unavailable.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": \"307253000\",\n    \"net_debt_usd\": \"184355000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": null,\n",
+      "evidence_id": "E036",
+      "evidence_ids": []
+    },
+    {
+      "kind": "judgment",
+      "text": "Original statements suggesting a stable liquidity position ignore the evident cash decline and rising debt, which together signal a deteriorating cushion that could quickly become insufficient.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-2035000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"122898000 - 124933000 = -2035000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E069",
+      "evidence_ids": []
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "Rising defined debt and a shrinking cash buffer may force Cadre to refinance a larger portion of its obligations in a higher‑rate environment (2‑year Treasury at 4.84 % and 10‑year at 5.06 % as of 2026‑12‑01), increasing interest‑cost pressure.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "If operating cash flow growth stalls, Cadre could breach debt‑covenants tied to net‑debt or liquidity ratios, potentially triggering forced asset sales or more restrictive financing terms.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"long_term_debt_noncurrent\",\n          \"slot\": \"prior\",\n",
+      "evidence_id": "E070",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What is the current interest expense and the resulting interest‑coverage ratio for the periods ending 2025‑12‑31 and 2026‑09‑30?",
+    "What are the maturities and amortization schedule of the $369.48 million defined debt, and how much principal is due within the next 12‑24 months?",
+    "Are there any off‑balance‑sheet obligations (e.g., operating leases, contingent commitments) that could further strain cash resources?",
+    "kind\": \"unresolved_question\"",
+    "kind\": \"unresolved_question\"",
+    "kind\": \"unresolved_question\"",
+    "evidence_id\": \"\"",
+    "evidence_id\": \"\"",
+    "evidence_id\": \"\"",
+    "text\": \"What is the current interest expense and the resulting interest‑coverage ratio for the periods ending 2025‑12‑31 and 2026‑09‑30?\"",
+    "text\": \"What are the maturities and amortization schedule of the $369.48 million defined debt, and how much principal is due within the next 12‑24 months?\"",
+    "text\": \"Are there any off‑balance‑sheet obligations (e.g., operating leases, contingent commitments) that could further strain cash resources?\"",
+    "kind\": \"unresolved_question\"",
+    "kind\": \"unresolved_question\"",
+    "kind\": \"unresolved_question\"",
+    "evidence_id\": \"\"",
+    "evidence_id\": \"\"",
+    "evidence_id\": \"\"",
+    "text\": \"What is the current interest expense and the resulting interest‑coverage ratio for the periods ending 2025‑12‑31 and 2026‑09‑30?\"",
+    "text\": \"What are the maturities and amortization schedule of the $369.48 million defined debt, and how much principal is due within the next 12‑24 months?\"",
+    "text\": \"Are there any off‑balance‑sheet obligations (e.g., operating leases, contingent commitments) that could further strain cash resources?\""
+  ]
+}

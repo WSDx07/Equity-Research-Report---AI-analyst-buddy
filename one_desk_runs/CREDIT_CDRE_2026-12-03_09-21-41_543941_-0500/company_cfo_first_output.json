@@ -1,0 +1,103 @@
+{
+  "takeaway": null,
+  "findings": [
+    {
+      "kind": "calculation",
+      "text": "Operating cash flow exceeded capital spending in FY‑2025 by $56.85 million, indicating a healthy cash‑generation cushion.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"63705000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-03-10\",\n",
+      "evidence_id": "E023",
+      "evidence_ids": [
+        "E028",
+        "E057"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Operating income was $67.35 million for FY‑2025, showing profitability from core operations.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"67351000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-03-10\",\n",
+      "evidence_id": "E018",
+      "evidence_ids": []
+    },
+    {
+      "kind": "calculation",
+      "text": "Cash on hand at 2025‑12‑31 was $122.90 million, producing a defined net‑debt position of $184.36 million (debt $307.25 million less cash).",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"122898000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-03-10\",\n",
+      "evidence_id": "E013",
+      "evidence_ids": [
+        "E003",
+        "E008",
+        "E036"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Defined debt-to‑operating‑income ratio for FY‑2025 equals 4.56 × (307.25 million / 67.35 million), indicating the debt level is several times earnings but still within a range that can be serviced by operating cash flow.",
+      "source_file": "facts.json",
+      "quote": "      \"debt_current\": {\n        \"tag\": \"us-gaap:LongTermDebtCurrent\",\n        \"value\": \"16266000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-03-10\",\n",
+      "evidence_id": "E003",
+      "evidence_ids": [
+        "E018",
+        "E036"
+      ]
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The flagged ‘declining cash’ risk is overstated; cash only fell $2.04 million from 2024‑12‑31 to 2025‑12‑31 – a 1.6 % reduction that does not materially threaten liquidity given the $122.9 million cash balance.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-2035000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"122898000 - 124933000 = -2035000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E069",
+      "evidence_ids": []
+    },
+    {
+      "kind": "judgment",
+      "text": "The ‘rising debt (defined coverage)’ alert, while true (debt increased $84.05 million year‑over‑year), is mitigated by continued positive operating cash flow and a cash cushion that covers roughly 23 % of the debt increase.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"long_term_debt_noncurrent\",\n          \"slot\": \"prior\",\n",
+      "evidence_id": "E070",
+      "evidence_ids": []
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "Cash dropped to $63.92 million by 2026‑09‑30, a ~48 % decline from FY‑2025, which could strain the ability to meet short‑term obligations if the trend continues.",
+      "source_file": "facts.json",
+      "quote": "        \"value\": \"20011000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-11-04\",\n        \"accession\": \"0001104659-26-122697\",\n        \"form\": \"10-Q\",\n",
+      "evidence_id": "E035",
+      "evidence_ids": [
+        "E013"
+      ]
+    },
+    {
+      "kind": "scenario",
+      "text": "Defined long‑term debt rose to $369.48 million by 2026‑09‑30, pushing net‑debt to $305.56 million – a 66 % increase from FY‑2025, heightening exposure to interest‑rate moves and refinancing risk.",
+      "source_file": "facts.json",
+      "quote": "      \"debt_current\": {\n        \"tag\": \"us-gaap:LongTermDebtCurrent\",\n        \"value\": \"20011000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-11-04\",\n",
+      "evidence_id": "E033",
+      "evidence_ids": [
+        "E034",
+        "E041"
+      ]
+    },
+    {
+      "kind": "scenario",
+      "text": "Operating cash flow remained robust in the first three‑quarters of 2026 ($67.59 million), but without data on cash uses beyond capex, it is uncertain whether cash generation will keep pace with the expanding debt base.",
+      "source_file": "facts.json",
+      "quote": "        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"63705000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-03-10\",\n        \"accession\": \"0001104659-26-025862\",\n",
+      "evidence_id": "E024",
+      "evidence_ids": [
+        "E029"
+      ]
+    }
+  ],
+  "unresolved_questions": [
+    "What is the company’s interest expense for the FY‑2025 and FY‑2026 periods, required to compute an interest‑coverage ratio?  (evidence ID unavailable)  (kind: unverifiable)",
+    "What are the maturities, repayment schedule, and any covenants attached to the defined long‑term debt?  (evidence ID unavailable)  (kind: unverifiable)",
+    "What additional obligations (e.g., lease liabilities, contingent liabilities, off‑balance‑sheet commitments) exist beyond the defined long‑term debt?  (evidence ID unavailable)  (kind: unverifiable)"
+  ]
+}

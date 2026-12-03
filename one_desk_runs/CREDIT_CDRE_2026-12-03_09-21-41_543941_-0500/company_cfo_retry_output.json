@@ -1,0 +1,98 @@
+{
+  "takeaway": {
+    "kind": "judgment",
+    "text": "Cadre generated strong operating cash flow in FY‑2025, but the cash balance has fallen sharply by 2026 while debt has risen, creating a growing liquidity risk.",
+    "source_file": "",
+    "quote": "",
+    "evidence_id": "",
+    "evidence_ids": []
+  },
+  "findings": [
+    {
+      "kind": "calculation",
+      "text": "Operating cash flow exceeded capital spending in FY‑2025 by $56.85 million, showing a solid cash‑generation cushion.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"63705000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-03-10\",\n",
+      "evidence_id": "E023",
+      "evidence_ids": [
+        "E028",
+        "E057"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Operating income for FY‑2025 was $67.35 million, indicating profitability from core operations.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"67351000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-03-10\",\n",
+      "evidence_id": "E018",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Cash on hand at 2025‑12‑31 was $122.90 million, providing a sizable liquidity buffer.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"122898000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-03-10\",\n",
+      "evidence_id": "E013",
+      "evidence_ids": []
+    },
+    {
+      "kind": "calculation",
+      "text": "Defined long‑term debt at 2025‑12‑31 totaled $307.25 million (current $16.27 M + non‑current $290.99 M).",
+      "source_file": "facts.json",
+      "quote": "      \"debt_current\": {\n        \"tag\": \"us-gaap:LongTermDebtCurrent\",\n        \"value\": \"16266000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-03-10\",\n",
+      "evidence_id": "E003",
+      "evidence_ids": [
+        "E008"
+      ]
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The ‘declining cash’ alert is overstated: cash fell only $2.04 million (‑1.6 %) from 2024‑12‑31 to 2025‑12‑31, which does not materially threaten liquidity given the $122.9 M cash balance.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"122898000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-03-10\",\n",
+      "evidence_id": "E013",
+      "evidence_ids": [
+        "E059"
+      ]
+    },
+    {
+      "kind": "judgment",
+      "text": "The ‘rising debt (defined coverage)’ signal, while true (debt rose $84.05 M YoY), is mitigated because FY‑2025 operating cash flow surplus ($56.85 M) offsets roughly 68 % of the increase, leaving a smaller net impact on liquidity.",
+      "source_file": "facts.json",
+      "quote": "      \"debt_current\": {\n        \"tag\": \"us-gaap:LongTermDebtCurrent\",\n        \"value\": \"16266000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-03-10\",\n",
+      "evidence_id": "E003",
+      "evidence_ids": [
+        "E071",
+        "E076",
+        "E008",
+        "E023",
+        "E028"
+      ]
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "Cash declined to approximately $63.9 million by 2026‑09‑30, a ~48 % drop from FY‑2025, which could strain the ability to meet short‑term obligations if the trend continues.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "Defined long‑term debt grew to about $369.5 million by 2026‑09‑30, pushing net‑debt to $305.6 million – a 66 % increase from FY‑2025, heightening exposure to interest‑rate moves and refinancing risk.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What was the company’s interest expense for FY‑2025 and FY‑2026 needed to compute an interest‑coverage ratio? (kind: unverifiable)",
+    "What are the maturities, repayment schedule, and any covenants attached to the defined long‑term debt? (kind: unverifiable)",
+    "What additional obligations (e.g., lease liabilities, contingent liabilities, off‑balance‑sheet commitments) exist beyond the defined long‑term debt? (kind: unverifiable)"
+  ]
+}

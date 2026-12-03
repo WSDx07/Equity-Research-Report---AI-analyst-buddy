@@ -130,6 +130,52 @@ class DeskUiTest(unittest.TestCase):
             self.assertEqual(popen.call_args.args[0][-1], "ABC")
             self.assertEqual(popen.call_args.args[0][-2], str(desk_ui.ROOT / "one_desk.py"))
 
+    def test_credit_and_combined_modes_run_correct_workflow(self):
+        self.assertEqual(desk_ui.validate({'ticker':'ABC','mode':'credit'})[-1], 'credit')
+        self.assertEqual(desk_ui.validate({'ticker':'ABC','mode':'equity_credit'})[-1], 'equity_credit')
+        with self.assertRaises(ValueError):
+            desk_ui.validate({'ticker':'screen','mode':'credit'})
+        with tempfile.TemporaryDirectory() as tmp:
+            runs=Path(tmp).resolve()
+            credit=runs/'CREDIT_ABC_2026-01-01_00-00-00'/'credit_report.md'
+            credit.parent.mkdir(); credit.write_text('# Credit\n\n[Evidence](facts.json)',encoding='utf-8')
+            (credit.parent/'facts.json').write_text('{"ok": true}',encoding='utf-8')
+            final=runs/'ABC_2026-01-01_00-00-00'/'final_report.md'
+            final.parent.mkdir(); final.write_text('# Combined',encoding='utf-8')
+            for mode, report, label in [('credit',credit,'Credit report:'),('equity_credit',final,'Final report:')]:
+                class Process:
+                    stdout=iter([f'{label} {report}\n'])
+                    def wait(self): return 0
+                desk_ui.jobs[mode]={'status':'running','events':[]}
+                with patch.object(desk_ui,'RUNS',runs), patch.object(desk_ui.subprocess,'Popen',return_value=Process()) as popen:
+                    desk_ui.execute(mode,'ABC',[],None,mode)
+                result=desk_ui.jobs.pop(mode)
+                self.assertEqual(result['status'],'complete')
+                command=popen.call_args.args[0]
+                self.assertEqual(Path(command[2]).name,'credit_desk.py' if mode=='credit' else 'one_desk.py')
+                self.assertEqual('--include-credit' in command,mode=='equity_credit')
+                if mode=='credit': self.assertIn('/api/run-files/CREDIT_ABC_2026-01-01_00-00-00/facts.json',result['report_html'])
+
+    def test_saved_credit_reports_and_evidence_endpoint(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            runs=Path(tmp).resolve(); run=runs/'CREDIT_ABC_2026-01-01_00-00-00'; run.mkdir()
+            (run/'credit_report.md').write_text('# Credit report\n\n[Evidence](facts.json)',encoding='utf-8')
+            (run/'facts.json').write_text('{"ok": true}',encoding='utf-8')
+            with patch.object(desk_ui,'RUNS',runs):
+                self.assertEqual(desk_ui.saved_credit_reports(),[{'id':run.name}])
+                self.assertIn('/api/run-files/',desk_ui.saved_credit_report(run.name)['report_html'])
+                with self.assertRaises(ValueError): desk_ui.saved_credit_report('../outside')
+                server=desk_ui.ThreadingHTTPServer(('127.0.0.1',0),desk_ui.Handler)
+                thread=threading.Thread(target=server.serve_forever,daemon=True); thread.start()
+                try:
+                    base=f'http://127.0.0.1:{server.server_port}'
+                    saved=json.loads(urlopen(base+'/api/saved-credit-reports',timeout=5).read())
+                    self.assertEqual(saved['runs'][0]['id'],run.name)
+                    self.assertEqual(json.loads(urlopen(base+'/api/run-files/'+run.name+'/facts.json',timeout=5).read()),{'ok':True})
+                    with self.assertRaises(HTTPError): urlopen(base+'/api/run-files/'+run.name+'/%2e%2e/outside',timeout=5)
+                finally:
+                    server.shutdown(); server.server_close(); thread.join()
+
     def test_failed_run_does_not_display_old_report(self):
         class Process:
             stdout = iter(["Error executing listener: failed\n"])
@@ -147,7 +193,7 @@ class DeskUiTest(unittest.TestCase):
         thread.start()
         url = f"http://127.0.0.1:{server.server_port}"
         try:
-            self.assertIn(b"Equity &amp; Bond Research Desk", urlopen(url, timeout=5).read())
+            self.assertIn(b"Equity &amp; Credit Research Desk", urlopen(url, timeout=5).read())
             request = Request(url + "/api/jobs", data=json.dumps({"ticker":"ABC;bad"}).encode(), headers={"Content-Type":"application/json", "Origin":url})
             with self.assertRaises(HTTPError) as error:
                 urlopen(request, timeout=5)
