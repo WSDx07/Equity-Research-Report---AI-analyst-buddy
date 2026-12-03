@@ -1,0 +1,149 @@
+# Team 3 Equity Research Desk: Product Manual
+
+> **DRAFT for Checkpoint 4 (Dec. 3, 2026).** Sections marked **TODO (team)** are not written yet. Numbers in this draft come from `docs/checkpoint3.md`, `docs/audits.md` and the Git history of `main` at `a0bfea3`. Check every number again before the final submission on Dec. 11.
+
+## 1. The question and the client
+
+**The question (the same for every team):** Can an AI research desk that our team built read any company's filings and its earnings release correctly, serve one client's decision, and prove it live?
+
+**The client:** an investor who wants absolute return (the Week 4 client). The desk gives a view on each report: the value is **more than** or **less than** the price, with the evidence. Section 5 compares these views with what the price did after the report.
+
+**TODO (team):** one or two sentences on our client, in our own words. Use the investor persona in [`personas/investment_advisor.md`](../personas/investment_advisor.md); do not copy it with AI.
+
+**What the team owns:** the spinoff factor check ([protocol](factor_check_protocol.md)). Extra features: [bond repayment-risk lens](extra%20features.md) and [financial red flags](financial_red_flags.md).
+
+## 2. How the desk works
+
+One command runs the full desk on a ticker:
+
+```text
+python one_desk.py <TICKER>
+```
+
+The browser page (`desk_ui.py`) runs the same command. A person types a ticker and reads the report without a terminal. Setup steps for Windows, macOS and Linux are in the [README](../README.md).
+
+```mermaid
+flowchart TD
+    T["Ticker (one command or the browser page)"] --> S["Spinoff seeker skill<br/>(latest saved registry, if any)"]
+    T --> D["SEC data steps (tools)<br/>10-K, earnings release 8-K Ex. 99.1,<br/>XBRL facts, peer facts, calculator"]
+    D --> M["Strategy Manager<br/>plans the tasks"]
+    M --> R["Research Analyst<br/>sourced claims, exact quotes + line numbers"]
+    M --> F["Financial Analyst<br/>qualitative observations, no arithmetic"]
+    M --> A["Investment Advisor<br/>recommendation, thesis, risks"]
+    R --> MR["Strategy Manager review<br/>(one revision per role)"]
+    F --> MR
+    A --> MR
+    MR --> V["Verifier<br/>marks each claim Correct / Unsupported / Wrong<br/>against the saved filing lines"]
+    V --> W["Worksheet skill<br/>valuation inputs, low case, view"]
+    S --> W
+    W --> H["Hook (worksheet guard)<br/>blocks a number with no source"]
+    H --> O["final_report.md + run.json<br/>in one_desk_runs/&lt;TICKER&gt;_&lt;time&gt;/"]
+```
+
+**Where the parts join (Week 5):**
+
+| Join | What passes across it |
+|---|---|
+| Data steps → agent team | Line-numbered filing text, XBRL facts, peer facts, calculator results |
+| Agent team → Verifier | The draft report and the saved facts; the Verifier checks each claim against the filing lines |
+| Verifier → worksheet | The verified report; the worksheet adds the valuation inputs and the view |
+| Seeker → worksheet | The spinoff registry, when a saved registry exists |
+| Worksheet → hook | The hook checks that the final report holds the verified report and the same worksheet view, and that each marked number has a source |
+
+**TODO (team):** check this diagram against `one_desk.py` and `equity_desk/equity_research_roles.py`. Correct any step that is wrong.
+
+**Limits that a client must know:**
+
+- The hook checks **selected** claims. It does not prove that every claim is correct.
+- The desk run does **not** read market closes yet. Because of this, the view is often **not computed** (for example HPE and WMT). The NVDA, HD and DLTR views were computed after a person added the dated close.
+- Each run calls the Purdue model. A model call has a 180-second limit and no retry, so a slow reply can stop the run.
+
+## 3. The live record
+
+Rule: in each of Weeks 4 to 7, a report on a company that filed that week, committed and pushed within 24 hours of the EDGAR "Accepted" time. All times are Eastern.
+
+| Week | Member | Company and filing | EDGAR Accepted | First commit that holds the report | Hours | Inside 24 h? |
+|---|---|---|---|---|---|---|
+| 4 (Nov 9–15) | Shlok | TTWO, earnings 8-K | Nov 9, 4:10:58 PM | 080ebba, Nov 14, 2:56:50 AM | ~107 | No |
+| 4 | Sam | Sagard Private Income Fund, Form D | Nov 10, 4:17:15 PM | 41611e7, Nov 14, 6:53:22 PM | ~98.6 | No |
+| 4 | Ryan | LCID, Form 4 | Nov 13, 4:10:11 PM | 41611e7, Nov 14, 6:53:22 PM | ~26.7 | No |
+| 5 (Nov 16–22) | Shlok | TSN, earnings 8-K 0000100493-26-000077 | Nov 16, 7:41:53 AM | da44970, Nov 17, 9:05:49 PM | ~37.4 | No |
+| 5 | Shlok | NVDA, earnings 8-K 0001045810-26-000088 | Nov 17, 4:20:51 PM | da44970, Nov 17, 9:05:49 PM | ~4.7 | Yes |
+| 5 | **TODO: who** | HD, earnings 8-K 0000354950-26-000184 | Nov 17, 6:18:03 AM | da44970, Nov 17, 9:05:49 PM | ~14.8 | Yes |
+| 5 | Sam | WMT, earnings 8-K 0000104169-26-000168 | Nov 19, 6:58:52 AM | d277b85, Nov 19, 9:41:13 PM | ~14.7 | Yes |
+| 6 (Nov 23–29) | Ryan | HPE, earnings 8-K 0001645590-26-000097 | Nov 23, 4:12:08 PM | 89c7f94, Nov 23, 5:25:23 PM | ~1.2 | Yes |
+| 6 | Shlok | DLTR, earnings 8-K 0000935703-26-000136 | Nov 24, 6:30:42 AM | dedc2a9, Nov 24, 8:21:02 PM | ~13.8 | Yes |
+| 6 | Ryan | LEDS, 8-K 0001193125-26-479475 | Nov 27, 10:30:57 AM | 083f582, Nov 27, 5:13:51 PM | ~6.7 | Yes |
+| 7 (Nov 30–Dec 6) | Ryan | RBRK, earnings 8-K 0001943896-26-000063 | Nov 30, 4:09:11 PM | 200a360, Dec 1, 8:49:05 AM | ~16.7 | Yes |
+| 7 | Ryan | CPRT, earnings 8-K 0001193125-26-482831 | Dec 1, 6:30:40 AM | 22b2fb9, Dec 1, 8:59:18 AM | ~2.5 | Yes |
+| 7 | Ryan | MRVL, earnings 8-K 0001104659-26-133339 | Dec 1, 4:06:11 PM | fb46d1f, Dec 1, 4:51:15 PM | ~0.8 | Yes |
+| 7 | Shlok | M (Macy's), earnings 8-K 0001628280-26-076604 | Dec 2, 7:04:48 AM | 905b8cd, Dec 2, 5:34:38 PM | ~10.5 | Yes |
+| 7 | Ryan | CRM, earnings 8-K 0001108524-26-000258 | Dec 2, 4:06:37 PM | a0bfea3, Dec 2, 6:30:23 PM | ~2.4 | Yes |
+
+**Weeks inside the window so far:** Weeks 5, 6 and 7 (3 of 4). Week 4 has no report inside the window. The "ran live" gate needs 3 of Weeks 4–7, so the gate is met. Week 7 ends Sun. Dec 6; add any later Week 7 report before the final submission.
+
+**Verifier marks on the Week 7 reports** (from each run's `team/verifier_output.json`): RBRK 21 Correct, 14 Unsupported, 0 Wrong; CPRT 16, 19, 0; MRVL 20, 8, 2; M 19, 13, 2; CRM 24, 21, 0. The 2 Wrong marks on MRVL cite "lines 172, 23"; PR #3 does not read a plural "lines N, M" citation, so these marks may be Verifier false alarms. Check them by hand.
+
+**Notes:**
+
+- For NVDA and HD, the first commit is the original run in `one_desk_runs/` (da44970). The copy under `runs/live/` came later (1fbfa81, Nov 22). The time above uses the original commit.
+- No partner team ran NVDA or HD (the professor dropped the partner run). The `run.json` of both team runs shows that they ran on Shlok's machine. The NVDA copy is in the folder `runs/live/.../Ryan_NVDA`, but the run in it is Shlok's. **TODO (team):** confirm who ran HD.
+- Ryan also ran NVDA separately with his own desk (Nov 17, 5:15:56 PM) and committed it to his own repository (ee5f41a, 5:16:16 PM, about 55 minutes after filing). That run is not in the team repository, so this table does not count it.
+- The CPRT run used the revenue-tag fix in PR #6 (`RevenueFromContractWithCustomerIncludingAssessedTax`). Without it, the desk stopped: Copart's latest revenue fact under the older tags ends 2018-07-31. PR #6 is not merged yet.
+- On Dec 2, five CRM runs (4:50 PM to 6:13 PM) stopped with a Purdue model timeout (180 s). The sixth run, at 6:23 PM, passed.
+- GEV and SOLV are spinoff worksheets, not reports on a filing from that week. They are not in this table.
+- Sources: [checkpoint3.md](checkpoint3.md#live-record-so-far) and the Git log.
+
+## 4. The audits
+
+**TODO (team):** pick two of our own live reports and audit them by hand against the filings. Then fill in this table. Candidates: NVDA, HD, WMT, HPE, LEDS, DLTR, RBRK, CPRT, MRVL, M, CRM. RBRK, CPRT and CRM have 0 Wrong marks from the Verifier; HPE has 11.
+
+| Report | Claims checked | Errors | Missing | Audit file |
+|---|---|---|---|---|
+| **TODO** | | | | |
+| **TODO** | | | | |
+
+**Why we chose these two:** **TODO (team).**
+
+**Ready check:** see the first line of [audits.md](audits.md). The current entry (Sam, MSFT, Nov 28) is recorded as an **assisted** attempt. **TODO (team):** add an unassisted ready check before Dec. 11, or say plainly that the desk needed help.
+
+## 5. What the desk told the client
+
+| Report | View | Low-case value vs. price | What the price did afterward |
+|---|---|---|---|
+| NVDA | Less than price | Margin of safety −69.04% vs. $155.46 close on Nov 17 | **TODO** |
+| HD | Less than price | **TODO** | **TODO** |
+| DLTR | Low case below price | $69.24 vs. $139.10 pre-release close (−50.22%); recorded after the first post-filing close | **TODO** |
+| WMT, HPE, LEDS, LCID, TTWO, TSN | Not computed | No dated price in the saved run | Not applicable |
+
+**Hit-rate table and base rate:** **TODO (team).** Fill in after we read the later closes.
+
+**What four weeks can and cannot show:** **TODO (team).** Only 3 views were computed. A hit rate on 3 views cannot show that the desk has skill. It can show that the desk runs, cites its filings and records its view on time. This section covers only the reports we audited and the desk we built.
+
+## 6. Decision log
+
+**TODO (team):** add, remove or rewrite entries. Each entry: what went wrong, how we caught it, what we changed, and what we would not delegate again.
+
+1. **The Verifier marked correct claims as Wrong.** On the HPE run, the Verifier read citations such as "line 64" and fiscal-year labels as claim numbers, and it did not match a quote when the quote marks were different. We caught it when we replayed the saved Verifier output and read each Wrong mark against the filing. Fix: PR #3 (4fe41bd), with 4 new tests. HPE still has real misquotes, so a fix to the Verifier does not replace a human audit.
+2. **The MSFT report had 2 Wrong marks that were quotation defects, not wrong numbers.** Sam found this in the [MSFT findings review](reports/MSFT-findings-review-2026-11-28.md). The Verifier also does not accept forms such as "$92.3 billion" and "30 %", which gives many Unsupported marks. Not fixed yet.
+3. **A model timeout lost a live report.** On Nov 24, the WDAY run stopped after a Purdue model call took more than 180 seconds. The run had no retry, and no backup run was started, so the 24-hour window closed. We now start up to 3 runs, about 3 minutes apart, and we act on each run's result at once. We would not delegate the watch on a live run without a person who checks the result.
+4. **The desk did not run on Windows.** Sam's first ready-check attempt (Nov 26) stopped with a UnicodeEncodeError. Fix: 852c48c (UTF-8 console output). On macOS, python.org Python had no SSL certificates (fix: certifi, PR #2).
+5. **The view is often not computed.** The desk run does not pass dated closes to the worksheet. A person must add the close by hand. **TODO (team):** decide whether to fix this before Dec. 11.
+
+**What the join changed (Week 5, NVDA):** the release figures did not change in the join. The differences were the completed valuation inputs, the operating-margin review and the computed view. Full table: [lab09_three_column_comparison.md](../one_desk_runs/NVDA_2026-11-17_17-58-48_452442_-0500/team/lab09_three_column_comparison.md).
+
+| Claim | Parts alone | Joined result |
+|---|---|---|
+| Q3 FY2027 revenue $115.8 billion | Same | Same, with quarter and source tied to the release |
+| FY2026 operating margin 60.38% | Marked unverified | Calculated in the worksheet |
+| Live view | Not computed | Less than price |
+
+## 7. Roles
+
+One paragraph per member, **written by that member**.
+
+**Shlok:** **TODO (Shlok).**
+
+**Sam:** **TODO (Sam).**
+
+**Ryan:** **TODO (Ryan).**
