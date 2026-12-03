@@ -1,6 +1,16 @@
 # Team 3 Equity Research Desk: Product Manual
 
-> **DRAFT for Checkpoint 4 (Dec. 3, 2026).** Sections marked **TODO (team)** are not written yet. Numbers in this draft come from `docs/checkpoint3.md`, `docs/audits.md` and the Git history of `main` at `a0bfea3`. Check every number again before the final submission on Dec. 11.
+> **DRAFT for Checkpoint 4 (Dec. 3, 2026).** Sections marked **TODO (team)** are not written yet. Numbers in this draft come from `docs/checkpoint3.md`, `docs/audits.md` and the Git history of `main` at `aaa7d49`. Check every number again before the final submission on Dec. 11.
+
+**Checkpoint 4 contents (Grading page: "the desk as it runs from its README, the product manual's tables so far, the client paragraph and the decision log, and a roles section"):**
+
+| Required item | Where |
+|---|---|
+| The desk as it runs from its README | [README](../README.md): setup and the one command `python one_desk.py <TICKER>`; Section 2 below |
+| The product manual's tables so far | Section 3 (live record, Weeks 4–7), Section 4 (audits), Section 5 (views), Section 6 (what the join changed) |
+| The client paragraph | Section 1 |
+| The decision log | Section 6 |
+| Roles, each member in their own words | Section 7 |
 
 ## 1. The question and the client
 
@@ -8,7 +18,7 @@
 
 **The client:** an investor who wants absolute return (the Week 4 client). The desk gives a view on each report: the value is **more than** or **less than** the price, with the evidence. Section 5 compares these views with what the price did after the report.
 
-**TODO (team):** one or two sentences on our client, in our own words. Use the investor persona in [`personas/investment_advisor.md`](../personas/investment_advisor.md); do not copy it with AI.
+Our client is an individual investor who wants an absolute return. The client does not want to beat an index or the market; the client asks one question about each company: is the stock worth more or less than today's price? The client has a medium to long term time horizon and a moderate level of risk tolerance. The client reads a report soon after a company files its earnings release, and wants a Buy, Hold or Sell view with the deciding number, a dated price and the evidence behind it. A low-case value shows the downside if growth slows, cash flow disappoints or the discount rate rises. When the desk does not have a dated price or a complete input, the client wants the desk to say so and label the view provisional, not guess. This client would change a Buy view if the price rose without better business results, or if new results made the cash-flow forecast look too optimistic.
 
 **What the team owns:** the spinoff factor check ([protocol](factor_check_protocol.md)). Extra features: [bond repayment-risk lens](extra%20features.md) and [financial red flags](financial_red_flags.md).
 
