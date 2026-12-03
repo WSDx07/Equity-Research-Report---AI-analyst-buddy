@@ -1,0 +1,115 @@
+{
+  "takeaway": null,
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Cash and cash equivalents fell from $78.78 bn at 2024‑12‑31 to $86.81 bn at 2025‑12‑31, a rise of about $8.0 bn (≈10 %).",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"8031000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"86810000000 - 78779000000 = 8031000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E064",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Defined long‑term debt increased from $68.40 bn (2025‑12‑31) to $179.95 bn (2026‑09‑30), a rise of $111.55 bn (≈163 %). The 2026‑09‑30 debt figure is reported in the credit‑review summary but not present in a searchable XBRL fact, so the exact components are not verifiable.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"long_term_debt_noncurrent\",\n          \"slot\": \"prior\",\n",
+      "evidence_id": "E065",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Interest coverage dropped from 35.17× for FY 2025 (operating income $79.98 bn ÷ interest $2.27 bn) to 16.60× for Q3 2026 (operating income $28.08 bn ÷ interest $1.69 bn).",
+      "source_file": "calculations.json",
+      "quote": "  },\n  \"10-Q\": {\n    \"defined_debt_usd\": \"179952000000\",\n    \"net_debt_usd\": \"124169000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"16.60319337670017740981667652\",\n",
+      "evidence_id": "E041",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Operating cash flow for FY 2025 was $139.5 bn, but the corresponding capital‑expenditure figure is missing, so free cash flow cannot be calculated.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"139514000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n",
+      "evidence_id": "E028",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "If Amazon curtails capital spending, rivals such as Microsoft and Google could capture market share in high‑growth AI‑driven cloud services.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "Relying on FY 2025’s 35.17× interest‑coverage ratio ignores the sharp fall to 16.60× in Q3 2026; the older ratio overstates current debt‑service capacity.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": \"68396000000\",\n    \"net_debt_usd\": \"-18414000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"35.16930518909410729991204925\",\n",
+      "evidence_id": "E036",
+      "evidence_ids": []
+    },
+    {
+      "kind": "judgment",
+      "text": "The prior cash‑decline flag shows only a 10 % increase from 2024‑12‑31 to 2025‑12‑31, but the credit‑review summary cites a far larger decline to $55.78 bn by 2026‑09‑30 (≈36 %). That later figure is not verifiable from the filed XBRL facts.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"8031000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"86810000000 - 78779000000 = 8031000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E064",
+      "evidence_ids": []
+    },
+    {
+      "kind": "judgment",
+      "text": "The claim that “Rising debt raises leverage and the amount that must be refinanced” assumes all long‑term debt consists of senior borrowings, yet the breakdown (senior vs. subordinated, maturities) is not disclosed.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "judgment",
+      "text": "Continued debt accumulation could force Amazon to issue new bonds at higher yields or sell equity, diluting shareholders and raising overall financing costs.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"long_term_debt_noncurrent\",\n          \"slot\": \"prior\",\n",
+      "evidence_id": "E065",
+      "evidence_ids": []
+    },
+    {
+      "kind": "unverifiable",
+      "text": "Without a disclosed free‑cash‑flow number for the nine‑month period ending 2026‑09‑30, investors cannot assess whether internal cash generation will cover upcoming principal repayments.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "unverifiable",
+      "text": "The credit‑review summary does not provide details on debt covenants or liquidity facilities; a breach could accelerate repayment demands.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "If rivals invest heavily in AI‑enhanced cloud infrastructure while Amazon’s cash buffer shrinks, Amazon could lose market share in a segment that now drives a large portion of its operating income.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What are the total capital expenditures (CAPEX) for the nine‑month period ending 2026‑09‑30?",
+    "What portion of the $179.95 bn debt is senior versus subordinated, and what are the upcoming maturities?",
+    "Are there any covenants or liquidity facilities that could be triggered by the declining cash balance?",
+    "How much of the operating cash flow in 2026‑09‑30 is offset by changes in working capital or other non‑operating cash items?",
+    "What is the composition of the debt (bond issuances, term loans, revolving credit) and its interest‑rate profile?",
+    "Are there any strategic initiatives (e.g., acquisitions, new data‑center builds) that could materially increase cash outflows and further stress liquidity?",
+    "What is the exact cash balance at 2026‑09‑30 as disclosed in an XBRL fact, and can it be linked to the $55.78 bn figure in the summary?",
+    "What are the exact interest‑expense and operating‑income amounts for the nine‑month period ending 2026‑09‑30 to confirm the 16.60× coverage ratio?"
+  ]
+}

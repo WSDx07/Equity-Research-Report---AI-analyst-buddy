@@ -1,0 +1,86 @@
+{
+  "findings": [
+    {
+      "kind": "judgment",
+      "text": "Oracle’s operating cash flow is insufficient to cover its massive capital‑expenditure outflows, creating a liquidity strain.",
+      "source_file": "financial_flags.json",
+      "quote": "\"calculation\": \"31977000000 - 55663000000 = -23686000000 USD\""
+    },
+    {
+      "kind": "judgment",
+      "text": "Despite high operating income, the interest coverage ratio of roughly 4.5× (2025‑06‑01 to 2026‑05‑31) is fragile because it is based on accounting income, not cash‑generated funds.",
+      "source_file": "calculations.json",
+      "quote": "\"interest_coverage_x\": \"4.480539247662535333768210481\""
+    },
+    {
+      "kind": "judgment",
+      "text": "Oracle’s cash position grew from $31.3 bn to $36.4 bn between May 31 and August 31, 2026, but this increase is offset by rising notes payable and non‑current borrowings, keeping net‑debt high.",
+      "source_file": "facts.json",
+      "quote": "\"cash\": {\"value\": \"31289000000\",...\"end\": \"2026-05-31\"}, \"cash\": {\"value\": \"36369000000\",...\"end\": \"2026-08-31\"}"
+    },
+    {
+      "kind": "judgment",
+      "text": "Oracle’s AI‑infrastructure build‑out is a competitive threat because it consumes capital at a rate of $55.7 bn in FY‑2026 (capex) while still dependent on customer pre‑payments and external financing.",
+      "source_file": "10K_2026-06-22_0001193125-26-277521.txt",
+      "quote": "\"$55.7 billion of cash used for capital expenditures\""
+    },
+    {
+      "kind": "scenario",
+      "text": "If Oracle cannot refinance $129.5 bn of outstanding debt before 2026‑2066 (as disclosed in its 10‑K) at favorable rates, interest expense could rise sharply, compressing margins.",
+      "source_file": "10K_2026-06-22_0001193125-26-277521.txt",
+      "quote": "\"We had an aggregate of $129.5 billion of outstanding indebtedness that will mature between calendar year 2026 and calendar year 2066\""
+    },
+    {
+      "kind": "scenario",
+      "text": "A downturn in AI spending (e.g., if OpenAI, a major customer, fails to fund its contracts) could leave Oracle with under‑utilized data‑center leases and higher fixed costs.",
+      "source_file": "agency_source.txt",
+      "quote": "\"OpenAI remains a key credit risk... If OpenAI were unable to pay Oracle, we believe Oracle could be left with massive data center leases that it might be unable to exit\""
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "unverifiable",
+      "text": "The credit report claims that Oracle’s “negative free cash flow” flag is triggered, but it does not provide the full cash‑flow statement to verify whether non‑operating cash items (e.g., cash from financing) offset the operating deficit.",
+      "source_file": "financial_flags.json",
+      "quote": "\"key\": \"negative_fcf\", \"label\": \"Negative free cash flow\", \"value\": \"-23686000000\""
+    },
+    {
+      "kind": "unverifiable",
+      "text": "The agency rationale quotes “we now expect weaker free operating cash flow (FOCF) in fiscal 2027” but the exact forecasted FOCF number is not present in any supplied filing; thus the magnitude of the shortfall cannot be quantified.",
+      "source_file": "agency_source.txt",
+      "quote": "\"Alongside the heightened business risk, we now expect weaker free operating cash flow (FOCF) in fiscal 2027\""
+    },
+    {
+      "kind": "unverifiable",
+      "text": "The claim that “Oracle’s AI business could be outspent by Microsoft’s Azure AI services” is a competitive inference not directly supported by any quantitative data in the supplied sources.",
+      "source_file": "competitor/10Q_2026-10-28_0001193125-26-436133.txt",
+      "quote": "\"Microsoft’s revenue includes Product $14,631 million and Service $77,648 million\""
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "judgment",
+      "text": "Continued capex surpassing operating cash flow will likely force Oracle to tap additional financing (debt or equity) within the next 12‑18 months.",
+      "source_file": "financial_flags.json",
+      "quote": "\"value\": \"-23686000000\", \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\""
+    },
+    {
+      "kind": "judgment",
+      "text": "Rising interest rates could increase the cost of refinancing the $129.5 bn debt portfolio, eroding the current interest‑coverage cushion.",
+      "source_file": "10K_2026-06-22_0001193125-26-277521.txt",
+      "quote": "\"If prevailing interest rates or other factors at the time of refinancing result in higher interest rates... the interest expense relating to that refinanced indebtedness would increase\""
+    },
+    {
+      "kind": "scenario",
+      "text": "If AI‑related customer pre‑payments decline, Oracle may lose the cash‑flow timing cushion that currently masks operating deficits (see 10‑K line 1507‑1511 which lists $5.0 bn of cash from Mandatory Convertible Preferred Stock and $4.9 bn from investment sales).",
+      "source_file": "10K_2026-06-22_0001193125-26-277521.txt",
+      "quote": "\"$5.0 billion of cash proceeds from the issuance of Mandatory Convertible Preferred Stock... $4.9 billion of cash from the sale of our investments\""
+    }
+  ],
+  "unresolved_questions": [
+    "What is Oracle’s total defined long‑term debt (the metric used by rating agencies) for the periods ending 2026‑05‑31 and 2026‑08‑31? The filings provide only notes payable and long‑term notes and loans, and the credit review notes state that \"Defined long‑term debt: unknown; the separate current and noncurrent long‑term debt inputs were not established\" (source: credit_report, line 27‑30).",
+    "What is Oracle’s leverage ratio (debt‑to‑EBITDA or debt‑to‑adjusted earnings) for fiscal 2027, which S&P explicitly cites as remaining above 4× (source: agency_source.txt, line 45‑49)? The required EBITDA or earnings figures are not disclosed in the credit report or the supplied filings.",
+    "How much of the $90‑$95 bn FY‑2027 capital‑expenditure guidance (cited in the agency rationale) is already funded by cash, debt, or equity issuances? The credit report shows cash balance and notes but does not break out the financing mix for this projected capex (source: 10K_2026‑06‑22_0001193125‑26‑277521.txt, line 1507‑1511).",
+    "What is the competitive positioning of Oracle’s AI‑infrastructure business relative to Microsoft’s Azure AI services in terms of market share, pricing power, and customer contracts? The credit report includes qualitative risk statements (source: agency_source.txt, line 34‑38) but no quantitative market‑share data."
+  ]
+}

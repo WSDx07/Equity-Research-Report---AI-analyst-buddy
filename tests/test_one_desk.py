@@ -9,6 +9,38 @@ import one_desk
 
 
 class EmptyScreenTest(unittest.TestCase):
+    def test_optional_credit_links_and_verifier_preserved(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            def synthetic_command(label, command, **kwargs):
+                if label == 'agent team':
+                    team = Path(command[command.index('--run-dir') + 1]); team.mkdir()
+                    (team / 'facts.json').write_text('{"company":{"ticker":"SYN","cik":1},"concepts":{}}', encoding='utf-8')
+                    (team / 'verified_report.md').write_text('Verified team.\n', encoding='utf-8')
+                    (team / 'verifier_output.json').write_text('original marks', encoding='utf-8')
+                    return f'Verified report: {team / "verified_report.md"}\n', 0.0
+                team = Path(command[command.index('--run') + 1])
+                worksheet = team / 'worksheet.md'; worksheet.write_text('Worksheet.\n', encoding='utf-8')
+                return f'Worksheet: {worksheet}\n', 0.0
+
+            def fake_credit(ticker, run_dir):
+                run_dir.mkdir()
+                (run_dir / 'companyfacts.json').write_text('{}', encoding='utf-8')
+                report = run_dir / 'credit_report.md'
+                (run_dir / 'credit_perspectives.md').write_text('Review', encoding='utf-8')
+                report.write_text('[facts](companyfacts.json) [SEC](https://sec.gov) [review](credit_perspectives.md)\n', encoding='utf-8')
+                return report
+
+            with patch.object(one_desk, 'RUNS', Path(tmp)), patch.object(one_desk, 'latest_registry', return_value=None), \
+                    patch.object(one_desk, 'run_command', side_effect=synthetic_command), \
+                    patch.object(one_desk, 'worksheet_hook'), patch('credit_desk.run', side_effect=fake_credit):
+                report = one_desk.run('SYN', None, include_credit=True)
+            text = report.read_text(encoding='utf-8')
+            self.assertIn('[facts](credit/companyfacts.json)', text)
+            self.assertIn('[SEC](https://sec.gov)', text)
+            self.assertIn('[review](credit/credit_perspectives.md)', text)
+            self.assertTrue((report.parent / 'credit/companyfacts.json').is_file())
+            self.assertEqual((report.parent / 'team/verifier_output.json').read_text(encoding='utf-8'), 'original marks')
+
     def test_synthetic_ticker_report_adds_unavailable_flags_without_extra_stages(self):
         # SYNTHETIC saved evidence; no live data, providers, or worksheet execution.
         with tempfile.TemporaryDirectory() as tmp:

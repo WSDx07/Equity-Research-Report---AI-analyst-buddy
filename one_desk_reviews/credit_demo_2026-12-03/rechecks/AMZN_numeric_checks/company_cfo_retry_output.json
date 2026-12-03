@@ -1,0 +1,126 @@
+{
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Cash and cash equivalents were $86,810 million at 2025‑12‑31.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"86810000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n",
+      "evidence_id": "E013",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Long‑term debt (current) was $2,748 million at 2025‑12‑31.",
+      "source_file": "facts.json",
+      "quote": "      \"debt_current\": {\n        \"tag\": \"us-gaap:LongTermDebtCurrent\",\n        \"value\": \"2748000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n",
+      "evidence_id": "E003",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Long‑term debt (non‑current) was $65,648 million at 2025‑12‑31.",
+      "source_file": "facts.json",
+      "quote": "      \"debt_noncurrent\": {\n        \"tag\": \"us-gaap:LongTermDebtNoncurrent\",\n        \"value\": \"65648000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n",
+      "evidence_id": "E008",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Operating income for the FY 2025 period was $79,975 million.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"79975000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n",
+      "evidence_id": "E018",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Interest expense for the FY 2025 period was $2,274 million.",
+      "source_file": "facts.json",
+      "quote": "      \"interest_expense\": {\n        \"tag\": \"us-gaap:InterestExpenseNonoperating\",\n        \"value\": \"2274000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n",
+      "evidence_id": "E023",
+      "evidence_ids": []
+    },
+    {
+      "kind": "calculation",
+      "text": "Interest‑coverage ratio FY 2025 = 79,975 million ÷ 2,274 million = **35.17×** (period 2025‑01‑01 to 2025‑12‑31, USD).",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": \"68396000000\",\n    \"net_debt_usd\": \"-18414000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"35.16930518909410729991204925\",\n",
+      "evidence_id": "E036",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Net cash provided by operating activities FY 2025 was $139,514 million.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"139514000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n",
+      "evidence_id": "E028",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Cash and cash equivalents at 2024‑12‑31 were $78,779 million.",
+      "source_file": "financial_flags.json",
+      "quote": "          \"slot\": \"prior\",\n          \"value\": \"78779000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"start\": null,\n          \"end\": \"2024-12-31\",\n          \"accession\": \"0001018724-26-000004\",\n",
+      "evidence_id": "E055",
+      "evidence_ids": []
+    },
+    {
+      "kind": "calculation",
+      "text": "Cash increase from 2024‑12‑31 to 2025‑12‑31 = $86,810 million – $78,779 million = **+$8,031 million**.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"8031000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"86810000000 - 78779000000 = 8031000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E064",
+      "evidence_ids": []
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The headline‑risk of a “declining cash balance” is overstated. Cash rose from $78,779 million at 2024‑12‑31 to $86,810 million at 2025‑12‑31, a net increase of $8,031 million, and operating cash flow for FY 2025 was $139,514 million – providing a comfortable liquidity buffer.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"86810000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n",
+      "evidence_id": "E013",
+      "evidence_ids": []
+    },
+    {
+      "kind": "judgment",
+      "text": "The claim that rising debt poses an imminent solvency risk ignores the fact that FY 2025 net‑debt was negative (debt $68,396 million vs cash $86,810 million), yielding a net‑cash position of –$18,414 million. This indicates that the company’s cash resources more than cover its defined long‑term debt.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": \"68396000000\",\n    \"net_debt_usd\": \"-18414000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"35.16930518909410729991204925\",\n",
+      "evidence_id": "E036",
+      "evidence_ids": []
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "If the company continues to issue large amounts of non‑current debt (the FY 2025 non‑current balance was $65,648 million and the 2026 non‑current balance is not disclosed in the available evidence), refinancing exposure could increase, especially if market interest rates rise.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "Interest expense rose from $2.274 billion for FY 2025 to $1.691 billion for the three‑month period 2026‑07‑01 to 2026‑09‑30. While the quarterly figure is lower on a raw basis, annualizing the Q3‑2026 expense would suggest a higher rate, potentially compressing the interest‑coverage ratio if the trend continues.",
+      "source_file": "facts.json",
+      "quote": "      \"interest_expense\": {\n        \"tag\": \"us-gaap:InterestExpenseNonoperating\",\n        \"value\": \"2274000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n",
+      "evidence_id": "E023",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "Capital expenditures (additions_to_property_and_equipment) are not disclosed in the available evidence for FY 2025 nor Q3 2026, preventing the calculation of free‑cash‑flow. A significant rise in capex could erode the strong operating‑cash‑flow surplus.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What is the total amount of capital expenditures (additions_to_property_and_equipment) for FY 2025 and Q3 2026? This is required to compute free cash flow.",
+    "What are the detailed components of long‑term debt as of 2026‑09‑30 (non‑current portion and maturity schedule)?",
+    "Is there any off‑balance‑sheet debt (e.g., operating leases, contingent liabilities) that is not captured by the defined long‑term debt measure?",
+    "What is the composition of the cash balance (restricted cash, cash equivalents, short‑term investments) and are any credit facilities attached that limit its free use?"
+  ]
+}

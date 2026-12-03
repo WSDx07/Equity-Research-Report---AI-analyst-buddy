@@ -1,0 +1,113 @@
+{
+  "findings": [
+    {
+      "kind": "calculation",
+      "text": "For FY 2025‑06‑01 to 2026‑06‑30, interest coverage was 50.88 × (Operating Income $155,237 M ÷ Interest Expense $3,051 M).",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": \"40294000000\",\n    \"net_debt_usd\": \"19359000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"50.88069485414618157980989839\",\n",
+      "evidence_id": "E036"
+    },
+    {
+      "kind": "calculation",
+      "text": "For Q3‑2026 (2026‑07‑01 to 2026‑09‑30), interest coverage improved to 52.78 × (Operating Income $45,915 M ÷ Interest Expense $870 K).",
+      "source_file": "calculations.json",
+      "quote": "  },\n  \"10-Q\": {\n    \"defined_debt_usd\": \"35481000000\",\n    \"net_debt_usd\": \"15200000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"52.77586206896551724137931034\",\n",
+      "evidence_id": "E041"
+    },
+    {
+      "kind": "calculation",
+      "text": "Operating cash flow exceeded capex by $66,987 M for the fiscal year, indicating a large free‑cash‑flow buffer (Operating Cash $182,935 M – Capex $115,948 M).",
+      "source_file": "calculations.json",
+      "quote": "  \"10-K\": {\n    \"defined_debt_usd\": \"40294000000\",\n    \"net_debt_usd\": \"19359000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"50.88069485414618157980989839\",\n    \"operating_cash_flow_less_capex_usd\": \"66987000000\"\n",
+      "evidence_id": "E037"
+    },
+    {
+      "kind": "calculation",
+      "text": "In the September quarter, operating cash flow exceeded capex by $18,633 M (Operating Cash $58,000 M – Capex $39,367 M).",
+      "source_file": "calculations.json",
+      "quote": "  \"10-Q\": {\n    \"defined_debt_usd\": \"35481000000\",\n    \"net_debt_usd\": \"15200000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"52.77586206896551724137931034\",\n    \"operating_cash_flow_less_capex_usd\": \"18633000000\"\n",
+      "evidence_id": "E042"
+    },
+    {
+      "kind": "fact",
+      "text": "Cash and cash equivalents stood at $20,935 M as of 30 Jun 2026 (10‑K).",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"20935000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-06-30\",\n        \"filed\": \"2026-07-29\",\n",
+      "evidence_id": "E013"
+    },
+    {
+      "kind": "fact",
+      "text": "Cash and cash equivalents were $20,281 M as of 30 Sep 2026 (10‑Q).",
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"cash_and_cash_equivalents\",\n          \"slot\": \"current\",\n          \"value\": \"20935000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"start\": null,\n          \"end\": \"2026-06-30\",\n",
+      "evidence_id": "E064"
+    },
+    {
+      "kind": "calculation",
+      "text": "Defined net debt (long‑term debt $40,294 M – cash $20,935 M) = $19,359 M at 30 Jun 2026.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": \"40294000000\",\n    \"net_debt_usd\": \"19359000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"50.88069485414618157980989839\",\n",
+      "evidence_id": "E036"
+    },
+    {
+      "kind": "calculation",
+      "text": "Defined net debt (long‑term debt $35,481 M – cash $20,281 M) = $15,200 M at 30 Sep 2026.",
+      "source_file": "calculations.json",
+      "quote": "  },\n  \"10-Q\": {\n    \"defined_debt_usd\": \"35481000000\",\n    \"net_debt_usd\": \"15200000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"52.77586206896551724137931034\",\n",
+      "evidence_id": "E041"
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The credit‑desk flag for “Declining cash” (‑$9,307 M vs. prior year) may overstate risk. Even after the decline, cash remains ~ $20 B, comfortably exceeding current debt and providing a net cash position of $19 B. The drop aligns with known capital allocation (share repurchases, dividend payments) rather than a liquidity crisis.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-9307000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"20935000000 - 30242000000 = -9307000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E069"
+    },
+    {
+      "kind": "judgment",
+      "text": "The “Rising debt (defined coverage)” flag did not trigger; in fact, long‑term debt fell from $40,152 M (2025‑06‑30) to $40,294 M (2026‑06‑30) – a net reduction of $2.86 B when accounting for the $9.2 B decrease in current debt. This suggests debt is not accelerating, contrary to any overstated risk narrative.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"long_term_debt_noncurrent\",\n          \"slot\": \"prior\",\n",
+      "evidence_id": "E070"
+    },
+    {
+      "kind": "judgment",
+      "text": "Interest‑coverage improvement from 50.9 × to 52.8 × contradicts any claim that coverage is eroding. The higher ratio in the most recent quarter demonstrates a strengthening ability to meet interest obligations.",
+      "source_file": "calculations.json",
+      "quote": "  },\n  \"10-Q\": {\n    \"defined_debt_usd\": \"35481000000\",\n    \"net_debt_usd\": \"15200000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"52.77586206896551724137931034\",\n",
+      "evidence_id": "E041"
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "Potential pressure from upcoming debt maturities: the filings do not disclose the schedule of principal repayments. Without this schedule, it is uncertain whether cash generation will be sufficient to meet near‑term debt obligations.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "scenario",
+      "text": "Capital‑expenditure outlook: the current capex run‑rate ($115.9 B FY, $39.4 B Q3) could rise if Microsoft accelerates cloud‑infrastructure investment, which would compress the free‑cash‑flow cushion.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "scenario",
+      "text": "Macroeconomic slowdown: a material decline in operating income (currently $155 B FY) would lower both interest coverage and cash‑flow surplus, exposing the net‑debt position.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    }
+  ],
+  "unresolved_questions": [
+    "What is the detailed maturity profile of the $40 B long‑term debt (principal due in the next 1‑5 years vs. longer term)?",
+    "Are there any covenant restrictions (e.g., leverage, interest‑coverage covenants) that could be breached under a modest earnings contraction?",
+    "What portion of cash is restricted (e.g., for debt‑service escrow, tax liabilities) versus unrestricted for operating purposes?",
+    "What are the company’s announced dividend and share‑repurchase plans for FY 2027, and how might they affect net cash?",
+    "Is there any off‑balance‑sheet financing (e.g., operating leases, commercial paper) that is not captured in the ‘defined long‑term debt’ metric?"
+  ]
+}

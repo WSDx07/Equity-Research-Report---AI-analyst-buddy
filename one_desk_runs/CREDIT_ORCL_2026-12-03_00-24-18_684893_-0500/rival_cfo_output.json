@@ -1,0 +1,113 @@
+{
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Oracle’s cash balance grew from $31.3 bn at 2026‑05‑31 to $36.4 bn at 2026‑08‑31, a $5.1 bn increase.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"31289000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E003"
+    },
+    {
+      "kind": "fact",
+      "text": "Notes payable (current) rose from $7.2 bn to $7.6 bn and non‑current long‑term notes and loans fell from $122.3 bn to $117.7 bn between the two reporting dates.",
+      "source_file": "facts.json",
+      "quote": "      \"notes_current\": {\n        \"tag\": \"us-gaap:NotesPayableCurrent\",\n        \"value\": \"7199000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E013"
+    },
+    {
+      "kind": "calculation",
+      "text": "Net debt (notes and loans less cash) = $129,541 m – $31,289 m = $98,252 m for the fiscal year ending 2026‑05‑31.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": \"129541000000\",\n    \"notes_and_loans_less_cash_usd\": \"98252000000\",\n    \"interest_coverage_x\": \"4.480539247662535333768210481\",\n",
+      "evidence_id": "E036"
+    },
+    {
+      "kind": "calculation",
+      "text": "Net debt (notes and loans less cash) = $125,337 m – $36,369 m = $88,968 m for the quarter ending 2026‑08‑31.",
+      "source_file": "calculations.json",
+      "quote": "  },\n  \"10-Q\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": \"125337000000\",\n    \"notes_and_loans_less_cash_usd\": \"88968000000\",\n    \"interest_coverage_x\": \"4.711484593837535014005602241\",\n",
+      "evidence_id": "E041"
+    },
+    {
+      "kind": "fact",
+      "text": "Operating cash flow was $31.977 bn for FY2026, while capital expenditures were $55.663 bn, producing a negative operating‑cash‑flow‑after‑capex of –$23.686 bn.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"31977000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-06-01\",\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E023"
+    },
+    {
+      "kind": "fact",
+      "text": "For the three‑month quarter, operating cash flow was $23.103 bn and capex $28.499 bn, a negative $5.396 bn after capex.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-23686000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"31977000000 - 55663000000 = -23686000000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+      "evidence_id": "E057"
+    },
+    {
+      "kind": "fact",
+      "text": "Interest coverage (operating income ÷ interest expense) was 4.48× for FY2026 and 4.71× for the latest quarter.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": \"129541000000\",\n    \"notes_and_loans_less_cash_usd\": \"98252000000\",\n    \"interest_coverage_x\": \"4.480539247662535333768210481\",\n",
+      "evidence_id": "E036"
+    },
+    {
+      "kind": "unverifiable",
+      "text": "Oracle explicitly states that its enterprise cloud, software and hardware offerings compete directly with Alphabet Inc. (Google).",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The agency’s downgrade rationale cites “weaker free operating cash flow (FOCF) in fiscal 2027.” The evidence shows a cash balance that more than doubled year‑over‑year and a net‑debt decline from $98.3 bn to $89.0 bn, suggesting that Oracle has a sizable liquidity buffer that could offset short‑term cash‑flow strain. Without a detailed cash‑flow forecast, the downgrade’s cash‑flow premise is not fully substantiated.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"31289000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E003"
+    },
+    {
+      "kind": "judgment",
+      "text": "The credit flag for “Rising debt (defined coverage)” is marked as insufficient evidence because prior‑period long‑term debt values are missing. Using only notes‑payable and long‑term notes and loans – which are not a complete debt schedule – may understate total indebtedness, especially given Oracle’s sizable lease and revolving‑credit obligations. The absence of a defined long‑term‑debt figure weakens any assessment of debt‑service capacity.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing long_term_debt_noncurrent.prior; missing values are not zero.\"\n",
+      "evidence_id": "E070"
+    },
+    {
+      "kind": "judgment",
+      "text": "Negative free cash flow is flagged, yet the analysis does not identify the drivers of the large capex outflow (e.g., data‑center build‑out, acquisition integration, or legacy system retirement). Without a breakdown, the risk that capex will continue to outpace operating cash flow cannot be quantified.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-23686000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"31977000000 - 55663000000 = -23686000000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+      "evidence_id": "E057"
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "If operating cash flow continues to lag behind capex, Oracle will need to fund the gap via cash on hand, new borrowing, or asset sales. Given the net‑debt still exceeds $80 bn, additional borrowing could be constrained by covenant limits or higher market rates.",
+      "source_file": "calculations.json",
+      "quote": "  \"10-Q\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": \"125337000000\",\n    \"notes_and_loans_less_cash_usd\": \"88968000000\",\n    \"interest_coverage_x\": \"4.711484593837535014005602241\",\n    \"operating_cash_flow_less_capex_usd\": \"-5396000000\"\n",
+      "evidence_id": "E042"
+    },
+    {
+      "kind": "scenario",
+      "text": "Rising interest rates could erode the current interest‑coverage cushion (4.5‑4.7×). A modest 1 % increase in interest expense would reduce coverage to roughly 3.8×, approaching levels that could trigger covenant breaches in a high‑leverage environment.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": \"129541000000\",\n    \"notes_and_loans_less_cash_usd\": \"98252000000\",\n    \"interest_coverage_x\": \"4.480539247662535333768210481\",\n",
+      "evidence_id": "E036"
+    },
+    {
+      "kind": "scenario",
+      "text": "Competitive pressure from Alphabet’s Cloud services (Google Cloud) may force Oracle to accelerate capex to retain market share, further stressing cash‑flow generation.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    }
+  ],
+  "unresolved_questions": [
+    "What is the composition and maturity profile of Oracle’s total defined long‑term debt (including leases, revolving facilities, and other borrowings) not captured by the notes‑payable categories?",
+    "What portion of the $55.7 bn FY2026 capex is discretionary (e.g., data‑center expansion) versus contractual (e.g., maintenance, acquisition‑related)?",
+    "How does Oracle’s cloud‑revenue growth rate compare to Alphabet’s over the same period, and what is the expected runway for market‑share gain or loss?",
+    "Are there any off‑balance‑sheet obligations or covenant‑related restrictions that could limit additional borrowing?",
+    "What is the expected timing and amount of any upcoming debt maturities in FY2027‑2029?"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "status": "partial",
+  "start": "2001-01-01",
+  "end": "2026-12-03",
+  "total_hits": 2,
+  "scanned": [
+    {
+      "file": "distress_history/0001032210-01-501248_d10q.htm.txt",
+      "filed": "2001-10-30",
+      "form": "10-Q",
+      "document_type": "10-Q",
+      "accession": "0001032210-01-501248",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000103221001501248/d10q.htm"
+    }
+  ],
+  "mentions": [
+    {
+      "file": "distress_history/0001032210-01-501248_d10q.htm.txt",
+      "line": 1036,
+      "text": "ceased operations and filed for bankruptcy. The Company does not expect to recover any portion of its investment in Webvan Group, Inc.",
+      "filed": "2001-10-30",
+      "form": "10-Q",
+      "document_type": "10-Q",
+      "accession": "0001032210-01-501248",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000103221001501248/d10q.htm"
+    },
+    {
+      "file": "distress_history/0001032210-01-501248_d10q.htm.txt",
+      "line": 1724,
+      "text": "30, 2001, our recorded basis in our investment in Webvan Group, Inc. was reduced to zero as Webvan Group, Inc. ceased operations and filed for bankruptcy. We do not expect to recover any portion of our investment in Webvan Group, Inc.",
+      "filed": "2001-10-30",
+      "form": "10-Q",
+      "document_type": "10-Q",
+      "accession": "0001032210-01-501248",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000103221001501248/d10q.htm"
+    }
+  ],
+  "errors": [
+    "0001032210-01-000141 0002.txt: HTTPError: 404 Client Error: Not Found for url: https://www.sec.gov/Archives/edgar/data/1018724/000103221001000141/0002.txt"
+  ],
+  "max_hits_fetched": 15,
+  "query": "\"filed for bankruptcy\" OR \"filed for chapter 11\" OR \"defaulted on\" OR \"substantial doubt\" OR \"unable to continue as a going concern\" OR \"debt restructuring\"",
+  "search_url": "https://efts.sec.gov/LATEST/search-index?q=%22filed+for+bankruptcy%22+OR+%22filed+for+chapter+11%22+OR+%22defaulted+on%22+OR+%22substantial+doubt%22+OR+%22unable+to+continue+as+a+going+concern%22+OR+%22debt+restructuring%22&ciks=0001018724&dateRange=custom&startdt=2001-01-01&enddt=2026-12-03&forms=10-K%2C10-Q%2C8-K&size=100",
+  "total_relation": "eq"
+}

@@ -1,0 +1,106 @@
+{
+  "takeaway": {
+    "kind": "fact",
+    "text": "Visa generates ample operating cash flow and a 37× interest‑coverage ratio, but a $4.2 bn cash decline and upcoming note maturities leave modest liquidity uncertainty.",
+    "source_file": "",
+    "quote": "",
+    "evidence_id": "",
+    "evidence_ids": []
+  },
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Cash and cash equivalents were $12.938 billion at 2026‑09‑30.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"12938000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-11-05\",\n",
+      "evidence_id": "E013",
+      "evidence_ids": [
+        "E013"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Defined long‑term debt was $22.071 billion (current $2.716 bn + non‑current $19.355 bn) at 2026‑09‑30.",
+      "source_file": "facts.json",
+      "quote": "      \"debt_current\": {\n        \"tag\": \"us-gaap:LongTermDebtCurrent\",\n        \"value\": \"2716000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-11-05\",\n",
+      "evidence_id": "E003",
+      "evidence_ids": [
+        "E003",
+        "E008"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Net defined debt (debt minus cash) was $9.133 billion at 2026‑09‑30.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"12938000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-11-05\",\n",
+      "evidence_id": "E013",
+      "evidence_ids": [
+        "E013",
+        "E003",
+        "E008"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Interest coverage for FY 2025‑10‑01 to 2026‑09‑30 was 37.1× (operating income $28.110 bn ÷ interest expense $0.758 bn).",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"28110000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-10-01\",\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-11-05\",\n",
+      "evidence_id": "E018",
+      "evidence_ids": [
+        "E018",
+        "E023"
+      ]
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The claim that cash “comfortably covers” the $22.1 bn defined debt overstates the cushion; cash is $12.938 bn, leaving $9.133 bn of net defined debt that must be serviced by operating cash flow.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"12938000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-11-05\",\n",
+      "evidence_id": "E013",
+      "evidence_ids": [
+        "E013",
+        "E003",
+        "E008"
+      ]
+    },
+    {
+      "kind": "judgment",
+      "text": "The assertion that debt is rising is incorrect; prior total defined debt (current $5.569 bn + non‑current $19.602 bn = $25.171 bn) fell to $22.071 bn, a decline of $3.1 bn.",
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"long_term_debt_noncurrent\",\n          \"slot\": \"prior\",\n          \"value\": \"19602000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:LongTermDebtNoncurrent\",\n          \"start\": null,\n          \"end\": \"2025-09-30\",\n",
+      "evidence_id": "E066",
+      "evidence_ids": [
+        "E066",
+        "E071"
+      ]
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "Capital expenditures for FY 2025‑10‑01 to 2026‑09‑30 are not disclosed, so free‑cash‑flow (operating cash flow minus capex) cannot be measured; this limits confidence that cash generation will cover future investment needs.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "Senior notes 2.0 % due 2029 and 2.375 % due 2034 will need refinancing; higher market rates could raise interest expense and erode the strong interest‑coverage cushion.",
+      "source_file": "10K_2026-11-05_0001403161-26-000134.txt",
+      "quote": "2.000% Senior Notes due 2029 | | V29 | | New York Stock Exchange\n",
+      "evidence_id": "E098",
+      "evidence_ids": [
+        "E100"
+      ]
+    }
+  ],
+  "unresolved_questions": [
+    "What is Visa’s total debt when off‑balance‑sheet obligations (e.g., revolving credit facilities, operating leases, commercial paper) are added to the defined long‑term debt?",
+    "What were Visa’s capital expenditures for FY 2025‑10‑01 to 2026‑09‑30 to calculate free cash flow?",
+    "What is the aggregate principal amount outstanding for the 2.0 % senior notes due 2029 and the 2.375 % senior notes due 2034?"
+  ]
+}

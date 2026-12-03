@@ -1,0 +1,156 @@
+{
+  "analysis_date": "2026-12-03",
+  "notice": "Investigation flags only: they do not prove financial distress or imply Buy/Sell. No flag applies only to the checked metric and dates. This is distinct from bond repayment risk and is not model verification.",
+  "flags": [
+    {
+      "key": "negative_fcf",
+      "label": "Negative free cash flow",
+      "formula": "operating cash flow - normalized capex outflow",
+      "unit": "USD",
+      "inputs": [
+        {
+          "concept": "cash_from_operations",
+          "slot": "current",
+          "value": "41565000000",
+          "unit": "USD",
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "start": "2025-02-01",
+          "end": "2026-01-31",
+          "accession": "0000104169-26-000055",
+          "filed": "2026-03-13",
+          "source_file": "facts.json",
+          "definition": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "coverage": "consolidated"
+        },
+        {
+          "concept": "additions_to_property_and_equipment",
+          "slot": "current",
+          "value": "26642000000",
+          "unit": "USD",
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "start": "2025-02-01",
+          "end": "2026-01-31",
+          "accession": "0000104169-26-000055",
+          "filed": "2026-03-13",
+          "source_file": "facts.json",
+          "definition": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "coverage": "consolidated",
+          "sign_convention": "positive_outflow",
+          "normalized_outflow": "26642000000"
+        }
+      ],
+      "value": "14923000000",
+      "status": "no_flag",
+      "calculation": "41565000000 - 26642000000 = 14923000000 USD",
+      "note": "Investigate operating cash flow, working capital, and capex; no cause has been established."
+    },
+    {
+      "key": "declining_cash",
+      "label": "Declining cash",
+      "formula": "current cash - prior cash",
+      "unit": "USD",
+      "inputs": [
+        {
+          "concept": "cash_and_cash_equivalents",
+          "slot": "prior",
+          "value": "9037000000",
+          "unit": "USD",
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "start": null,
+          "end": "2025-01-31",
+          "accession": "0000104169-26-000055",
+          "filed": "2026-03-13",
+          "source_file": "facts.json",
+          "definition": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "coverage": "consolidated"
+        },
+        {
+          "concept": "cash_and_cash_equivalents",
+          "slot": "current",
+          "value": "10727000000",
+          "unit": "USD",
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "start": null,
+          "end": "2026-01-31",
+          "accession": "0000104169-26-000055",
+          "filed": "2026-03-13",
+          "source_file": "facts.json",
+          "definition": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "coverage": "consolidated"
+        }
+      ],
+      "value": "1690000000",
+      "status": "no_flag",
+      "calculation": "10727000000 - 9037000000 = 1690000000 USD",
+      "note": "Cash and cash equivalents only; restricted cash and investments are excluded."
+    },
+    {
+      "key": "rising_debt",
+      "label": "Rising debt (defined coverage)",
+      "formula": "current (noncurrent + current debt) - prior (noncurrent + current debt)",
+      "unit": "USD",
+      "inputs": [
+        {
+          "concept": "long_term_debt_noncurrent",
+          "slot": "prior",
+          "value": "33401000000",
+          "unit": "USD",
+          "tag": "us-gaap:LongTermDebtNoncurrent",
+          "start": null,
+          "end": "2025-01-31",
+          "accession": "0000104169-26-000055",
+          "filed": "2026-03-13",
+          "source_file": "facts.json",
+          "definition": "us-gaap:LongTermDebtNoncurrent",
+          "coverage": "consolidated"
+        },
+        {
+          "concept": "long_term_debt_current",
+          "slot": "prior",
+          "value": "2598000000",
+          "unit": "USD",
+          "tag": "us-gaap:LongTermDebtCurrent",
+          "start": null,
+          "end": "2025-01-31",
+          "accession": "0000104169-26-000055",
+          "filed": "2026-03-13",
+          "source_file": "facts.json",
+          "definition": "us-gaap:LongTermDebtCurrent",
+          "coverage": "consolidated"
+        },
+        {
+          "concept": "long_term_debt_noncurrent",
+          "slot": "current",
+          "value": "34624000000",
+          "unit": "USD",
+          "tag": "us-gaap:LongTermDebtNoncurrent",
+          "start": null,
+          "end": "2026-01-31",
+          "accession": "0000104169-26-000055",
+          "filed": "2026-03-13",
+          "source_file": "facts.json",
+          "definition": "us-gaap:LongTermDebtNoncurrent",
+          "coverage": "consolidated"
+        },
+        {
+          "concept": "long_term_debt_current",
+          "slot": "current",
+          "value": "3542000000",
+          "unit": "USD",
+          "tag": "us-gaap:LongTermDebtCurrent",
+          "start": null,
+          "end": "2026-01-31",
+          "accession": "0000104169-26-000055",
+          "filed": "2026-03-13",
+          "source_file": "facts.json",
+          "definition": "us-gaap:LongTermDebtCurrent",
+          "coverage": "consolidated"
+        }
+      ],
+      "value": "2167000000",
+      "status": "triggered",
+      "calculation": "(current noncurrent + current portion) - (prior noncurrent + current portion): 38166000000 - 35999000000 = 2167000000 USD",
+      "note": "Current plus noncurrent long-term debt only; excludes other short-term borrowings, leases, guarantees, and other obligations."
+    }
+  ]
+}

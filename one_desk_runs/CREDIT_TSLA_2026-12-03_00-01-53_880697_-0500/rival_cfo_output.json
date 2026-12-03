@@ -1,0 +1,76 @@
+{
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Tesla reports $8.18 billion of aggregate principal indebtedness as of 31 Dec 2025.",
+      "source_file": "10K_2026-01-29_0001628280-26-003952.txt",
+      "quote": "\"As of December 31, 2025, we and our subsidiaries had outstanding $8.18 billion in aggregate principal amount of indebtedness (see Note 9, Debt, to the consolidated financial statements included elsewhere in this Annual Report on Form 10-K).\""
+    },
+    {
+      "kind": "fact",
+      "text": "Current portion of debt and finance leases was $1.64 billion at 30 Sep 2026.",
+      "source_file": "10Q_2026-10-22_0001628280-26-066775.txt",
+      "quote": "\"Current portion of debt and finance leases | 1,387 | | | 1,640\""
+    },
+    {
+      "kind": "fact",
+      "text": "Operating cash flow for the nine‑month period ended 30 Sep 2026 was $14.897 billion, while capex was $13.014 billion, leaving a residual of $1.883 billion.",
+      "source_file": "facts.json",
+      "quote": "\"cash_from_operations\": {\"value\": \"14897000000\"}, \"capex\": {\"value\": \"13014000000\"}"
+    },
+    {
+      "kind": "fact",
+      "text": "Debt repayments in 2025‑2026 totaled $5.546 billion (10‑K) and $4.954 billion (10‑Q).",
+      "source_file": "10K_2026-01-29_0001628280-26-003952.txt",
+      "quote": "\"Repayments of debt | (5,546) | | | (2,500) | | | (1,351)\""
+    },
+    {
+      "kind": "fact",
+      "text": "Debt agreements contain covenant restrictions that may limit Tesla’s ability to incur additional debt or draw down existing facilities.",
+      "source_file": "10K_2026-01-29_0001628280-26-003952.txt",
+      "quote": "\"Our debt agreements contain covenant restrictions that may limit our ability to operate our business.\""
+    },
+    {
+      "kind": "fact",
+      "text": "Tesla warns that foreign‑currency fluctuations can reduce revenue when the U.S. dollar strengthens.",
+      "source_file": "10K_2026-01-29_0001628280-26-003952.txt",
+      "quote": "\"We transact business globally in multiple currencies and have foreign currency risks related to our revenue, costs of revenue, operating expenses and localized subsidiary debt denominated in currencies other than the U.S. dollar.\""
+    },
+    {
+      "kind": "fact",
+      "text": "The filing notes that “as additional competitors enter the marketplace … we will have to adjust and continue to execute well to maintain our momentum.”",
+      "source_file": "10K_2026-01-29_0001628280-26-003952.txt",
+      "quote": "\"as additional competitors enter the marketplace and help bring the world closer to sustainable transportation, we will have to adjust and continue to execute well to maintain our momentum.\""
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The Credit Review Desk treats the $1.883 billion residual (operating cash flow less capex) as a safety buffer, but the evidence shows Tesla must also fund debt repayments ($5.5 billion), lease obligations ($1.32 billion current), and restricted‑cash commitments ($3.89 billion pledged). The net liquidity after these obligations is far tighter than the residual suggests.",
+      "source_file": "10K_2026-01-29_0001628280-26-003952.txt",
+      "quote": "\"As of December 31, 2025, we and our subsidiaries had outstanding $8.18 billion in aggregate principal amount of indebtedness, of which $1.58 billion is current. As of December 31, 2025, our total minimum lease payments was $7.96 billion, of which $1.32 billion is due in the succeeding 12 months. ... As of December 31, 2025, we had $16.51 billion and $27.55 billion of cash and cash equivalents and short-term investments, respectively. ... As of December 31, 2025, we had $3.89 billion of assets pledged as collateral for our outstanding debt.\""
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "If interest rates rise further, Tesla’s interest expense could climb from $90 million (Q3‑2026) to materially higher levels, compressing its 7.98× interest‑coverage ratio.",
+      "source_file": "facts.json",
+      "quote": "\"interest_expense\": {\"value\": \"90000000\"}, \"operating_income\": {\"value\": \"718000000\"}"
+    },
+    {
+      "kind": "scenario",
+      "text": "Accelerated roll‑out of Robotaxi and AI‑Bots will demand additional capex and R&D spending beyond the current $13.0 billion quarterly capex trend, potentially eroding the positive cash‑flow‑minus‑capex margin.",
+      "source_file": "10K_2026-01-29_0001628280-26-003952.txt",
+      "quote": "\"Our business and our future plans for expansion, supporting infrastructure for our businesses, and AI innovations, including growth in our fleet of AI‑enabled company‑operated assets and new businesses, such as our development and production of Bots, are capital‑intensive\""
+    }
+  ],
+  "unresolved_questions": [
+    "What is the detailed schedule of principal debt maturities beyond 2025, especially for the $8.18 billion outstanding?",
+    "How much of the $27.55 billion short‑term investments is readily convertible to cash without triggering covenant breaches?",
+    "What is the forecasted capex for the next two fiscal years, given the planned expansion of Robotaxi, new factories, and battery‑cell production?",
+    "How will Tesla fund the anticipated increase in AI‑related R&D (e.g., Optimus) and what is the expected impact on operating margins?",
+    "What is the magnitude of restricted cash that is unavailable for general corporate purposes, and how does it affect liquidity cushions?",
+    "Will the “Warehouse Agreement” (up to $1.5 billion borrowing secured by leasing assets) be renewed or expanded, and under what pricing terms?"
+  ]
+}

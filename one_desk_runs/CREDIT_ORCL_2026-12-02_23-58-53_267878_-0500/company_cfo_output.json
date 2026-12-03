@@ -1,0 +1,103 @@
+{
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Strong liquidity: $36,369 million cash & cash equivalents as of 2026‑08‑31, plus $708 million marketable securities.",
+      "source_file": "credit_report",
+      "quote": "- **Cash:** $36,369.00 million at 2026-08-31.\n- **Marketable securities:** $708.00 million."
+    },
+    {
+      "kind": "fact",
+      "text": "Operating income comfortably exceeds interest expense, yielding interest‑coverage >4.5×.",
+      "source_file": "credit_report",
+      "quote": "Interest coverage: $20,606.00 million operating income ÷ $4,599.00 million interest expense = 4.48× ... Interest coverage: $6,728.00 million operating income ÷ $1,428.00 million interest expense = 4.71×"
+    },
+    {
+      "kind": "fact",
+      "text": "Revenue growth: Cloud revenues rose from $7,186 million FY2025‑26 to $11,607 million FY2026‑27, a 61% increase year‑over‑year.",
+      "source_file": "credit_report",
+      "quote": "- **Cloud:** $7,186.00 million ...\n- **Cloud:** $11,607.00 million ..."
+    },
+    {
+      "kind": "judgment",
+      "text": "The downgrading rationale emphasizes weaker free operating cash flow in FY2027, yet the company’s cash balance and operating cash generation remain robust, suggesting the risk may be overstated.",
+      "source_file": "agency_source.txt",
+      "quote": "Alongside the heightened business risk, we now expect weaker free operating cash flow (FOCF) in fiscal 2027 than in our previous forecast, with S&P Global Ratings-adjusted leverage remaining above 4x over the next two years."
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "fact",
+      "text": "Oracle’s cash balance increased from $31,289.00 million at 2026‑05‑31 to $36,369.00 million at 2026‑08‑31, a rise of $5,080.00 million in three months.",
+      "source_file": "credit_report",
+      "quote": "- **Cash:** $31,289.00 million at 2026-05-31. The filing does not establish the current balance.\n- **Cash:** $36,369.00 million at 2026-08-31. The filing does not establish the current balance."
+    },
+    {
+      "kind": "fact",
+      "text": "Operating income was positive in both the FY2026 twelve‑month period ($20,606 million) and the most recent quarter ($6,728 million).",
+      "source_file": "credit_report",
+      "quote": "- **Operating income:** $20,606.00 million for 2025-06-01 to 2026-05-31.\n- **Operating income:** $6,728.00 million for 2026-06-01 to 2026-08-31."
+    },
+    {
+      "kind": "fact",
+      "text": "Interest coverage ratios were 4.48× (FY2026) and 4.71× (Q3 2026), comfortably above the “4×” threshold noted by S&P as a downgrade trigger.",
+      "source_file": "credit_report",
+      "quote": "Interest coverage: $20,606.00 million operating income ÷ $4,599.00 million interest expense = 4.48× for 2025-06-01 to 2026-05-31.\nInterest coverage: $6,728.00 million operating income ÷ $1,428.00 million interest expense = 4.71× for 2026-06-01 to 2026-08-31."
+    },
+    {
+      "kind": "judgment",
+      "text": "The agency downgrade to BBB‑ is based on a dated, un‑verified rating action (July 9 2026) and therefore should be treated as a potential rather than a definitive assessment of credit quality.",
+      "source_file": "agency_source.txt",
+      "quote": "Therefore, we lowered our long-term issuer credit rating (ICR) on Oracle to 'BBB-' from 'BBB'. The outlook is stable.\nAlongside the heightened business risk, we now expect weaker free operating cash flow (FOCF) in fiscal 2027 than in our previous forecast, with S&P Global Ratings-adjusted leverage remaining above 4x over the next two years."
+    },
+    {
+      "kind": "scenario",
+      "text": "If Oracle’s AI‑infrastructure capex stays near the high‑end of the FY2027 guidance ($90‑95 billion) and free cash flow remains negative, net debt (notes + loans less cash) could climb above $100 billion, pressuring leverage.",
+      "source_file": "calculations.json",
+      "quote": "\"notes_and_loans_less_cash_usd\": \"98252000000\" (FY2026) and \"notes_and_loans_less_cash_usd\": \"88968000000\" (Q3 2026) – showing net debt already near $90‑100 billion."
+    },
+    {
+      "kind": "unverifiable",
+      "text": "Will Oracle’s AI‑related revenue mix shift sufficiently by FY2028 to offset the heavy capital outlays and bring free cash flow into positive territory?",
+      "source_file": "agency_source.txt",
+      "quote": "We project Oracle’s cloud infrastructure business, which accounted for 27% of revenues in fiscal 2026, will make up almost 60% of revenues by fiscal 2028."
+    },
+    {
+      "kind": "judgment",
+      "text": "The negative free‑cash‑flow flag (‑$23.7 billion FY2026, ‑$5.4 billion Q3 2026) reflects a strategic investment phase rather than an immediate liquidity shortfall, given the large cash pile and ongoing financing activities (e.g., $42.7 billion senior‑note issuance).",
+      "source_file": "financial_flags.json",
+      "quote": "\"calculation\": \"31977000000 - 55663000000 = -23686000000 USD\",\n\"calculation\": \"23103000000 - 28499000000 = -5396000000 USD\""
+    },
+    {
+      "kind": "fact",
+      "text": "Oracle generated $23.1 billion of cash from operations in Q3 2026, more than enough to cover its quarterly dividend payments ($5.8 billion) and share‑repurchase activity ($95 million).",
+      "source_file": "filing_excerpts.json",
+      "quote": "\"Cash flows from operating activities: Net cash provided by operating activities 23,103 (in millions)\""
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "Sustained negative free cash flow combined with rising debt could push leverage above 5×, a level that historically heightens downgrade risk for BBB‑ issuers.",
+      "source_file": "calculations.json",
+      "quote": "\"operating_cash_flow_less_capex_usd\": \"-23686000000\" (FY2026) and \"-5396000000\" (Q3 2026)."
+    },
+    {
+      "kind": "scenario",
+      "text": "If the AI‑infrastructure market softens (e.g., reduced pre‑payments from OpenAI or other large customers), operating cash flow may decline sharply, forcing Oracle to rely more on debt or equity issuance.",
+      "source_file": "agency_source.txt",
+      "quote": "OpenAI remains a key credit risk. ... If OpenAI were unable to pay Oracle, we believe Oracle could be left with massive data center leases that it might be unable to exit or have to re‑lease to new tenants under less‑favorable terms."
+    },
+    {
+      "kind": "scenario",
+      "text": "Higher interest‑rate environment could raise the cost of refinancing the $129.5 billion of outstanding indebtedness maturing through 2066, eroding cash‑flow cushions.",
+      "source_file": "filing_excerpts.json",
+      "quote": "\"There are risks associated with our outstanding and future indebtedness. As of May 31, 2026, we had an aggregate of $129.5 billion of outstanding indebtedness that will mature between calendar year 2026 and calendar year 2066.\""
+    }
+  ],
+  "unresolved_questions": [
+    "What is the outlook for Oracle’s hybrid‑cloud revenue mix, and how quickly will the higher‑margin cloud‑services segment offset the capital‑intensive AI‑infrastructure spend?",
+    "Will the company secure additional equity or debt financing on favorable terms if leverage exceeds the 4×‑5× threshold noted by rating agencies?",
+    "How will the upcoming lease‑commitment and power‑purchase obligations (approximately $260 billion) impact cash‑flow and leverage in FY2028‑FY2029?"
+  ]
+}

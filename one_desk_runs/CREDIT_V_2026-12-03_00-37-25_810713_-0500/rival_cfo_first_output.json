@@ -1,0 +1,94 @@
+{
+  "takeaway": null,
+  "findings": [
+    {
+      "kind": "calculation",
+      "text": "Cash fell $4.226 billion from $17.164 billion at 2025‑09‑30 to $12.938 billion at 2026‑09‑30, indicating a shrinking liquidity buffer.",
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"cash_and_cash_equivalents\",\n          \"slot\": \"prior\",\n          \"value\": \"17164000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"start\": null,\n          \"end\": \"2025-09-30\",\n",
+      "evidence_id": "E054",
+      "evidence_ids": [
+        "E013"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Defined long‑term debt declined $3.100 billion, from $25.171 billion (non‑current $19.602 billion + current $5.569 billion as of 2025‑09‑30) to $22.071 billion (non‑current $19.355 billion + current $2.716 billion as of 2026‑09‑30).",
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"long_term_debt_noncurrent\",\n          \"slot\": \"prior\",\n          \"value\": \"19602000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:LongTermDebtNoncurrent\",\n          \"start\": null,\n          \"end\": \"2025-09-30\",\n",
+      "evidence_id": "E066",
+      "evidence_ids": [
+        "E076",
+        "E003",
+        "E008"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Interest coverage was 37.08× for FY 2025‑10‑01 to 2026‑09‑30 (operating income $28.11 billion ÷ interest expense $0.758 billion) and 35.45× for Q2 2026 (operating income $6.877 billion ÷ interest expense $0.194 billion).",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"28110000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-10-01\",\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-11-05\",\n",
+      "evidence_id": "E018",
+      "evidence_ids": [
+        "E023",
+        "E033"
+      ]
+    },
+    {
+      "kind": "judgment",
+      "text": "Operating cash flow was $23.728 billion for FY 2025‑10‑01 to 2026‑09‑30, but because capital expenditures are not disclosed, free cash flow cannot be confirmed.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"23728000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-10-01\",\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-11-05\",\n",
+      "evidence_id": "E028",
+      "evidence_ids": []
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "Although cash declined, the $12.938 billion balance still exceeds half of the defined net debt ($9.133 billion), providing a sizeable liquidity cushion that mitigates immediate funding concerns.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": \"22071000000\",\n    \"net_debt_usd\": \"9133000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"37.08443271767810026385224274\",\n",
+      "evidence_id": "E036",
+      "evidence_ids": [
+        "E013"
+      ]
+    },
+    {
+      "kind": "judgment",
+      "text": "The reduction in defined debt may hide underlying obligations: senior notes of 2.375 % due 2034 and 2.000 % due 2029 remain on the books, and other non‑debt liabilities (operating leases, contingent commitments) are not captured in the defined‑debt metric.",
+      "source_file": "10K_2026-11-05_0001403161-26-000134.txt",
+      "quote": "2.375% Senior Notes due 2034 | | V34 | | New York Stock Exchange\n",
+      "evidence_id": "E100",
+      "evidence_ids": [
+        "E136"
+      ]
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "Maturing senior notes (2029, 2034) will require refinancing; higher market rates could increase interest expense and erode the strong coverage ratios.",
+      "source_file": "10K_2026-11-05_0001403161-26-000134.txt",
+      "quote": "2.000% Senior Notes due 2029 | | V29 | | New York Stock Exchange\n",
+      "evidence_id": "E098",
+      "evidence_ids": [
+        "E100"
+      ]
+    },
+    {
+      "kind": "scenario",
+      "text": "Competitive pressure from fintech payment networks could force Visa to invest heavily in new technology, stressing cash if capital spending rises without corresponding cash‑flow growth.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What were Visa’s total capital expenditures for FY 2025‑10‑01 to 2026‑09‑30? (Capex data missing).",
+    "What is the amount of other long‑term obligations (operating leases, contingent liabilities) not reflected in the defined‑debt measure? (No evidence provided).",
+    "How will the anticipated rise in benchmark interest rates affect Visa’s future interest expense and coverage? (Only current expense known).",
+    "Takeaway: Visa’s cash cushion has shrunk while debt remains high; the firm relies on strong operating income to cover interest, but missing capex data and upcoming debt maturities create liquidity uncertainty that matters for investors because it influences the ability to meet obligations without raising fresh funding."
+  ]
+}

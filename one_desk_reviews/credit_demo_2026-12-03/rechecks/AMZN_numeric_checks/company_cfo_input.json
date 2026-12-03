@@ -1,0 +1,618 @@
+{
+  "role": "Simulated company CFO: examine strongest evidence of financial strength and challenge overstated risks.",
+  "rules": "Review the credit report and provided saved evidence. You are a simulated viewpoint, never an actual executive. Do not assign a credit rating. For each finding, challenge, and future pressure provide a kind and text. Support factual, calculated, and judgment claims with relevant saved evidence. Report period, currency, units, inputs and formula where relevant. Label judgments, scenarios and unverifiable claims with their respective kind; cite evidence when available. Challenge at least one claim or gap where evidence permits; otherwise explicitly explain the evidence gap. Give unresolved questions. Do not invent facts. The Credit Review Judge must compare both CFO arguments against original evidence, state which arguments are better supported and why, consider strengths and risks, and explain where evidence does not support a decision. CFO statements are arguments, not evidence; do not rely on their citations without checking the saved sources. If a CFO output is unavailable or fails source checks, say so and do not treat it as verified.\nFor claims grounded in evidence, select an evidence_id from evidence_catalog. Copy the identifier exactly; the application will attach the saved source and exact passage. Leave source_file and quote empty when using an evidence_id. The selected passage must support the specific claim, not just mention the same company or metric. If no passage supports a claim, do not invent a citation: label the claim unverifiable or scenario, and explain the missing information in unresolved_questions. Still provide your perspective with whatever evidence is available. An evidence ID establishes only the location of a passage, not that it proves your interpretation. A calculation must include its inputs, formula, period and units; if the necessary evidence is unavailable, state the gap. Identify periods by their actual start and end dates. Do not infer a fiscal-quarter number from a calendar month; use a fiscal-quarter label only if a source explicitly supplies it. Do not compare a full-year flow with a quarterly or year-to-date flow to infer growth or decline; use matching durations and comparable periods, or state that the comparison is unavailable. Do not describe defined long-term debt as total debt. Express a reasoned overall view without filling evidence gaps with invented facts. Cite the level of a balance separately from its change; a change in cash is not the total cash balance. Do not call a fiscal-year-end to later-quarter change year-over-year. Cite every figure in a factual claim. For a calculation or comparison using multiple passages, put the first ID in evidence_id and all additional IDs in evidence_ids. If the evidence does not support a claim, state the limitation. The judge must assess whether each CFO's cited evidence actually supports its argument, and must point out incompatible periods or unsupported calculations.",
+  "analysis_date": "2026-12-03",
+  "company": {
+    "ticker": "AMZN",
+    "name": "AMAZON COM INC",
+    "cik": 1018724
+  },
+  "competitor_selection": {
+    "method": "generic",
+    "ticker": null,
+    "reason": "No specific competitor established from dated evidence."
+  },
+  "credit_report": "# Credit Challenge Desk: AMAZON COM INC (AMZN)\n\nAnalysis date: 2026-12-03\n\nThe desk does not assign a credit rating or predict default. It examines evidence for and against a dated agency view and possible financial pressures. The team verifier did not verify this feature.\n\n## Agency rating evidence\n\n**Search:** searched. Web search cannot guarantee that the latest agency action was found. [Search details](rating_search.json).\n\n**Issuer rating: unknown.** No verifiable issuer-rating action was found in the limited search. The desk cannot compare its evidence with an agency rating until a dated issuer action is supplied. [Search Google manually](https://www.google.com/search?q=AMAZON+COM+INC+S%26P+Moody+issuer+credit+rating+outlook).\n\n## Credit interpretation\n\nThe evidence below can point in different directions. Positive operating income and coverage can support debt-service capacity; persistent cash shortfalls, weakening cash balances, or rising debt can create pressure. These measures do not establish whether distress will occur.\n\nAmounts are in USD millions, rounded to two decimals; calculations use unrounded whole-USD inputs. Quarterly operating income and interest cover three months. Quarterly cash flows cover the fiscal year to date and are not annualized.\n\n## What the filings show\n\n### 10-K — period ended 2025-12-31\n\n- **Cash:** $86,810.00 million at 2025-12-31. The filing does not establish the current balance.\n- **Defined long-term debt:** $2,748.00 million current + $65,648.00 million noncurrent = $68,396.00 million. This measure can omit other borrowings and obligations.\n- **Defined net debt:** $68,396.00 million debt − $86,810.00 million cash = $-18,414.00 million. This is not a complete measure of obligations.\n- **Interest coverage:** $79,975.00 million operating income ÷ $2,274.00 million interest expense = 35.17× for 2025-01-01 to 2025-12-31. Operating income exceeded interest expense. This accounting ratio does not show cash available to pay interest.\n- **Operating cash flow less capital spending:** unknown; compatible cash-flow and capital-spending inputs were not both established.\n\n### 10-Q — period ended 2026-09-30\n\n- **Cash:** $55,783.00 million at 2026-09-30. The filing does not establish the current balance.\n- **Defined long-term debt:** $6,827.00 million current + $173,125.00 million noncurrent = $179,952.00 million. This measure can omit other borrowings and obligations.\n- **Defined net debt:** $179,952.00 million debt − $55,783.00 million cash = $124,169.00 million. This is not a complete measure of obligations.\n- **Interest coverage:** $28,076.00 million operating income ÷ $1,691.00 million interest expense = 16.60× for 2026-07-01 to 2026-09-30. Operating income exceeded interest expense. This accounting ratio does not show cash available to pay interest.\n- **Operating cash flow less capital spending:** unknown; compatible cash-flow and capital-spending inputs were not both established.\n\n\n## Evidence to weigh against the agency view\n\nThese observations are the desk’s interpretation, not the agency’s rating decision. They are not sufficient to validate or reproduce the rating.\n\n- **Potential support:** Annual operating income covered reported interest expense 35.17 times. It is an accounting measure, not cash available for debt service.\n- **Funding gap:** Unknown; compatible annual cash-flow inputs are unavailable.\n\n## Possible future pressure\n\n- Future funding pressure cannot be assessed from cash flow and capital spending because compatible inputs are missing.\n- Annual operating income covered interest expense on this accounting measure. A fall in operating income or rise in interest expense could reduce that cushion.\n\n## Past financial distress\n\nSEC full-text search from 2001-01-01 to 2026-12-03; status: **partial**. Search hits: 2; documents opened: 1. [Search details](distress_mentions.json).\nThe desk checks up to 15 of the most recently filed returned documents for a limited set of phrases. A filing can discuss a different company, a hypothetical event, or an event from an earlier date. The filing date is not necessarily the event date. This search cannot establish the last time the issuer experienced distress.\n**Most recent matching passages for review** (not verified distress events):\n- Filed 2001-10-30, 10-Q, document 10-Q, accession 0001032210-01-501248; [saved document](distress_history/0001032210-01-501248_d10q.htm.txt), line 1036: ceased operations and filed for bankruptcy. The Company does not expect to recover any portion of its investment in Webvan Group, Inc.\n- Filed 2001-10-30, 10-Q, document 10-Q, accession 0001032210-01-501248; [saved document](distress_history/0001032210-01-501248_d10q.htm.txt), line 1724: 30, 2001, our recorded basis in our investment in Webvan Group, Inc. was reduced to zero as Webvan Group, Inc. ceased operations and filed for bankruptcy. We do not expect to recover any portion of our investment in Webvan Group, Inc.\n- Search limitation: 0001032210-01-000141 0002.txt: HTTPError: 404 Client Error: Not Found for url: https://www.sec.gov/Archives/edgar/data/1018724/000103221001000141/0002.txt\n\n## Financial flags\n\nThese flags prompt investigation; they do not establish distress. [Detailed flag evidence](financial_flags.json).\n\n- **Negative free cash flow: Unknown.** Missing additions_to_property_and_equipment.current; missing values are not zero.\n- **Declining cash: No flag for the checked dates.** cash and cash equivalents $78,779.00 million (as of to 2024-12-31); cash and cash equivalents $86,810.00 million (as of to 2025-12-31). Calculated change or difference: $8,031.00 million.\n- **Rising debt (defined coverage): Triggered.** long term debt noncurrent $52,623.00 million (as of to 2024-12-31); long term debt current $5,017.00 million (as of to 2024-12-31); long term debt noncurrent $65,648.00 million (as of to 2025-12-31); long term debt current $2,748.00 million (as of to 2025-12-31). Calculated change or difference: $10,756.00 million.\n\n## Evidence and limits\n\nAgency evidence comes from a limited web search, a supplied action, or a locally catalogued fallback. See [search results and status](rating_search.json). This is not a comprehensive rating search. A missing rating does not mean the issuer is unrated. A bond rating is not an issuer rating. Maturities, refinancing, covenants and commitments were not assessed.\n\nInputs below come from SEC company facts. Their tags, accessions, periods and exact whole-USD values are saved in [facts.json](facts.json) and [companyfacts.json](companyfacts.json). A filing statement line is not established automatically; check the linked filing.\n\n### 10-K source details\n\n- debt current: 2,748,000,000 USD; as of to 2025-12-31; [us-gaap:LongTermDebtCurrent](companyfacts.json), `/facts/us-gaap/LongTermDebtCurrent/units/USD`; accession 0001018724-26-000004.\n- debt noncurrent: 65,648,000,000 USD; as of to 2025-12-31; [us-gaap:LongTermDebtNoncurrent](companyfacts.json), `/facts/us-gaap/LongTermDebtNoncurrent/units/USD`; accession 0001018724-26-000004.\n- cash: 86,810,000,000 USD; as of to 2025-12-31; [us-gaap:CashAndCashEquivalentsAtCarryingValue](companyfacts.json), `/facts/us-gaap/CashAndCashEquivalentsAtCarryingValue/units/USD`; accession 0001018724-26-000004.\n- operating income: 79,975,000,000 USD; 2025-01-01 to 2025-12-31; [us-gaap:OperatingIncomeLoss](companyfacts.json), `/facts/us-gaap/OperatingIncomeLoss/units/USD`; accession 0001018724-26-000004.\n- interest expense: 2,274,000,000 USD; 2025-01-01 to 2025-12-31; [us-gaap:InterestExpenseNonoperating](companyfacts.json), `/facts/us-gaap/InterestExpenseNonoperating/units/USD`; accession 0001018724-26-000004.\n- cash from operations: 139,514,000,000 USD; 2025-01-01 to 2025-12-31; [us-gaap:NetCashProvidedByUsedInOperatingActivities](companyfacts.json), `/facts/us-gaap/NetCashProvidedByUsedInOperatingActivities/units/USD`; accession 0001018724-26-000004.\n\n### 10-Q source details\n\n- debt current: 6,827,000,000 USD; as of to 2026-09-30; [us-gaap:LongTermDebtCurrent](companyfacts.json), `/facts/us-gaap/LongTermDebtCurrent/units/USD`; accession 0001018724-26-000040.\n- debt noncurrent: 173,125,000,000 USD; as of to 2026-09-30; [us-gaap:LongTermDebtNoncurrent](companyfacts.json), `/facts/us-gaap/LongTermDebtNoncurrent/units/USD`; accession 0001018724-26-000040.\n- cash: 55,783,000,000 USD; as of to 2026-09-30; [us-gaap:CashAndCashEquivalentsAtCarryingValue](companyfacts.json), `/facts/us-gaap/CashAndCashEquivalentsAtCarryingValue/units/USD`; accession 0001018724-26-000040.\n- operating income: 28,076,000,000 USD; 2026-07-01 to 2026-09-30; [us-gaap:OperatingIncomeLoss](companyfacts.json), `/facts/us-gaap/OperatingIncomeLoss/units/USD`; accession 0001018724-26-000040.\n- interest expense: 1,691,000,000 USD; 2026-07-01 to 2026-09-30; [us-gaap:InterestExpenseNonoperating](companyfacts.json), `/facts/us-gaap/InterestExpenseNonoperating/units/USD`; accession 0001018724-26-000040.\n- cash from operations: 113,841,000,000 USD; 2026-01-01 to 2026-09-30; [us-gaap:NetCashProvidedByUsedInOperatingActivities](companyfacts.json), `/facts/us-gaap/NetCashProvidedByUsedInOperatingActivities/units/USD`; accession 0001018724-26-000040.\n\n## Filings\n\n- [10-K filed 2026-02-06, period 2025-12-31](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm); [saved text](10K_2026-02-06_0001018724-26-000004.txt).\n- [10-Q filed 2026-10-30, period 2026-09-30](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm); [saved text](10Q_2026-10-30_0001018724-26-000040.txt).\n\n[FINRA corporate and agency bonds](https://www.finra.org/finra-data/fixed-income/corp-and-agency): manual bond research only; not a complete debt schedule.\n\n[Three-perspective credit review](credit_perspectives.md). The team verifier did not verify this review.\n",
+  "evidence_catalog": {
+    "E001": {
+      "source_file": "facts.json",
+      "quote": "    {\n      \"form\": \"10-K\",\n      \"filed\": \"2026-02-06\",\n      \"period_end\": \"2025-12-31\",\n      \"accession\": \"0001018724-26-000004\",\n      \"url\": \"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm\",\n      \"file\": \"10K_2026-02-06_0001018724-26-000004.txt\"\n"
+    },
+    "E002": {
+      "source_file": "facts.json",
+      "quote": "    {\n      \"form\": \"10-Q\",\n      \"filed\": \"2026-10-30\",\n      \"period_end\": \"2026-09-30\",\n      \"accession\": \"0001018724-26-000040\",\n      \"url\": \"https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm\",\n      \"file\": \"10Q_2026-10-30_0001018724-26-000040.txt\"\n"
+    },
+    "E003": {
+      "source_file": "facts.json",
+      "quote": "      \"debt_current\": {\n        \"tag\": \"us-gaap:LongTermDebtCurrent\",\n        \"value\": \"2748000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n"
+    },
+    "E004": {
+      "source_file": "facts.json",
+      "quote": "        \"tag\": \"us-gaap:LongTermDebtCurrent\",\n        \"value\": \"2748000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n        \"accession\": \"0001018724-26-000004\",\n"
+    },
+    "E005": {
+      "source_file": "facts.json",
+      "quote": "        \"value\": \"2748000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n        \"accession\": \"0001018724-26-000004\",\n        \"form\": \"10-K\",\n"
+    },
+    "E006": {
+      "source_file": "facts.json",
+      "quote": "        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n        \"accession\": \"0001018724-26-000004\",\n        \"form\": \"10-K\",\n        \"source\": \"companyfacts.json\",\n"
+    },
+    "E007": {
+      "source_file": "facts.json",
+      "quote": "        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n        \"accession\": \"0001018724-26-000004\",\n        \"form\": \"10-K\",\n        \"source\": \"companyfacts.json\",\n        \"source_pointer\": \"/facts/us-gaap/LongTermDebtCurrent/units/USD\"\n"
+    },
+    "E008": {
+      "source_file": "facts.json",
+      "quote": "      \"debt_noncurrent\": {\n        \"tag\": \"us-gaap:LongTermDebtNoncurrent\",\n        \"value\": \"65648000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n"
+    },
+    "E009": {
+      "source_file": "facts.json",
+      "quote": "        \"tag\": \"us-gaap:LongTermDebtNoncurrent\",\n        \"value\": \"65648000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n        \"accession\": \"0001018724-26-000004\",\n"
+    },
+    "E010": {
+      "source_file": "facts.json",
+      "quote": "        \"value\": \"65648000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n        \"accession\": \"0001018724-26-000004\",\n        \"form\": \"10-K\",\n"
+    },
+    "E011": {
+      "source_file": "facts.json",
+      "quote": "        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n        \"accession\": \"0001018724-26-000004\",\n        \"form\": \"10-K\",\n        \"source\": \"companyfacts.json\",\n"
+    },
+    "E012": {
+      "source_file": "facts.json",
+      "quote": "        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n        \"accession\": \"0001018724-26-000004\",\n        \"form\": \"10-K\",\n        \"source\": \"companyfacts.json\",\n        \"source_pointer\": \"/facts/us-gaap/LongTermDebtNoncurrent/units/USD\"\n"
+    },
+    "E013": {
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"86810000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n"
+    },
+    "E014": {
+      "source_file": "facts.json",
+      "quote": "        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"86810000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n        \"accession\": \"0001018724-26-000004\",\n"
+    },
+    "E015": {
+      "source_file": "facts.json",
+      "quote": "        \"value\": \"86810000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n        \"accession\": \"0001018724-26-000004\",\n        \"form\": \"10-K\",\n"
+    },
+    "E016": {
+      "source_file": "facts.json",
+      "quote": "        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n        \"accession\": \"0001018724-26-000004\",\n        \"form\": \"10-K\",\n        \"source\": \"companyfacts.json\",\n"
+    },
+    "E017": {
+      "source_file": "facts.json",
+      "quote": "        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n        \"accession\": \"0001018724-26-000004\",\n        \"form\": \"10-K\",\n        \"source\": \"companyfacts.json\",\n        \"source_pointer\": \"/facts/us-gaap/CashAndCashEquivalentsAtCarryingValue/units/USD\"\n"
+    },
+    "E018": {
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"79975000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n"
+    },
+    "E019": {
+      "source_file": "facts.json",
+      "quote": "        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"79975000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n        \"accession\": \"0001018724-26-000004\",\n"
+    },
+    "E020": {
+      "source_file": "facts.json",
+      "quote": "        \"value\": \"79975000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n        \"accession\": \"0001018724-26-000004\",\n        \"form\": \"10-K\",\n"
+    },
+    "E021": {
+      "source_file": "facts.json",
+      "quote": "        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n        \"accession\": \"0001018724-26-000004\",\n        \"form\": \"10-K\",\n        \"source\": \"companyfacts.json\",\n"
+    },
+    "E022": {
+      "source_file": "facts.json",
+      "quote": "        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n        \"accession\": \"0001018724-26-000004\",\n        \"form\": \"10-K\",\n        \"source\": \"companyfacts.json\",\n        \"source_pointer\": \"/facts/us-gaap/OperatingIncomeLoss/units/USD\"\n"
+    },
+    "E023": {
+      "source_file": "facts.json",
+      "quote": "      \"interest_expense\": {\n        \"tag\": \"us-gaap:InterestExpenseNonoperating\",\n        \"value\": \"2274000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n"
+    },
+    "E024": {
+      "source_file": "facts.json",
+      "quote": "        \"tag\": \"us-gaap:InterestExpenseNonoperating\",\n        \"value\": \"2274000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n        \"accession\": \"0001018724-26-000004\",\n"
+    },
+    "E025": {
+      "source_file": "facts.json",
+      "quote": "        \"value\": \"2274000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n        \"accession\": \"0001018724-26-000004\",\n        \"form\": \"10-K\",\n"
+    },
+    "E026": {
+      "source_file": "facts.json",
+      "quote": "        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n        \"accession\": \"0001018724-26-000004\",\n        \"form\": \"10-K\",\n        \"source\": \"companyfacts.json\",\n"
+    },
+    "E027": {
+      "source_file": "facts.json",
+      "quote": "        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n        \"accession\": \"0001018724-26-000004\",\n        \"form\": \"10-K\",\n        \"source\": \"companyfacts.json\",\n        \"source_pointer\": \"/facts/us-gaap/InterestExpenseNonoperating/units/USD\"\n"
+    },
+    "E028": {
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"139514000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n"
+    },
+    "E029": {
+      "source_file": "facts.json",
+      "quote": "        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"139514000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n        \"accession\": \"0001018724-26-000004\",\n"
+    },
+    "E030": {
+      "source_file": "facts.json",
+      "quote": "        \"value\": \"139514000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n        \"accession\": \"0001018724-26-000004\",\n        \"form\": \"10-K\",\n"
+    },
+    "E031": {
+      "source_file": "facts.json",
+      "quote": "        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n        \"accession\": \"0001018724-26-000004\",\n        \"form\": \"10-K\",\n        \"source\": \"companyfacts.json\",\n"
+    },
+    "E032": {
+      "source_file": "facts.json",
+      "quote": "        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n        \"accession\": \"0001018724-26-000004\",\n        \"form\": \"10-K\",\n        \"source\": \"companyfacts.json\",\n        \"source_pointer\": \"/facts/us-gaap/NetCashProvidedByUsedInOperatingActivities/units/USD\"\n"
+    },
+    "E033": {
+      "source_file": "facts.json",
+      "quote": "      \"debt_current\": {\n        \"tag\": \"us-gaap:LongTermDebtCurrent\",\n        \"value\": \"6827000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-10-30\",\n"
+    },
+    "E034": {
+      "source_file": "facts.json",
+      "quote": "        \"tag\": \"us-gaap:LongTermDebtCurrent\",\n        \"value\": \"6827000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-10-30\",\n        \"accession\": \"0001018724-26-000040\",\n"
+    },
+    "E035": {
+      "source_file": "facts.json",
+      "quote": "        \"value\": \"6827000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-10-30\",\n        \"accession\": \"0001018724-26-000040\",\n        \"form\": \"10-Q\",\n"
+    },
+    "E036": {
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": \"68396000000\",\n    \"net_debt_usd\": \"-18414000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"35.16930518909410729991204925\",\n"
+    },
+    "E037": {
+      "source_file": "calculations.json",
+      "quote": "  \"10-K\": {\n    \"defined_debt_usd\": \"68396000000\",\n    \"net_debt_usd\": \"-18414000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"35.16930518909410729991204925\",\n    \"operating_cash_flow_less_capex_usd\": null\n"
+    },
+    "E038": {
+      "source_file": "calculations.json",
+      "quote": "    \"defined_debt_usd\": \"68396000000\",\n    \"net_debt_usd\": \"-18414000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"35.16930518909410729991204925\",\n    \"operating_cash_flow_less_capex_usd\": null\n  },\n"
+    },
+    "E039": {
+      "source_file": "calculations.json",
+      "quote": "    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"35.16930518909410729991204925\",\n    \"operating_cash_flow_less_capex_usd\": null\n  },\n  \"10-Q\": {\n    \"defined_debt_usd\": \"179952000000\",\n"
+    },
+    "E040": {
+      "source_file": "calculations.json",
+      "quote": "    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"35.16930518909410729991204925\",\n    \"operating_cash_flow_less_capex_usd\": null\n  },\n  \"10-Q\": {\n    \"defined_debt_usd\": \"179952000000\",\n    \"net_debt_usd\": \"124169000000\",\n"
+    },
+    "E041": {
+      "source_file": "calculations.json",
+      "quote": "  },\n  \"10-Q\": {\n    \"defined_debt_usd\": \"179952000000\",\n    \"net_debt_usd\": \"124169000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"16.60319337670017740981667652\",\n"
+    },
+    "E042": {
+      "source_file": "calculations.json",
+      "quote": "  \"10-Q\": {\n    \"defined_debt_usd\": \"179952000000\",\n    \"net_debt_usd\": \"124169000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"16.60319337670017740981667652\",\n    \"operating_cash_flow_less_capex_usd\": null\n"
+    },
+    "E043": {
+      "source_file": "calculations.json",
+      "quote": "    \"defined_debt_usd\": \"179952000000\",\n    \"net_debt_usd\": \"124169000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"16.60319337670017740981667652\",\n    \"operating_cash_flow_less_capex_usd\": null\n  }\n"
+    },
+    "E044": {
+      "source_file": "calculations.json",
+      "quote": "    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"16.60319337670017740981667652\",\n    \"operating_cash_flow_less_capex_usd\": null\n  }\n}\n"
+    },
+    "E045": {
+      "source_file": "calculations.json",
+      "quote": "    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"16.60319337670017740981667652\",\n    \"operating_cash_flow_less_capex_usd\": null\n  }\n}\n"
+    },
+    "E046": {
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Negative free cash flow\",\n      \"formula\": \"operating cash flow - normalized capex outflow\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"cash_from_operations\",\n          \"slot\": \"current\",\n"
+    },
+    "E047": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"cash_from_operations\",\n          \"slot\": \"current\",\n          \"value\": \"139514000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n          \"start\": \"2025-01-01\",\n          \"end\": \"2025-12-31\",\n"
+    },
+    "E048": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"slot\": \"current\",\n          \"value\": \"139514000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n          \"start\": \"2025-01-01\",\n          \"end\": \"2025-12-31\",\n          \"accession\": \"0001018724-26-000004\",\n"
+    },
+    "E049": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n          \"start\": \"2025-01-01\",\n          \"end\": \"2025-12-31\",\n          \"accession\": \"0001018724-26-000004\",\n          \"filed\": \"2026-02-06\",\n          \"source_file\": \"facts.json\",\n"
+    },
+    "E050": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n          \"start\": \"2025-01-01\",\n          \"end\": \"2025-12-31\",\n          \"accession\": \"0001018724-26-000004\",\n          \"filed\": \"2026-02-06\",\n          \"source_file\": \"facts.json\",\n          \"definition\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n"
+    },
+    "E051": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"end\": \"2025-12-31\",\n          \"accession\": \"0001018724-26-000004\",\n          \"filed\": \"2026-02-06\",\n          \"source_file\": \"facts.json\",\n          \"definition\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n          \"coverage\": \"consolidated\"\n        }\n"
+    },
+    "E052": {
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing additions_to_property_and_equipment.current; missing values are not zero.\"\n    },\n    {\n"
+    },
+    "E053": {
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Declining cash\",\n      \"formula\": \"current cash - prior cash\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"cash_and_cash_equivalents\",\n          \"slot\": \"prior\",\n"
+    },
+    "E054": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"cash_and_cash_equivalents\",\n          \"slot\": \"prior\",\n          \"value\": \"78779000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"start\": null,\n          \"end\": \"2024-12-31\",\n"
+    },
+    "E055": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"slot\": \"prior\",\n          \"value\": \"78779000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"start\": null,\n          \"end\": \"2024-12-31\",\n          \"accession\": \"0001018724-26-000004\",\n"
+    },
+    "E056": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"start\": null,\n          \"end\": \"2024-12-31\",\n          \"accession\": \"0001018724-26-000004\",\n          \"filed\": \"2026-02-06\",\n          \"source_file\": \"facts.json\",\n"
+    },
+    "E057": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"start\": null,\n          \"end\": \"2024-12-31\",\n          \"accession\": \"0001018724-26-000004\",\n          \"filed\": \"2026-02-06\",\n          \"source_file\": \"facts.json\",\n          \"definition\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n"
+    },
+    "E058": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"end\": \"2024-12-31\",\n          \"accession\": \"0001018724-26-000004\",\n          \"filed\": \"2026-02-06\",\n          \"source_file\": \"facts.json\",\n          \"definition\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"coverage\": \"consolidated\"\n        },\n"
+    },
+    "E059": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"cash_and_cash_equivalents\",\n          \"slot\": \"current\",\n          \"value\": \"86810000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"start\": null,\n          \"end\": \"2025-12-31\",\n"
+    },
+    "E060": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"slot\": \"current\",\n          \"value\": \"86810000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"start\": null,\n          \"end\": \"2025-12-31\",\n          \"accession\": \"0001018724-26-000004\",\n"
+    },
+    "E061": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"start\": null,\n          \"end\": \"2025-12-31\",\n          \"accession\": \"0001018724-26-000004\",\n          \"filed\": \"2026-02-06\",\n          \"source_file\": \"facts.json\",\n"
+    },
+    "E062": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"start\": null,\n          \"end\": \"2025-12-31\",\n          \"accession\": \"0001018724-26-000004\",\n          \"filed\": \"2026-02-06\",\n          \"source_file\": \"facts.json\",\n          \"definition\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n"
+    },
+    "E063": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"end\": \"2025-12-31\",\n          \"accession\": \"0001018724-26-000004\",\n          \"filed\": \"2026-02-06\",\n          \"source_file\": \"facts.json\",\n          \"definition\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"coverage\": \"consolidated\"\n        }\n"
+    },
+    "E064": {
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"8031000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"86810000000 - 78779000000 = 8031000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n"
+    },
+    "E065": {
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"long_term_debt_noncurrent\",\n          \"slot\": \"prior\",\n"
+    },
+    "E066": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"long_term_debt_noncurrent\",\n          \"slot\": \"prior\",\n          \"value\": \"52623000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:LongTermDebtNoncurrent\",\n          \"start\": null,\n          \"end\": \"2024-12-31\",\n"
+    },
+    "E067": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"slot\": \"prior\",\n          \"value\": \"52623000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:LongTermDebtNoncurrent\",\n          \"start\": null,\n          \"end\": \"2024-12-31\",\n          \"accession\": \"0001018724-26-000004\",\n"
+    },
+    "E068": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:LongTermDebtNoncurrent\",\n          \"start\": null,\n          \"end\": \"2024-12-31\",\n          \"accession\": \"0001018724-26-000004\",\n          \"filed\": \"2026-02-06\",\n          \"source_file\": \"facts.json\",\n"
+    },
+    "E069": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"tag\": \"us-gaap:LongTermDebtNoncurrent\",\n          \"start\": null,\n          \"end\": \"2024-12-31\",\n          \"accession\": \"0001018724-26-000004\",\n          \"filed\": \"2026-02-06\",\n          \"source_file\": \"facts.json\",\n          \"definition\": \"us-gaap:LongTermDebtNoncurrent\",\n"
+    },
+    "E070": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"end\": \"2024-12-31\",\n          \"accession\": \"0001018724-26-000004\",\n          \"filed\": \"2026-02-06\",\n          \"source_file\": \"facts.json\",\n          \"definition\": \"us-gaap:LongTermDebtNoncurrent\",\n          \"coverage\": \"consolidated\"\n        },\n"
+    },
+    "E071": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"long_term_debt_current\",\n          \"slot\": \"prior\",\n          \"value\": \"5017000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:LongTermDebtCurrent\",\n          \"start\": null,\n          \"end\": \"2024-12-31\",\n"
+    },
+    "E072": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"slot\": \"prior\",\n          \"value\": \"5017000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:LongTermDebtCurrent\",\n          \"start\": null,\n          \"end\": \"2024-12-31\",\n          \"accession\": \"0001018724-26-000004\",\n"
+    },
+    "E073": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:LongTermDebtCurrent\",\n          \"start\": null,\n          \"end\": \"2024-12-31\",\n          \"accession\": \"0001018724-26-000004\",\n          \"filed\": \"2026-02-06\",\n          \"source_file\": \"facts.json\",\n"
+    },
+    "E074": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"tag\": \"us-gaap:LongTermDebtCurrent\",\n          \"start\": null,\n          \"end\": \"2024-12-31\",\n          \"accession\": \"0001018724-26-000004\",\n          \"filed\": \"2026-02-06\",\n          \"source_file\": \"facts.json\",\n          \"definition\": \"us-gaap:LongTermDebtCurrent\",\n"
+    },
+    "E075": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"end\": \"2024-12-31\",\n          \"accession\": \"0001018724-26-000004\",\n          \"filed\": \"2026-02-06\",\n          \"source_file\": \"facts.json\",\n          \"definition\": \"us-gaap:LongTermDebtCurrent\",\n          \"coverage\": \"consolidated\"\n        },\n"
+    },
+    "E076": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"long_term_debt_noncurrent\",\n          \"slot\": \"current\",\n          \"value\": \"65648000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:LongTermDebtNoncurrent\",\n          \"start\": null,\n          \"end\": \"2025-12-31\",\n"
+    },
+    "E077": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"slot\": \"current\",\n          \"value\": \"65648000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:LongTermDebtNoncurrent\",\n          \"start\": null,\n          \"end\": \"2025-12-31\",\n          \"accession\": \"0001018724-26-000004\",\n"
+    },
+    "E078": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:LongTermDebtNoncurrent\",\n          \"start\": null,\n          \"end\": \"2025-12-31\",\n          \"accession\": \"0001018724-26-000004\",\n          \"filed\": \"2026-02-06\",\n          \"source_file\": \"facts.json\",\n"
+    },
+    "E079": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"tag\": \"us-gaap:LongTermDebtNoncurrent\",\n          \"start\": null,\n          \"end\": \"2025-12-31\",\n          \"accession\": \"0001018724-26-000004\",\n          \"filed\": \"2026-02-06\",\n          \"source_file\": \"facts.json\",\n          \"definition\": \"us-gaap:LongTermDebtNoncurrent\",\n"
+    },
+    "E080": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"end\": \"2025-12-31\",\n          \"accession\": \"0001018724-26-000004\",\n          \"filed\": \"2026-02-06\",\n          \"source_file\": \"facts.json\",\n          \"definition\": \"us-gaap:LongTermDebtNoncurrent\",\n          \"coverage\": \"consolidated\"\n        },\n"
+    },
+    "E081": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "xml version='1.0' encoding='ASCII'?\n"
+    },
+    "E082": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "XBRL Document Created with the Workiva Platform\n"
+    },
+    "E083": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "r:37081941-b624-466d-b74a-17e66a7e35a4,g:213ace60-c1f0-452c-8fe8-205d78a113cf,d:9e7c0f1183ed47abbb1f061fe4864e14\n"
+    },
+    "E084": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "SECURITIES AND EXCHANGE COMMISSION\n"
+    },
+    "E085": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "____________________________________\n"
+    },
+    "E086": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "____________________________________\n"
+    },
+    "E087": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "☒ | ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934\n"
+    },
+    "E088": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "For the fiscal year ended December 31, 2025\n"
+    },
+    "E089": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "☐ | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934\n"
+    },
+    "E090": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "For the transition period from to .\n"
+    },
+    "E091": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "____________________________________\n"
+    },
+    "E092": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "(Exact name of registrant as specified in its charter)\n"
+    },
+    "E093": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "(State or other jurisdiction of\n"
+    },
+    "E094": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "incorporation or organization) | | (I.R.S. Employer\n"
+    },
+    "E095": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "Seattle, Washington 98109-5210\n"
+    },
+    "E096": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "(Address and telephone number, including area code, of registrant’s principal executive offices)\n"
+    },
+    "E097": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "Securities registered pursuant to Section 12(b) of the Act:\n"
+    },
+    "E098": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "Title of Each Class | Trading Symbol(s) | Name of Each Exchange on Which Registered\n"
+    },
+    "E099": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "Common Stock, par value $.01 per share | AMZN | Nasdaq Global Select Market\n"
+    },
+    "E100": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "Securities registered pursuant to Section 12(g) of the Act:\n"
+    },
+    "E101": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "____________________________________\n"
+    },
+    "E102": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "Indicate by check mark if the registrant is a well-known seasoned issuer, as defined in Rule 405 of the Securities Act. Yes ☒ No ☐\n"
+    },
+    "E103": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "Indicate by check mark if the registrant is not required to file reports pursuant to Section 13 or Section 15(d) of the Exchange Act. Yes ☐ No ☒\n"
+    },
+    "E104": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "Indicate by check mark whether the registrant (1) has filed all reports required to be filed by Section 13 or 15(d) of the Securities Exchange Act of 1934 during the preceding 12 months (or for such shorter period that the registrant was required to file such reports), and (2) has been subject to such filing requirements for the past 90 days. Yes ☒ No ☐\n"
+    },
+    "E105": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "Indicate by check mark whether the registrant has submitted electronically every Interactive Data File required to be submitted pursuant to Rule 405 of Regulation S-T during the preceding 12 months (or for such shorter period that the registrant was required to submit such files). Yes ☒ No ☐\n"
+    },
+    "E106": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "Indicate by check mark whether the registrant is a large accelerated filer, an accelerated filer, a non-accelerated filer, a smaller reporting company, or an emerging growth company. See the definitions of “large accelerated filer,” “accelerated filer,” “smaller reporting company,” and “emerging growth company” in Rule 12b-2 of the Exchange Act.\n"
+    },
+    "E107": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "Large accelerated filer | | ☒ | Accelerated filer | | ☐\n"
+    },
+    "E108": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "Non-accelerated filer | | ☐ | Smaller reporting company | | ☐\n"
+    },
+    "E109": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. ☐\n"
+    },
+    "E110": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "Indicate by check mark whether the registrant has filed a report on and attestation to its management’s assessment of the effectiveness of its internal control over financial reporting under Section 404(b) of the Sarbanes-Oxley Act (15 U.S.C. 7262(b)) by the registered public accounting firm that prepared or issued its audit report. ☒\n"
+    },
+    "E111": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "If securities are registered pursuant to Section 12(b) of the Exchange Act, indicate by check mark whether the financial statements of the registrant included in the filing reflect the correction of an error to previously issued financial statements. ☐\n"
+    },
+    "E112": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant’s executive officers during the relevant recovery period pursuant to §240.10D-1(b). ☐\n"
+    },
+    "E113": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "Indicate by check mark whether the registrant is a shell company (as defined in Rule 12b-2 of the Exchange Act). Yes ☐ No ☒\n"
+    },
+    "E114": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "Aggregate market value of voting stock held by non-affiliates of the registrant as of June 30, 2025 | $ | 2,118,061,430,046\n"
+    },
+    "E115": {
+      "source_file": "10K_2026-02-06_0001018724-26-000004.txt",
+      "quote": "Number of shares of common stock outstanding as of January 28, 2026 | 10,734,920,870\n"
+    },
+    "E116": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "xml version='1.0' encoding='ASCII'?\n"
+    },
+    "E117": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "XBRL Document Created with the Workiva Platform\n"
+    },
+    "E118": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "r:019fb50f-7290-7414-b810-a5ce4cb42892,g:caaa9ae6-ed01-4097-a811-5c8ab07a556a,d:1c5c4335930744b88b400791ab4d9564\n"
+    },
+    "E119": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "SECURITIES AND EXCHANGE COMMISSION\n"
+    },
+    "E120": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "____________________________________\n"
+    },
+    "E121": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "____________________________________\n"
+    },
+    "E122": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "☒ | QUARTERLY REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934\n"
+    },
+    "E123": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "For the quarterly period ended September 30, 2026\n"
+    },
+    "E124": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "☐ | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934\n"
+    },
+    "E125": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "For the transition period from to .\n"
+    },
+    "E126": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "____________________________________\n"
+    },
+    "E127": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "(Exact name of registrant as specified in its charter)\n"
+    },
+    "E128": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "____________________________________\n"
+    },
+    "E129": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "(State or other jurisdiction of\n"
+    },
+    "E130": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "incorporation or organization) | | (I.R.S. Employer\n"
+    },
+    "E131": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "410 Terry Avenue North, Seattle, Washington 98109-5210\n"
+    },
+    "E132": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "(Address and telephone number, including area code, of registrant’s principal executive offices)\n"
+    },
+    "E133": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "Securities registered pursuant to Section 12(b) of the Act:\n"
+    },
+    "E134": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "Title of Each Class | Trading Symbol(s) | Name of Each Exchange on Which Registered\n"
+    },
+    "E135": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "Common Stock, par value $.01 per share | AMZN | The Nasdaq Stock Market LLC\n"
+    },
+    "E136": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "Floating Rate Notes due 2028 | —\n"
+    },
+    "E137": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "____________________________________\n"
+    },
+    "E138": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "Indicate by check mark whether the registrant (1) has filed all reports required to be filed by Section 13 or 15(d) of the Securities Exchange Act of 1934 during the preceding 12 months (or for such shorter period that the registrant was required to file such reports), and (2) has been subject to such filing requirements for the past 90 days. Yes ☒ No ☐\n"
+    },
+    "E139": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "Indicate by check mark whether the registrant has submitted electronically every Interactive Data File required to be submitted pursuant to Rule 405 of Regulation S-T during the preceding 12 months (or for such shorter period that the registrant was required to submit such files). Yes ☒ No ☐\n"
+    },
+    "E140": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "Indicate by check mark whether the registrant is a large accelerated filer, an accelerated filer, a non-accelerated filer, a smaller reporting company, or an emerging growth company. See the definitions of “large accelerated filer,” “accelerated filer,” “smaller reporting company,” and “emerging growth company” in Rule 12b-2 of the Exchange Act.\n"
+    },
+    "E141": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "Large accelerated filer | | ☒ | Accelerated filer | | ☐\n"
+    },
+    "E142": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "Non-accelerated filer | | ☐ | Smaller reporting company | | ☐\n"
+    },
+    "E143": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. ☐\n"
+    },
+    "E144": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "Indicate by check mark whether the registrant is a shell company (as defined in Rule 12b-2 of the Exchange Act). Yes ☐ No ☒\n"
+    },
+    "E145": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "10,813,138,306 shares of common stock, par value $0.01 per share, outstanding as of October 21, 2026\n"
+    },
+    "E146": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "For the Quarterly Period Ended September 30, 2026\n"
+    },
+    "E147": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "Consolidated Statements of Cash Flows\n"
+    },
+    "E148": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "Consolidated Statements of Operations\n"
+    },
+    "E149": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "Consolidated Statements of Comprehensive Income\n"
+    },
+    "E150": {
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "Notes to Consolidated Financial Statements\n"
+    }
+  }
+}

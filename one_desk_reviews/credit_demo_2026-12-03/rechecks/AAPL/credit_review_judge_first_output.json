@@ -1,0 +1,134 @@
+{
+  "findings": [
+    {
+      "kind": "judgment",
+      "text": "Overall, Apple exhibits strong credit fundamentals: rising cash, declining defined debt, robust operating income, and substantial excess operating cash flow relative to net debt.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"36305000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-26\",\n        \"filed\": \"2026-11-03\",\n",
+      "evidence_id": "E013"
+    },
+    {
+      "kind": "judgment",
+      "text": "Key credit pressures stem from unknown interest‑expense, undisclosed debt‑maturity schedules, and lack of detail on cash allocations to dividends, buybacks, or acquisitions.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "Apple’s cash balance modestly increased to $36,305 million at 2026‑09‑26, up $371 million from the prior year‑end of $35,934 million, indicating a stable liquidity position.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"36305000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-26\",\n        \"filed\": \"2026-11-03\",\n",
+      "evidence_id": "E013"
+    },
+    {
+      "kind": "judgment",
+      "text": "Defined long‑term debt fell to $78,114 million (current $9,906 m + non‑current $68,208 m) from $90,678 million a year earlier, a reduction of $12,564 million and confirming a downward debt trend.",
+      "source_file": "facts.json",
+      "quote": "      \"debt_current\": {\n        \"tag\": \"us-gaap:LongTermDebtCurrent\",\n        \"value\": \"9906000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-26\",\n        \"filed\": \"2026-11-03\",\n",
+      "evidence_id": "E003"
+    },
+    {
+      "kind": "judgment",
+      "text": "Operating income for FY2025‑09‑28 to 2026‑09‑26 was $158,063 million, providing a strong earnings base for debt‑service capacity.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"158063000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-09-28\",\n        \"end\": \"2026-09-26\",\n        \"filed\": \"2026-11-03\",\n",
+      "evidence_id": "E018"
+    },
+    {
+      "kind": "calculation",
+      "text": "Net debt (FY2026) = Defined debt $78,114 m – Cash $36,305 m = $41,809 m. Inputs: debt_current $9,906 m (E003), debt_noncurrent $68,208 m (E008), cash $36,305 m (E013). Units: USD millions; period: FY2025‑09‑28 to 2026‑09‑26.",
+      "source_file": "facts.json",
+      "quote": "      \"debt_current\": {\n        \"tag\": \"us-gaap:LongTermDebtCurrent\",\n        \"value\": \"9906000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-26\",\n        \"filed\": \"2026-11-03\",\n",
+      "evidence_id": "E003"
+    },
+    {
+      "kind": "calculation",
+      "text": "Operating cash‑flow‑to‑net‑debt ratio = Operating cash flow $145,097 m ÷ Net debt $41,809 m = 3.47×. Inputs: cash_from_operations $145,097 m (E023), net debt $41,809 m (derived above). Units: ratio; period: FY2025‑09‑28 to 2026‑09‑26.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"145097000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-09-28\",\n        \"end\": \"2026-09-26\",\n        \"filed\": \"2026-11-03\",\n",
+      "evidence_id": "E023"
+    },
+    {
+      "kind": "judgment",
+      "text": "Excess operating cash flow after capex ($145,097 m – $9,041 m = $136,056 m) is more than three times net debt, suggesting ample cushion for debt‑service and other cash uses.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"145097000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-09-28\",\n        \"end\": \"2026-09-26\",\n        \"filed\": \"2026-11-03\",\n",
+      "evidence_id": "E023"
+    },
+    {
+      "kind": "scenario",
+      "text": "Interest‑coverage cannot be computed because interest expense for FY2026 is not present in the saved evidence; this creates uncertainty about the firm’s ability to meet interest obligations if rates rise.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "scenario",
+      "text": "Upcoming principal repayments on the listed notes (1.625% due 2026, 2.000% due 2027, 1.375%/3.050% due 2029, 0.500% due 2031, 3.600% due 2042) are not quantified, limiting assessment of refinancing risk.",
+      "source_file": "10K_2026-11-03_0000320193-26-000026.txt",
+      "quote": "1.625% Notes due 2026 | — | The Nasdaq Stock Market LLC\n",
+      "evidence_id": "E098"
+    },
+    {
+      "kind": "scenario",
+      "text": "Cash‑outflow details for dividends, share‑repurchases, acquisitions, or other financing activities are absent, so the source of the $136,056 m excess cash flow remains unclear.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "judgment",
+      "text": "The “Rising debt (defined coverage)” flag in the desk‑generated flags is contradicted by the underlying data, which clearly show a debt‑reduction trend.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"long_term_debt_noncurrent\",\n          \"slot\": \"prior\",\n",
+      "evidence_id": "E070"
+    },
+    {
+      "kind": "judgment",
+      "text": "The rival CFO’s criticism that the credit report does not disclose how the excess operating cash flow was allocated is valid; the evidence set lacks a full cash‑flow statement showing financing and investing uses.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "Maturing senior notes in 2026 and 2027 will require repayment or refinancing; without principal amounts, the magnitude of cash needed is uncertain.",
+      "source_file": "10K_2026-11-03_0000320193-26-000026.txt",
+      "quote": "1.625% Notes due 2026 | — | The Nasdaq Stock Market LLC\n",
+      "evidence_id": "E098"
+    },
+    {
+      "kind": "scenario",
+      "text": "If Apple’s operating cash generation slows (e.g., weaker iPhone sales or higher R&D spend) while cash balances remain near $36 billion, the firm may need to draw on revolving credit facilities, exposing it to market‑rate risk.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"36305000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-26\",\n        \"filed\": \"2026-11-03\",\n",
+      "evidence_id": "E013"
+    },
+    {
+      "kind": "scenario",
+      "text": "Potential uptick in interest rates could increase the cost of new borrowing; the lack of current interest‑expense data prevents quantifying this exposure.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "scenario",
+      "text": "Continued aggressive share‑repurchase programs could erode cash flexibility; specific outflow schedules are not disclosed in the evidence.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    }
+  ],
+  "unresolved_questions": [
+    "What is the total interest expense for FY2026 (required to calculate an interest‑coverage ratio)?",
+    "What are the principal amounts of the senior notes listed (2026, 2027, 2029, 2031, 2042) to gauge refinancing exposure?",
+    "Are there any off‑balance‑sheet obligations (operating leases, commercial paper, revolving credit facilities) not captured in the defined long‑term debt figure?",
+    "What is the composition of cash and cash equivalents (cash vs. short‑term investments) and are any portions restricted?",
+    "What were the cash outflows for dividends and share‑repurchases during FY2026?"
+  ]
+}

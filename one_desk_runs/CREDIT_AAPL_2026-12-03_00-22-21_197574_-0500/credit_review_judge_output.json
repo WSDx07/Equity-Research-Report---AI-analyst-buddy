@@ -1,0 +1,100 @@
+{
+  "findings": [
+    {
+      "kind": "judgment",
+      "text": "Operating cash flow ($145,097 M) exceeds capital spending ($9,041 M) by $136,056 M for FY2026, providing a sizeable internal financing source.",
+      "source_file": "calculations.json",
+      "quote": "  \"10-K\": {\n    \"defined_debt_usd\": \"78114000000\",\n    \"net_debt_usd\": \"41809000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": null,\n    \"operating_cash_flow_less_capex_usd\": \"136056000000\"\n",
+      "evidence_id": "E037"
+    },
+    {
+      "kind": "judgment",
+      "text": "Operating income for FY2026 is $158,063 M, indicating strong earnings generation.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"158063000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-09-28\",\n        \"end\": \"2026-09-26\",\n        \"filed\": \"2026-11-03\",\n",
+      "evidence_id": "E018"
+    },
+    {
+      "kind": "judgment",
+      "text": "Cash and cash equivalents at 2026‑09‑26 are $36,305 M, up $371 M YoY, reinforcing liquidity.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"36305000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-26\",\n        \"filed\": \"2026-11-03\",\n",
+      "evidence_id": "E013"
+    },
+    {
+      "kind": "judgment",
+      "text": "Defined long‑term debt at 2026‑09‑26 totals $78,114 M ($9,906 M current + $68,208 M non‑current).",
+      "source_file": "facts.json",
+      "quote": "      \"debt_current\": {\n        \"tag\": \"us-gaap:LongTermDebtCurrent\",\n        \"value\": \"9906000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-26\",\n        \"filed\": \"2026-11-03\",\n",
+      "evidence_id": "E003"
+    },
+    {
+      "kind": "judgment",
+      "text": "Net debt ($41,809 M) is only ~0.31 × operating cash flow ($136,056 M), indicating low leverage pressure.",
+      "source_file": "calculations.json",
+      "quote": "  },\n  \"10-Q\": {\n    \"defined_debt_usd\": \"82347000000\",\n    \"net_debt_usd\": \"42803000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": null,\n",
+      "evidence_id": "E041"
+    },
+    {
+      "kind": "judgment",
+      "text": "Total defined debt fell by $12,564 M from prior year (90,678 M → 78,114 M), confirming genuine deleveraging.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"long_term_debt_noncurrent\",\n          \"slot\": \"prior\",\n",
+      "evidence_id": "E070"
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "calculation",
+      "text": "Rival CFO’s statement that cash equals ~1 % of total debt is incorrect; cash ($36.3 B) / total debt ($78.1 B) ≈ 46 %.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"371000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"36305000000 - 35934000000 = 371000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E069"
+    },
+    {
+      "kind": "scenario",
+      "text": "Company CFO’s claim that the $136 B cash‑flow‑after‑capex surplus is a free cushion is limited because the filing does not disclose how the surplus was allocated (dividends, buy‑backs, acquisitions, working‑capital changes).",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "unverifiable",
+      "text": "Both CFOs reference interest‑coverage ratios, but interest expense is not present in the supplied evidence; the ratio cannot be calculated.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "A material rise in market rates could increase the refinancing cost of the $78 B outstanding debt, eroding the current cash‑flow cushion.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Negative free cash flow\",\n      \"formula\": \"operating cash flow - normalized capex outflow\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"cash_from_operations\",\n          \"slot\": \"current\",\n",
+      "evidence_id": "E046"
+    },
+    {
+      "kind": "scenario",
+      "text": "Higher capex requirements for new product lines or supply‑chain upgrades could reduce the operating‑cash‑flow‑after‑capex surplus.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"136056000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"145097000000 - 9041000000 = 136056000000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+      "evidence_id": "E057"
+    },
+    {
+      "kind": "unverifiable",
+      "text": "The schedule of principal repayments (2027‑2035) is not disclosed, creating uncertainty about near‑term refinancing risk.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    }
+  ],
+  "unresolved_questions": [
+    "What is the total interest expense for FY2026 and Q2‑2026, and consequently the interest‑coverage ratio?",
+    "What are the exact maturities, coupon amounts, and principal repayment schedule for each outstanding note (e.g., 1.625 % 2026, 2.00 % 2027, etc.)?",
+    "How was the $136 B cash‑flow‑after‑capex surplus allocated – dividends, share repurchases, acquisitions, working‑capital, or other uses?",
+    "What proportion of the $36.3 B cash balance is restricted or invested in marketable securities versus unrestricted cash?",
+    "Are there material off‑balance‑sheet obligations (operating leases, purchase‑order financing, contingent liabilities) that would affect net‑debt calculations?",
+    "What foreign‑currency exposure exists in the cash and debt figures, and how might FX movements impact liquidity?"
+  ]
+}

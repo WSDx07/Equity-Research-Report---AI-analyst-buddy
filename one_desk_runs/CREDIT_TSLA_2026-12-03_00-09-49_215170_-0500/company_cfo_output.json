@@ -1,0 +1,83 @@
+{
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Tesla holds a large cash cushion that grew from $16,513 million at 2025‑12‑31 to $17,853 million at 2026‑09‑30, a $1,340 million increase.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "fact",
+      "text": "Operating cash flow exceeds capital spending by $6,220 million in FY 2025 (14,747 M – 8,527 M).",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "calculation",
+      "text": "Interest coverage is robust: FY 2025 operating income $4,355 M divided by interest expense $338 M yields 12.88×; Q3 2026 coverage is 7.98× (718 M ÷ 90 M).",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "judgment",
+      "text": "The firm generated positive operating cash flow after capex in both periods, indicating ability to fund ongoing operations without relying on external financing.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The credit‑review desk’s flag of “Rising debt (defined coverage)” cannot be substantiated because the filing does not disclose any debt component; all debt fields are null in the calculations (E036, E041).",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "judgment",
+      "text": "The historical reference to ASU 2014‑15 (going‑concern guidance) is a past compliance note and does not imply a current going‑concern risk.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "judgment",
+      "text": "The claim that cash is “declining” is overstated: cash actually increased year‑over‑year (see cash change of +$1,340 M). The “Declining cash” flag was based on a prior 2024‑12‑31 level of $16,139 M, which is lower than both 2025 and 2026 balances.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "Uncertainty around total debt outstanding; without disclosed long‑term debt figures, future refinancing or covenant‑related pressures cannot be quantified.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "judgment",
+      "text": "Capital expenditures rose sharply to $13,014 M in the nine‑month period of 2026, eroding free cash flow to $1,883 M. Continued escalation could tighten liquidity.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "scenario",
+      "text": "Interest expense, while modest today, could increase if rates rise or if Tesla expands borrowing for new projects; this would compress the already‑lower 2026 interest‑coverage ratio (7.98×).",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    }
+  ],
+  "unresolved_questions": [
+    "What is the total defined debt and net debt for FY 2025 and Q3 2026? The evidence catalog contains null values for all debt components (E036, E041).",
+    "What is the exact capex amount for the nine‑month period 2026‑01‑01 to 2026‑09‑30? The credit report lists $13,014 M, but no evidence ID in the catalog confirms this figure.",
+    "Are there any off‑balance‑sheet financing commitments or lease obligations that could affect cash‑flow sustainability?"
+  ]
+}

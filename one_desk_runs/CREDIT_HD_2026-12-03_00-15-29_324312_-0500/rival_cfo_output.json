@@ -1,0 +1,106 @@
+{
+  "findings": [
+    {
+      "kind": "judgment",
+      "text": "Home Depot’s cash position has been volatile. End‑of‑FY 2026 cash was $1,389 M (E003‑E005) down $270 M from FY‑2025’s $1,659 M (E054‑E055), but the most recent quarter (Q3‑2026) reported $1,968 M (E023‑E025), indicating a rebound.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"1389000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-02-01\",\n        \"filed\": \"2026-03-18\",\n",
+      "evidence_id": "E003"
+    },
+    {
+      "kind": "judgment",
+      "text": "Operating income remains robust on an accounting basis: FY‑2026 $20.89 B (E008‑E010) versus interest expense $2.412 B (E013‑E015) yielding an interest‑coverage of 8.66× (calculation below). The most recent quarter shows $5.479 B operating income (E028‑E030) against $579 M interest (E033‑E035), coverage 9.46×.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"20890000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-02-03\",\n        \"end\": \"2026-02-01\",\n        \"filed\": \"2026-03-18\",\n",
+      "evidence_id": "E008"
+    },
+    {
+      "kind": "calculation",
+      "text": "FY interest coverage = 20,890 M ÷ 2,412 M = 8.66×",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"20890000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-02-03\",\n        \"end\": \"2026-02-01\",\n        \"filed\": \"2026-03-18\",\n",
+      "evidence_id": "E008"
+    },
+    {
+      "kind": "calculation",
+      "text": "Quarter interest coverage = 5,479 M ÷ 579 M = 9.46×",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"5479000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-08-03\",\n        \"end\": \"2026-11-01\",\n        \"filed\": \"2026-11-20\",\n",
+      "evidence_id": "E028"
+    },
+    {
+      "kind": "judgment",
+      "text": "Free cash flow cannot be assessed because capital expenditures (additions to property & equipment) are missing from the evidence set, leading to an “insufficient evidence” flag (E046‑E052).",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Negative free cash flow\",\n      \"formula\": \"operating cash flow - normalized capex outflow\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"cash_from_operations\",\n          \"slot\": \"current\",\n",
+      "evidence_id": "E046"
+    },
+    {
+      "kind": "judgment",
+      "text": "Debt levels (defined debt, net debt, notes‑and‑loans) are not disclosed in the extracted facts, leaving the leverage profile unknown (E036‑E045).",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"8.660862354892205638474295191\",\n",
+      "evidence_id": "E036"
+    },
+    {
+      "kind": "scenario",
+      "text": "If Home Depot were to experience a slowdown in DIY sales or a shift toward online‑only retail, operating margins could compress, eroding the current interest‑coverage cushion.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "scenario",
+      "text": "A rise in interest rates could increase interest expense faster than operating income growth, especially if debt refinancing is required on higher‑cost capital.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The credit report flags “Declining cash” (E064) based on FY‑2025 vs FY‑2026 cash balances, yet the latest 10‑Q shows cash has risen to $1.968 B (E023‑E025). The flag does not reflect the most current trend.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-270000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"1389000000 - 1659000000 = -270000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E064"
+    },
+    {
+      "kind": "judgment",
+      "text": "The report treats the FY interest‑coverage ratio as a proxy for cash‑flow adequacy but explicitly notes it does not show cash available for debt service. Without operating‑cash‑flow‑minus‑capex data, the coverage ratio may overstate liquidity.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"8.660862354892205638474295191\",\n",
+      "evidence_id": "E036"
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "judgment",
+      "text": "Potential refinancing risk: With undefined debt maturities, any upcoming large‑scale refinancing could be pressured by higher market rates, especially if cash buffers thin.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "judgment",
+      "text": "Supply‑chain volatility (e.g., freight cost inflation, semiconductor shortages for smart‑home inventory) could raise cost of goods sold, squeezing operating margins.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "judgment",
+      "text": "Labor market pressures: Higher wages and benefits in the retail sector could increase SG&A, reducing operating income.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    }
+  ],
+  "unresolved_questions": [
+    "What is the total defined debt and net debt as of FY‑2026 and Q3‑2026? (debt schedule missing)",
+    "What are the capital expenditures (additions to property & equipment) for FY‑2026 and the current quarter? (required for free‑cash‑flow calculation)",
+    "Are there any covenant‑related restrictions or upcoming maturity dates that could force early refinancing?",
+    "What is the composition of Home Depot’s e‑commerce sales growth versus traditional store sales, and how does that affect margin trends?",
+    "How does Home Depot’s inventory turnover compare to peers, and are there signs of excess inventory that could impair cash conversion?"
+  ]
+}

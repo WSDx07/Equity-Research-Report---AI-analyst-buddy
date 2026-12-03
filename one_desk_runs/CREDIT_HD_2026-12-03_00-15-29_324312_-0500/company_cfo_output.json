@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Home Depot generated strong operating income of $20.89 bn for FY2025‑2026, yielding an accounting interest‑coverage ratio of 8.66×.",
+      "source_file": "facts.json",
+      "quote": "        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"20890000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-02-03\",\n        \"end\": \"2026-02-01\",\n        \"filed\": \"2026-03-18\",\n        \"accession\": \"0001628280-26-019436\",\n",
+      "evidence_id": "E009"
+    },
+    {
+      "kind": "calculation",
+      "text": "Interest‑coverage (FY) = Operating Income ÷ Interest Expense = 20,890,000,000 USD ÷ 2,412,000,000 USD = 8.66×.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"8.660862354892205638474295191\",\n",
+      "evidence_id": "E036"
+    },
+    {
+      "kind": "fact",
+      "text": "Quarterly operating income for the most recent three‑month period (2026‑08‑03 to 2026‑11‑01) was $5.479 bn, with interest expense $579 m, giving a quarterly interest‑coverage of 9.46×.",
+      "source_file": "facts.json",
+      "quote": "        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"5479000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-08-03\",\n        \"end\": \"2026-11-01\",\n        \"filed\": \"2026-11-20\",\n        \"accession\": \"0001628280-26-075287\",\n",
+      "evidence_id": "E029"
+    },
+    {
+      "kind": "calculation",
+      "text": "Quarterly interest‑coverage = 5,479,000,000 ÷ 579,000,000 = 9.46×.",
+      "source_file": "calculations.json",
+      "quote": "  },\n  \"10-Q\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"9.462867012089810017271157168\",\n",
+      "evidence_id": "E041"
+    },
+    {
+      "kind": "fact",
+      "text": "Cash and cash equivalents were $1.389 bn at FY end 2026‑02‑01 and rose to $1.968 bn by 2026‑11‑01.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"1389000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-02-01\",\n        \"filed\": \"2026-03-18\",\n",
+      "evidence_id": "E003"
+    },
+    {
+      "kind": "calculation",
+      "text": "Cash increase (FY‑Q) = 1,968,000,000 – 1,389,000,000 = $579 m.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-270000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"1389000000 - 1659000000 = -270000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E064"
+    },
+    {
+      "kind": "fact",
+      "text": "Operating cash flow over FY2025‑2026 was $16.325 bn.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"16325000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-02-03\",\n        \"end\": \"2026-02-01\",\n        \"filed\": \"2026-03-18\",\n",
+      "evidence_id": "E018"
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "unverifiable",
+      "text": "The credit report flags a “declining cash” trend of –$270 m, yet the raw cash balances show an increase of $579 m between FY and Q‑period. The flag is based on a prior cash figure of $1.659 bn from 2025‑02‑02 (E054/E055) and the FY cash of $1.389 bn, which indeed declined, but the more recent quarterly cash balance reverses that trend. The evidence therefore suggests the cash‑decline flag may overstate current cash pressure.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-270000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"1389000000 - 1659000000 = -270000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E064"
+    },
+    {
+      "kind": "unverifiable",
+      "text": "Debt‑related metrics (defined debt, net debt, rising‑debt flag) are missing; calculations files record null values (E036, E041) and the “rising debt” flag is flagged as insufficient evidence (E065). Without concrete debt numbers, any statements about leverage or debt‑service capacity are speculative.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing long_term_debt_noncurrent.prior; missing values are not zero.\"\n",
+      "evidence_id": "E065"
+    },
+    {
+      "kind": "scenario",
+      "text": "The “Negative free cash flow” flag cannot be evaluated because capital expenditures (additions_to_property_and_equipment) are not present in the evidence set (E046‑E052). Assuming capex is sizable, free cash flow could be negative, but this is unverified.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Negative free cash flow\",\n      \"formula\": \"operating cash flow - normalized capex outflow\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"cash_from_operations\",\n          \"slot\": \"current\",\n",
+      "evidence_id": "E046"
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "judgment",
+      "text": "Absent a disclosed debt schedule, it is unclear how much refinancing will be required in the medium term. If the company carries substantial long‑term debt (common for large retailers), the upcoming maturities could create liquidity pressure, especially if operating cash flow eases.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing long_term_debt_noncurrent.prior; missing values are not zero.\"\n",
+      "evidence_id": "E065"
+    },
+    {
+      "kind": "judgment",
+      "text": "Capital spending trends are unknown; missing capex data prevents assessment of whether operating cash flow will continue to exceed capital needs. A rise in capex could erode the current cash cushion.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Negative free cash flow\",\n      \"formula\": \"operating cash flow - normalized capex outflow\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"cash_from_operations\",\n          \"slot\": \"current\",\n",
+      "evidence_id": "E046"
+    },
+    {
+      "kind": "judgment",
+      "text": "Macroeconomic headwinds (e.g., housing market slowdown, higher interest rates) could compress operating margins, reducing operating income and thereby the interest‑coverage cushion shown above.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    }
+  ],
+  "unresolved_questions": [
+    "What is the total defined debt and net debt for Home Depot as of FY2026‑02‑01 and Q‑2026‑11‑01?",
+    "What are the scheduled maturities and interest rates of the existing debt?",
+    "What is the amount of capital expenditures (additions to property & equipment) for FY2025‑2026 and the quarter ended 2026‑11‑01?",
+    "Are there any covenant requirements tied to debt levels or cash balances that could be triggered under adverse scenarios?"
+  ]
+}

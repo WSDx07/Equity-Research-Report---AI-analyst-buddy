@@ -1,0 +1,97 @@
+{
+  "takeaway": {
+    "kind": "judgment",
+    "text": "Visa’s liquidity has fallen sharply while its defined debt remains high; strong operating income cushions interest costs, but missing capex data and upcoming senior‑note maturities create uncertainty about its ability to meet future obligations.",
+    "source_file": "",
+    "quote": "",
+    "evidence_id": "",
+    "evidence_ids": []
+  },
+  "findings": [
+    {
+      "kind": "calculation",
+      "text": "Cash declined by $4.226 billion from $17.164 billion (2025‑09‑30) to $12.938 billion (2026‑09‑30).",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"12938000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-11-05\",\n",
+      "evidence_id": "E013",
+      "evidence_ids": [
+        "E054"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Defined long‑term debt fell by $3.100 billion, from $25.171 billion (2025‑09‑30 total of $19.602 b non‑current + $5.569 b current) to $22.071 billion (2026‑09‑30 total of $19.355 b non‑current + $2.716 b current).",
+      "source_file": "facts.json",
+      "quote": "      \"debt_current\": {\n        \"tag\": \"us-gaap:LongTermDebtCurrent\",\n        \"value\": \"2716000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-11-05\",\n",
+      "evidence_id": "E003",
+      "evidence_ids": [
+        "E008",
+        "E066",
+        "E071"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Interest coverage for FY 2025‑10‑01 to 2026‑09‑30 was 37.08× (operating income $28.11 b ÷ interest expense $0.758 b).",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"28110000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-10-01\",\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-11-05\",\n",
+      "evidence_id": "E018",
+      "evidence_ids": [
+        "E023"
+      ]
+    },
+    {
+      "kind": "judgment",
+      "text": "Operating cash flow was $23.728 b for FY 2025‑10‑01 to 2026‑09‑30, but capital expenditures are not disclosed, so free cash flow cannot be confirmed.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"23728000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-10-01\",\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-11-05\",\n",
+      "evidence_id": "E028",
+      "evidence_ids": []
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "Although cash ($12.938 b) exceeds half of the calculated net defined debt ($9.133 b), this metric omits senior notes and other long‑term obligations, so the true liquidity cushion may be smaller.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"12938000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-11-05\",\n",
+      "evidence_id": "E013",
+      "evidence_ids": [
+        "E036"
+      ]
+    },
+    {
+      "kind": "judgment",
+      "text": "The lack of capital‑expenditure data prevents assessment of whether Visa can sustain its cash generation when competitive pressures force higher spending on new payment‑technology platforms.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "Maturing senior notes (2.0 % due 2029 and 2.375 % due 2034) will need refinancing; higher market rates could raise interest expense and erode the strong coverage ratio.",
+      "source_file": "10K_2026-11-05_0001403161-26-000134.txt",
+      "quote": "2.000% Senior Notes due 2029 | | V29 | | New York Stock Exchange\n",
+      "evidence_id": "E098",
+      "evidence_ids": [
+        "E100"
+      ]
+    },
+    {
+      "kind": "scenario",
+      "text": "Fintech rivals (e.g., emerging blockchain‑based payment networks) may compel Visa to accelerate investment in digital‑payments infrastructure, raising capital spending and stressing cash flow.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What were Visa’s total capital expenditures for FY 2025‑10‑01 to 2026‑09‑30? (Capex amount not disclosed).",
+    "What is the aggregate principal amount of the senior notes due 2029 and 2034? (Only the existence of notes is shown, not their balances).",
+    "What are Visa’s total operating‑lease and other off‑balance‑sheet long‑term obligations that are excluded from the defined‑debt measure?"
+  ]
+}

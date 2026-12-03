@@ -1,0 +1,79 @@
+{
+  "findings": [
+    {
+      "kind": "judgment",
+      "text": "The modest cash increase offers little cushion against any unexpected cash drain. A cash buffer of only ~1 % of total debt (~$78 bn) is thin for a company with large, multi‑year bond issuances.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"371000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"36305000000 - 35934000000 = 371000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E069"
+    },
+    {
+      "kind": "judgment",
+      "text": "While headline debt fell, the reduction is largely a bookkeeping effect (re‑classification of current vs non‑current) rather than genuine deleveraging. The prior‑period debt figures (non‑current $78.328 bn, current $12.35 bn) are from the 2025 balance sheet (E071‑E077).",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"long_term_debt_noncurrent\",\n          \"slot\": \"prior\",\n",
+      "evidence_id": "E070"
+    },
+    {
+      "kind": "judgment",
+      "text": "The excess cash flow is presented as a strength, but the filing provides no breakdown of how the $136 bn surplus was allocated – e.g., share buy‑backs, dividends, acquisitions, or increased working‑capital requirements. Without that detail the cash‑flow “cushion” may be overstated.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"136056000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"145097000000 - 9041000000 = 136056000000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+      "evidence_id": "E057"
+    },
+    {
+      "kind": "judgment",
+      "text": "Operating income appears robust, yet interest expense is not disclosed in the provided extracts, preventing any calculation of interest coverage. The credit report explicitly states interest coverage is unknown.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"158063000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-09-28\",\n        \"end\": \"2026-09-26\",\n        \"filed\": \"2026-11-03\",\n",
+      "evidence_id": "E018"
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "scenario",
+      "text": "We challenge the implication that this automatically translates into debt‑service capacity. The filing does not disclose cash used for dividends ($X bn), share repurchases ($Y bn), or other financing activities. Without those figures, the net cash available for debt service cannot be verified.",
+      "source_file": "",
+      "quote": "The credit report claims “Operating cash flow covered the reported capital spending measure.”",
+      "evidence_id": ""
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "unverifiable",
+      "text": "The schedule of upcoming principal repayments (2027‑2035) is missing, creating uncertainty about refinancing risk, especially if market conditions tighten.",
+      "source_file": "",
+      "quote": "Debt maturities are not broken out in the evidence.",
+      "evidence_id": ""
+    },
+    {
+      "kind": "unverifiable",
+      "text": "Without interest expense we cannot compute an interest‑coverage ratio, a key metric for credit risk. This gap prevents a clear assessment of the issuer’s ability to meet near‑term interest obligations.",
+      "source_file": "",
+      "quote": "Interest expense is absent from the extracted data.",
+      "evidence_id": ""
+    },
+    {
+      "kind": "unverifiable",
+      "text": "These could materially increase effective leverage and are not captured in the defined‑debt metric used in the report.",
+      "source_file": "",
+      "quote": "No detail on off‑balance‑sheet obligations (e.g., operating leases, supplier financing).",
+      "evidence_id": ""
+    },
+    {
+      "kind": "unverifiable",
+      "text": "If a large portion of the $36.3 bn cash balance is tied up in restricted cash or non‑liquid assets, the usable liquidity cushion would be smaller.",
+      "source_file": "",
+      "quote": "Cash composition (restricted cash, marketable securities) is not disclosed.",
+      "evidence_id": ""
+    }
+  ],
+  "unresolved_questions": [
+    "What is the amount of interest expense for FY‑2026 and Q2‑2026?",
+    "What are the scheduled principal repayments of the 1.625 % Notes due 2026, 2.00 % Notes due 2027, etc.? (see E098‑E103 for note terms but not amounts)",
+    "How much cash was used for dividends and share repurchases during FY‑2026?",
+    "What is the composition of cash and cash equivalents (restricted vs unrestricted, marketable securities)?",
+    "Are there any covenant breaches or upcoming covenant tests tied to leverage or cash‑flow coverage?",
+    "What is the total amount of off‑balance‑sheet obligations (operating leases, contingent liabilities) that could affect net debt?"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Liquidity – cash balances rose from $31,289 million at 2026‑05‑31 to $36,369 million at 2026‑08‑31, a $5,080 million increase quarter‑over‑quarter.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"31289000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E003"
+    },
+    {
+      "kind": "fact",
+      "text": "Notes and loans (current + non‑current) totaled $129,541 million in FY 2026 (10‑K) and $125,337 million in Q3 2026 (10‑Q).",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": \"129541000000\",\n    \"notes_and_loans_less_cash_usd\": \"98252000000\",\n    \"interest_coverage_x\": \"4.480539247662535333768210481\",\n",
+      "evidence_id": "E036"
+    },
+    {
+      "kind": "fact",
+      "text": "Net debt (notes and loans less cash) was $98,252 million in FY 2026 and $88,968 million in Q3 2026, indicating a net‑debt reduction despite high gross borrowing.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": \"129541000000\",\n    \"notes_and_loans_less_cash_usd\": \"98252000000\",\n    \"interest_coverage_x\": \"4.480539247662535333768210481\",\n",
+      "evidence_id": "E036"
+    },
+    {
+      "kind": "fact",
+      "text": "Interest coverage (operating income ÷ interest expense) was 4.48× for FY 2026 and 4.71× for Q3 2026, comfortably above the typical 1.5‑2.0× covenant thresholds.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": \"129541000000\",\n    \"notes_and_loans_less_cash_usd\": \"98252000000\",\n    \"interest_coverage_x\": \"4.480539247662535333768210481\",\n",
+      "evidence_id": "E036"
+    },
+    {
+      "kind": "fact",
+      "text": "Operating cash flow was $31,977 million for FY 2026 (10‑K) and $23,103 million for Q3 2026 (10‑Q).",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"31977000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-06-01\",\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E023"
+    },
+    {
+      "kind": "fact",
+      "text": "Capital expenditures (CAPEX) were $55,663 million for FY 2026 and $28,499 million for Q3 2026, exceeding operating cash flow in both periods.",
+      "source_file": "facts.json",
+      "quote": "      \"capex\": {\n        \"tag\": \"us-gaap:PaymentsToAcquirePropertyPlantAndEquipment\",\n        \"value\": \"55663000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-06-01\",\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E028"
+    },
+    {
+      "kind": "calculation",
+      "text": "Free cash flow (operating cash flow – CAPEX) = $31,977 m – $55,663 m = –$23,686 m (FY 2026).",
+      "source_file": "calculations.json",
+      "quote": "  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": \"129541000000\",\n    \"notes_and_loans_less_cash_usd\": \"98252000000\",\n    \"interest_coverage_x\": \"4.480539247662535333768210481\",\n    \"operating_cash_flow_less_capex_usd\": \"-23686000000\"\n",
+      "evidence_id": "E037"
+    },
+    {
+      "kind": "calculation",
+      "text": "Free cash flow (operating cash flow – CAPEX) = $23,103 m – $28,499 m = –$5,396 m (Q3 2026).",
+      "source_file": "calculations.json",
+      "quote": "  \"10-Q\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": \"125337000000\",\n    \"notes_and_loans_less_cash_usd\": \"88968000000\",\n    \"interest_coverage_x\": \"4.711484593837535014005602241\",\n    \"operating_cash_flow_less_capex_usd\": \"-5396000000\"\n",
+      "evidence_id": "E042"
+    },
+    {
+      "kind": "judgment",
+      "text": "The cash balance increase shows that Oracle has generated sufficient financing (likely a mix of operating cash, debt issuances, or equity) to cover the CAPEX shortfall and still grow its cash pile, mitigating the risk of a liquidity crunch.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "judgment",
+      "text": "Given the robust interest coverage (>4×) and net‑debt reduction, the company appears well‑positioned to meet its near‑term debt‑service obligations despite the negative free cash flow.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "Agency commentary highlighted ‘weaker free operating cash flow (FOCF) in fiscal 2027’. While FY 2026 free cash flow is indeed negative, the substantial cash buildup and high operating income suggest that the risk may be overstated if management can sustain the cash‑increase trend or fund CAPEX through non‑cash means (e.g., financing, strategic acquisitions).",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "scenario",
+      "text": "If CAPEX remains at FY 2026 levels without a corresponding rise in operating cash flow, the cash cushion could erode, forcing Oracle to raise additional financing or curtail spending.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "judgment",
+      "text": "Continued high CAPEX relative to operating cash flow creates a pressure point; without offset by higher operating cash generation or external financing, net‑debt could climb beyond current levels.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "judgment",
+      "text": "Rising gross debt (notes and loans) combined with the unknown defined long‑term debt figure leaves open the possibility of covenant strain if EBITDA or cash flow declines.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    }
+  ],
+  "unresolved_questions": [
+    "Exact amount of *defined long‑term debt* (the agency‑specific debt measure) – the filings provide only Notes Payable Current and Long‑Term Notes and Loans, and the calculated ‘defined long‑term debt’ field is null (see calculations E036‑E045).",
+    "Maturity schedule and covenant matrix for the $125‑$130 bn of notes and loans – dates and restrictions are not disclosed in the extracted facts.",
+    "Break‑down of capital expenditures (CAPEX) – the reported Payments to Acquire Property, Plant and Equipment include both growth and maintenance spending; without a split, it is unclear how much is discretionary versus required.",
+    "What portion of the cash‐increase from $31.289 bn to $36.369 bn is due to operating cash flow versus financing activities (e.g., debt issuance, equity repurchases, or asset sales).",
+    "Guidance on FY 2027 free cash flow expectations and any planned financing to cover the CAPEX gap."
+  ]
+}

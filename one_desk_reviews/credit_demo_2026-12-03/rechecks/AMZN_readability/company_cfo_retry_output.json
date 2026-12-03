@@ -1,0 +1,175 @@
+{
+  "takeaway": {
+    "kind": "judgment",
+    "text": "Amazon’s 2025 balance sheet shows a large cash surplus that more than offsets its defined long‑term debt, giving it a strong buffer for debt service; however, the sharp rise in total debt and the recent cash drop raise uncertainty about future liquidity.",
+    "source_file": "facts.json",
+    "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"86810000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n",
+    "evidence_id": "E013",
+    "evidence_ids": [
+      "E003",
+      "E008"
+    ]
+  },
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Cash and cash equivalents were $86,810 million at 31 Dec 2025.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"86810000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n",
+      "evidence_id": "E013",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Defined long‑term debt (current) was $2,748 million at 31 Dec 2025.",
+      "source_file": "facts.json",
+      "quote": "      \"debt_current\": {\n        \"tag\": \"us-gaap:LongTermDebtCurrent\",\n        \"value\": \"2748000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n",
+      "evidence_id": "E003",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Defined long‑term debt (non‑current) was $65,648 million at 31 Dec 2025.",
+      "source_file": "facts.json",
+      "quote": "      \"debt_noncurrent\": {\n        \"tag\": \"us-gaap:LongTermDebtNoncurrent\",\n        \"value\": \"65648000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n",
+      "evidence_id": "E008",
+      "evidence_ids": []
+    },
+    {
+      "kind": "calculation",
+      "text": "Total defined long‑term debt = $2,748 m + $65,648 m = $68,396 million.",
+      "source_file": "facts.json",
+      "quote": "      \"debt_current\": {\n        \"tag\": \"us-gaap:LongTermDebtCurrent\",\n        \"value\": \"2748000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n",
+      "evidence_id": "E003",
+      "evidence_ids": [
+        "E008"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Net debt = defined debt – cash = $68,396 m – $86,810 m = –$18,414 million (negative net‑debt).",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"86810000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n",
+      "evidence_id": "E013",
+      "evidence_ids": [
+        "E003",
+        "E008"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Operating income for FY 2025 was $79,975 million.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"79975000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n",
+      "evidence_id": "E018",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Interest expense for FY 2025 was $2,274 million.",
+      "source_file": "facts.json",
+      "quote": "      \"interest_expense\": {\n        \"tag\": \"us-gaap:InterestExpenseNonoperating\",\n        \"value\": \"2274000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n",
+      "evidence_id": "E023",
+      "evidence_ids": []
+    },
+    {
+      "kind": "calculation",
+      "text": "Interest‑coverage ratio = operating income ÷ interest expense = $79,975 m ÷ $2,274 m = 35.17×.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"79975000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n",
+      "evidence_id": "E018",
+      "evidence_ids": [
+        "E023"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Net cash provided by operating activities for FY 2025 was $139,514 million.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"139514000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n",
+      "evidence_id": "E028",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Cash increased $8,031 million from 31 Dec 2024 ($78,779 m) to 31 Dec 2025 ($86,810 m).",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"8031000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"86810000000 - 78779000000 = 8031000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E064",
+      "evidence_ids": [
+        "E054"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Defined long‑term debt (current + non‑current) rose by $10,756 million from 2024 ($57,640 m) to 2025 ($68,396 m).",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"long_term_debt_noncurrent\",\n          \"slot\": \"prior\",\n",
+      "evidence_id": "E065",
+      "evidence_ids": [
+        "E066",
+        "E071"
+      ]
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The credit‑report flags “rising debt (defined coverage)” but the calculation only uses the defined long‑term debt numbers; other borrowings (short‑term debt, commercial paper, capital‑lease obligations) are not captured, so the true debt increase could be larger.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"long_term_debt_noncurrent\",\n          \"slot\": \"prior\",\n",
+      "evidence_id": "E065",
+      "evidence_ids": []
+    },
+    {
+      "kind": "judgment",
+      "text": "The claim that operating cash flow exceeds capital spending cannot be confirmed because capital‑expenditure values are missing from the filing (the financial‑flags file marks the input as ‘insufficient evidence’).",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Negative free cash flow\",\n      \"formula\": \"operating cash flow - normalized capex outflow\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"cash_from_operations\",\n          \"slot\": \"current\",\n",
+      "evidence_id": "E046",
+      "evidence_ids": []
+    },
+    {
+      "kind": "unverifiable",
+      "text": "Operating income ($28,076 m) and interest expense ($1,691 m) for Q3 2026 are quoted in the narrative, but no evidence IDs are supplied; therefore the 16.6× interest‑coverage figure for that quarter cannot be independently verified.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "unverifiable",
+      "text": "The reported cash balance of $55,783 million at 30 Sep 2026 is present in the 10‑Q filing (E059/E060), but the credit‑report’s narrative states a decline without providing a direct source; the magnitude of the cash decline is therefore not fully documented in the evidence set.",
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"cash_and_cash_equivalents\",\n          \"slot\": \"current\",\n          \"value\": \"86810000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"start\": null,\n          \"end\": \"2025-12-31\",\n",
+      "evidence_id": "E059",
+      "evidence_ids": []
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "judgment",
+      "text": "If cash continues to fall while the defined long‑term debt remains high, Amazon could face a funding gap that would require new financing or asset sales to maintain liquidity.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"8031000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"86810000000 - 78779000000 = 8031000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E064",
+      "evidence_ids": [
+        "E059"
+      ]
+    },
+    {
+      "kind": "scenario",
+      "text": "Assuming capital spending stays at historical levels, the missing capex numbers for FY 2025 and Q3 2026 prevent confirmation that operating cash flow is sufficient to cover investment needs.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Negative free cash flow\",\n      \"formula\": \"operating cash flow - normalized capex outflow\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"cash_from_operations\",\n          \"slot\": \"current\",\n",
+      "evidence_id": "E046",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What is the total debt when including short‑term borrowings, commercial paper, and capital‑lease obligations? The filing only reports defined long‑term debt (E003, E008, E033).",
+    "What were capital expenditures for FY 2025 and Q3 2026? The financial‑flags file indicates the input is missing (E046‑E052).",
+    "What is the full composition and maturity profile of the debt that caused the jump to $179.95 billion defined debt in Q3 2026? The non‑current component for 2026 is not present in the evidence catalog.",
+    "Will operating cash flow continue to outpace capital spending in the coming quarters, given the unresolved capex data?"
+  ]
+}

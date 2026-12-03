@@ -1,8 +1,56 @@
 # Equity Research Desk
 
-A local Python app for an equity research workflow. It collects SEC filings, calculates selected financial measures, asks a Purdue GenAI Studio model to draft research sections, runs a verifier, prepares a worksheet, and saves a final report.
+This project brings two research lenses together. The **equity research desk** collects SEC evidence, prepares a company analysis and investment recommendation, checks selected claims, and builds a worksheet. The optional **Credit Challenge Desk** examines the company's financial obligations, cash flow, and possible credit pressures. You can run the credit desk on its own or add it to an equity run.
+
+The two lenses help answer different questions. An equity investor may focus on the business and its investment prospects; a credit review asks whether financial resources and cash flow may support obligations over time. Reviewing both can reveal a risk or evidence gap that one lens alone does not emphasize. Neither report establishes future performance or proves a recommendation will outperform a benchmark.
 
 The app has a local browser page and a command-line entry point. A normal ticker run needs a working internet connection, a Purdue GenAI Studio API key, and an SEC User-Agent value. Live runs make SEC and model requests. These requests may count against your plan.
+
+## Credit Challenge Desk
+
+This optional feature compares filing evidence with a dated, publicly accessible S&P Global Ratings or Moody's Ratings issuer action, where one is available. It does not assign its own rating. It considers possible financial pressures and searches the selected SEC filings for limited past-distress phrases. It also reports cash, defined debt, net debt, interest coverage, cash flow less capital expenditures, and supported financial flags. It saves sources, facts, calculations, and gaps. It needs the Python environment below, internet access, and a descriptive `SEC_USER_AGENT` in `.env`. Each credit run also needs `PURDUE_API_KEY` for three simulated credit perspectives.
+
+After setup, run these commands from the repository folder:
+
+```powershell
+.\.venv\Scripts\python.exe credit_desk.py ORCL
+.\.venv\Scripts\python.exe credit_desk.py ORCL --as-of 2026-06-30 --competitor MSFT
+.\.venv\Scripts\python.exe one_desk.py ORCL --include-credit --competitor MSFT
+```
+
+The last command runs the equity research desk and credit desk together and saves the extra output in its `credit` subfolder. The ordinary quick start does not require this option. The standalone command saves a `CREDIT_...` folder under `one_desk_runs`.
+
+### Three perspectives
+
+The credit report ends with three simulated views, also saved separately in `credit_perspectives.md`:
+
+1. **Company CFO:** examines financial strengths and challenges risks that may be overstated.
+2. **Rival CFO:** looks for weaknesses, missed risks, and possible competitive pressure.
+3. **Credit Review Judge:** reads both CFO views, weighs their arguments against the saved evidence, and explains which arguments are better supported and what remains unresolved.
+
+Each view starts with a plain-English takeaway, followed by supporting arguments, possible changes, and open questions. The credit report also includes a short guide to its main terms. The two CFOs write their views independently. The judge sees both views afterward. These are simulated roles, not statements by actual executives. They do not assign an internal credit rating or decide the equity desk's Buy, Hold, or Sell recommendation.
+
+Use `--competitor TICKER` with either credit command to select a rival. Without it, the desk attempts a sourced selection and otherwise uses a generic rival. Inputs, outputs, the numbered evidence catalog, competitor-selection evidence and errors are saved beside the report. Review status is incomplete if a call or source check fails; the original report remains available. The roles cite numbered saved evidence passages. The report shows compact links, while the evidence catalog and structured output retain the exact passages. The desk checks selected dollar amounts and some period and cash-change mistakes, but these checks cannot establish that every claim is supported. When a role gives invalid source references, the desk makes one correction attempt and saves both versions. Returned perspectives remain visible when some source checks fail, and affected claims are marked unverified. Missing evidence is listed as a gap. A failed model call can still leave a role unavailable. A passage match confirms the text exists; it does not prove the passage supports the claim or calculation, and the team verifier does not verify these perspectives. Evidence sent to the model is limited to saved excerpts and selected source text. Check citations manually.
+
+### Measures and evidence limits
+
+Defined debt is current plus noncurrent long-term debt; it may omit short-term borrowings, leases, guarantees, and other obligations. Net debt subtracts cash from this limited measure. Coverage requires positive interest expense for the same period. Capex is the reported property and equipment payment outflow. Missing, conflicting, or incompatible inputs are unknown, not zero. Quarterly cash flow is cumulative and is not annualized. The desk gives no official rating or default prediction.
+
+When compatible current notes payable and long-term notes and loans are available, the report can show their sum and that sum less cash as a separately labeled measure. It does not substitute these categories for defined long-term debt, and they may omit other obligations. The report also explains the direction of each available measure and shows the filing inputs and dates. Cash and defined-debt comparison flags use compatible prior balances from the annual filing when available.
+
+The desk automatically searches Exa's keyless public web-search MCP for issuer-rating reports, and falls back to the free GDELT news index. It attempts to verify S&P issuer actions on the agency page and saves the search status and candidates in `rating_search.json`. This is a limited search, not Google Search or a comprehensive agency database; providers can rate-limit requests, it may find nothing, and it does not establish the current rating. Oracle has locally catalogued S&P actions from July 2025 and July 2026. The desk uses the most recent verified catalogued or discovered action on or before the analysis date, and identifies its source and age. A missing result does not mean the issuer is unrated; a bond rating is not an issuer rating.
+
+To supply a specific S&P or Moody's issuer action, copy the Oracle JSON format and include its exact agency-page quote, issuer, CIK, rating, date and scope. Run `credit_desk.py TICKER --rating-file path\to\rating.json`, or add `--credit-rating-file path\to\rating.json` to the combined command. The desk checks the supplied source page. For past distress, it searches SEC 10-K, 10-Q and 8-K documents from 2001 through the analysis date for selected terms, and checks up to 15 recent returned documents. A match is a lead, not proof of a distress event; review the issuer, context and event date. The search cannot prove a clean history or identify the last event without review. Search results, errors and saved documents are in `distress_mentions.json` and `distress_history/`. Maturities, covenants, refinancing and commitments are not assessed. Use [FINRA's corporate and agency bond page](https://www.finra.org/finra-data/fixed-income/corp-and-agency) for manual bond research; its bond list is not a complete debt schedule.
+
+### Find the results
+
+The terminal shows progress while the desk gathers evidence, checks a rival, and runs each perspective. When it finishes, it prints the report and review paths.
+
+- A standalone run saves `credit_report.md`, with the perspectives appended, and `credit_perspectives.md` in a new `one_desk_runs/CREDIT_...` folder. `credit_report_original.md` preserves the report before the perspectives were appended.
+- A combined run includes the credit report in `final_report.md` and links to `credit/credit_perspectives.md`. Its credit files are in the `credit` subfolder.
+- Open `perspectives_errors.json` for model or source-check failures and `competitor_selection.json` for the rival selection. Each role's input and output are also saved in the credit folder.
+
+The saved review status records `incomplete` when a model call or source check fails. Available role views remain visible, and claims that fail the source check are marked unverified. If a model call fails, that role may have no view. Missing data remains a gap, not zero. Read `manual_review.md` when present. A successful command does not prove the report was checked. The team verifier does not verify the extra feature; filing-line checks are manual.
 
 ## Start here: Windows
 
@@ -382,6 +430,8 @@ These tests do not run a live research desk. A passing test suite does not confi
 | desk_ui.py and desk_ui/ | Local browser app |
 | one_desk.py | Joined desk command, run folders, replay, and checks |
 | desk_flow.py | Team-only equity research workflow |
+| credit_desk.py | Standalone credit report, evidence collection, and calculations |
+| credit_perspectives.py | Simulated CFO views, Credit Review Judge, and source checks |
 | equity_research_data_desk.py | SEC data collection |
 | research_analyst.py | Separate research agent for supplied source text |
 | equity_desk/ | Supporting Python modules |
@@ -391,3 +441,5 @@ These tests do not run a live research desk. A passing test suite does not confi
 | docs/ | Workflow guides, worksheet rules, and reference material |
 
 The spinoff seeker is a screen, not an investment recommendation. It can miss filings or facts because its extractors support limited filing formats. Worksheet outputs can contain missing facts or unresolved evidence gaps. Review original SEC filings and all report sources independently.
+
+

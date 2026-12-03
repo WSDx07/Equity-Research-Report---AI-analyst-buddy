@@ -1,0 +1,246 @@
+{
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Cash and cash equivalents were $31,289 million as of 2026‑05‑31.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"31289000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E003"
+    },
+    {
+      "kind": "fact",
+      "text": "Cash and cash equivalents grew to $36,369 million as of 2026‑08‑31, a $5,080 million increase quarter‑over‑quarter.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"31289000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E003"
+    },
+    {
+      "kind": "fact",
+      "text": "Notes Payable Current were $7,199 million at 2026‑05‑31.",
+      "source_file": "facts.json",
+      "quote": "      \"notes_current\": {\n        \"tag\": \"us-gaap:NotesPayableCurrent\",\n        \"value\": \"7199000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E013"
+    },
+    {
+      "kind": "fact",
+      "text": "Long‑Term Notes and Loans (non‑current) were $122,342 million at 2026‑05‑31.",
+      "source_file": "facts.json",
+      "quote": "      \"notes_noncurrent\": {\n        \"tag\": \"us-gaap:LongTermNotesAndLoans\",\n        \"value\": \"122342000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E018"
+    },
+    {
+      "kind": "fact",
+      "text": "Notes Payable Current rose to $7,625 million at 2026‑08‑31.",
+      "source_file": "facts.json",
+      "quote": "      \"notes_current\": {\n        \"tag\": \"us-gaap:NotesPayableCurrent\",\n        \"value\": \"7199000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E013"
+    },
+    {
+      "kind": "fact",
+      "text": "Long‑Term Notes and Loans (non‑current) fell to $117,712 million at 2026‑08‑31.",
+      "source_file": "facts.json",
+      "quote": "      \"notes_noncurrent\": {\n        \"tag\": \"us-gaap:LongTermNotesAndLoans\",\n        \"value\": \"122342000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E018"
+    },
+    {
+      "kind": "fact",
+      "text": "Notes and loans (current + non‑current) total $129,541 million for FY 2026; net‑debt (notes‑and‑loans less cash) is $98,252 million.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": \"129541000000\",\n    \"notes_and_loans_less_cash_usd\": \"98252000000\",\n    \"interest_coverage_x\": \"4.480539247662535333768210481\",\n",
+      "evidence_id": "E036"
+    },
+    {
+      "kind": "fact",
+      "text": "Notes and loans total $125,337 million for Q3 2026; net‑debt (notes‑and‑loans less cash) is $88,968 million.",
+      "source_file": "calculations.json",
+      "quote": "  },\n  \"10-Q\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": \"125337000000\",\n    \"notes_and_loans_less_cash_usd\": \"88968000000\",\n    \"interest_coverage_x\": \"4.711484593837535014005602241\",\n",
+      "evidence_id": "E041"
+    },
+    {
+      "kind": "fact",
+      "text": "Operating income for FY 2026 (2025‑06‑01 to 2026‑05‑31) was $20,606 million.",
+      "source_file": "facts.json",
+      "quote": "        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"20606000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-06-01\",\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n        \"accession\": \"0001193125-26-277521\",\n",
+      "evidence_id": "E009"
+    },
+    {
+      "kind": "fact",
+      "text": "Interest expense for FY 2026 was $4,599 million.",
+      "source_file": "facts.json",
+      "quote": "      \"interest_expense\": {\n        \"tag\": \"us-gaap:InterestExpense\",\n        \"value\": \"4599000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-06-01\",\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E033"
+    },
+    {
+      "kind": "fact",
+      "text": "Interest coverage (Operating Income ÷ Interest Expense) = 4.48× for FY 2026.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": \"129541000000\",\n    \"notes_and_loans_less_cash_usd\": \"98252000000\",\n    \"interest_coverage_x\": \"4.480539247662535333768210481\",\n",
+      "evidence_id": "E036"
+    },
+    {
+      "kind": "fact",
+      "text": "Operating income for Q3 2026 (2026‑06‑01 to 2026‑08‑31) was $6,728 million.",
+      "source_file": "facts.json",
+      "quote": "        \"start\": \"2025-06-01\",\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n        \"accession\": \"0001193125-26-277521\",\n        \"form\": \"10-K\",\n        \"source\": \"companyfacts.json\",\n        \"source_pointer\": \"/facts/us-gaap/OperatingIncomeLoss/units/USD\"\n",
+      "evidence_id": "E012"
+    },
+    {
+      "kind": "fact",
+      "text": "Interest expense for Q3 2026 was $1,428 million.",
+      "source_file": "facts.json",
+      "quote": "        \"tag\": \"us-gaap:InterestExpense\",\n        \"value\": \"4599000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-06-01\",\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n        \"accession\": \"0001193125-26-277521\",\n",
+      "evidence_id": "E034"
+    },
+    {
+      "kind": "fact",
+      "text": "Interest coverage = 4.71× for Q3 2026.",
+      "source_file": "calculations.json",
+      "quote": "  },\n  \"10-Q\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": \"125337000000\",\n    \"notes_and_loans_less_cash_usd\": \"88968000000\",\n    \"interest_coverage_x\": \"4.711484593837535014005602241\",\n",
+      "evidence_id": "E041"
+    },
+    {
+      "kind": "fact",
+      "text": "Operating cash flow (Net cash provided by operating activities) was $31,977 million for FY 2026.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"31977000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-06-01\",\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E023"
+    },
+    {
+      "kind": "fact",
+      "text": "CAPEX (Payments to acquire property, plant and equipment) was $55,663 million for FY 2026.",
+      "source_file": "facts.json",
+      "quote": "      \"capex\": {\n        \"tag\": \"us-gaap:PaymentsToAcquirePropertyPlantAndEquipment\",\n        \"value\": \"55663000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-06-01\",\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E028"
+    },
+    {
+      "kind": "fact",
+      "text": "Free cash flow (operating cash flow – CAPEX) = –$23,686 million for FY 2026.",
+      "source_file": "calculations.json",
+      "quote": "  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": \"129541000000\",\n    \"notes_and_loans_less_cash_usd\": \"98252000000\",\n    \"interest_coverage_x\": \"4.480539247662535333768210481\",\n    \"operating_cash_flow_less_capex_usd\": \"-23686000000\"\n",
+      "evidence_id": "E037"
+    },
+    {
+      "kind": "fact",
+      "text": "Operating cash flow for Q3 2026 was $23,103 million.",
+      "source_file": "facts.json",
+      "quote": "        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"31977000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-06-01\",\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n        \"accession\": \"0001193125-26-277521\",\n",
+      "evidence_id": "E024"
+    },
+    {
+      "kind": "fact",
+      "text": "CAPEX for Q3 2026 was $28,499 million.",
+      "source_file": "facts.json",
+      "quote": "        \"tag\": \"us-gaap:PaymentsToAcquirePropertyPlantAndEquipment\",\n        \"value\": \"55663000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-06-01\",\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n        \"accession\": \"0001193125-26-277521\",\n",
+      "evidence_id": "E029"
+    },
+    {
+      "kind": "fact",
+      "text": "Free cash flow for Q3 2026 = –$5,396 million.",
+      "source_file": "calculations.json",
+      "quote": "  \"10-Q\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": \"125337000000\",\n    \"notes_and_loans_less_cash_usd\": \"88968000000\",\n    \"interest_coverage_x\": \"4.711484593837535014005602241\",\n    \"operating_cash_flow_less_capex_usd\": \"-5396000000\"\n",
+      "evidence_id": "E042"
+    },
+    {
+      "kind": "fact",
+      "text": "S&P Global Ratings downgraded Oracle to BBB‑/A‑3 on 9 Jul 2026, citing a weaker free operating cash flow outlook for fiscal 2027.",
+      "source_file": "agency_source.txt",
+      "quote": "Oracle Corp. Downgraded To 'BBB-/A-3' From 'BBB/A | S&P Global Ratings S&P Global Ratings ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ sourceId date 09-Jul-2026 timezone 13:57 EDT title Oracle Corp. Downgraded To 'BBB-/A-3' From 'BBB/A-2' On Rising Business Risk And Weaker Cash Flow; Outlook Stable articleId contacts Andrew Chang 1-415-371-5043 andrew.chang@spglobal.com Primary Contact, San Francisco Primary Contact Christian Frank 1-415-371-5069 christian.frank@spglobal.com Secondary Contact, San Francisco Secondary Contact heading Related Criteria id5 heading Related Research id6 Andrew Chang 1-415-371-5043 andrew.chang@spglobal.com Primary Contact, San Francisco Primary Contact Christian Frank 1-415-371-5069 christian.frank@spglobal.com Secondary Contact, San Francisco Secondary Contact 3596281 101695609 2 Oracle Corp. Downgraded To 'BBB-/A-3' From 'BBB/A-2' On Rising Busines",
+      "evidence_id": "E072"
+    },
+    {
+      "kind": "unverifiable",
+      "text": "Rising debt (defined coverage) flag could not be calculated because prior‑period long‑term debt values are missing.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing long_term_debt_noncurrent.prior; missing values are not zero.\"\n",
+      "evidence_id": "E070"
+    },
+    {
+      "kind": "unverifiable",
+      "text": "Detailed driver analysis for the large capex outflow is not provided in the extracted data.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-23686000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"31977000000 - 55663000000 = -23686000000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+      "evidence_id": "E057"
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The CFO’s statement that the cash increase “shows Oracle has generated sufficient financing (likely a mix of operating cash, debt issuances, or equity) to cover the CAPEX shortfall” is not directly supported by evidence. While the cash balance rose, the filings do not disclose the composition of that increase (operating vs. financing), so the claim remains unverified.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"31289000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E003"
+    },
+    {
+      "kind": "judgment",
+      "text": "The rival CFO correctly notes that the credit flag for “Rising debt (defined coverage)” cannot be evaluated because prior‑period long‑term debt data are absent. This gap limits any assessment of debt‑service trends and weakens the agency’s downgrade rationale that relies on defined‑debt coverage.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing long_term_debt_noncurrent.prior; missing values are not zero.\"\n",
+      "evidence_id": "E070"
+    },
+    {
+      "kind": "judgment",
+      "text": "Both CFOs reference the large negative free cash flow but do not provide a breakdown of capex into discretionary vs. maintenance spending. Without that detail, the risk that capex will continue to outpace cash generation cannot be quantified.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-23686000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"31977000000 - 55663000000 = -23686000000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+      "evidence_id": "E057"
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "judgment",
+      "text": "Negative free cash flow of –$23.7 bn in FY 2026 signals that operating cash flow alone cannot fund the current level of capital investment, creating a liquidity pressure point if the trend persists.",
+      "source_file": "calculations.json",
+      "quote": "  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": \"129541000000\",\n    \"notes_and_loans_less_cash_usd\": \"98252000000\",\n    \"interest_coverage_x\": \"4.480539247662535333768210481\",\n    \"operating_cash_flow_less_capex_usd\": \"-23686000000\"\n",
+      "evidence_id": "E037"
+    },
+    {
+      "kind": "judgment",
+      "text": "The Q3 2026 free cash flow shortfall of –$5.4 bn, while smaller than FY 2026, indicates the problem has not vanished and may re‑emerge if CAPEX stays elevated.",
+      "source_file": "calculations.json",
+      "quote": "  \"10-Q\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": \"125337000000\",\n    \"notes_and_loans_less_cash_usd\": \"88968000000\",\n    \"interest_coverage_x\": \"4.711484593837535014005602241\",\n    \"operating_cash_flow_less_capex_usd\": \"-5396000000\"\n",
+      "evidence_id": "E042"
+    },
+    {
+      "kind": "scenario",
+      "text": "If interest rates rise by 1 % (approximately $46 bn × 1 % ≈ $460 m additional interest), interest coverage would fall to roughly 3.8×, moving closer to typical covenant breach thresholds.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": \"129541000000\",\n    \"notes_and_loans_less_cash_usd\": \"98252000000\",\n    \"interest_coverage_x\": \"4.480539247662535333768210481\",\n",
+      "evidence_id": "E036"
+    },
+    {
+      "kind": "scenario",
+      "text": "The agency’s downgrade predicates on weaker FY 2027 free cash flow. Should operating cash flow not improve or CAPEX remain high, Oracle could face covenant pressure or need to raise new financing, especially given the sizable net‑debt base (≈$90‑$100 bn).",
+      "source_file": "agency_source.txt",
+      "quote": "Oracle Corp. Downgraded To 'BBB-/A-3' From 'BBB/A | S&P Global Ratings S&P Global Ratings ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ sourceId date 09-Jul-2026 timezone 13:57 EDT title Oracle Corp. Downgraded To 'BBB-/A-3' From 'BBB/A-2' On Rising Business Risk And Weaker Cash Flow; Outlook Stable articleId contacts Andrew Chang 1-415-371-5043 andrew.chang@spglobal.com Primary Contact, San Francisco Primary Contact Christian Frank 1-415-371-5069 christian.frank@spglobal.com Secondary Contact, San Francisco Secondary Contact heading Related Criteria id5 heading Related Research id6 Andrew Chang 1-415-371-5043 andrew.chang@spglobal.com Primary Contact, San Francisco Primary Contact Christian Frank 1-415-371-5069 christian.frank@spglobal.com Secondary Contact, San Francisco Secondary Contact 3596281 101695609 2 Oracle Corp. Downgraded To 'BBB-/A-3' From 'BBB/A-2' On Rising Busines",
+      "evidence_id": "E072"
+    },
+    {
+      "kind": "scenario",
+      "text": "Competitive pressure from Alphabet’s Cloud services may compel Oracle to accelerate data‑center and infrastructure spending, potentially enlarging the CAPEX‑cash‑flow gap.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "scenario",
+      "text": "If the company’s cash generation from operating activities continues to lag behind its growth‑related capex, the net‑debt figure could rise above $100 bn, raising refinancing risk as existing facilities mature in FY 2027‑2029.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "scenario",
+      "text": "Any unexpected macro‑economic slowdown that depresses cloud‑services revenue could further erode operating cash flow, intensifying the financing pressure.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    }
+  ],
+  "unresolved_questions": [
+    "What is the exact amount of Oracle’s *defined long‑term debt* (the agency‑specific debt measure) used in S&P’s coverage analysis? The filings only provide Notes Payable Current and Long‑Term Notes and Loans, and the calculated ‘defined_debt_usd’ fields are null (see calculations E036‑E045).",
+    "What is the maturity schedule, covenant matrix, and interest rate composition for the $125‑$130 bn of notes and loans (including any revolving facilities, leases, or off‑balance‑sheet borrowings)? This information is not present in the extracted facts.",
+    "What is the breakdown of FY 2026 and Q3 2026 CAPEX between discretionary growth (e.g., data‑center build‑out, acquisition integration) and required maintenance or contractual outlays? The current figure ($55.7 bn FY, $28.5 bn Q3) (E028, E042) does not allow a risk‑adjusted assessment.",
+    "How much of the $5.1 bn cash increase from $31.289 bn to $36.369 bn is attributable to operating cash flow versus financing activities (new debt issuances, equity repurchases, asset sales)? The cash balance (E003) is known, but the cash‑flow statement does not separate these sources.",
+    "What are Oracle’s FY 2027 free‑cash‑flow guidance and planned financing actions to cover the expected CAPEX gap highlighted by the agency downgrade (E072)?"
+  ]
+}

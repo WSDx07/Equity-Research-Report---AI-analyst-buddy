@@ -1,0 +1,79 @@
+{
+  "findings": [
+    {
+      "kind": "calculation",
+      "text": "The decline is confirmed by the prior‑period cash figure (E059) and the latest cash figure (E013). This sizeable drawdown raises questions about the sources of cash outflows that are not captured in the credit‑review (e.g., dividends, share‑repurchases, acquisitions, tax payments).",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"20935000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-06-30\",\n        \"filed\": \"2026-07-29\",\n",
+      "evidence_id": "E013"
+    },
+    {
+      "kind": "calculation",
+      "text": "The FY‑end debt numbers are drawn from E003 (current) and E008 (non‑current). The Q3‑end current debt figure is disclosed in the credit report but not saved as a separate evidence entry, so the exact change cannot be fully verified. Nonetheless, the trend suggests a reduction in the defined debt component.",
+      "source_file": "facts.json",
+      "quote": "      \"debt_current\": {\n        \"tag\": \"us-gaap:LongTermDebtCurrent\",\n        \"value\": \"9227000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-06-30\",\n        \"filed\": \"2026-07-29\",\n",
+      "evidence_id": "E003"
+    },
+    {
+      "kind": "calculation",
+      "text": "High coverage is a positive signal, but it is based on accrual operating income, not cash available to service debt. No cash‑interest‑coverage metric is provided, leaving a gap in assessing actual debt‑service capacity.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"155237000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-07-01\",\n        \"end\": \"2026-06-30\",\n        \"filed\": \"2026-07-29\",\n",
+      "evidence_id": "E018"
+    },
+    {
+      "kind": "calculation",
+      "text": "The surplus (E037) is large, yet the credit‑review does not explain how the remainder was allocated (e.g., share buybacks, dividends, acquisitions, tax). Without that breakdown, the net cash position may be overstated.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"182935000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-07-01\",\n        \"end\": \"2026-06-30\",\n        \"filed\": \"2026-07-29\",\n",
+      "evidence_id": "E028"
+    },
+    {
+      "kind": "calculation",
+      "text": "[Judgment] The Q3 coverage remains strong, but again the metric is accrual‑based. No data on cash interest paid during the quarter is available, which limits confidence in cash‑interest coverage.",
+      "source_file": "calculations.json",
+      "quote": "  },\n  \"10-Q\": {\n    \"defined_debt_usd\": \"35481000000\",\n    \"net_debt_usd\": \"15200000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"52.77586206896551724137931034\",\n",
+      "evidence_id": "E041"
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "unverifiable",
+      "text": "[Challenge] The analysis only considers “defined long‑term debt” (current + non‑current). It omits other material borrowings such as commercial paper, revolving credit facilities, operating‑lease liabilities, and contingent obligations that may have increased. Because the evidence for total debt components is missing, the claim that debt is not rising cannot be fully substantiated.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"long_term_debt_noncurrent\",\n          \"slot\": \"prior\",\n",
+      "evidence_id": "E070"
+    },
+    {
+      "kind": "scenario",
+      "text": "[Challenge] The high coverage is based on operating income, not cash‑generated earnings. A scenario where cash collections lag (e.g., higher accounts receivable, changes in working capital) could reduce cash‑interest coverage dramatically, even while operating income stays high. The credit‑review does not provide a cash‑interest‑coverage ratio, creating an evidence gap.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"155237000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-07-01\",\n        \"end\": \"2026-06-30\",\n        \"filed\": \"2026-07-29\",\n",
+      "evidence_id": "E018"
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "judgment",
+      "text": "If the surplus is consistently used for capital returns (share buy‑backs, dividends) or strategic M&A, the cash buffer may erode, limiting flexibility for debt refinancing or weathering market downturns. The absence of a detailed cash‑use schedule hampers assessment of future liquidity pressure.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"20935000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-06-30\",\n        \"filed\": \"2026-07-29\",\n",
+      "evidence_id": "E013"
+    },
+    {
+      "kind": "unverifiable",
+      "text": "[Scenario] Should the company rely on sizeable revolving credit facilities or issue additional short‑term commercial paper, net debt could rise, tightening covenant ratios. Without evidence on total debt, this remains a potential risk.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": \"40294000000\",\n    \"net_debt_usd\": \"19359000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"50.88069485414618157980989839\",\n",
+      "evidence_id": "E036"
+    }
+  ],
+  "unresolved_questions": [
+    "What proportion of the FY cash surplus ($66.987 bn) was used for share repurchases, dividend payments, acquisitions, tax settlements, or other financing activities?",
+    "What are the outstanding balances of commercial paper, revolving credit facilities, and operating‑lease liabilities that are excluded from the ‘defined long‑term debt’ measure?",
+    "What are the maturities and covenant thresholds for the existing debt portfolio, and are any upcoming maturities expected to require refinancing under potentially tighter market conditions?",
+    "How does Microsoft’s cash‑interest‑coverage ratio (cash interest paid vs. cash generated) compare to the accrual‑based interest‑coverage presented?",
+    "What is the outlook for capital expenditures and capex intensity in the cloud and AI segments, where competitive pressure is intensifying?",
+    "How are emerging competitive threats (e.g., AWS, Google Cloud, OpenAI) expected to affect operating margins and cash generation in the next 12‑24 months? (No evidence of competitive analysis is present.)"
+  ]
+}

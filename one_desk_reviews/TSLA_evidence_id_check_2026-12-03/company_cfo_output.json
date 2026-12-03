@@ -1,0 +1,169 @@
+{
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Cash and cash equivalents at 2025‑12‑31 were $16,513 million.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"16513000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-01-29\",\n",
+      "evidence_id": "E003"
+    },
+    {
+      "kind": "fact",
+      "text": "Cash and cash equivalents at 2026‑09‑30 were $17,853 million.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"17853000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-10-22\",\n",
+      "evidence_id": "E028"
+    },
+    {
+      "kind": "calculation",
+      "text": "Cash increase from 2024‑12‑31 ($16,139 million) to 2025‑12‑31 ($16,513 million) equals $374 million, confirming a positive cash trend.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"374000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"16513000000 - 16139000000 = 374000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E069"
+    },
+    {
+      "kind": "fact",
+      "text": "Operating income for FY 2025 was $4,355 million.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"4355000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-01-29\",\n",
+      "evidence_id": "E008"
+    },
+    {
+      "kind": "fact",
+      "text": "Interest expense for FY 2025 was $338 million.",
+      "source_file": "facts.json",
+      "quote": "      \"interest_expense\": {\n        \"tag\": \"us-gaap:InterestExpenseNonoperating\",\n        \"value\": \"338000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-01-29\",\n",
+      "evidence_id": "E013"
+    },
+    {
+      "kind": "calculation",
+      "text": "Interest‑coverage ratio FY 2025 = 4,355 / 338 = **12.88×** (rounded).",
+      "source_file": "calculations.json",
+      "quote": "  },\n  \"10-Q\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"7.977777777777777777777777778\",\n",
+      "evidence_id": "E041"
+    },
+    {
+      "kind": "fact",
+      "text": "Operating income for Q3 2026 (2026‑07‑01 to 2026‑09‑30) was $718 million.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"718000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-07-01\",\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-10-22\",\n",
+      "evidence_id": "E033"
+    },
+    {
+      "kind": "fact",
+      "text": "Interest expense for Q3 2026 was $90 million.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"12.88461538461538461538461538\",\n",
+      "evidence_id": "E036"
+    },
+    {
+      "kind": "calculation",
+      "text": "Interest‑coverage ratio Q3 2026 = 718 / 90 = **7.98×**.",
+      "source_file": "calculations.json",
+      "quote": "  },\n  \"10-Q\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"7.977777777777777777777777778\",\n",
+      "evidence_id": "E041"
+    },
+    {
+      "kind": "fact",
+      "text": "Operating cash flow FY 2025 = $14,747 million.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"14747000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-01-29\",\n",
+      "evidence_id": "E018"
+    },
+    {
+      "kind": "fact",
+      "text": "Capital expenditures FY 2025 = $8,527 million.",
+      "source_file": "facts.json",
+      "quote": "      \"capex\": {\n        \"tag\": \"us-gaap:PaymentsToAcquirePropertyPlantAndEquipment\",\n        \"value\": \"8527000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-01-29\",\n",
+      "evidence_id": "E023"
+    },
+    {
+      "kind": "calculation",
+      "text": "Operating cash flow less capex FY 2025 = 14,747 − 8,527 = **$6,220 million**.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"6220000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"14747000000 - 8527000000 = 6220000000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+      "evidence_id": "E057"
+    },
+    {
+      "kind": "fact",
+      "text": "Operating cash flow Q3 2026 = $14,897 million.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"718000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-07-01\",\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-10-22\",\n",
+      "evidence_id": "E033"
+    },
+    {
+      "kind": "fact",
+      "text": "Capital expenditures Q3 2026 = $13,014 million.",
+      "source_file": "facts.json",
+      "quote": "        \"tag\": \"us-gaap:PaymentsToAcquirePropertyPlantAndEquipment\",\n        \"value\": \"8527000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-01-29\",\n        \"accession\": \"0001628280-26-003952\",\n",
+      "evidence_id": "E024"
+    },
+    {
+      "kind": "calculation",
+      "text": "Operating cash flow less capex Q3 2026 = 14,897 − 13,014 = **$1,883 million**.",
+      "source_file": "calculations.json",
+      "quote": "  \"10-Q\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"7.977777777777777777777777778\",\n    \"operating_cash_flow_less_capex_usd\": \"1883000000\"\n",
+      "evidence_id": "E042"
+    },
+    {
+      "kind": "judgment",
+      "text": "No negative free‑cash‑flow flag is raised for either FY 2025 or Q3 2026, indicating the firm maintained positive cash generation after capex.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Negative free cash flow\",\n      \"formula\": \"operating cash flow - normalized capex outflow\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"cash_from_operations\",\n          \"slot\": \"current\",\n",
+      "evidence_id": "E046"
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The credit‑review desk flags “Rising debt (defined coverage)” as *insufficient evidence* because long‑term debt prior‑period values are missing. Therefore any narrative suggesting a material increase in leverage is unsubstantiated.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing long_term_debt_noncurrent.prior; missing values are not zero.\"\n",
+      "evidence_id": "E070"
+    },
+    {
+      "kind": "judgment",
+      "text": "References to “going‑concern” language in historical 10‑K filings (2016‑2017) relate only to the adoption of ASU 2014‑15 and explicitly state the company does not anticipate an impact. No current disclosure indicates substantial doubt about continuity.",
+      "source_file": "10K_2026-01-29_0001628280-26-003952.txt",
+      "quote": "Indicate by check mark if the registrant is not required to file reports pursuant to Section 13 or 15(d) of the Act. Yes o No x\n",
+      "evidence_id": "E091"
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "If operating income were to decline or interest rates rise, the interest‑coverage cushion could fall below the current 7.98× (Q3 2026) and 12.88× (FY 2025) levels, tightening debt‑service capacity.",
+      "source_file": "calculations.json",
+      "quote": "  },\n  \"10-Q\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"7.977777777777777777777777778\",\n",
+      "evidence_id": "E041"
+    },
+    {
+      "kind": "scenario",
+      "text": "Capital expenditures grew from $8.5 billion (2025) to $13.0 billion (nine‑month 2026), a 53% increase. Continued acceleration could erode the operating‑cash‑flow‑after‑capex surplus, especially if cash conversion efficiency weakens.",
+      "source_file": "facts.json",
+      "quote": "        \"tag\": \"us-gaap:PaymentsToAcquirePropertyPlantAndEquipment\",\n        \"value\": \"8527000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-01-29\",\n        \"accession\": \"0001628280-26-003952\",\n",
+      "evidence_id": "E024"
+    },
+    {
+      "kind": "scenario",
+      "text": "Absent a disclosed debt schedule, the firm may face refinancing or covenant‑compliance risk if a sizable portion of debt matures in the near term. Monitoring debt‑maturity profiles is essential.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing long_term_debt_noncurrent.prior; missing values are not zero.\"\n",
+      "evidence_id": "E070"
+    },
+    {
+      "kind": "scenario",
+      "text": "Cash balances remain high ($17.9 billion) but represent a modest increase relative to FY 2025. Future cash pressure could arise from dividend or share‑repurchase commitments, which are not disclosed in the evidence set.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"17853000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-10-22\",\n",
+      "evidence_id": "E028"
+    }
+  ],
+  "unresolved_questions": [
+    "What is the total defined debt (current + non‑current) as of 2025‑12‑31 and 2026‑09‑30? The evidence catalog reports null values for defined and net debt (E036‑E045).",
+    "What are the maturity dates and interest‑rate terms of the outstanding debt? Without this, refinancing risk cannot be quantified.",
+    "Are there any off‑balance‑sheet obligations (e.g., operating leases, guarantee commitments) that could affect liquidity?",
+    "What portion of operating cash flow is consumed by working‑capital changes, taxes, and other cash‑use items not captured in the simple ‘cash‑from‑operations − capex’ metric?",
+    "Does the company have any covenant‑related cash‑flow or leverage tests that could be breached under a stress scenario?"
+  ]
+}

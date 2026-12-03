@@ -1,0 +1,176 @@
+{
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Cash and cash equivalents at FY2026 year‑end (2026‑09‑26) were $36,305 million.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"36305000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-26\",\n        \"filed\": \"2026-11-03\",\n",
+      "evidence_id": "E013"
+    },
+    {
+      "kind": "fact",
+      "text": "Current portion of defined long‑term debt at 2026‑09‑26 was $9,906 million.",
+      "source_file": "facts.json",
+      "quote": "      \"debt_current\": {\n        \"tag\": \"us-gaap:LongTermDebtCurrent\",\n        \"value\": \"9906000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-26\",\n        \"filed\": \"2026-11-03\",\n",
+      "evidence_id": "E003"
+    },
+    {
+      "kind": "fact",
+      "text": "Non‑current portion of defined long‑term debt at 2026‑09‑26 was $68,208 million.",
+      "source_file": "facts.json",
+      "quote": "      \"debt_noncurrent\": {\n        \"tag\": \"us-gaap:LongTermDebtNoncurrent\",\n        \"value\": \"68208000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-26\",\n        \"filed\": \"2026-11-03\",\n",
+      "evidence_id": "E008"
+    },
+    {
+      "kind": "fact",
+      "text": "Operating income for the fiscal year 2025‑09‑28 to 2026‑09‑26 was $158,063 million.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"158063000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-09-28\",\n        \"end\": \"2026-09-26\",\n        \"filed\": \"2026-11-03\",\n",
+      "evidence_id": "E018"
+    },
+    {
+      "kind": "fact",
+      "text": "Net cash provided by operating activities for FY2025‑09‑28 to 2026‑09‑26 was $145,097 million.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"145097000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-09-28\",\n        \"end\": \"2026-09-26\",\n        \"filed\": \"2026-11-03\",\n",
+      "evidence_id": "E023"
+    },
+    {
+      "kind": "fact",
+      "text": "Capital expenditures (payments to acquire property & equipment) for FY2025‑09‑28 to 2026‑09‑26 were $9,041 million.",
+      "source_file": "facts.json",
+      "quote": "      \"capex\": {\n        \"tag\": \"us-gaap:PaymentsToAcquirePropertyPlantAndEquipment\",\n        \"value\": \"9041000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-09-28\",\n        \"end\": \"2026-09-26\",\n        \"filed\": \"2026-11-03\",\n",
+      "evidence_id": "E028"
+    },
+    {
+      "kind": "fact",
+      "text": "Prior‑year non‑current long‑term debt (2025‑09‑27) was $78,328 million.",
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"long_term_debt_noncurrent\",\n          \"slot\": \"prior\",\n          \"value\": \"78328000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:LongTermDebtNoncurrent\",\n          \"start\": null,\n          \"end\": \"2025-09-27\",\n",
+      "evidence_id": "E071"
+    },
+    {
+      "kind": "fact",
+      "text": "Prior‑year current long‑term debt (2025‑09‑27) was $12,350 million.",
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"long_term_debt_current\",\n          \"slot\": \"prior\",\n          \"value\": \"12350000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:LongTermDebtCurrent\",\n          \"start\": null,\n          \"end\": \"2025-09-27\",\n",
+      "evidence_id": "E076"
+    },
+    {
+      "kind": "fact",
+      "text": "Cash and cash equivalents prior period (2025‑09‑27) were $35,934 million.",
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"cash_and_cash_equivalents\",\n          \"slot\": \"prior\",\n          \"value\": \"35934000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"start\": null,\n          \"end\": \"2025-09-27\",\n",
+      "evidence_id": "E059"
+    },
+    {
+      "kind": "calculation",
+      "text": "Defined long‑term debt FY2026 = $9,906 m (E003) + $68,208 m (E008) = $78,114 million.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "calculation",
+      "text": "Net debt FY2026 = Defined debt $78,114 m – Cash $36,305 m (E013) = $41,809 million.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "calculation",
+      "text": "Operating cash‑flow‑to‑net‑debt ratio = $145,097 m (E023) ÷ $41,809 m = 3.47×.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "calculation",
+      "text": "Excess operating cash after capex = $145,097 m (E023) – $9,041 m (E028) = $136,056 million (shown in financial‑flags calculation E057).",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "calculation",
+      "text": "Debt reduction year‑over‑year = ($12,350 m + $78,328 m) – ($9,906 m + $68,208 m) = $90,678 m – $78,114 m = –$12,564 million.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "calculation",
+      "text": "Cash increase year‑over‑year = $36,305 m (E013) – $35,934 m (E059) = $371 million (shown in financial‑flags calculation E069).",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The credit report states that operating cash flow “covered” capital spending, implying that the remainder is free cash. While the excess $136,056 million is documented, the filings do **not** disclose how that excess was allocated (e.g., dividends, share repurchases, acquisitions, debt repayments). Without a full cash‑flow statement showing financing and investing uses, the size of the true free‑cash cushion cannot be verified.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "unverifiable",
+      "text": "Interest‑coverage ratio cannot be calculated because interest expense for FY2026 is absent from the saved evidence. Any claim about a tight or comfortable interest cushion remains speculative.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "unverifiable",
+      "text": "The rival CFO’s assertion that “Operating cash flow for FY2025‑09‑28 to 2026‑06‑27 was $116,996 million” is not supported by the evidence set; the only cash‑flow figure we have for that period is the full‑year amount $145,097 million (E023). The specific quarter‑to‑date cash‑flow figure is therefore unverifiable.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "unverifiable",
+      "text": "Similarly, the rival CFO cites a capex figure of $6,799 million for the FY2025‑09‑28 to 2026‑06‑27 period, but the only capex data saved concerns the full‑year FY2025‑09‑28 to 2026‑09‑26 (E028). The quarter‑to‑date capex amount is not verified.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "Maturing senior notes in 2026 (1.625% notes) and 2027 (2.000% notes) will need repayment or refinancing. The filings list the notes but do not disclose principal amounts, so the cash required to meet those maturities cannot be quantified.",
+      "source_file": "10K_2026-11-03_0000320193-26-000026.txt",
+      "quote": "1.625% Notes due 2026 | — | The Nasdaq Stock Market LLC\n",
+      "evidence_id": "E098"
+    },
+    {
+      "kind": "scenario",
+      "text": "If operating cash generation slows—e.g., weaker iPhone sales or higher R&D spending—while cash balances remain near $36 billion, Apple may need to draw on revolving credit facilities, exposing it to market‑rate risk.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "scenario",
+      "text": "Potential upward pressure on interest rates could raise the cost of any new borrowing. Without current interest‑expense data, the magnitude of this exposure cannot be measured.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "scenario",
+      "text": "Continued aggressive share‑repurchase programmes could erode cash flexibility. The filings do not provide the dollar amount of buybacks during FY2026, leaving the impact on liquidity uncertain.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    }
+  ],
+  "unresolved_questions": [
+    "What is the total interest expense for FY2026 (required to compute an interest‑coverage ratio)?",
+    "What are the principal amounts of the senior notes listed (2026, 2027, 2029, 2031, 2042) to gauge refinancing exposure?",
+    "Are there any off‑balance‑sheet obligations (operating leases, commercial paper, revolving credit facilities) not captured in the defined long‑term debt figure?",
+    "What is the breakdown of cash and cash equivalents (cash vs. short‑term investments) and are any portions restricted?",
+    "What were the cash outflows for dividends and share‑repurchases during FY2026?"
+  ]
+}

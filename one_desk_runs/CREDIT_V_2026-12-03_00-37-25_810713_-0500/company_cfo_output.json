@@ -1,0 +1,106 @@
+{
+  "takeaway": {
+    "kind": "fact",
+    "text": "Visa’s $12.9 bn cash balance and $23.7 bn operating cash flow comfortably cover its $22.1 bn defined debt and deliver a 37× interest‑coverage ratio, indicating strong ability to meet its near‑term obligations; however, cash has declined and future refinancing and capex needs remain key uncertainties.",
+    "source_file": "facts.json",
+    "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"12938000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-11-05\",\n",
+    "evidence_id": "E013",
+    "evidence_ids": [
+      "E013",
+      "E028",
+      "E018",
+      "E023",
+      "E036"
+    ]
+  },
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Cash and cash equivalents were $12.938 billion at 2026‑09‑30.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"12938000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-11-05\",\n",
+      "evidence_id": "E013",
+      "evidence_ids": []
+    },
+    {
+      "kind": "calculation",
+      "text": "Defined long‑term debt was $22.071 billion (current $2.716 bn + non‑current $19.355 bn) at 2026‑09‑30.",
+      "source_file": "facts.json",
+      "quote": "      \"debt_current\": {\n        \"tag\": \"us-gaap:LongTermDebtCurrent\",\n        \"value\": \"2716000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-11-05\",\n",
+      "evidence_id": "E003",
+      "evidence_ids": [
+        "E003",
+        "E008",
+        "E036"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Interest coverage for the fiscal year 2025‑10‑01 to 2026‑09‑30 was 37.1× (Operating income $28.110 bn ÷ Interest expense $0.758 bn).",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"28110000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-10-01\",\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-11-05\",\n",
+      "evidence_id": "E018",
+      "evidence_ids": [
+        "E018",
+        "E023",
+        "E036"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Net cash provided by operating activities was $23.728 billion for the fiscal year 2025‑10‑01 to 2026‑09‑30.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"23728000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-10-01\",\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-11-05\",\n",
+      "evidence_id": "E028",
+      "evidence_ids": []
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "Although cash fell $4.226 billion from $17.164 bn (2025‑09‑30) to $12.938 bn (2026‑09‑30), the remaining balance still exceeds the current portion of debt ($2.716 bn) and covers over half of total defined debt, making the cash‑shortfall risk less severe than a headline‑level decline suggests.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-4226000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"12938000000 - 17164000000 = -4226000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E064",
+      "evidence_ids": [
+        "E064"
+      ]
+    },
+    {
+      "kind": "judgment",
+      "text": "Debt is not rising; the total defined debt declined by $3.1 billion from $25.171 bn (prior: $19.602 bn non‑current + $5.569 bn current) to $22.071 bn, contradicting any narrative of increasing leverage.",
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"long_term_debt_noncurrent\",\n          \"slot\": \"prior\",\n          \"value\": \"19602000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:LongTermDebtNoncurrent\",\n          \"start\": null,\n          \"end\": \"2025-09-30\",\n",
+      "evidence_id": "E066",
+      "evidence_ids": [
+        "E066",
+        "E071",
+        "E003",
+        "E008"
+      ]
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "If capital expenditures rise sharply, the $23.728 bn operating cash flow could be insufficient to maintain a positive free‑cash‑flow cushion; the exact capex amount for FY 2026‑09‑30 is not disclosed in the available filings.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "Senior notes maturing in 2029 and 2034 will need refinancing; tighter credit markets or higher rates could increase financing costs, but the filing does not provide detailed terms or timing for these obligations.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What is Visa’s total debt when off‑balance‑sheet obligations (e.g., revolving credit facilities, lease liabilities, commercial paper) are added to the defined long‑term debt?",
+    "What were Visa’s capital expenditures for the fiscal year ended 2026‑09‑30 so that operating cash flow less capex (free cash flow) can be measured?",
+    "What are the exact maturities, interest‑rate reset clauses, and covenant thresholds for the outstanding senior notes and any other borrowings?"
+  ]
+}

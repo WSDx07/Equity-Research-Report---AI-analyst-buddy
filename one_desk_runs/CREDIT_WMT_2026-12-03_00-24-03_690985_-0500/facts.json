@@ -1,0 +1,178 @@
+{
+  "company": {
+    "ticker": "WMT",
+    "name": "Walmart Inc.",
+    "cik": 104169
+  },
+  "as_of": "2026-12-03",
+  "filings": [
+    {
+      "form": "10-K",
+      "filed": "2026-03-13",
+      "period_end": "2026-01-31",
+      "accession": "0000104169-26-000055",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000055/wmt-20260131.htm",
+      "file": "10K_2026-03-13_0000104169-26-000055.txt"
+    },
+    {
+      "form": "10-Q",
+      "filed": "2026-11-30",
+      "period_end": "2026-10-31",
+      "accession": "0000104169-26-000174",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/wmt-20261031.htm",
+      "file": "10Q_2026-11-30_0000104169-26-000174.txt"
+    }
+  ],
+  "metrics_by_filing": {
+    "10-K": {
+      "debt_current": {
+        "tag": "us-gaap:LongTermDebtCurrent",
+        "value": "3542000000",
+        "unit": "USD",
+        "start": null,
+        "end": "2026-01-31",
+        "filed": "2026-03-13",
+        "accession": "0000104169-26-000055",
+        "form": "10-K",
+        "source": "companyfacts.json",
+        "source_pointer": "/facts/us-gaap/LongTermDebtCurrent/units/USD"
+      },
+      "debt_noncurrent": {
+        "tag": "us-gaap:LongTermDebtNoncurrent",
+        "value": "34624000000",
+        "unit": "USD",
+        "start": null,
+        "end": "2026-01-31",
+        "filed": "2026-03-13",
+        "accession": "0000104169-26-000055",
+        "form": "10-K",
+        "source": "companyfacts.json",
+        "source_pointer": "/facts/us-gaap/LongTermDebtNoncurrent/units/USD"
+      },
+      "cash": {
+        "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+        "value": "10727000000",
+        "unit": "USD",
+        "start": null,
+        "end": "2026-01-31",
+        "filed": "2026-03-13",
+        "accession": "0000104169-26-000055",
+        "form": "10-K",
+        "source": "companyfacts.json",
+        "source_pointer": "/facts/us-gaap/CashAndCashEquivalentsAtCarryingValue/units/USD"
+      },
+      "operating_income": {
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "value": "29825000000",
+        "unit": "USD",
+        "start": "2025-02-01",
+        "end": "2026-01-31",
+        "filed": "2026-03-13",
+        "accession": "0000104169-26-000055",
+        "form": "10-K",
+        "source": "companyfacts.json",
+        "source_pointer": "/facts/us-gaap/OperatingIncomeLoss/units/USD"
+      },
+      "cash_from_operations": {
+        "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+        "value": "41565000000",
+        "unit": "USD",
+        "start": "2025-02-01",
+        "end": "2026-01-31",
+        "filed": "2026-03-13",
+        "accession": "0000104169-26-000055",
+        "form": "10-K",
+        "source": "companyfacts.json",
+        "source_pointer": "/facts/us-gaap/NetCashProvidedByUsedInOperatingActivities/units/USD"
+      },
+      "capex": {
+        "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+        "value": "26642000000",
+        "unit": "USD",
+        "start": "2025-02-01",
+        "end": "2026-01-31",
+        "filed": "2026-03-13",
+        "accession": "0000104169-26-000055",
+        "form": "10-K",
+        "source": "companyfacts.json",
+        "source_pointer": "/facts/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment/units/USD"
+      }
+    },
+    "10-Q": {
+      "debt_current": {
+        "tag": "us-gaap:LongTermDebtCurrent",
+        "value": "3221000000",
+        "unit": "USD",
+        "start": null,
+        "end": "2026-10-31",
+        "filed": "2026-11-30",
+        "accession": "0000104169-26-000174",
+        "form": "10-Q",
+        "source": "companyfacts.json",
+        "source_pointer": "/facts/us-gaap/LongTermDebtCurrent/units/USD"
+      },
+      "debt_noncurrent": {
+        "tag": "us-gaap:LongTermDebtNoncurrent",
+        "value": "41962000000",
+        "unit": "USD",
+        "start": null,
+        "end": "2026-10-31",
+        "filed": "2026-11-30",
+        "accession": "0000104169-26-000174",
+        "form": "10-Q",
+        "source": "companyfacts.json",
+        "source_pointer": "/facts/us-gaap/LongTermDebtNoncurrent/units/USD"
+      },
+      "cash": {
+        "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+        "value": "13432000000",
+        "unit": "USD",
+        "start": null,
+        "end": "2026-10-31",
+        "filed": "2026-11-30",
+        "accession": "0000104169-26-000174",
+        "form": "10-Q",
+        "source": "companyfacts.json",
+        "source_pointer": "/facts/us-gaap/CashAndCashEquivalentsAtCarryingValue/units/USD"
+      },
+      "operating_income": {
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "value": "7770000000",
+        "unit": "USD",
+        "start": "2026-08-01",
+        "end": "2026-10-31",
+        "filed": "2026-11-30",
+        "accession": "0000104169-26-000174",
+        "form": "10-Q",
+        "source": "companyfacts.json",
+        "source_pointer": "/facts/us-gaap/OperatingIncomeLoss/units/USD"
+      },
+      "cash_from_operations": {
+        "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+        "value": "29436000000",
+        "unit": "USD",
+        "start": "2026-02-01",
+        "end": "2026-10-31",
+        "filed": "2026-11-30",
+        "accession": "0000104169-26-000174",
+        "form": "10-Q",
+        "source": "companyfacts.json",
+        "source_pointer": "/facts/us-gaap/NetCashProvidedByUsedInOperatingActivities/units/USD"
+      },
+      "capex": {
+        "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+        "value": "22621000000",
+        "unit": "USD",
+        "start": "2026-02-01",
+        "end": "2026-10-31",
+        "filed": "2026-11-30",
+        "accession": "0000104169-26-000174",
+        "form": "10-Q",
+        "source": "companyfacts.json",
+        "source_pointer": "/facts/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment/units/USD"
+      }
+    }
+  },
+  "submissions_url": "https://data.sec.gov/submissions/CIK0000104169.json",
+  "companyfacts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000104169.json"
+}

@@ -334,7 +334,7 @@ def run_command(label: str, command: list[str], *, cwd: Path = ROOT, env: dict |
         raise PartFailure(f"{label}: {type(exc).__name__}: {exc}") from exc
 
 
-def run(ticker_arg: str, screen_start: str | None) -> Path:
+def run(ticker_arg: str, screen_start: str | None, include_credit: bool = False, credit_rating_file: str | None = None, competitor: str | None = None) -> Path:
     started_at = datetime.now().astimezone()
     stamp = started_at.strftime(STAMP)
     screen = ticker_arg.casefold() == "screen"
@@ -479,7 +479,22 @@ def run(ticker_arg: str, screen_start: str | None) -> Path:
         report_path = run_dir / "final_report.md"
         financial_flags = from_saved_facts(team / "facts.json", source_file="team/facts.json")
         (team / "financial_flags.json").write_text(json.dumps(financial_flags, indent=2) + "\n", encoding="utf-8")
-        final_text = first_line + "\n\n# Verified agent-team report\n\n" + verified.read_text(encoding="utf-8").rstrip() + "\n\n" + render_financial_flags(financial_flags) + "\n## Worksheet view\n\n" + worksheet.read_text(encoding="utf-8")
+        credit_section = ""
+        if include_credit:
+            current_part = "credit desk"
+            part_started = time.perf_counter()
+            from credit_desk import run as run_credit
+            credit_options = {}
+            if credit_rating_file:
+                credit_options['rating_file'] = credit_rating_file
+            if competitor:
+                credit_options['competitor'] = competitor
+            credit_report = run_credit(ticker, run_dir=run_dir / "credit", **credit_options)
+            metadata["parts"].append({"part": "credit desk", "seconds": round(time.perf_counter() - part_started, 2)})
+            credit_text = credit_report.read_text(encoding="utf-8")
+            credit_text = re.sub(r'\]\((<?)(?!https?://)([^)>]+)(>?)\)', r'](\1credit/\2\3)', credit_text)
+            credit_section = "\n## Credit Challenge Desk\n\n" + credit_text + "\n"
+        final_text = first_line + "\n\n# Verified agent-team report\n\n" + verified.read_text(encoding="utf-8").rstrip() + "\n\n" + render_financial_flags(financial_flags) + credit_section + "\n## Worksheet view\n\n" + worksheet.read_text(encoding="utf-8")
         report_path.write_text(final_text, encoding="utf-8")
         current_part = "hook"
         hook_started = time.perf_counter()
@@ -614,11 +629,20 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ticker", nargs="?", help="Ticker or screen")
     parser.add_argument("--screen-start", help="Start date for the screen; defaults to the configured window")
+    parser.add_argument("--include-credit", action="store_true", help="Include the preliminary Credit Challenge Desk")
+    parser.add_argument("--credit-rating-file", help="JSON record for a public agency issuer-rating action")
+    parser.add_argument("--competitor", help="Optional competitor ticker for the credit review")
     parser.add_argument("--replay", type=Path, help="Replay hook checks for a saved run without fetching")
     parser.add_argument("--check-copy", type=Path, help="Run the hook on a copied final report inside its saved run folder")
     parser.add_argument("--finish-empty-screen", type=Path, help="Finish a saved empty screen from its local seeker files")
     args = parser.parse_args()
     try:
+        if args.credit_rating_file and not args.include_credit:
+            parser.error("--credit-rating-file requires --include-credit")
+        if args.competitor and not args.include_credit:
+            parser.error("--competitor requires --include-credit")
+        if args.include_credit and (args.replay or args.check_copy or args.finish_empty_screen):
+            parser.error("--include-credit is only valid for a new run")
         if args.check_copy:
             if args.ticker or args.screen_start or args.replay or args.finish_empty_screen:
                 parser.error("--check-copy cannot be combined with run options")
@@ -636,7 +660,15 @@ def main() -> int:
                 parser.error("ticker or screen is required unless --replay is used")
             if args.ticker.casefold() != "screen" and not TICKER.fullmatch(args.ticker.upper()):
                 parser.error("ticker must use letters, numbers, dots, or hyphens")
-            run(args.ticker, args.screen_start)
+            if args.include_credit:
+                if args.competitor:
+                    run(args.ticker, args.screen_start, include_credit=True, credit_rating_file=args.credit_rating_file, competitor=args.competitor)
+                elif args.credit_rating_file:
+                    run(args.ticker, args.screen_start, include_credit=True, credit_rating_file=args.credit_rating_file)
+                else:
+                    run(args.ticker, args.screen_start, include_credit=True)
+            else:
+                run(args.ticker, args.screen_start)
     except RefusalError as exc:
         print(str(exc), file=sys.stderr)
         return 1

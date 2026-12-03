@@ -1,0 +1,85 @@
+{
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "As of 2025‑12‑31 Amazon held $86.81 bn cash against $68.40 bn defined long‑term debt, giving a negative net‑debt of –$18.41 bn (net cash).",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": \"68396000000\",\n    \"net_debt_usd\": \"-18414000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"35.16930518909410729991204925\",\n",
+      "evidence_id": "E036"
+    },
+    {
+      "kind": "fact",
+      "text": "Cash balance fell to $55.78 bn by 2026‑09‑30 (credit‑report figure; no saved evidence line for the 2026 cash balance, see unresolved question).",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"86810000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n",
+      "evidence_id": "E013"
+    },
+    {
+      "kind": "calculation",
+      "text": "Defined long‑term debt rose to $179.95 bn by 2026‑09‑30; net‑debt became $124.17 bn (debt – cash).",
+      "source_file": "calculations.json",
+      "quote": "  },\n  \"10-Q\": {\n    \"defined_debt_usd\": \"179952000000\",\n    \"net_debt_usd\": \"124169000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"16.60319337670017740981667652\",\n",
+      "evidence_id": "E041"
+    },
+    {
+      "kind": "calculation",
+      "text": "Operating‑income‑to‑interest coverage FY 2025 = $79.975 bn ÷ $2.274 bn = 35.17×.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": \"68396000000\",\n    \"net_debt_usd\": \"-18414000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"35.16930518909410729991204925\",\n",
+      "evidence_id": "E036"
+    },
+    {
+      "kind": "calculation",
+      "text": "Operating‑income‑to‑interest coverage Q3 2026 = $28.076 bn ÷ $1.691 bn = 16.60×.",
+      "source_file": "calculations.json",
+      "quote": "  },\n  \"10-Q\": {\n    \"defined_debt_usd\": \"179952000000\",\n    \"net_debt_usd\": \"124169000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"16.60319337670017740981667652\",\n",
+      "evidence_id": "E041"
+    },
+    {
+      "kind": "fact",
+      "text": "Operating cash flow FY 2025 was $139.514 bn.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"139514000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n",
+      "evidence_id": "E028"
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The statement that “Cash fell from $86.81 bn to $55.78 bn … still provides a sizable liquidity buffer” is optimistic. A $31 bn cash drawdown combined with a $111.6 bn debt expansion leaves a net‑debt surplus of $124 bn, eroding the buffer that historically funded Amazon’s high‑growth investments. Without covenant‑level cash‑flow tests, the decline could become material under stress.",
+      "source_file": "calculations.json",
+      "quote": "  },\n  \"10-Q\": {\n    \"defined_debt_usd\": \"179952000000\",\n    \"net_debt_usd\": \"124169000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"16.60319337670017740981667652\",\n",
+      "evidence_id": "E041"
+    },
+    {
+      "kind": "judgment",
+      "text": "The claim that “Operating cash flow demonstrates substantial cash‑generating ability and therefore covers interest comfortably” lacks verification because capital expenditures (CAPEX) are missing, preventing any free‑cash‑flow calculation. If CAPEX were sizable, the effective cash‑interest coverage could be far lower than the accounting metric suggests.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"139514000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n",
+      "evidence_id": "E028"
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "Free‑cash‑flow pressure cannot be quantified because the filings do not disclose a compatible CAPEX line for FY 2025 or Q3 2026 (see E046–E052).",
+      "source_file": "calculations.json",
+      "quote": "  },\n  \"10-Q\": {\n    \"defined_debt_usd\": \"179952000000\",\n    \"net_debt_usd\": \"124169000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"16.60319337670017740981667652\",\n",
+      "evidence_id": "E041"
+    },
+    {
+      "kind": "scenario",
+      "text": "Floating Rate Notes due 2028 are mentioned in the 10‑Q, but without maturity schedule, coupon, or covenant details the refinancing risk in 2028 remains unassessable.",
+      "source_file": "10Q_2026-10-30_0001018724-26-000040.txt",
+      "quote": "Floating Rate Notes due 2028 | —\n",
+      "evidence_id": "E136"
+    }
+  ],
+  "unresolved_questions": [
+    "What is the total capital‑expenditure amount for FY 2025 and Q3 2026 to compute free cash flow? (evidence missing – flagged by E046‑E052).",
+    "What is the exact cash‑and‑cash‑equivalents balance as of 2026‑09‑30? (credit‑report cites $55.783 bn but no evidence_id).",
+    "What is the source line for the Q3 2026 operating‑income figure of $28.076 bn used in the coverage calculation? (evidence not linked).",
+    "What are the off‑balance‑sheet obligations (operating leases, commercial paper, supplier financing) that could materially affect net‑debt? (not present in the saved facts).",
+    "What are the detailed terms (maturity, interest‑rate structure, covenants) of the $180 bn debt portfolio? (only aggregate debt disclosed)."
+  ]
+}

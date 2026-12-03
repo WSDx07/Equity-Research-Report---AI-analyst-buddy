@@ -1,0 +1,154 @@
+{
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Cash and cash equivalents at fiscal year‑end 2026‑09‑26 were $36,305 million.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"36305000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-26\",\n        \"filed\": \"2026-11-03\",\n",
+      "evidence_id": "E013"
+    },
+    {
+      "kind": "fact",
+      "text": "Current portion of defined long‑term debt as of 2026‑09‑26 was $9,906 million.",
+      "source_file": "facts.json",
+      "quote": "      \"debt_current\": {\n        \"tag\": \"us-gaap:LongTermDebtCurrent\",\n        \"value\": \"9906000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-26\",\n        \"filed\": \"2026-11-03\",\n",
+      "evidence_id": "E003"
+    },
+    {
+      "kind": "fact",
+      "text": "Non‑current portion of defined long‑term debt as of 2026‑09‑26 was $68,208 million.",
+      "source_file": "facts.json",
+      "quote": "      \"debt_noncurrent\": {\n        \"tag\": \"us-gaap:LongTermDebtNoncurrent\",\n        \"value\": \"68208000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-09-26\",\n        \"filed\": \"2026-11-03\",\n",
+      "evidence_id": "E008"
+    },
+    {
+      "kind": "fact",
+      "text": "Operating income for the twelve‑month period 2025‑09‑28 to 2026‑09‑26 was $158,063 million.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"158063000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-09-28\",\n        \"end\": \"2026-09-26\",\n        \"filed\": \"2026-11-03\",\n",
+      "evidence_id": "E018"
+    },
+    {
+      "kind": "fact",
+      "text": "Net cash provided by operating activities for the same twelve‑month period was $145,097 million.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"145097000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-09-28\",\n        \"end\": \"2026-09-26\",\n        \"filed\": \"2026-11-03\",\n",
+      "evidence_id": "E023"
+    },
+    {
+      "kind": "fact",
+      "text": "Capital expenditures (payments to acquire property‑plant‑and‑equipment) for the twelve‑month period were $9,041 million.",
+      "source_file": "facts.json",
+      "quote": "      \"capex\": {\n        \"tag\": \"us-gaap:PaymentsToAcquirePropertyPlantAndEquipment\",\n        \"value\": \"9041000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-09-28\",\n        \"end\": \"2026-09-26\",\n        \"filed\": \"2026-11-03\",\n",
+      "evidence_id": "E028"
+    },
+    {
+      "kind": "fact",
+      "text": "Apple issued 1.625 % senior notes due 2026 (principal amount not disclosed in the excerpt).",
+      "source_file": "10K_2026-11-03_0000320193-26-000026.txt",
+      "quote": "1.625% Notes due 2026 | — | The Nasdaq Stock Market LLC\n",
+      "evidence_id": "E098"
+    },
+    {
+      "kind": "fact",
+      "text": "Apple issued 2.000 % senior notes due 2027.",
+      "source_file": "10K_2026-11-03_0000320193-26-000026.txt",
+      "quote": "2.000% Notes due 2027 | — | The Nasdaq Stock Market LLC\n",
+      "evidence_id": "E099"
+    },
+    {
+      "kind": "fact",
+      "text": "Prior‑period (2025‑09‑27) non‑current long‑term debt was $78,328 million.",
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"long_term_debt_noncurrent\",\n          \"slot\": \"prior\",\n          \"value\": \"78328000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:LongTermDebtNoncurrent\",\n          \"start\": null,\n          \"end\": \"2025-09-27\",\n",
+      "evidence_id": "E071"
+    },
+    {
+      "kind": "fact",
+      "text": "Prior‑period (2025‑09‑27) current long‑term debt was $12,350 million.",
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"long_term_debt_current\",\n          \"slot\": \"prior\",\n          \"value\": \"12350000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:LongTermDebtCurrent\",\n          \"start\": null,\n          \"end\": \"2025-09-27\",\n",
+      "evidence_id": "E076"
+    },
+    {
+      "kind": "fact",
+      "text": "Cash and cash equivalents at the prior‑period date 2025‑09‑27 were $35,934 million.",
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"cash_and_cash_equivalents\",\n          \"slot\": \"prior\",\n          \"value\": \"35934000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"start\": null,\n          \"end\": \"2025-09-27\",\n",
+      "evidence_id": "E059"
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The credit report’s claim that operating cash flow “covered” capital spending is incomplete. The $136,056 million surplus (145,097 – 9,041) is not broken out in the filing; the 10‑K and 10‑Q do not disclose the allocation to share repurchases, dividends, acquisitions, or debt repayments. Without a full cash‑flow statement, the liquidity cushion is overstated.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"145097000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-09-28\",\n        \"end\": \"2026-09-26\",\n        \"filed\": \"2026-11-03\",\n",
+      "evidence_id": "E023"
+    },
+    {
+      "kind": "judgment",
+      "text": "The report presents operating income but omits interest expense for FY2026, rendering any interest‑coverage ratio speculative. The 10‑K footnotes list the senior notes (E098, E099) which carry interest, yet the exact expense line is absent from the extracted facts.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"158063000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-09-28\",\n        \"end\": \"2026-09-26\",\n        \"filed\": \"2026-11-03\",\n",
+      "evidence_id": "E018"
+    },
+    {
+      "kind": "unverifiable",
+      "text": "The statement that “interest coverage is unknown” is accurate, but the implication that this unknown factor is neutral is misleading; a rise in interest expense from the newly issued notes could materially reduce coverage.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "If Apple’s cash generation slows—through weaker iPhone unit sales, higher R&D spend, or macro‑economic headwinds—while the 1.625 % Notes due 2026 (E098) and 2.000 % Notes due 2027 (E099) mature, the firm may need to refinance in a tighter credit market. The $36,305 million cash balance may be insufficient to meet principal repayments without external financing.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "scenario",
+      "text": "The defined long‑term debt fell by $12,564 million year‑over‑year (see calculation below). If this decline reflects scheduled amortization rather than proactive deleveraging, Apple could raise new senior notes to fund share buybacks or strategic acquisitions, restoring debt levels and increasing refinancing risk.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "calculation",
+      "text": "Net debt (FY2026) = Defined debt (Current $9,906 m + Non‑current $68,208 m) – Cash $36,305 m = $41,809 million. Inputs: E003, E008, E013.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "E003,E008,E013"
+    },
+    {
+      "kind": "calculation",
+      "text": "Debt change FY2025→FY2026 = (Current $9,906 m + Non‑current $68,208 m) – (Prior current $12,350 m + Prior non‑current $78,328 m) = $78,114 m – $90,678 m = –$12,564 million (reduction).",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "E003,E008,E071,E076"
+    },
+    {
+      "kind": "judgment",
+      "text": "A rival financing institution could capture market share if Apple must draw on revolving credit facilities or issue new senior debt at higher spreads. Competitors with stronger balance‑sheet capacity would be positioned to win that financing business.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "scenario",
+      "text": "Competitive pressure: Emerging Chinese OEMs and Samsung are accelerating premium‑segment product cycles and investing heavily in AI‑enabled hardware. If Apple’s high‑margin hardware revenue contracts, operating income may fall faster than historical growth, increasing leverage ratios.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    }
+  ],
+  "unresolved_questions": [
+    "Exact interest expense for FY2026 is not present in the saved evidence; without it, the interest‑coverage ratio cannot be calculated.",
+    "Breakdown of the $136 billion cash‑flow surplus (share repurchases, dividends, acquisitions, debt repayments) is missing; the filing excerpts do not include a full cash‑flow statement.",
+    "Details on off‑balance‑sheet liabilities (operating leases, commercial paper, revolving credit facility commitments) are absent, limiting a complete leverage assessment.",
+    "The precise principal amounts outstanding for the 2026 and 2027 notes (E098, E099) are not disclosed, preventing a robust refinancing cash‑flow projection."
+  ]
+}

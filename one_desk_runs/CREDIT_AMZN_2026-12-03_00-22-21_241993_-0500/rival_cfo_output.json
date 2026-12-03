@@ -1,0 +1,84 @@
+{
+  "findings": [
+    {
+      "kind": "judgment",
+      "text": "Rising debt and declining cash weaken Amazon’s ability to self‑fund large‑scale initiatives (e.g., logistics network expansion, AI‑driven fulfillment) and could force reliance on external capital markets at higher cost if credit spreads widen.",
+      "source_file": "facts.json",
+      "quote": "      \"debt_current\": {\n        \"tag\": \"us-gaap:LongTermDebtCurrent\",\n        \"value\": \"2748000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n",
+      "evidence_id": "E003"
+    },
+    {
+      "kind": "judgment",
+      "text": "Operating income remains positive but its growth rate has slowed sharply (79.975 bn → 28.076 bn over a nine‑month span), suggesting margin pressure from competitive pricing, higher fulfillment costs, and potential macro‑economic headwinds.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"79975000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n",
+      "evidence_id": "E018"
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The credit desk’s statement that “Operating income covered interest expense” is technically correct, yet it overlooks the fact that the coverage metric is accounting‑based and does not reflect cash‑flow reality. The substantial increase in net debt and the drop in cash mean that even a 16.6× coverage could be insufficient if operating cash flow were to contract or interest rates rose, especially given the missing CAPEX data.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": \"68396000000\",\n    \"net_debt_usd\": \"-18414000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"35.16930518909410729991204925\",\n",
+      "evidence_id": "E036"
+    },
+    {
+      "kind": "unverifiable",
+      "text": "The desk notes “Potential support: Annual operating income covered reported interest expense 35.17 times” as a positive flag. However, without a full debt service schedule—including amortization, principal repayments, and variable‑rate portions—this claim cannot be validated.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": \"68396000000\",\n    \"net_debt_usd\": \"-18414000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"35.16930518909410729991204925\",\n",
+      "evidence_id": "E036"
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "judgment",
+      "text": "**Liquidity squeeze** – Cash on hand fell by $31.0 bn (86.8 bn → 55.8 bn) between FY 2025 and Q3 2026, while total defined debt rose by $111.6 bn (68.4 bn → 180.0 bn). Net debt swung from a $18.4 bn surplus to a $124.2 bn deficit, eroding the balance‑sheet buffer that Amazon has historically relied on for strategic investments and working‑capital flexibility.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"86810000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n",
+      "evidence_id": "E013"
+    },
+    {
+      "kind": "calculation",
+      "text": "Debt increase = 179,952 mm USD (2026‑09‑30) – 68,396 mm USD (2025‑12‑31) = **111,556 mm USD**.",
+      "source_file": "calculations.json",
+      "quote": "  },\n  \"10-Q\": {\n    \"defined_debt_usd\": \"179952000000\",\n    \"net_debt_usd\": \"124169000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"16.60319337670017740981667652\",\n",
+      "evidence_id": "E041"
+    },
+    {
+      "kind": "calculation",
+      "text": "Cash decline = 86,810 mm USD (2025‑12‑31) – 55,783 mm USD (2026‑09‑30) = **31,027 mm USD**.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"86810000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n",
+      "evidence_id": "E013"
+    },
+    {
+      "kind": "judgment",
+      "text": "**Coverage erosion** – Operating‑income‑to‑interest‑expense coverage fell from 35.2× in FY 2025 to 16.6× in Q3 2026, a 53% decline that signals reduced cushion against any earnings volatility or interest‑rate uptick.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": \"68396000000\",\n    \"net_debt_usd\": \"-18414000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"35.16930518909410729991204925\",\n",
+      "evidence_id": "E036"
+    },
+    {
+      "kind": "calculation",
+      "text": "Coverage 2025 = 79,975 mm USD ÷ 2,274 mm USD = **35.17×** (E036). Coverage 2026‑Q3 = 28,076 mm USD ÷ 1,691 mm USD = **16.60×** (E041).",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": \"68396000000\",\n    \"net_debt_usd\": \"-18414000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"35.16930518909410729991204925\",\n",
+      "evidence_id": "E036"
+    },
+    {
+      "kind": "unverifiable",
+      "text": "The report flags “Negative free cash flow” as unknown because capital expenditures (CAPEX) for the periods are not disclosed in the evidence set. Without CAPEX, we cannot confirm whether operating cash flow ($139.5 bn FY 2025, $113.8 bn Q3 2026) translates into free cash flow surplus or deficit.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"139514000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-06\",\n",
+      "evidence_id": "E028"
+    }
+  ],
+  "unresolved_questions": [
+    "What is the total CAPEX for FY 2025 and Q3 2026 to compute free cash flow?",
+    "What are the maturity profile, interest‑rate terms, and covenant constraints of the $180 bn debt pile?",
+    "Are there off‑balance‑sheet commitments (e.g., operating leases, supplier financing) that would further impact net debt?",
+    "How does Amazon’s cash‑equivalent balance composition (restricted cash, marketable securities) affect liquidity in a stress scenario?"
+  ]
+}

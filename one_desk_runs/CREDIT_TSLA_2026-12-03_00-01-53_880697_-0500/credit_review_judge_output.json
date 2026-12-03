@@ -1,0 +1,87 @@
+{
+  "findings": [
+    {
+      "kind": "judgment",
+      "text": "Liquidity: Tesla held $16.51 billion of cash and $27.55 billion of short‑term investments as of 31 Dec 2025, giving $44.06 billion of readily available funds.",
+      "source_file": "",
+      "quote": ""
+    },
+    {
+      "kind": "fact",
+      "text": "Debt level: The company reported $8.18 billion of aggregate principal indebtedness as of 31 Dec 2025.",
+      "source_file": "",
+      "quote": ""
+    },
+    {
+      "kind": "calculation",
+      "text": "Interest coverage FY 2025 = 12.8846× (Operating income $4,355 M ÷ Interest expense $338 M).",
+      "source_file": "",
+      "quote": ""
+    },
+    {
+      "kind": "calculation",
+      "text": "Interest coverage 9‑month 2026 = 7.9778× (Operating income $718 M ÷ Interest expense $90 M).",
+      "source_file": "",
+      "quote": ""
+    },
+    {
+      "kind": "calculation",
+      "text": "Operating cash‑flow surplus FY 2025 = $6.22 billion (Operating cash flow $14.747 B − Capex $8.527 B).",
+      "source_file": "",
+      "quote": ""
+    },
+    {
+      "kind": "calculation",
+      "text": "Operating cash‑flow surplus 9‑month 2026 = $1.883 billion (Operating cash flow $14.897 B − Capex $13.014 B).",
+      "source_file": "",
+      "quote": ""
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The $1.883 billion cash‑flow‑after‑capex figure does not capture large mandatory cash outlays: debt repayments of $5.546 billion in 2025‑2026, current lease payments of $1.32 billion due in the next 12 months, and $3.89 billion of assets pledged as collateral, which limits unrestricted liquidity.",
+      "source_file": "",
+      "quote": ""
+    },
+    {
+      "kind": "judgment",
+      "text": "Covenant restrictions in the debt agreements may prevent Tesla from drawing additional financing or incurring new debt, contrary to the CFO’s claim of “ample cushion”.",
+      "source_file": "",
+      "quote": ""
+    },
+    {
+      "kind": "judgment",
+      "text": "Foreign‑currency exposure means a stronger U.S. dollar can reduce reported revenues, undermining the CFO’s confidence that cash flows will remain robust.",
+      "source_file": "",
+      "quote": ""
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "Rising debt maturities: the filing references a “Schedule of Principal Maturities of Debt” but does not disclose amounts or timing, leaving refinancing risk unquantified.",
+      "source_file": "",
+      "quote": ""
+    },
+    {
+      "kind": "scenario",
+      "text": "Accelerated capital‑intensive initiatives (new Gigafactories, AI‑robot production, Robotaxi fleet expansion) could push capex well above the $13 billion quarterly level observed, eroding cash‑flow buffers.",
+      "source_file": "",
+      "quote": ""
+    },
+    {
+      "kind": "scenario",
+      "text": "Higher interest rates would increase interest expense beyond the $90 million observed in Q3 2026, compressing the 7.98× coverage ratio.",
+      "source_file": "",
+      "quote": ""
+    }
+  ],
+  "unresolved_questions": [
+    "What are the specific principal‑due amounts and dates for the $8.18 billion debt outstanding through 2034?",
+    "How much of the $27.55 billion short‑term investment portfolio is unrestricted, liquid, or subject to covenant‑related draw‑down limits?",
+    "What is the projected capex schedule for 2027‑2028 given announced Gigafactory, battery‑cell, and AI‑robot projects?",
+    "What is the total amount of restricted cash (as opposed to pledged assets) that cannot be used for general corporate purposes?",
+    "Will the $1.5 billion “Warehouse Agreement” borrowing facility be extended beyond March 2027, and under what pricing terms?"
+  ]
+}

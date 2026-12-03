@@ -1,0 +1,178 @@
+{
+  "company": {
+    "ticker": "AMZN",
+    "name": "AMAZON COM INC",
+    "cik": 1018724
+  },
+  "as_of": "2026-12-03",
+  "filings": [
+    {
+      "form": "10-K",
+      "filed": "2026-02-06",
+      "period_end": "2025-12-31",
+      "accession": "0001018724-26-000004",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+      "file": "10K_2026-02-06_0001018724-26-000004.txt"
+    },
+    {
+      "form": "10-Q",
+      "filed": "2026-10-30",
+      "period_end": "2026-09-30",
+      "accession": "0001018724-26-000040",
+      "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm",
+      "file": "10Q_2026-10-30_0001018724-26-000040.txt"
+    }
+  ],
+  "metrics_by_filing": {
+    "10-K": {
+      "debt_current": {
+        "tag": "us-gaap:LongTermDebtCurrent",
+        "value": "2748000000",
+        "unit": "USD",
+        "start": null,
+        "end": "2025-12-31",
+        "filed": "2026-02-06",
+        "accession": "0001018724-26-000004",
+        "form": "10-K",
+        "source": "companyfacts.json",
+        "source_pointer": "/facts/us-gaap/LongTermDebtCurrent/units/USD"
+      },
+      "debt_noncurrent": {
+        "tag": "us-gaap:LongTermDebtNoncurrent",
+        "value": "65648000000",
+        "unit": "USD",
+        "start": null,
+        "end": "2025-12-31",
+        "filed": "2026-02-06",
+        "accession": "0001018724-26-000004",
+        "form": "10-K",
+        "source": "companyfacts.json",
+        "source_pointer": "/facts/us-gaap/LongTermDebtNoncurrent/units/USD"
+      },
+      "cash": {
+        "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+        "value": "86810000000",
+        "unit": "USD",
+        "start": null,
+        "end": "2025-12-31",
+        "filed": "2026-02-06",
+        "accession": "0001018724-26-000004",
+        "form": "10-K",
+        "source": "companyfacts.json",
+        "source_pointer": "/facts/us-gaap/CashAndCashEquivalentsAtCarryingValue/units/USD"
+      },
+      "operating_income": {
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "value": "79975000000",
+        "unit": "USD",
+        "start": "2025-01-01",
+        "end": "2025-12-31",
+        "filed": "2026-02-06",
+        "accession": "0001018724-26-000004",
+        "form": "10-K",
+        "source": "companyfacts.json",
+        "source_pointer": "/facts/us-gaap/OperatingIncomeLoss/units/USD"
+      },
+      "interest_expense": {
+        "tag": "us-gaap:InterestExpenseNonoperating",
+        "value": "2274000000",
+        "unit": "USD",
+        "start": "2025-01-01",
+        "end": "2025-12-31",
+        "filed": "2026-02-06",
+        "accession": "0001018724-26-000004",
+        "form": "10-K",
+        "source": "companyfacts.json",
+        "source_pointer": "/facts/us-gaap/InterestExpenseNonoperating/units/USD"
+      },
+      "cash_from_operations": {
+        "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+        "value": "139514000000",
+        "unit": "USD",
+        "start": "2025-01-01",
+        "end": "2025-12-31",
+        "filed": "2026-02-06",
+        "accession": "0001018724-26-000004",
+        "form": "10-K",
+        "source": "companyfacts.json",
+        "source_pointer": "/facts/us-gaap/NetCashProvidedByUsedInOperatingActivities/units/USD"
+      }
+    },
+    "10-Q": {
+      "debt_current": {
+        "tag": "us-gaap:LongTermDebtCurrent",
+        "value": "6827000000",
+        "unit": "USD",
+        "start": null,
+        "end": "2026-09-30",
+        "filed": "2026-10-30",
+        "accession": "0001018724-26-000040",
+        "form": "10-Q",
+        "source": "companyfacts.json",
+        "source_pointer": "/facts/us-gaap/LongTermDebtCurrent/units/USD"
+      },
+      "debt_noncurrent": {
+        "tag": "us-gaap:LongTermDebtNoncurrent",
+        "value": "173125000000",
+        "unit": "USD",
+        "start": null,
+        "end": "2026-09-30",
+        "filed": "2026-10-30",
+        "accession": "0001018724-26-000040",
+        "form": "10-Q",
+        "source": "companyfacts.json",
+        "source_pointer": "/facts/us-gaap/LongTermDebtNoncurrent/units/USD"
+      },
+      "cash": {
+        "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+        "value": "55783000000",
+        "unit": "USD",
+        "start": null,
+        "end": "2026-09-30",
+        "filed": "2026-10-30",
+        "accession": "0001018724-26-000040",
+        "form": "10-Q",
+        "source": "companyfacts.json",
+        "source_pointer": "/facts/us-gaap/CashAndCashEquivalentsAtCarryingValue/units/USD"
+      },
+      "operating_income": {
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "value": "28076000000",
+        "unit": "USD",
+        "start": "2026-07-01",
+        "end": "2026-09-30",
+        "filed": "2026-10-30",
+        "accession": "0001018724-26-000040",
+        "form": "10-Q",
+        "source": "companyfacts.json",
+        "source_pointer": "/facts/us-gaap/OperatingIncomeLoss/units/USD"
+      },
+      "interest_expense": {
+        "tag": "us-gaap:InterestExpenseNonoperating",
+        "value": "1691000000",
+        "unit": "USD",
+        "start": "2026-07-01",
+        "end": "2026-09-30",
+        "filed": "2026-10-30",
+        "accession": "0001018724-26-000040",
+        "form": "10-Q",
+        "source": "companyfacts.json",
+        "source_pointer": "/facts/us-gaap/InterestExpenseNonoperating/units/USD"
+      },
+      "cash_from_operations": {
+        "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+        "value": "113841000000",
+        "unit": "USD",
+        "start": "2026-01-01",
+        "end": "2026-09-30",
+        "filed": "2026-10-30",
+        "accession": "0001018724-26-000040",
+        "form": "10-Q",
+        "source": "companyfacts.json",
+        "source_pointer": "/facts/us-gaap/NetCashProvidedByUsedInOperatingActivities/units/USD"
+      }
+    }
+  },
+  "submissions_url": "https://data.sec.gov/submissions/CIK0001018724.json",
+  "companyfacts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json"
+}

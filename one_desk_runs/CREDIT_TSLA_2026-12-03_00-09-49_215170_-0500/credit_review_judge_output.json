@@ -1,0 +1,141 @@
+{
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Tesla holds a large cash cushion that grew from $16.513 bn at 2025‑12‑31 to $17.853 bn at 2026‑09‑30 (+$1.340 bn).",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"16513000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-01-29\",\n",
+      "evidence_id": "E003"
+    },
+    {
+      "kind": "fact",
+      "text": "Operating cash flow exceeded capital spending by $6.220 bn in FY 2025.",
+      "source_file": "calculations.json",
+      "quote": "  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"12.88461538461538461538461538\",\n    \"operating_cash_flow_less_capex_usd\": \"6220000000\"\n",
+      "evidence_id": "E037"
+    },
+    {
+      "kind": "calculation",
+      "text": "Interest coverage FY 2025 = 12.88× (operating income $4.355 bn ÷ interest expense $0.338 bn).",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"12.88461538461538461538461538\",\n",
+      "evidence_id": "E036"
+    },
+    {
+      "kind": "calculation",
+      "text": "Interest coverage Q3 2026 = 7.98× (operating income $0.718 bn ÷ interest expense $0.090 bn).",
+      "source_file": "calculations.json",
+      "quote": "  },\n  \"10-Q\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"7.977777777777777777777777778\",\n",
+      "evidence_id": "E041"
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "fact",
+      "text": "Tesla’s cash balance increased from $16.513 bn at 2025‑12‑31 to $17.853 bn at 2026‑09‑30, a $1.340 bn rise.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"16513000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-01-29\",\n",
+      "evidence_id": "E003"
+    },
+    {
+      "kind": "fact",
+      "text": "Cash also rose year‑over‑year relative to the 2024‑12‑31 level of $16.139 bn (+$374 m), confirming a positive cash trend.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"374000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"16513000000 - 16139000000 = 374000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E069"
+    },
+    {
+      "kind": "fact",
+      "text": "Operating cash flow exceeded capital spending by $6.220 bn in FY 2025 (14.747 bn – 8.527 bn).",
+      "source_file": "calculations.json",
+      "quote": "  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"12.88461538461538461538461538\",\n    \"operating_cash_flow_less_capex_usd\": \"6220000000\"\n",
+      "evidence_id": "E037"
+    },
+    {
+      "kind": "fact",
+      "text": "Interest coverage was 12.88× in FY 2025 (operating income $4.355 bn ÷ interest expense $0.338 bn).",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"12.88461538461538461538461538\",\n",
+      "evidence_id": "E036"
+    },
+    {
+      "kind": "fact",
+      "text": "Interest coverage fell to 7.98× in Q3 2026 (operating income $0.718 bn ÷ interest expense $0.090 bn).",
+      "source_file": "calculations.json",
+      "quote": "  },\n  \"10-Q\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"7.977777777777777777777777778\",\n",
+      "evidence_id": "E041"
+    },
+    {
+      "kind": "judgment",
+      "text": "The credit‑review desk’s “Rising debt (defined coverage)” flag cannot be substantiated because the filings contain no disclosed debt figures; the calculation tables show null for all debt components.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing long_term_debt_noncurrent.prior; missing values are not zero.\"\n",
+      "evidence_id": "E070"
+    },
+    {
+      "kind": "judgment",
+      "text": "The claim that cash is “declining” is inaccurate; cash balances have increased both from 2024‑12‑31 to 2025‑12‑31 (+$374 m) and from 2025‑12‑31 to 2026‑09‑30 (+$1.340 bn).",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"374000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"16513000000 - 16139000000 = 374000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E069"
+    },
+    {
+      "kind": "unverifiable",
+      "text": "The historical reference to ASU 2014‑15 in the 2017 filings does not provide evidence of a current going‑concern risk for 2025‑2026.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "Total debt and net debt are unknown; without disclosed long‑term debt figures, the magnitude of future refinancing or covenant pressure cannot be quantified.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing long_term_debt_noncurrent.prior; missing values are not zero.\"\n",
+      "evidence_id": "E070"
+    },
+    {
+      "kind": "unverifiable",
+      "text": "Capex for the nine‑month period 2026‑01‑01 to 2026‑09‑30 is cited as $13.014 bn in the credit report, but no evidence ID in the catalog confirms that amount.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "judgment",
+      "text": "Operating cash flow less capex fell from $6.220 bn (FY 2025) to $1.883 bn (Q3 2026), a decline of $4.337 bn, indicating a weakening liquidity buffer.",
+      "source_file": "calculations.json",
+      "quote": "  \"10-Q\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"7.977777777777777777777777778\",\n    \"operating_cash_flow_less_capex_usd\": \"1883000000\"\n",
+      "evidence_id": "E042"
+    },
+    {
+      "kind": "judgment",
+      "text": "Interest‑coverage ratio declined by roughly 38% (12.88× → 7.98×), reducing the cushion for debt service and making the firm more sensitive to any rise in interest rates.",
+      "source_file": "calculations.json",
+      "quote": "  },\n  \"10-Q\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"7.977777777777777777777777778\",\n",
+      "evidence_id": "E041"
+    },
+    {
+      "kind": "scenario",
+      "text": "If interest rates rise or Tesla takes on additional borrowing to fund new Gigafactories, interest expense could increase, further compressing coverage.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    },
+    {
+      "kind": "scenario",
+      "text": "Accelerating capex without commensurate growth in operating cash flow could turn free‑cash flow negative, forcing reliance on cash reserves or external financing on potentially adverse terms.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": ""
+    }
+  ],
+  "unresolved_questions": [
+    "What is the total defined debt and net debt for FY 2025 and the latest reporting period (Q3 2026)? The evidence catalog contains null values for all debt components (e.g., E036, E041).",
+    "What are the detailed capex amounts for the nine‑month period ending 2026‑09‑30? The credit report lists $13.014 bn but no evidence ID confirms this figure.",
+    "What are the maturities, coupon rates, and covenant terms of Tesla’s outstanding senior notes and bonds? No evidence provided.",
+    "How much of the reported cash balance is restricted cash, short‑term investments, or otherwise not readily available for debt repayment? The cash‑flow flags note that only cash and cash equivalents are considered (E069), but a breakdown is missing.",
+    "What are the working‑capital requirements (inventory, receivables, payables) that could affect free cash flow? No detailed evidence is available."
+  ]
+}
