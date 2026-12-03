@@ -1,6 +1,16 @@
 # Team 3 Equity Research Desk: Product Manual
 
-> **DRAFT for Checkpoint 4 (Dec. 3, 2026).** Sections marked **TODO (team)** are not written yet. Numbers in this draft come from `docs/checkpoint3.md`, `docs/audits.md` and the Git history of `main` at `a0bfea3`. Check every number again before the final submission on Dec. 11.
+> **DRAFT for Checkpoint 4 (Dec. 3, 2026).** Sections marked **TODO (team)** are not written yet. Numbers in this draft come from `docs/checkpoint3.md`, `docs/audits.md` and the Git history of `main` at `aaa7d49`. Check every number again before the final submission on Dec. 11.
+
+**Checkpoint 4 contents (Grading page: "the desk as it runs from its README, the product manual's tables so far, the client paragraph and the decision log, and a roles section"):**
+
+| Required item | Where |
+|---|---|
+| The desk as it runs from its README | [README](../README.md): setup and the one command `python one_desk.py <TICKER>`; Section 2 below |
+| The product manual's tables so far | Section 3 (live record, Weeks 4–7), Section 4 (audits), Section 5 (views), Section 6 (what the join changed) |
+| The client paragraph | Section 1 |
+| The decision log | Section 6 |
+| Roles, each member in their own words | Section 7 |
 
 ## 1. The question and the client
 

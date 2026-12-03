@@ -1,5 +1,7 @@
 # Equity Research Desk
 
+**Product manual (Checkpoint 4 first draft):** [docs/product_manual.md](docs/product_manual.md). It holds the live record, the client paragraph, the decision log and the roles.
+
 This project brings two research lenses together. The **equity research desk** collects SEC evidence, prepares a company analysis and investment recommendation, checks selected claims, and builds a worksheet. The optional **Credit Challenge Desk** examines the company's financial obligations, cash flow, and possible credit pressures. You can run the credit desk on its own or add it to an equity run.
 
 The two lenses help answer different questions. An equity investor may focus on the business and its investment prospects; a credit review asks whether financial resources and cash flow may support obligations over time. Reviewing both can reveal a risk or evidence gap that one lens alone does not emphasize. Neither report establishes future performance or proves a recommendation will outperform a benchmark.
