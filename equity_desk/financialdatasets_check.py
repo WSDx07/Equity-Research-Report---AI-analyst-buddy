@@ -12,7 +12,7 @@ URL = "https://api.financialdatasets.ai/financials/"
 # Only map concepts where the SEC tag has a reasonably comparable definition.
 # Even for these, matching amounts are not proof of identical definitions.
 MAPPINGS = {
-    "total_revenue": ("income_statements", "revenue", {"us-gaap:Revenues", "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax", "us-gaap:SalesRevenueNet"}),
+    "total_revenue": ("income_statements", "revenue", {"us-gaap:Revenues", "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax", "us-gaap:SalesRevenueNet", "us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax"}),
     "operating_income": ("income_statements", "operating_income", {"us-gaap:OperatingIncomeLoss"}),
     "net_income": ("income_statements", "net_income", {"us-gaap:NetIncomeLoss"}),
     "diluted_eps": ("income_statements", "earnings_per_share_diluted", {"us-gaap:EarningsPerShareDiluted"}),

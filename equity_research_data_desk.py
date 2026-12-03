@@ -22,7 +22,7 @@ RUNS = ROOT / "equity_research_runs"
 AS_OF = date.today().isoformat()
 ANNUAL_FORMS = {"10-K"}
 CONCEPTS = {
-    "total_revenue": (["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet"], "USD", True),
+    "total_revenue": (["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "SalesRevenueNet", "RevenueFromContractWithCustomerIncludingAssessedTax"], "USD", True),
     "operating_income": (["OperatingIncomeLoss"], "USD", True),
     "net_income": (["NetIncomeLoss", "ProfitLoss"], "USD", True),
     "diluted_eps": (["EarningsPerShareDiluted"], "USD/shares", True),
