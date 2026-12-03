@@ -81,6 +81,11 @@ def claim_numbers_text(claim_text: str) -> str:
     return YEAR_LABEL.sub("[period]", text)
 
 
+# A ratio, margin, return or P/E in prose is marked unsupported: the Verifier does not
+# recompute it. The metrics table prints and checks these results.
+UNCHECKED_RATIO = re.compile(r"(?:\bratio\b|\bmargin\b|\breturn on\b|\bP/E\b|\d\s*/\s*\d)", re.I)
+
+
 SCALE_EXPONENT = {"thousand": 3, "million": 6, "billion": 9, "trillion": 12}
 
 
@@ -432,7 +437,7 @@ def verify(folder: Path, output_folder: Path, client, model: str) -> Path:
                 status, reason, correction = check_fact_source(value, line, facts)
             else:
                 status, reason, correction = check_line_source(value, line, filings)
-            if not fact_line and re.search(r"(?:\bratio\b|\bmargin\b|\breturn on\b|\bP/E\b|\d\s*/\s*\d)", claim_text, re.I):
+            if not fact_line and UNCHECKED_RATIO.search(claim_text):
                 status, reason, correction = "unsupported", "Ratio or per-share definition and arithmetic were not independently verified", None
             semantic_mark = semantic_lookup(review.marks, index, value)
             if status == "candidate":

@@ -18,6 +18,7 @@ from pydantic import BaseModel, Field
 
 from equity_research_data_desk import Desk
 from equity_desk.equity_research_roles import Advice, Financial, ProviderRouter, Research, Review, SECTIONS, numbered, research_errors
+from equity_desk.cited_numbers import cited_number_errors, keep_cited
 from equity_desk.desk_verifier import verify
 from equity_desk.financialdatasets_check import compare, fetch_statements
 from equity_desk.filing_excerpts import numbered_excerpt
@@ -109,7 +110,7 @@ class EquityDeskFlow(Flow[DeskState]):
         instructions = (ROOT / "roles" / role_file).read_text(encoding="utf-8")
         if name == 'research' and self.contexts.get('source_form') == '10-Q':
             instructions = instructions.replace('10-K', '10-Q')
-        if name in {"research", "financial", "advisor"}:
+        if name in {"research", "advisor"}:
             instructions += "\nThe separate required Insight field may contain a sourced number even when other prose must not contain digits."
         response = self.client.models.generate_content(
             model=self.model, contents=json.dumps(payload, ensure_ascii=False, default=json_decimal),
@@ -179,14 +180,14 @@ class EquityDeskFlow(Flow[DeskState]):
         context["release_first_paragraph"] = self.contexts["first_paragraph"]
         if feedback:
             context["revision_feedback"] = feedback
-        self.state.financial = self.role("financial", "financial_analyst.txt", "Evaluate financial evidence and valuation limits.", context, "Return qualitative observations without digits and gaps; do not perform arithmetic. The Insight may contain a sourced number." + INSIGHT_OUTPUT, FinancialWithInsight)
+        self.state.financial = self.role("financial", "financial_analyst.txt", "Evaluate financial evidence and valuation limits.", context, "Return observations and gaps. An observation that states a number must end with \" — 10-K line 913: <exact text of that line>\" (document 10-K, 10-Q or EX-99.1, no brackets), state at most one number per observation, and the quote must print it; do not perform arithmetic or state ratios, margins, returns or P/E as numbers. The Insight may contain a sourced number." + INSIGHT_OUTPUT, FinancialWithInsight)
 
     def do_advisor(self, feedback=None):
         form = self.contexts['source_form']
         context = {"research": self.state.research, "financial": {**self.state.financial, "calculator_results": self.contexts["financial"]["calculator_results"]}, ("filing_10k" if form == '10-K' else "filing_10q"): self.contexts["research"][form], "release_first_paragraph": self.contexts["first_paragraph"]}
         if feedback:
             context["revision_feedback"] = feedback
-        self.state.advice = self.role("advisor", "investment_advisor.txt", "Synthesize the specialist evidence into an investment view.", context, "Return a recommendation, qualitative thesis, one calculator key and risks. The Insight may contain a sourced number." + INSIGHT_OUTPUT, AdviceWithInsight)
+        self.state.advice = self.role("advisor", "investment_advisor.txt", "Synthesize the specialist evidence into an investment view.", context, "Return a recommendation, a thesis without digits that weighs the evidence on both sides, one calculator key and risks. A risk that states a number must end with \" — 10-K line 913: <exact text of that line>\" (document 10-K, 10-Q or EX-99.1, no brackets). The Insight may contain a sourced number." + INSIGHT_OUTPUT, AdviceWithInsight)
 
     @listen(steps)
     def research_analyst(self):
@@ -209,16 +210,20 @@ class EquityDeskFlow(Flow[DeskState]):
             automatic[f"{name}_issues"].extend(insight_errors(output.get("insight", ""), self.desk.filing_text, self.contexts["first_paragraph"]))
         if not self.state.financial["observations"]:
             automatic["financial_issues"].append("Valuation Insights has no financial observations.")
-        if any(re.search(r"\d", s) for s in self.state.financial["observations"]):
-            automatic["financial_issues"].append("Financial observations contain digits.")
+        for index, observation in enumerate(self.state.financial["observations"], 1):
+            for problem in cited_number_errors(observation, self.desk.filing_text):
+                automatic["financial_issues"].append(f"Observation {index}: {problem}.")
         if not self.state.advice["thesis"].strip():
             automatic["advisor_issues"].append("The investment thesis is missing.")
         metric = self.state.advice.get("deciding_metric")
         calculations = self.contexts["financial"]["calculator_results"]
         if not metric or metric == "inputs" or calculations.get(metric) is None:
             automatic["advisor_issues"].append("Select one available calculator result as the deciding metric and explain why it drives the recommendation.")
-        if any(re.search(r"\d", s) for s in [self.state.advice["thesis"], *self.state.advice["risks"]]):
-            automatic["advisor_issues"].append("Advisor prose contains digits.")
+        if re.search(r"\d", self.state.advice["thesis"]):
+            automatic["advisor_issues"].append("The thesis contains digits; the Verifier does not check the thesis, so name the evidence in words.")
+        for index, risk in enumerate(self.state.advice["risks"], 1):
+            for problem in cited_number_errors(risk, self.desk.filing_text):
+                automatic["advisor_issues"].append(f"Risk {index}: {problem}.")
         self.state.review = self.role("manager", "strategy_manager.txt", "Check all five sections for completeness and consistency; assign issues to each specialist. For each role independently inspect its Insight and the supplied release first paragraph. Fail if the Insight is missing or its claim only restates a figure from that paragraph; consider metric, period, and meaning, not just matching numbers. Use unassessed if the paragraph or evidence is insufficient.", {"sections": SECTIONS, "research": self.state.research, "financial": self.state.financial, "advisor": self.state.advice, "release_first_paragraph": self.contexts["first_paragraph"], "facts": self.contexts["financial"]["facts"], "calculator_results": self.contexts["financial"]["calculator_results"], "financialdatasets_crosscheck": self.contexts["financial"]["financialdatasets_crosscheck"], "automatic_checks": automatic}, "Return issue lists by role and unresolved overall issues. Set research_insight, financial_insight and advisor_insight to objects with status pass, fail or unassessed and a reason.", ManagerReview)
         for key, issues in automatic.items():
             self.state.review[key].extend(issues)
@@ -233,6 +238,7 @@ class EquityDeskFlow(Flow[DeskState]):
             self.do_financial(review["financial_issues"])
         if review["advisor_issues"] or review["research_issues"] or review["financial_issues"]:
             self.do_advisor(review["advisor_issues"] or ["Upstream evidence changed; reassess the recommendation."])
+        self.drop_uncited_numbers()
         self.state.review["post_revision_insight_issues"] = {}
         for name in ("research", "financial", "advisor"):
             output = getattr(self.state, "advice" if name == "advisor" else name)
@@ -243,6 +249,17 @@ class EquityDeskFlow(Flow[DeskState]):
                 self.state.review["post_revision_insight_issues"][name] = remaining
         save_json(Path(self.state.folder) / "insight_review_final.json", self.state.review["post_revision_insight_issues"])
         self.compile_report()
+
+    def drop_uncited_numbers(self):
+        """After the one revision, remove an observation or risk whose number still fails, and say so."""
+        observations, removed = keep_cited(self.state.financial["observations"], self.desk.filing_text)
+        if removed:
+            self.state.financial["observations"] = observations
+            self.state.financial["gaps"].append(f"{removed} financial observation(s) omitted because a number could not be matched to its cited filing line.")
+        risks, removed = keep_cited(self.state.advice["risks"], self.desk.filing_text)
+        if removed:
+            self.state.advice["risks"] = risks
+            self.state.review["overall_issues"].append(f"{removed} advisor risk(s) omitted because a number could not be matched to its cited filing line.")
 
     def compile_report(self):
         desk, folder = self.desk, Path(self.state.folder)
