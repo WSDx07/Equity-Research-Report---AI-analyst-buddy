@@ -4,6 +4,14 @@
 
 **Checkpoint 4 contents (Grading page: "the desk as it runs from its README, the product manual's tables so far, the client paragraph and the decision log, and a roles section"):**
 
+| Required item | Where |
+|---|---|
+| The desk as it runs from its README | [README](../README.md) setup; the run command is in Section 2 |
+| The product manual's tables so far | Section 3 (live record), Section 4 (source reviews), Section 5 (views), Section 6 (what the join changed) |
+| The client paragraph | Section 1 |
+| The decision log | Section 6 |
+| Roles, each member in their own words | Section 7 |
+
 
 
 
@@ -34,7 +42,7 @@ flowchart TD
     T["Ticker (one command or the browser page)"] --> S["Spinoff seeker skill<br/>(latest saved registry, if any)"]
     T --> D["SEC data steps (tools)<br/>10-K, earnings release 8-K Ex. 99.1,<br/>XBRL facts, peer facts, calculator"]
     D --> R["Research Analyst<br/>sourced claims, exact quotes + line numbers"]
-    D --> F["Financial Analyst<br/>qualitative observations, no arithmetic"]
+    D --> F["Financial Analyst<br/>drivers; a number only with its cited filing line"]
     D --> A["Investment Advisor<br/>recommendation, thesis, risks"]
     R --> MR["Strategy Manager review<br/>(one revision per role)"]
     F --> MR
@@ -103,7 +111,7 @@ Rule: in each of Weeks 4 to 7, a report on a company that filed that week, commi
 - For NVDA and HD, the first commit is the original run in `one_desk_runs/` (da44970). The copy under `runs/live/` came later (1fbfa81, Nov 22). The time above uses the original commit.
 - No partner team ran NVDA or HD (the professor dropped the partner run). The `run.json` of both team runs shows that they ran on Shlok's machine. The NVDA copy is in the folder `runs/live/.../Ryan_NVDA`, but the run in it is Shlok's. Shlok confirmed that he ran HD.
 - Ryan also ran NVDA separately with his own desk (Nov 17, 5:15:56 PM) and committed it to his own repository (ee5f41a, 5:16:16 PM, about 55 minutes after filing). That run is not in the team repository, so this table does not count it.
-- The CPRT run used the revenue-tag fix in PR #6 (`RevenueFromContractWithCustomerIncludingAssessedTax`). Without it, the desk stopped: Copart's latest revenue fact under the older tags ends 2018-07-31. PR #6 is not merged yet.
+- The CPRT run used the revenue-tag fix in PR #6 (`RevenueFromContractWithCustomerIncludingAssessedTax`). Without it, the desk stopped: Copart's latest revenue fact under the older tags ends 2018-07-31. PR #6 was merged into main on Dec. 3 (6fcbfcc).
 - On Dec 2, five CRM runs (4:50 PM to 6:13 PM) stopped with a Purdue model timeout (180 s). The sixth run, at 6:23 PM, passed.
 - GEV and SOLV are spinoff worksheets, not reports on a filing from that week. They are not in this table.
 - Sources: [checkpoint3.md](checkpoint3.md#live-record-so-far) and the Git log.
