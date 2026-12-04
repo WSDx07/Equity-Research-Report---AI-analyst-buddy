@@ -1,6 +1,6 @@
 # Equity Research Desk
 
-**Product manual (Checkpoint 4 first draft):** [docs/product_manual.md](docs/product_manual.md). It holds the live record, the client paragraph, the decision log and the roles.
+**Product manual (Checkpoint 4 first draft):** [docs/checkpoint4.md](docs/checkpoint4.md). It holds the live record, the client paragraph, the decision log and the roles.
 
 This project brings two research lenses together. The **equity research desk** collects SEC evidence, prepares a company analysis and investment recommendation, checks selected claims, and builds a worksheet. The optional **Credit Challenge Desk** examines the company's financial obligations, cash flow, and possible credit pressures. You can run the credit desk on its own or add it to an equity run.
 
