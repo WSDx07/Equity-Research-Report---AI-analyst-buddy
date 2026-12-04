@@ -1,6 +1,6 @@
 # Team 3 Equity Research Desk: Product Manual
 
-> **Checkpoint 4 first draft - December 3, 2026.** This manual records the evidence available at this checkpoint. Some work is incomplete, including the author confirmation for HD, an unassisted ready check, independent review of all report claims, and the later-price comparison. The team will update these items before the final submission on December 11. Original saved reports and verifier marks remain unchanged.
+> **Checkpoint 4 first draft - December 3, 2026.** This manual records the evidence available at this checkpoint. Some work is incomplete, including an unassisted ready check, independent review of all report claims, and the later-price comparison. The team will update these items before the final submission on December 11. Original saved reports and verifier marks remain unchanged.
 
 **Checkpoint 4 contents (Grading page: "the desk as it runs from its README, the product manual's tables so far, the client paragraph and the decision log, and a roles section"):**
 
@@ -80,7 +80,7 @@ Rule: in each of Weeks 4 to 7, a report on a company that filed that week, commi
 | 4 | Ryan | LCID, Form 4 | Nov 13, 4:10:11 PM | 41611e7, Nov 14, 6:53:22 PM | ~26.7 | No |
 | 5 (Nov 16–22) | Shlok | TSN, earnings 8-K 0000100493-26-000077 | Nov 16, 7:41:53 AM | da44970, Nov 17, 9:05:49 PM | ~37.4 | No |
 | 5 | Shlok | NVDA, earnings 8-K 0001045810-26-000088 | Nov 17, 4:20:51 PM | da44970, Nov 17, 9:05:49 PM | ~4.7 | Yes |
-| 5 | Not established | HD, earnings 8-K 0000354950-26-000184 | Nov 17, 6:18:03 AM | da44970, Nov 17, 9:05:49 PM | ~14.8 | Yes |
+| 5 | Shlok | HD, earnings 8-K 0000354950-26-000184 | Nov 17, 6:18:03 AM | da44970, Nov 17, 9:05:49 PM | ~14.8 | Yes |
 | 5 | Sam | WMT, earnings 8-K 0000104169-26-000168 | Nov 19, 6:58:52 AM | d277b85, Nov 19, 9:41:13 PM | ~14.7 | Yes |
 | 6 (Nov 23–29) | Ryan | HPE, earnings 8-K 0001645590-26-000097 | Nov 23, 4:12:08 PM | 89c7f94, Nov 23, 5:25:23 PM | ~1.2 | Yes |
 | 6 | Shlok | DLTR, earnings 8-K 0000935703-26-000136 | Nov 24, 6:30:42 AM | dedc2a9, Nov 24, 8:21:02 PM | ~13.8 | Yes |
@@ -98,7 +98,7 @@ Rule: in each of Weeks 4 to 7, a report on a company that filed that week, commi
 **Notes:**
 
 - For NVDA and HD, the first commit is the original run in `one_desk_runs/` (da44970). The copy under `runs/live/` came later (1fbfa81, Nov 22). The time above uses the original commit.
-- No partner team ran NVDA or HD (the professor dropped the partner run). The `run.json` of both team runs shows that they ran on Shlok's machine. The NVDA copy is in the folder `runs/live/.../Ryan_NVDA`, but the run in it is Shlok's. The responsible person for the original HD run remains unconfirmed.
+- No partner team ran NVDA or HD (the professor dropped the partner run). The `run.json` of both team runs shows that they ran on Shlok's machine. The NVDA copy is in the folder `runs/live/.../Ryan_NVDA`, but the run in it is Shlok's. Shlok confirmed that he ran HD.
 - Ryan also ran NVDA separately with his own desk (Nov 17, 5:15:56 PM) and committed it to his own repository (ee5f41a, 5:16:16 PM, about 55 minutes after filing). That run is not in the team repository, so this table does not count it.
 - The CPRT run used the revenue-tag fix in PR #6 (`RevenueFromContractWithCustomerIncludingAssessedTax`). Without it, the desk stopped: Copart's latest revenue fact under the older tags ends 2018-07-31. PR #6 is not merged yet.
 - On Dec 2, five CRM runs (4:50 PM to 6:13 PM) stopped with a Purdue model timeout (180 s). The sixth run, at 6:23 PM, passed.
@@ -157,7 +157,7 @@ The entries record the failure, how the team identified it, the response, and th
 
 One paragraph per member, **written by that member**.
 
-**Shlok:** I did the extra feature: the Credit Risk Desk.
+**Shlok:** I did the extra feature: the Credit Risk Desk. I also ran the HD report.
 
 **Sam:** My role was the live record, the ready check from a fresh clone, and the financial red flags feature. For Week 5, I ran and committed the Walmart earnings report inside the 24-hour window, about 14.7 hours after the EDGAR Accepted time (d277b85), and I updated the Checkpoint 3 live record (fabb883). I added a test that shows the intermediate factor groups leave the spinoff factor check's primary comparison unchanged (0bacd57). When I ran the desk on Windows, it stopped with a UnicodeEncodeError; I fixed the console output in One Desk (852c48c), and Ryan reproduced the failure and reviewed the fix. On Nov. 28, I ran the MSFT ready check from a fresh clone on my own machine; I needed help to run it, so it is recorded as an assisted attempt (49a814e, ee80a52). In my review of the MSFT findings (3320103), I found that the report's 2 Wrong marks were quotation defects, not wrong numbers, and that the Verifier does not accept forms such as "$92.3 billion" and "30 %". I also added the financial red flags to the desk reports, with a source for each flag (8ff7353).
 
