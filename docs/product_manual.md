@@ -1,6 +1,6 @@
 # Team 3 Equity Research Desk: Product Manual
 
-> **DRAFT for Checkpoint 4 (Dec. 3, 2026).** Sections marked **TODO (team)** are not written yet. Numbers in this draft come from `docs/checkpoint3.md`, `docs/audits.md` and the Git history of `main` at `aaa7d49`. Check every number again before the final submission on Dec. 11.
+> **Checkpoint 4 first draft - December 3, 2026.** This manual records the evidence available at this checkpoint. Some work is incomplete, including the author confirmation for HD, an unassisted ready check, independent review of all report claims, and the later-price comparison. The team will update these items before the final submission on December 11. Original saved reports and verifier marks remain unchanged.
 
 **Checkpoint 4 contents (Grading page: "the desk as it runs from its README, the product manual's tables so far, the client paragraph and the decision log, and a roles section"):**
 
@@ -20,33 +20,34 @@
 
 Our client is an individual investor who wants an absolute return. The client does not want to beat an index or the market; the client asks one question about each company: is the stock worth more or less than today's price? The client has a medium to long term time horizon and a moderate level of risk tolerance. The client reads a report soon after a company files its earnings release, and wants a Buy, Hold or Sell view with the deciding number, a dated price and the evidence behind it. A low-case value shows the downside if growth slows, cash flow disappoints or the discount rate rises. When the desk does not have a dated price or a complete input, the client wants the desk to say so and label the view provisional, not guess. This client would change a Buy view if the price rose without better business results, or if new results made the cash-flow forecast look too optimistic.
 
-**What the team owns:** the spinoff factor check ([protocol](factor_check_protocol.md)). Extra features: [bond repayment-risk lens](extra%20features.md) and [financial red flags](financial_red_flags.md).
+**What the team owns:** the spinoff factor check ([protocol](factor_check_protocol.md)). Extra features include the [credit review](../credit_desk.py), the [macro and news assessment](../equity_desk/macro_news.py), and [financial red flags](financial_red_flags.md).
 
 ## 2. How the desk works
 
-One command runs the full desk on a ticker:
+After completing the [README setup](../README.md), run a ticker in Windows Command Prompt:
 
-```text
-python one_desk.py <TICKER>
+```cmd
+.venv\Scripts\python.exe one_desk.py MSFT
 ```
 
-The browser page (`desk_ui.py`) runs the same command. A person types a ticker and reads the report without a terminal. Setup steps for Windows, macOS and Linux are in the [README](../README.md).
+Replace `MSFT` with the ticker. Use `one_desk.py MSFT --include-credit` to append the credit review, or start `.venv\Scripts\python.exe desk_ui.py` and choose Equity research, Credit Desk, or Equity + Credit Desk. The browser displays the saved report at `http://127.0.0.1:8765/`. Setup, other operating systems and required credentials are in the [README](../README.md).
 
 ```mermaid
 flowchart TD
     T["Ticker (one command or the browser page)"] --> S["Spinoff seeker skill<br/>(latest saved registry, if any)"]
     T --> D["SEC data steps (tools)<br/>10-K, earnings release 8-K Ex. 99.1,<br/>XBRL facts, peer facts, calculator"]
-    D --> M["Strategy Manager<br/>plans the tasks"]
-    M --> R["Research Analyst<br/>sourced claims, exact quotes + line numbers"]
-    M --> F["Financial Analyst<br/>qualitative observations, no arithmetic"]
-    M --> A["Investment Advisor<br/>recommendation, thesis, risks"]
+    D --> R["Research Analyst<br/>sourced claims, exact quotes + line numbers"]
+    D --> F["Financial Analyst<br/>qualitative observations, no arithmetic"]
+    D --> A["Investment Advisor<br/>recommendation, thesis, risks"]
     R --> MR["Strategy Manager review<br/>(one revision per role)"]
     F --> MR
     A --> MR
     MR --> V["Verifier<br/>marks each claim Correct / Unsupported / Wrong<br/>against the saved filing lines"]
     V --> W["Worksheet skill<br/>valuation inputs, low case, view"]
     S --> W
-    W --> H["Hook (worksheet guard)<br/>blocks a number with no source"]
+    W --> H["Hook (worksheet guard)<br/>checks marked worksheet claims"]
+    V --> MN["Macro and company / industry news<br/>separately sourced assessment"]
+    MN --> H
     H --> O["final_report.md + run.json<br/>in one_desk_runs/&lt;TICKER&gt;_&lt;time&gt;/"]
 ```
 
@@ -60,13 +61,13 @@ flowchart TD
 | Seeker → worksheet | The spinoff registry, when a saved registry exists |
 | Worksheet → hook | The hook checks that the final report holds the verified report and the same worksheet view, and that each marked number has a source |
 
-**TODO (team):** check this diagram against `one_desk.py` and `equity_desk/equity_research_roles.py`. Correct any step that is wrong.
+The Strategy Manager reviews the three specialist outputs after they run and can request one revision per role; it does not precede them as a planning step in the current flow. The macro/news assessment is added after the team report and is not checked by the team verifier. The optional Credit Desk has separate evidence and simulated perspectives. See [flow details](DESK_FLOW.md).
 
 **Limits that a client must know:**
 
 - The hook checks **selected** claims. It does not prove that every claim is correct.
-- The desk run does **not** read market closes yet. Because of this, the view is often **not computed** (for example HPE and WMT). The NVDA, HD and DLTR views were computed after a person added the dated close.
-- Each run calls the Purdue model. A model call has a 180-second limit and no retry, so a slow reply can stop the run.
+- Automatic price inputs are not guaranteed. The worksheet can use dated LSEG-backed bars when its source requirements are met, but missing or unverified prices leave the view not computed. The saved HPE and WMT runs lacked an eligible price; NVDA, HD and DLTR required subsequent source work. Do not treat these historical runs as proof of current live-price access.
+- The desk uses the configured model provider. A slow or failed call can stop the run; the five failed CRM attempts and later successful run in Section 3 show this risk. A completed run and a passed hook do not establish report accuracy.
 
 ## 3. The live record
 
@@ -79,7 +80,7 @@ Rule: in each of Weeks 4 to 7, a report on a company that filed that week, commi
 | 4 | Ryan | LCID, Form 4 | Nov 13, 4:10:11 PM | 41611e7, Nov 14, 6:53:22 PM | ~26.7 | No |
 | 5 (Nov 16–22) | Shlok | TSN, earnings 8-K 0000100493-26-000077 | Nov 16, 7:41:53 AM | da44970, Nov 17, 9:05:49 PM | ~37.4 | No |
 | 5 | Shlok | NVDA, earnings 8-K 0001045810-26-000088 | Nov 17, 4:20:51 PM | da44970, Nov 17, 9:05:49 PM | ~4.7 | Yes |
-| 5 | **TODO: who** | HD, earnings 8-K 0000354950-26-000184 | Nov 17, 6:18:03 AM | da44970, Nov 17, 9:05:49 PM | ~14.8 | Yes |
+| 5 | Not established | HD, earnings 8-K 0000354950-26-000184 | Nov 17, 6:18:03 AM | da44970, Nov 17, 9:05:49 PM | ~14.8 | Yes |
 | 5 | Sam | WMT, earnings 8-K 0000104169-26-000168 | Nov 19, 6:58:52 AM | d277b85, Nov 19, 9:41:13 PM | ~14.7 | Yes |
 | 6 (Nov 23–29) | Ryan | HPE, earnings 8-K 0001645590-26-000097 | Nov 23, 4:12:08 PM | 89c7f94, Nov 23, 5:25:23 PM | ~1.2 | Yes |
 | 6 | Shlok | DLTR, earnings 8-K 0000935703-26-000136 | Nov 24, 6:30:42 AM | dedc2a9, Nov 24, 8:21:02 PM | ~13.8 | Yes |
@@ -97,48 +98,52 @@ Rule: in each of Weeks 4 to 7, a report on a company that filed that week, commi
 **Notes:**
 
 - For NVDA and HD, the first commit is the original run in `one_desk_runs/` (da44970). The copy under `runs/live/` came later (1fbfa81, Nov 22). The time above uses the original commit.
-- No partner team ran NVDA or HD (the professor dropped the partner run). The `run.json` of both team runs shows that they ran on Shlok's machine. The NVDA copy is in the folder `runs/live/.../Ryan_NVDA`, but the run in it is Shlok's. **TODO (team):** confirm who ran HD.
+- No partner team ran NVDA or HD (the professor dropped the partner run). The `run.json` of both team runs shows that they ran on Shlok's machine. The NVDA copy is in the folder `runs/live/.../Ryan_NVDA`, but the run in it is Shlok's. The responsible person for the original HD run remains unconfirmed.
 - Ryan also ran NVDA separately with his own desk (Nov 17, 5:15:56 PM) and committed it to his own repository (ee5f41a, 5:16:16 PM, about 55 minutes after filing). That run is not in the team repository, so this table does not count it.
 - The CPRT run used the revenue-tag fix in PR #6 (`RevenueFromContractWithCustomerIncludingAssessedTax`). Without it, the desk stopped: Copart's latest revenue fact under the older tags ends 2018-07-31. PR #6 is not merged yet.
 - On Dec 2, five CRM runs (4:50 PM to 6:13 PM) stopped with a Purdue model timeout (180 s). The sixth run, at 6:23 PM, passed.
 - GEV and SOLV are spinoff worksheets, not reports on a filing from that week. They are not in this table.
 - Sources: [checkpoint3.md](checkpoint3.md#live-record-so-far) and the Git log.
 
-## 4. The audits
+## 4. Source reviews and ready check
 
-**TODO (team):** pick two of our own live reports and audit them by hand against the filings. Then fill in this table. Candidates: NVDA, HD, WMT, HPE, LEDS, DLTR, RBRK, CPRT, MRVL, M, CRM. RBRK, CPRT and CRM have 0 Wrong marks from the Verifier; HPE has 11.
+These are reviews of selected flagged claims in two live reports. They are not complete independent audits of every claim or of investment recommendations. The original verifier outputs are preserved.
 
-| Report | Claims checked | Errors | Missing | Audit file |
+| Report | Claims checked | Errors and corrections | Missing or unresolved | Review file |
 |---|---|---|---|---|
-| **TODO** | | | | |
-| **TODO** | | | | |
+| TSN, Nov. 16 filing | The saved review maps 2 Wrong and 13 Unsupported marks from the original draft to filing evidence. | The review removed an incorrect claim that capital-spending guidance was not quantified; the release gives $1.1-$1.4 billion for FY2027. Other claims were narrowed or reworded. | The review covers flagged claims, not every report claim. The source-reviewed view was late. | [TSN source review](../runs/live/Week%2011-16to11-22/Shlok_TSN_GEV/source_review.md) and [report](../runs/live/Week%2011-16to11-22/Shlok_TSN_GEV/report.md) |
+| M, Dec. 2 filing | The saved review addresses the original 2 Wrong and 13 Unsupported marks. | The review identifies a truncated guidance quote, an incorrect quarter description, and an overly broad claim about debt disclosure. | Seven underlying quote mismatches associated with research identifiers remain unresolved. The later valuation comparison was prepared after the market close. | [M source review](../runs/live/Week%2011-30to12-6/Shlok_M/source_review.md) and [valuation review](../runs/live/Week%2011-30to12-6/Shlok_M/valuation_input_review.md) |
 
-**Why we chose these two:** **TODO (team).**
+**Why these two:** They are saved team live runs with preserved source-review files. TSN shows a material correction and a late view; M shows unresolved citation issues and a view assembled after the price reaction. They do not replace the two full manual audits if the course requires those audits.
 
-**Ready check:** see the first line of [audits.md](audits.md). The current entry (Sam, MSFT, Nov 28) is recorded as an **assisted** attempt. **TODO (team):** add an unassisted ready check before Dec. 11, or say plainly that the desk needed help.
+**Ready check:** Sam's November 28 MSFT fresh-clone run exited 0, but installation and setup were assisted. It is not an unassisted ready pass. The report and the earlier Windows failure are linked in [audits.md](audits.md). An unassisted ready check remains outstanding.
 
 ## 5. What the desk told the client
 
-| Report | View | Low-case value vs. price | What the price did afterward |
-|---|---|---|---|
-| NVDA | Less than price | Margin of safety −69.04% vs. $155.46 close on Nov 17 | **TODO** |
-| HD | Less than price | **TODO** | **TODO** |
-| DLTR | Low case below price | $69.24 vs. $139.10 pre-release close (−50.22%); recorded after the first post-filing close | **TODO** |
-| WMT, HPE, LEDS, LCID, TTWO, TSN | Not computed | No dated price in the saved run | Not applicable |
+These are course-model comparisons, not proof that the stocks were mispriced. A view assembled after the first post-filing close is not a pre-reaction prediction.
 
-**Hit-rate table and base rate:** **TODO (team).** Fill in after we read the later closes.
+| Report | View and low-case comparison | Timing and later price evidence |
+|---|---|---|
+| NVDA | Less than price; margin of safety -69.04% against the USD 155.46 close on Nov. 17. | The reviewed worksheet uses a dated close and added inputs. The later outcome has not been independently established here. [Comparison](../one_desk_runs/NVDA_2026-11-17_17-58-48_452442_-0500/team/lab09_three_column_comparison.md). |
+| HD | Less than price; low case USD 146.57 versus USD 347.51 on Nov. 16, a -57.82% margin. | Pre-release close; later outcome not established here. LSEG volume was not reconciled to consolidated volume. [Reviewed worksheet](../one_desk_runs/HD_2026-11-17_18-02-41_505834_-0500/team/worksheet-reviewed-20261117.md). |
+| TSN | Less than price; low case USD 30.54 versus USD 58.82 on Nov. 13, a -48.08% margin. | The view was recorded Nov. 17, after the first post-filing close of USD 63.95 on Nov. 16 and outside 24 hours. [Source-reviewed report](../runs/live/Week%2011-16to11-22/Shlok_TSN_GEV/report.md). |
+| DLTR | Low case below price; USD 69.24 versus USD 139.10 pre-release close, a -50.22% margin. | The view was recorded after the first post-filing close; no later outcome is established here. [Report](../runs/live/Week%2011-23to11-29/Shlok_DLTR_SOLV/report.md). |
+| M | Subsequent comparison: more than price; low case USD 47.21 versus USD 24.84 on Dec. 1, a +90.04% margin. | The comparison was assembled after the first post-filing close of USD 20.97 on Dec. 2. The recorded reaction was -15.58%; the user-supplied LSEG prices lack an independent exchange comparison. This is not a pre-reaction test. [Valuation review](../runs/live/Week%2011-30to12-6/Shlok_M/valuation_input_review.md). |
+| WMT, HPE, LEDS, LCID and TTWO | Not computed in the cited saved runs. | A missing dated price or other required input prevents a price-based view. See the [live record](checkpoint3.md#live-record-so-far). |
 
-**What four weeks can and cannot show:** **TODO (team).** Only 3 views were computed. A hit rate on 3 views cannot show that the desk has skill. It can show that the desk runs, cites its filings and records its view on time. This section covers only the reports we audited and the desk we built.
+**Hit rate and base rate:** Not calculated. Comparable, independently sourced outcome windows and a defined base rate have not been assembled. The listed comparisons differ in timing and cannot be treated as a common pre-reaction sample.
+
+**What four weeks can show:** The record shows whether selected workflows ran, when reports and views were recorded, and which claims need review. The small, incomplete and mixed-timing set cannot establish forecasting skill or outperformance.
 
 ## 6. Decision log
 
-**TODO (team):** add, remove or rewrite entries. Each entry: what went wrong, how we caught it, what we changed, and what we would not delegate again.
+The entries record the failure, how the team identified it, the response, and the work that still needs a person.
 
 1. **The Verifier marked correct claims as Wrong.** On the HPE run, the Verifier read citations such as "line 64" and fiscal-year labels as claim numbers, and it did not match a quote when the quote marks were different. We caught it when we replayed the saved Verifier output and read each Wrong mark against the filing. Fix: PR #3 (4fe41bd), with 4 new tests. HPE still has real misquotes, so a fix to the Verifier does not replace a human audit.
 2. **The MSFT report had 2 Wrong marks that were quotation defects, not wrong numbers.** Sam found this in the [MSFT findings review](reports/MSFT-findings-review-2026-11-28.md). The Verifier also does not accept forms such as "$92.3 billion" and "30 %", which gives many Unsupported marks. Not fixed yet.
 3. **A model timeout lost a live report.** On Nov 24, the WDAY run stopped after a Purdue model call took more than 180 seconds. The run had no retry, and no backup run was started, so the 24-hour window closed. We now start up to 3 runs, about 3 minutes apart, and we act on each run's result at once. We would not delegate the watch on a live run without a person who checks the result.
 4. **The desk did not run on Windows.** Sam's first ready-check attempt (Nov 26) stopped with a UnicodeEncodeError. Fix: 852c48c (UTF-8 console output). On macOS, python.org Python had no SSL certificates (fix: certifi, PR #2).
-5. **The view is often not computed.** The desk run does not pass dated closes to the worksheet. A person must add the close by hand. **TODO (team):** decide whether to fix this before Dec. 11.
+5. **The view is often not computed.** The desk run does not pass dated closes to the worksheet. A person must add the close by hand. The worksheet can accept source-backed dated bars, but the team has not established that every normal run obtains an eligible price. A person must check the source and the saved view; missing prices stay missing.
 
 **What the join changed (Week 5, NVDA):** the release figures did not change in the join. The differences were the completed valuation inputs, the operating-margin review and the computed view. Full table: [lab09_three_column_comparison.md](../one_desk_runs/NVDA_2026-11-17_17-58-48_452442_-0500/team/lab09_three_column_comparison.md).
 
@@ -152,7 +157,7 @@ Rule: in each of Weeks 4 to 7, a report on a company that filed that week, commi
 
 One paragraph per member, **written by that member**.
 
-**Shlok:** **TODO (Shlok).**
+**Shlok:** I did the extra feature: the Credit Risk Desk.
 
 **Sam:** My role was the live record, the ready check from a fresh clone, and the financial red flags feature. For Week 5, I ran and committed the Walmart earnings report inside the 24-hour window, about 14.7 hours after the EDGAR Accepted time (d277b85), and I updated the Checkpoint 3 live record (fabb883). I added a test that shows the intermediate factor groups leave the spinoff factor check's primary comparison unchanged (0bacd57). When I ran the desk on Windows, it stopped with a UnicodeEncodeError; I fixed the console output in One Desk (852c48c), and Ryan reproduced the failure and reviewed the fix. On Nov. 28, I ran the MSFT ready check from a fresh clone on my own machine; I needed help to run it, so it is recorded as an assisted attempt (49a814e, ee80a52). In my review of the MSFT findings (3320103), I found that the report's 2 Wrong marks were quotation defects, not wrong numbers, and that the Verifier does not accept forms such as "$92.3 billion" and "30 %". I also added the financial red flags to the desk reports, with a source for each flag (8ff7353).
 
