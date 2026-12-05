@@ -33,6 +33,24 @@ def metric_key(chosen, calculations):
     return match.group(1) if match and match.group(1) in calculations else chosen
 
 
+def crosscheck_lines(crosscheck):
+    """Report lines for the Financial Datasets cross-check: matches as well as differences, each with its period."""
+    if crosscheck["status"] != "completed":
+        return [f"Financial Datasets cross-check unavailable: {crosscheck['reason']}"]
+
+    def checked(status):
+        return [f"{row['concept']} ({row.get('period_label', 'period not stated')})" for row in crosscheck["rows"] if row["status"] == status]
+
+    matches, differences, unavailable = checked("numeric_match"), checked("difference"), checked("not_comparable")
+    lines = ["Financial Datasets cross-check: detailed source values, periods and differences are saved in financialdatasets_comparison.json. Both datasets use SEC filings.",
+             "Exact numeric matches: " + (", ".join(matches) if matches else "none") + "."]
+    if differences:
+        lines.append("Differences require review: " + ", ".join(differences) + ".")
+    if unavailable:
+        lines.append("Not comparable or unavailable: " + ", ".join(unavailable) + ".")
+    return lines
+
+
 INSIGHT_OUTPUT = (' End with an insight field containing exactly one line: '
                   '"Insight: <one supported claim> — <10-K, 10-Q, 8-K or EX-99.1> line <number>: <exact quote>". '
                   'The claim must add more than a figure repeated from the release first paragraph. '
@@ -302,17 +320,7 @@ class EquityDeskFlow(Flow[DeskState]):
                         line_number = int(match.group(1))
                         if 1 <= line_number <= len(release_lines) and match.group(2) in release_lines[line_number - 1]:
                             lines.append(f"- {match.group(2)} — EX-99.1 line {line_number}: {release_lines[line_number - 1]}")
-                crosscheck = self.contexts["financial"]["financialdatasets_crosscheck"]
-                if crosscheck["status"] != "completed":
-                    lines.append(f"Financial Datasets cross-check unavailable: {crosscheck['reason']}")
-                else:
-                    differences = sorted({row['concept'] for row in crosscheck['rows'] if row['status'] == 'difference'})
-                    unavailable = sorted({row['concept'] for row in crosscheck['rows'] if row['status'] == 'not_comparable'})
-                    lines.append("Financial Datasets cross-check: detailed source values, periods and differences are saved in financialdatasets_comparison.json. Both datasets use SEC filings.")
-                    if differences:
-                        lines.append("Differences require review: " + ", ".join(differences) + ".")
-                    if unavailable:
-                        lines.append("Not comparable or unavailable: " + ", ".join(unavailable) + ".")
+                lines.extend(crosscheck_lines(self.contexts["financial"]["financialdatasets_crosscheck"]))
                 lines.append(self.state.financial.get("insight") or "Insight: unavailable; no supported financial insight was supplied.")
             if section == SECTIONS[4]:
                 lines.append(f"**{self.state.advice['recommendation']}** — {self.state.advice['thesis']}")
