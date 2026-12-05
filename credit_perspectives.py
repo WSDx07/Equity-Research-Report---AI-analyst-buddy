@@ -185,6 +185,19 @@ def select_competitor(client, company, cutoff, filings, supplied, folder):
     return result
 
 
+JSON_FRAGMENT = re.compile(r'^\s*"?[A-Za-z_]+"\s*:')
+
+
+def readable_questions(questions):
+    """Drop JSON pieces (such as 'kind": "unresolved_question"') and repeats that the model put in the list."""
+    kept = []
+    for question in questions:
+        text = question.strip()
+        if text and not JSON_FRAGMENT.match(text) and text not in kept:
+            kept.append(text)
+    return kept
+
+
 def build_review(folder, company, cutoff, filings, client, competitor=None, model_client=None):
     folder = Path(folder)
     print('Credit review: checking competitor evidence...', flush=True)
@@ -304,7 +317,7 @@ def build_review(folder, company, cutoff, filings, client, competitor=None, mode
                     continue
                 lines.append(f'- {format_claim(c)}')
             lines.append('')
-        lines += ['### What we still need to know', ''] + [f'- {q}' for q in output.unresolved_questions] + ['']
+        lines += ['### What we still need to know', ''] + [f'- {q}' for q in readable_questions(output.unresolved_questions)] + ['']
     lines += ['---', '', '[View the evidence passages](perspectives_evidence_catalog.json) · [Review source-check details](perspectives_errors.json)', '']
     (folder / 'credit_perspectives.md').write_text('\n'.join(lines), encoding='utf-8')
     return status

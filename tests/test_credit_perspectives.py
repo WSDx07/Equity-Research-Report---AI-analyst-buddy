@@ -129,8 +129,20 @@ class ReviewTests(unittest.TestCase):
         self.assertTrue((self.folder / 'company_cfo_first_output.json').exists())
         self.assertTrue((self.folder / 'company_cfo_retry_output.json').exists())
 
+
+class ReadableQuestionsTest(unittest.TestCase):
+    def test_json_pieces_and_repeats_are_dropped(self):
+        raw = ['What is the interest expense?', 'kind": "unresolved_question"', 'evidence_id": ""',
+               'text": "What is the interest expense?"', 'What is the interest expense?', '  ']
+        self.assertEqual(cp.readable_questions(raw), ['What is the interest expense?'])
+
+    def test_saved_cadre_questions(self):
+        path = Path('one_desk_runs/CREDIT_CDRE_2026-12-03_09-21-41_543941_-0500/rival_cfo_output.json')
+        if not path.is_file():
+            self.skipTest('saved run is not in this checkout')
+        questions = cp.readable_questions(json.loads(path.read_text(encoding='utf-8'))['unresolved_questions'])
+        self.assertEqual(len(questions), 3)
+        self.assertFalse(any('":' in q for q in questions))
+
+
 if __name__ == '__main__': unittest.main()
-
-
-
-
