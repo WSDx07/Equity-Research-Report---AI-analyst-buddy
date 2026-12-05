@@ -27,6 +27,12 @@ from equity_desk.report_metrics import metrics, render_metric
 
 ROOT = Path(__file__).resolve().parent
 
+def metric_key(chosen, calculations):
+    """Keep only the calculator key when the Advisor adds text after it ("operating_margin_percent. The margin ...")."""
+    match = re.match(r"\s*`?([A-Za-z0-9_]+)", chosen or "")
+    return match.group(1) if match and match.group(1) in calculations else chosen
+
+
 INSIGHT_OUTPUT = (' End with an insight field containing exactly one line: '
                   '"Insight: <one supported claim> — <10-K, 10-Q, 8-K or EX-99.1> line <number>: <exact quote>". '
                   'The claim must add more than a figure repeated from the release first paragraph. '
@@ -188,6 +194,7 @@ class EquityDeskFlow(Flow[DeskState]):
         if feedback:
             context["revision_feedback"] = feedback
         self.state.advice = self.role("advisor", "investment_advisor.txt", "Synthesize the specialist evidence into an investment view.", context, "Return a recommendation, a thesis without digits that weighs the evidence on both sides, one calculator key and risks. A risk that states a number must end with \" — 10-K line 913: <exact text of that line>\" (document 10-K, 10-Q or EX-99.1, no brackets). The Insight may contain a sourced number." + INSIGHT_OUTPUT, AdviceWithInsight)
+        self.state.advice["deciding_metric"] = metric_key(self.state.advice.get("deciding_metric"), self.contexts["financial"]["calculator_results"])
 
     @listen(steps)
     def research_analyst(self):
