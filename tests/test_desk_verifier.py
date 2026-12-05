@@ -226,7 +226,17 @@ class VerifierTest(unittest.TestCase):
         line = '- Cloud & AI grew 68.6% — EX-99.1 line 1: "Cloud & AI revenue was $11.3 billion, up 68.6% from the prior-year period".'
         self.assertEqual(check_line_source("68.6%", line, filings)[0], "candidate")
         self.assertTrue(quoted_line_matches(line, filings))
-        self.assertEqual(check_line_source("68.6%", line.replace("Cloud & AI revenue", "Cloud revenue"), filings)[0], "wrong")
+        self.assertEqual(check_line_source("68.6%", line.replace("Cloud & AI revenue", "Cloud revenue"), filings)[0], "unsupported")
+        self.assertEqual(check_line_source("68.7%", line.replace("68.6%", "68.7%"), filings)[0], "wrong")
+
+    def test_a_quote_mismatch_with_the_number_on_the_line_is_not_wrong(self):
+        # Shape of the Macy's release: the table label is on an earlier line.
+        filings = {"EX-99.1": "Comparable sales change2\n1.2% to 1.6%\n"}
+        line = "- Comparable sales change2 1.2% to 1.6% — EX-99.1 line 2: Comparable sales change2 1.2% to 1.6%"
+        status, reason, _ = check_line_source("1.2%", line, filings)
+        self.assertEqual(status, "unsupported")
+        self.assertIn("the number is on that line", reason)
+        self.assertEqual(check_line_source("1.5%", line.replace("1.2%", "1.5%", 1), filings)[0], "wrong")
 
     def test_scale_change_matches_only_at_the_claim_precision(self):
         source = "Revenue | 4,022 | 3,751"

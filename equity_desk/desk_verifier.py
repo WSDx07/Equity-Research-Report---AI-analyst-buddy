@@ -220,6 +220,11 @@ def check_line_source(value: str, line: str, filings: dict[str, str]):
         return "unsupported", "Filing line is unavailable", None
     source_line = text[index - 1]
     if not quote_in_line(quote, source_line):
+        # "Wrong" means the number differs from the filing. When the number is on
+        # the cited line and only the quote differs (for example a table label
+        # from another line), the claim is unverified, not wrong.
+        if decimal_number(value) in [decimal_number(n) for n in numbers(source_line)] or scaled_match(value, line.split(" — ", 1)[0], source_line):
+            return "unsupported", "Quoted text does not match the cited filing line; the number is on that line", (document, index, source_line)
         return "wrong", "Quoted text does not match the cited filing line", (document, index, source_line)
     if decimal_number(value) not in [decimal_number(n) for n in numbers(source_line)]:
         if scaled_match(value, line.split(" — ", 1)[0], source_line):
