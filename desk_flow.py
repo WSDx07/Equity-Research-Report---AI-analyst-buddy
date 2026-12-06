@@ -21,7 +21,7 @@ from equity_desk.equity_research_roles import Advice, Financial, ProviderRouter,
 from equity_desk.cited_numbers import cited_number_errors, keep_cited
 from equity_desk.desk_verifier import verify
 from equity_desk.financialdatasets_check import compare, fetch_statements
-from equity_desk.filing_excerpts import numbered_excerpt
+from equity_desk.filing_excerpts import numbered_excerpt, statement_excerpt
 from equity_desk.insight_checks import insight_errors, release_first_paragraph
 from equity_desk.report_metrics import metrics, render_metric
 
@@ -212,6 +212,7 @@ class EquityDeskFlow(Flow[DeskState]):
         form = self.contexts['source_form']
         context["filing_10k" if form == '10-K' else "filing_10q"] = self.contexts["research"][form]
         context["insight_source_candidates"] = financial_insight_sources(self.desk.filing_text[form], form)
+        context["financial_statements_" + form.lower().replace("-", "")] = statement_excerpt(self.desk.filing_text[form])
         context["release_first_paragraph"] = self.contexts["first_paragraph"]
         if feedback:
             context["revision_feedback"] = feedback
@@ -219,7 +220,7 @@ class EquityDeskFlow(Flow[DeskState]):
 
     def do_advisor(self, feedback=None):
         form = self.contexts['source_form']
-        context = {"research": self.state.research, "financial": {**self.state.financial, "calculator_results": self.contexts["financial"]["calculator_results"]}, ("filing_10k" if form == '10-K' else "filing_10q"): self.contexts["research"][form], "release_first_paragraph": self.contexts["first_paragraph"]}
+        context = {"research": self.state.research, "financial": {**self.state.financial, "calculator_results": self.contexts["financial"]["calculator_results"]}, ("filing_10k" if form == '10-K' else "filing_10q"): self.contexts["research"][form], "financial_statements_" + form.lower().replace("-", ""): statement_excerpt(self.desk.filing_text[form]), "release_first_paragraph": self.contexts["first_paragraph"]}
         if feedback:
             context["revision_feedback"] = feedback
         self.state.advice = self.role("advisor", "investment_advisor.txt", "Synthesize the specialist evidence into an investment view.", context, "Return a recommendation, a thesis without digits that weighs the evidence on both sides, one calculator key and risks. A risk that states a number must end with \" — 10-K line 913: <exact text of that line>\" (document 10-K, 10-Q or EX-99.1, no brackets). The Insight may contain a sourced number." + INSIGHT_OUTPUT, AdviceWithInsight)

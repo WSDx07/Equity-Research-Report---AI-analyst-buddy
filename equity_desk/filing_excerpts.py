@@ -45,3 +45,29 @@ def cited_excerpts(report: str, filings: dict[str, str], limit_each: int = 20000
             excerpt = numbered_excerpt(excerpt, limit_each, already_numbered=True)
         result[form] = "[Only excerpts are shown; other filing lines were omitted.]\n" + excerpt
     return result
+
+
+STATEMENT_HEADING = re.compile(r"(?:(?:consolidated|combined|condensed)\s+)*(?:balance\s+sheets?|statements?\s+of\s+(?:income|operations|earnings|cash\s+flows|financial\s+position))", re.I)
+STATEMENT_END = re.compile(r"accompanying\s+notes\s+(?:are|to)", re.I)
+
+
+def statement_excerpt(text: str, limit: int = 40000, span: int = 150) -> str:
+    """The primary statements (income, balance sheet, cash flows) with their original line numbers."""
+    lines = text.splitlines()
+    chosen = []
+    for start, line in enumerate(lines):
+        if not STATEMENT_HEADING.fullmatch(line.strip()):
+            continue
+        for index in range(start, min(start + span, len(lines))):
+            chosen.append(index)
+            if STATEMENT_END.search(lines[index]):
+                break
+    output, size = [], 0
+    for index in sorted(set(chosen)):
+        row = f"{index + 1}: {lines[index]}"
+        if size + len(row) + 1 > limit:
+            output.append("[Statement excerpt cut at its size limit; later lines were omitted.]")
+            break
+        output.append(row)
+        size += len(row) + 1
+    return "\n".join(output)
