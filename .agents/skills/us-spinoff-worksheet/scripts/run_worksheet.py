@@ -136,7 +136,9 @@ def model_judgment(key, model, persona, payload, post=requests.post):
               'based on that unavailable comparison. '
               'Return JSON with two short strings named story and change: explain whether '
               'the spinoff may be cheap or the story does not fit, and specify evidence '
-              'in the next filing that would change that view. If evidence is missing say so.\n'
+              'in the next filing that would change that view. If evidence is missing say so. '
+              'If spinoff_status says the company is not in the spinoff registry, do not call it a spinoff '
+              'or mention a parent; say whether the company itself may be cheap or the story does not fit.\n'
               + json.dumps(payload, ensure_ascii=False))
     system = persona + ('\n\nFor this worksheet, do not calculate, estimate, give a Buy/Hold/Sell '
                         'rating, introduce facts, or include numbers in the response. '
@@ -306,7 +308,8 @@ def run(args, prepare=prepare_worksheet.prepare, judge=model_judgment):
     filing_inputs = {key: value for key, value in target['inputs']['inputs'].items() if key != 'market_price'}
     live_filing_inputs = {key: value for key, value in live['inputs']['inputs'].items() if key != 'market_price'}
     purchases = load(manifest['form4_purchase_file']) if manifest.get('form4_purchase_file') else []
-    payload = {'filing_facts': registry_lines(target, manifest),
+    payload = {'spinoff_status': 'in the spinoff registry' if target['present'] else 'not in the spinoff registry; not a spinoff',
+               'filing_facts': registry_lines(target, manifest),
                'financing_facts': target['financing'], 'explicit_absences': target['explicit_absences'],
                'parent_after_spin': target['parent_after_spin'],
                'insider_purchases': purchases,

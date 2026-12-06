@@ -80,6 +80,7 @@ class WorksheetWorkflowTests(unittest.TestCase):
         changed.write_text(result.replace('After-tax earnings: 100 USD', 'After-tax earnings: 101 USD', 1), encoding='utf-8')
         self.assertTrue(worksheet_guard.validate_worksheet(changed))
         payload = judge.call_args.args[3]
+        self.assertEqual(payload['spinoff_status'], 'not in the spinoff registry; not a spinoff')  # the fixture has no registry entry
         self.assertNotIn('bars', json.dumps(payload))
         self.assertNotIn('volume', json.dumps(payload))
 
