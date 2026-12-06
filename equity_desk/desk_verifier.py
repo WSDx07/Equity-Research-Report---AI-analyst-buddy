@@ -279,6 +279,17 @@ def load_filings(folder: Path) -> dict[str, str]:
     return result
 
 
+def claim_excerpt(draft_lines: list[str], line_number: int, width: int = 70) -> str:
+    """The start of a draft report line, without its source quote or hidden comment, safe for a table cell."""
+    text = draft_lines[line_number - 1] if 0 < line_number <= len(draft_lines) else ""
+    text = text.split("<!--", 1)[0].split(" — ", 1)[0].strip()
+    if text.startswith("|"):
+        text = text.strip("|").split("|", 1)[0]
+    text = text.strip().lstrip("-").strip()
+    text = text.replace("|", "/").replace("**", "")
+    return text if len(text) <= width else text[:width - 1].rstrip() + "…"
+
+
 def verify(folder: Path, output_folder: Path, client, model: str) -> Path:
     print("Verifier", flush=True)
     report = (folder / "equity_research_report.md").read_text(encoding="utf-8")
@@ -478,12 +489,16 @@ def verify(folder: Path, output_folder: Path, client, model: str) -> Path:
                 removal_notices.add(section)
         else:
             output.append(replacement if bad else line)
-    table = ["", "| Report line | Number | Mark | Reason |", "|---:|---:|---|---|"]
+    # The table goes at the end, as an appendix, so the report opens with the company.
+    # Removed lines are not in the delivered report, so each row also names the claim it marks.
+    draft = report.splitlines()
+    table = ["", "## Verification table", "",
+             "Each row marks one number. \"Draft line\" is the line in the draft equity_research_report.md; \"Claim\" is the start of that line.", "",
+             "| Draft line | Claim | Number | Mark | Reason |", "|---:|---|---:|---|---|"]
     for mark in marks:
         reason = mark["reason"].replace("|", "\\|").replace("\n", " ")
-        table.append(f"| {mark['report_line']} | {mark['number']} | {mark['mark']} | {reason} |")
-    table.append("")
-    verified = "\n".join(output[:1] + table + output[1:]) + "\n"
+        table.append(f"| {mark['report_line']} | {claim_excerpt(draft, mark['report_line'])} | {mark['number']} | {mark['mark']} | {reason} |")
+    verified = "\n".join(output + table) + "\n"
     path = output_folder / "verified_report.md"
     path.write_text(verified, encoding="utf-8")
     (output_folder / "verifier_output.json").write_text(json.dumps(marks, ensure_ascii=False, indent=2), encoding="utf-8")
