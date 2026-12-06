@@ -48,12 +48,15 @@ def evidence_catalog(sources):
         lines = text.splitlines(keepends=True)
         snippets = []
         if file.endswith('.json'):
+            covered = -1
             for i, line in enumerate(lines):
-                if re.search(r'"(?:value|end|start|unit|filed|interest_coverage_x|net_debt_usd|defined_debt_usd|operating_cash_flow_less_capex_usd|notes_and_loans_usd)"', line):
+                # Start a new passage only after the last one ends, so overlapping copies do not use up the limit.
+                if i > covered and re.search(r'"(?:value|end|start|unit|filed|interest_coverage_x|net_debt_usd|defined_debt_usd|operating_cash_flow_less_capex_usd|notes_and_loans_usd)"', line):
                     snippets.append(''.join(lines[max(0, i-2):min(len(lines), i+5)])[:1200])
+                    covered = i + 4
         else:
             snippets = [line[:1000] for line in lines if len(line.strip()) >= 30]
-        for snippet in snippets[:35]:
+        for snippet in snippets[:50]:
             if snippet.strip():
                 ident = f'E{len(catalog)+1:03d}'
                 catalog[ident] = {'source_file': file, 'quote': snippet}

@@ -145,4 +145,14 @@ class ReadableQuestionsTest(unittest.TestCase):
         self.assertFalse(any('":' in q for q in questions))
 
 
+class EvidenceCatalogLimitTest(unittest.TestCase):
+    def test_late_json_values_are_not_cut_by_overlapping_passages(self):
+        from credit_perspectives import evidence_catalog
+        rows = [{"concept": "cash", "value": str(index), "unit": "USD", "start": None, "end": "2026-09-30", "filed": "2026-11-04"} for index in range(40)]
+        catalog = evidence_catalog({"financial_flags.json": json.dumps({"inputs": rows}, indent=2)})
+        quotes = " ".join(item["quote"] for item in catalog.values())
+        self.assertIn('"value": "39"', quotes)
+        self.assertEqual(len(catalog), 40)
+
+
 if __name__ == '__main__': unittest.main()
