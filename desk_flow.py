@@ -180,7 +180,12 @@ class EquityDeskFlow(Flow[DeskState]):
         first = release_first_paragraph(desk.filing_text["EX-99.1"])
         self.contexts["first_paragraph"] = first
         self.contexts["research"] = {"analysis_date": facts["as_of"], source_form: numbered_excerpt(desk.filing_text[source_form], 100000), "EX-99.1": numbered_excerpt(desk.filing_text["EX-99.1"], 30000), "filing_metadata": {k: {"accession": filings[k]["accessionNumber"], "url": filings[k]["index_url"], "filed": filings[k]["filingDate"]} for k in (source_form, "8-K")}, "source_limit": "No annual 10-K is available; the 10-Q covers interim periods." if source_form == '10-Q' else None}
-        self.contexts["financial"] = {"facts": facts, "calculator_results": json.loads((folder / "calculations.json").read_text(encoding="utf-8")), "quarter_release": {"source": desk.downloads.get("EX-99.1"), "text_with_line_numbers": numbered_excerpt(desk.filing_text["EX-99.1"], 30000)}, "peer_facts": json.loads((folder / "peer_facts.json").read_text(encoding="utf-8")) if (folder / "peer_facts.json").exists() else {}}
+        quarter = filings.get("10-Q") or {}
+        latest_quarter = {"form": "10-Q", "period_end": quarter.get("reportDate"), "filed": quarter.get("filingDate"),
+                          "release_filed": (filings.get("8-K") or {}).get("filingDate"),
+                          "note": "The latest quarter ended on period_end. The release and 10-Q filing dates are later; do not use them as the quarter end."}
+        self.contexts["research"]["latest_quarter"] = latest_quarter
+        self.contexts["financial"] = {"facts": facts, "latest_quarter": latest_quarter, "calculator_results": json.loads((folder / "calculations.json").read_text(encoding="utf-8")), "quarter_release": {"source": desk.downloads.get("EX-99.1"), "text_with_line_numbers": numbered_excerpt(desk.filing_text["EX-99.1"], 30000)}, "peer_facts": json.loads((folder / "peer_facts.json").read_text(encoding="utf-8")) if (folder / "peer_facts.json").exists() else {}}
         print("Financial Datasets cross-check", flush=True)
         save_json(folder / "financialdatasets_input.json", {"ticker": desk.ticker, "period": "annual", "analysis_date": facts["as_of"]})
         try:
