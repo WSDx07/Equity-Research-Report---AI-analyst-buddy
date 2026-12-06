@@ -29,10 +29,12 @@ CONCEPTS = {
     "stockholders_equity": (["StockholdersEquity"], "USD", False),
     "cash_and_cash_equivalents": (["CashAndCashEquivalentsAtCarryingValue"], "USD", False),
     "long_term_debt_noncurrent": (["LongTermDebtNoncurrent", "LongTermDebt", "LongTermDebtAndCapitalLeaseObligations"], "USD", False),
-    "long_term_debt_current": (["LongTermDebtCurrent"], "USD", False),
+    "long_term_debt_current": (["LongTermDebtCurrent", "DebtCurrent"], "USD", False),
     "cash_from_operations": (["NetCashProvidedByUsedInOperatingActivities", "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"], "USD", True),
     "additions_to_property_and_equipment": (["PaymentsToAcquirePropertyPlantAndEquipment"], "USD", True),
 }
+# Tags that report only the noncurrent part of debt; the second also includes finance leases.
+NONCURRENT_DEBT_TAGS = ("us-gaap:LongTermDebtNoncurrent", "us-gaap:LongTermDebtAndCapitalLeaseObligations")
 
 # "As a percent of total revenue, SG&A expense ..." names revenue but does not state it.
 REVENUE_SHARE = re.compile(r"(?:percent(?:age)?|%)\s+(?:of|to)\s+(?:total\s+)?revenues?\b", re.I)
@@ -372,7 +374,7 @@ class Desk:
         debt, current_debt = get("long_term_debt_noncurrent"), get("long_term_debt_current")
         cfo, capex, eps = get("cash_from_operations"), get("additions_to_property_and_equipment"), get("diluted_eps")
         debt_tag = facts["concepts"]["long_term_debt_noncurrent"]["tag"]
-        total_debt = debt + current_debt if debt_tag == "us-gaap:LongTermDebtNoncurrent" and debt is not None and current_debt is not None else None
+        total_debt = debt + current_debt if debt_tag in NONCURRENT_DEBT_TAGS and debt is not None and current_debt is not None else None
         avg_eq = (eq + eq_prev) / 2 if eq is not None and eq_prev is not None else None
         output = {
             "revenue_growth_percent": (safe_div(rev - rev_prev, rev_prev) * 100) if rev is not None and rev_prev is not None and rev_prev != 0 else None,
@@ -390,7 +392,7 @@ class Desk:
             say("  Debt tag does not establish whether the current portion is included; verify the filing before calculating debt to equity.")
         say(f"  Debt to equity = {value(total_debt)} / {value(eq)} = {output['debt_to_equity']:.4f}x" if output["debt_to_equity"] is not None else "  Debt to equity = unavailable")
         if debt_tag != "us-gaap:LongTermDebt":
-            say(f"    Debt includes noncurrent {value(debt)} + current {value(current_debt)}")
+            say(f"    Debt includes noncurrent {value(debt)} ({debt_tag}) + current {value(current_debt)}")
         say(f"  Free cash flow = {value(cfo)} - {value(capex)} = {value(output['free_cash_flow_usd'])}")
         if self.price is not None:
             say(f"  Price input: {value(self.price, 'USD/shares')}; date {self.price_date or 'unspecified'}; source {self.price_source or 'unspecified'}")

@@ -37,7 +37,7 @@ def metrics(facts, peers, price=None):
     add('revenue_growth_percent', 'Revenue growth', [op('total_revenue'), op('total_revenue', 'prior')], lambda a,b:(a-b)/b*100, '%', extra='; formula: (current revenue - prior revenue) / prior revenue × 100')
     add('operating_margin_percent', 'Operating margin', [op('operating_income'),op('total_revenue')], lambda a,b:a/b*100, '%', extra='; formula: operating income / total revenue × 100', same_period=True)
     add('return_on_average_equity_percent', 'Return on average equity', [op('net_income'),op('stockholders_equity'),op('stockholders_equity','prior')], lambda a,b,c:a/((b+c)/2)*100, '%', extra='; formula: net income / ((current equity + prior equity) / 2) × 100')
-    if facts.get('concepts',{}).get('long_term_debt_noncurrent',{}).get('tag') == 'us-gaap:LongTermDebtNoncurrent':
+    if facts.get('concepts',{}).get('long_term_debt_noncurrent',{}).get('tag') in ('us-gaap:LongTermDebtNoncurrent', 'us-gaap:LongTermDebtAndCapitalLeaseObligations'):
         add('debt_to_equity', 'Debt to equity', [op('long_term_debt_noncurrent'),op('long_term_debt_current'),op('stockholders_equity')], lambda a,b,c:(a+b)/c, 'ratio', 4, '; formula: (noncurrent debt + current debt) / equity')
     add('free_cash_flow_usd', 'Free cash flow', [op('cash_from_operations'),op('additions_to_property_and_equipment')], lambda a,b:a-b, 'USD', 0, '; formula: operating cash flow - property and equipment additions', same_period=True)
     for ticker, peer in peers.items():
