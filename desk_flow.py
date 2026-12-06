@@ -51,6 +51,12 @@ def crosscheck_lines(crosscheck):
     return lines
 
 
+def false_missing(note, present):
+    """True when a model note says a section is missing although the report has that section."""
+    return any(re.search(re.escape(name) + r"\W+(?:section\s+)?(?:is|was)\s+(?:missing|not present|absent)|"
+                         + re.escape(name) + r"\s+section\s+cannot\s+be\s+populated", note, re.I) for name in present)
+
+
 INSIGHT_OUTPUT = (' End with an insight field containing exactly one line: '
                   '"Insight: <one supported claim> — <10-K, 10-Q, 8-K or EX-99.1> line <number>: <exact quote>". '
                   'The claim must add more than a figure repeated from the release first paragraph. '
@@ -333,9 +339,14 @@ class EquityDeskFlow(Flow[DeskState]):
                 lines.extend(f"- Risk: {risk}" for risk in self.state.advice["risks"])
                 lines.append(self.state.advice.get("insight") or "Insight: unavailable; no supported investment insight was supplied.")
             lines.append("")
-        gaps = list(dict.fromkeys(self.state.research["gaps"] + self.state.financial["gaps"]))
+        present = {section for section in SECTIONS if any(c["section"] == section for c in self.state.research["claims"])}
+        if self.state.financial["observations"]:
+            present.add(SECTIONS[2])
+        if self.state.advice["thesis"].strip():
+            present.add(SECTIONS[4])
+        gaps = [gap for gap in dict.fromkeys(self.state.research["gaps"] + self.state.financial["gaps"]) if not false_missing(gap, present)]
         lines.extend(["## Evidence gaps", ""] + [f"- {gap}" for gap in gaps])
-        lines.extend(["", "## Audit appendix", ""] + [f"- {gap}" for gap in dict.fromkeys(self.state.review["overall_issues"])])
+        lines.extend(["", "## Audit appendix", ""] + [f"- {gap}" for gap in dict.fromkeys(self.state.review["overall_issues"]) if not false_missing(gap, present)])
         for role, issues in self.state.review.get("post_revision_insight_issues", {}).items():
             lines.extend(f"- {role} Insight: {issue}" for issue in issues)
         (folder / "equity_research_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
