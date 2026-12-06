@@ -297,10 +297,14 @@ def verify(folder: Path, output_folder: Path, client, model: str) -> Path:
     facts = json.loads((folder / "facts.json").read_text(encoding="utf-8"))
     peer_path = folder / 'peer_facts.json'
     peers = json.loads(peer_path.read_text(encoding='utf-8')) if peer_path.exists() else {}
-    payload = {"report": report, "filing_texts": cited_excerpts(report, filings), "facts": facts, "peer_facts": peers}
+    # Number the lines in code, so the model does not count them (it counted one short on the Dec 5 Macy's run).
+    numbered_report = "\n".join(f"{index}: {text}" for index, text in enumerate(report.splitlines(), 1))
+    payload = {"report": numbered_report, "filing_texts": cited_excerpts(report, filings), "facts": facts, "peer_facts": peers}
     (output_folder / "verifier_input.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     instruction = ("Review every numeric claim in the report except the Investment Advisor thesis. "
-        "For each numeric claim return its 1-based report line, the exact number as printed, a supported boolean, and a reason. "
+        "Each report line starts with its line number and a colon; that prefix is not part of the claim. "
+        "Return a separate mark for each number on a line, including a prior-period number, and put only that one number in value. "
+        "For each numeric claim return that report line number, the exact number as printed, a supported boolean, and a reason. "
         "For each DESK_METRIC table row, assess the one result in the second column, using the saved company or peer facts for its inputs, period, tag and definition. Return that result as the mark's value. The code checks the arithmetic separately. "
         "Some lines have a FINANCIAL_CLAIM JSON comment: return one mark for the reported result on each such line, "
         "using the exact reported field followed by % for percentage units, or just the exact reported field otherwise. "
