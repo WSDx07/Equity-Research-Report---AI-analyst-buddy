@@ -28,7 +28,7 @@ STATEMENT_HEADINGS = {
 ROW_LABELS = {
     'after_tax_earnings': re.compile(r'^net\s+(?:(?:income|earnings)(?:\s*\(loss\))?|loss)\s*$', re.I),
     'depreciation': re.compile(r'^depreciation(?:\s+(?:and|&)\s+amortization)?\s*$', re.I),
-    'capital_spending': re.compile(r'^(?:additions\s+to\s+property\s+(?:and|&)\s+equipment|capital\s+expenditures|purchases\s+of\s+(?:property(?:,?\s+plant)?\s+and\s+equipment|fixed\s+assets)|payments\s+to\s+acquire\s+property,?\s+plant\s+and\s+equipment)\s*$', re.I),
+    'capital_spending': re.compile(r'^(?:additions\s+to\s+property\s+(?:and|&)\s+equipment|capital\s+expenditures|purchases?\s+of\s+(?:property(?:,?\s+plant)?\s+and\s+equipment|fixed\s+assets)|payments\s+to\s+acquire\s+property,?\s+plant\s+and\s+equipment)\s*$', re.I),
     'diluted_shares': re.compile(r'^diluted\s+shares\s+outstanding\s*$', re.I),
 }
 
@@ -79,6 +79,26 @@ def _decimal_text(value):
     if value == value.to_integral_value():
         return str(int(value))
     return format(value.normalize(), 'f')
+
+
+# "in millions", "amounts in thousands" or a header such as "(millions, except per share data)".
+HEADER_UNIT = re.compile(r'(?:\b(?:in|amounts in)\s+|\(\s*)(dollars|shares|thousands|millions|billions)\b', re.I)
+
+
+def _header_years(header):
+    """Years from a header: a year alone on a line, or a pipe row of years such as "2025 | | 2024 | | 2023"."""
+    years = []
+    for line in header:
+        match = re.fullmatch(r'\s*(20\d\d)(?:\s*\|\s*(?:20\d\d)?)*\s*', line)
+        if match:
+            years.append(int(match.group(1)))
+    return years
+
+
+def _fiscal_year_matches(year, period_end):
+    """A 52/53-week year that ends in January or February is labeled with the year in which it starts."""
+    end = date.fromisoformat(period_end) if isinstance(period_end, str) else period_end
+    return year == end.year or (end.month <= 2 and year == end.year - 1)
 
 
 def _pipe_row_amount(line, scale, target):
@@ -213,19 +233,25 @@ def statement_row(source, target, expected_value, period_end):
         if not STATEMENT_HEADINGS[target].fullmatch(heading):
             continue
         header = lines[start + 1:start + 40]
-        unit = next((re.search(r'\b(?:in|amounts in)\s+(dollars|shares|thousands|millions|billions)\b', line, re.I)
-                     for line in header if re.search(r'\b(?:in|amounts in)\s+(dollars|shares|thousands|millions|billions)\b', line, re.I)), None)
-        years = [int(m.group()) for line in header for m in [re.fullmatch(r'20\d\d', line)] if m]
-        if not unit or not years or years[0] != date.fromisoformat(period_end).year:
+        unit = next((HEADER_UNIT.search(line) for line in header if HEADER_UNIT.search(line)), None)
+        years = _header_years(header)
+        if not unit or not years or not _fiscal_year_matches(years[0], period_end):
             continue
         scale = {'dollars': 1, 'shares': 1, 'thousands': 1000,
                  'millions': 1000000, 'billions': 1000000000}[unit.group(1).lower()]
+        expected = abs(Decimal(str(expected_value))) if target == 'capital_spending' else Decimal(str(expected_value))
         for pos in range(start + 1, min(start + 650, len(lines))):
-            if not ROW_LABELS[target].fullmatch(lines[pos]):
+            row_label = lines[pos].split('|', 1)[0].strip()
+            if not ROW_LABELS[target].fullmatch(row_label):
                 if (re.fullmatch(r'refer to accompanying notes\.?', lines[pos], re.I)
                         or any(pattern.fullmatch(lines[pos]) for pattern in STATEMENT_HEADINGS.values())):
                     break
                 continue
+            if '|' in lines[pos]:
+                # One-line table row: "Net income | $ | 642 | | | $ | 582".
+                if _pipe_row_amount(lines[pos], scale, target) == expected:
+                    return heading, pos + 1
+                break
             negative = False
             for value_pos in range(pos + 1, min(pos + 12, len(lines))):
                 token = lines[value_pos]
@@ -242,7 +268,6 @@ def statement_row(source, target, expected_value, period_end):
                     amount = -amount
                 # Cash outflows are commonly printed in parentheses, while the
                 # XBRL PaymentsToAcquire concept reports a positive amount.
-                expected = abs(Decimal(str(expected_value))) if target == 'capital_spending' else Decimal(str(expected_value))
                 if (abs(amount) if target == 'capital_spending' else amount) == expected:
                     return heading, value_pos + 1
                 break
@@ -269,10 +294,9 @@ def depreciation_from_saved_statement(run, facts, earnings):
         if not heading.fullmatch(raw):
             continue
         header = normalized[start + 1:start + 35]
-        scale_match = next((re.search(r'\b(?:in|amounts in)\s+(thousands|millions|billions)\b', line, re.I) for line in header
-                            if re.search(r'\b(?:in|amounts in)\s+(thousands|millions|billions)\b', line, re.I)), None)
-        years = [int(match.group()) for line in header for match in [re.fullmatch(r'\s*(20\d\d)\s*', line)] if match]
-        if not scale_match or not years or years[0] != fiscal_end.year:
+        scale_match = next((HEADER_UNIT.search(line) for line in header if HEADER_UNIT.search(line)), None)
+        years = _header_years(header)
+        if not scale_match or scale_match.group(1).lower() not in ('thousands', 'millions', 'billions') or not years or not _fiscal_year_matches(years[0], fiscal_end):
             continue
         scale = {'thousands': 1000, 'millions': 1000000, 'billions': 1000000000}[scale_match.group(1).lower()]
         stop = next((pos for pos in range(start + 1, min(start + 500, len(normalized)))
@@ -281,8 +305,15 @@ def depreciation_from_saved_statement(run, facts, earnings):
                      or re.match(r'^see\s+(?:the\s+)?(?:accompanying\s+)?notes\b', normalized[pos], re.I)),
                     min(start + 500, len(normalized)))
         for pos in range(start + 1, stop):
-            if not label.fullmatch(normalized[pos]):
+            if not label.fullmatch(normalized[pos].split('|', 1)[0].strip()):
                 continue
+            if '|' in normalized[pos]:
+                amount = _pipe_row_amount(normalized[pos], scale, 'depreciation')
+                if amount is None:
+                    return None
+                return {'value': _decimal_text(amount), 'unit': 'USD', 'tag': earnings['tag'],
+                        'period': earnings['period'], 'filing': earnings['filing'],
+                        'section': raw.strip(), 'source_file': earnings['source_file'], 'line': pos + 1}
             values = []
             first_value_line = None
             for value_pos, value_line in enumerate(normalized[pos + 1:pos + 12], pos + 2):
