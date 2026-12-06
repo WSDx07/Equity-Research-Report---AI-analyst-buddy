@@ -143,7 +143,25 @@ def build_flags(metrics, as_of, raw=None, filings=None):
                         if prior:
                             concepts[target]['prior'] = {'val': prior['value'], 'end': prior['end'],
                                 'accn': prior['accession'], 'filed': prior['filed']}
-    return calculate_flags({'as_of': as_of, 'concepts': concepts}, 'facts.json')
+    result = calculate_flags({'as_of': as_of, 'concepts': concepts}, 'facts.json')
+    result['flags'].extend(since_annual_flags(metrics, as_of))
+    return result
+
+
+def since_annual_flags(metrics, as_of):
+    """Cash and debt at the latest 10-Q against the last 10-K balance sheet, with the same tags."""
+    annual, quarter = metrics.get('10-K', {}), metrics.get('10-Q', {})
+    concepts = {}
+    for key, target in (('cash', 'cash_and_cash_equivalents'), ('debt_current', 'long_term_debt_current'),
+                        ('debt_noncurrent', 'long_term_debt_noncurrent')):
+        prior, current = annual.get(key), quarter.get(key)
+        if prior and current and prior['tag'] == current['tag'] and prior['end'] < current['end']:
+            concepts[target] = {'tag': current['tag'], 'unit': 'USD', **{slot: {'val': x['value'], 'end': x['end'], 'accn': x['accession'], 'filed': x['filed']}
+                                for slot, x in (('prior', prior), ('current', current))}}
+    rows = calculate_flags({'as_of': as_of, 'concepts': concepts}, 'facts.json')['flags']
+    labels = {'declining_cash': 'Declining cash since the last 10-K (latest 10-Q)',
+              'rising_debt': 'Rising debt since the last 10-K (latest 10-Q, defined coverage)'}
+    return [dict(row, key=row['key'] + '_since_10k', label=labels[row['key']]) for row in rows if row['key'] in labels]
 
 
 def choose_newest_rating(found, paths, company, cutoff, verifier=validate):
