@@ -375,7 +375,7 @@ def _recommendation(report: 'str') -> 'tuple[str, str]':
 
 def _question(report: 'str', worksheet: 'str', kind: 'str', recommendation: 'str') -> 'str':
     match = re.search('(?im)^\\s*>?\\s*\\*\\*The question:\\*\\*\\s*(.+)$', report)
-    if match:
+    if match and kind == 'credit':
         return _plain(match.group(1))
     match = re.search('(?im)^\\s*Evidence in the next filing that would change the view:\\s*(.+)$', worksheet)
     if match:
