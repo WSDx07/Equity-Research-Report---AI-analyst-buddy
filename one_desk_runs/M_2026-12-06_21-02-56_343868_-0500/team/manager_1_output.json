@@ -1,0 +1,34 @@
+{
+  "research_issues": [
+    "Research claims 2, 3, 4, 5, 7, 8, 10, 11 have invalid or non‑verbatim document line and quote citations.",
+    "Research Insight is missing.",
+    "Sections Overview and Market Positioning and Growth Outlook are absent from the provided text.",
+    "Future Developments and Strategic Recommendations section content is missing."
+  ],
+  "financial_issues": [
+    "Observation 1‑15 each list more than one numeric value; must state a single number per observation and omit program identifiers.",
+    "Observation 9‑15 include a leading “13” (quarter count) which is not part of the financial metric.",
+    "Observation 6 reports cash and cash equivalents as two numbers; should be separate observations.",
+    "Observation 8 reports net cash from operating activities as two numbers; should be separate observations."
+  ],
+  "advisor_issues": [
+    "No issues detected: Insight is present and does not merely repeat a figure from the release first paragraph; recommendation, thesis, and risk statements are provided."
+  ],
+  "overall_issues": [
+    "Missing content for the five required sections (Overview, Market Positioning and Growth Outlook, Valuation Insights, Future Developments and Strategic Recommendations, Investment Recommendation).",
+    "Research Insight is missing; fails completeness check.",
+    "Many research claims have invalid or non‑verbatim document line and quote references (automatic checks list claims 2,3,4,5,7,8,10,11)."
+  ],
+  "research_insight": {
+    "status": "fail",
+    "reason": "Insight field is empty; no claim made to validate against the release first paragraph."
+  },
+  "financial_insight": {
+    "status": "pass",
+    "reason": "Insight is provided and does not merely restate a figure from the release first paragraph; it adds new context about FY operating income."
+  },
+  "advisor_insight": {
+    "status": "pass",
+    "reason": "Insight is provided and is distinct from the release first paragraph; it supports the recommendation."
+  }
+}

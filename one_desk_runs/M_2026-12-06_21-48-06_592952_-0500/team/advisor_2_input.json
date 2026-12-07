@@ -1,0 +1,419 @@
+{
+  "task": "Synthesize the specialist evidence into an investment view.",
+  "context": {
+    "research": {
+      "claims": [
+        {
+          "section": "Overview",
+          "claim": "Macy’s, Inc. operates a nationwide omnichannel network of stores, websites and mobile apps across its three nameplates.",
+          "document": "10-K",
+          "line": 146,
+          "quote": "Macy’s, Inc. (the “Company”, “we”, “us” or “our”) is a premier omnichannel retail organization that operates 665 stores, websites and mobile applications under three iconic brands: Macy's, Bloomingdale's and Bluemercury."
+        },
+        {
+          "section": "Overview",
+          "claim": "The company sells a broad assortment that spans apparel, accessories, cosmetics and home goods.",
+          "document": "10-K",
+          "line": 147,
+          "quote": "Macy’s is a modern department store that provides a wide range of merchandise, encompassing men's, women's and children's apparel and accessories, cosmetics, home furnishings and other consumer goods."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Bloomingdale’s targets the upscale premium‑to‑luxury segment.",
+          "document": "10-K",
+          "line": 148,
+          "quote": "Founded over 150 years ago, Bloomingdale’s represents the Company's upscale, premium contemporary-to-luxury department store offering."
+        },
+        {
+          "section": "Overview",
+          "claim": "The firm traces its heritage to the early nineteenth century and is incorporated in Delaware.",
+          "document": "10-K",
+          "line": 150,
+          "quote": "Macy’s, Inc. was organized as a Delaware corporation in 1985, and, along with its predecessors, have operated department stores since 1830."
+        },
+        {
+          "section": "Overview",
+          "claim": "A core pillar of the Bold New Chapter strategy is to streamline operations and fund front‑of‑store investments with cost‑saving initiatives.",
+          "document": "10-K",
+          "line": 155,
+          "quote": "•Simplify and Modernize End-to-End Operations: We are modernizing our operating model to reduce complexity, improve speed, reliability and inventory productivity and self‑fund customer‑facing investments with cost savings driven by operational efficiencies."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Management flags execution risk to profitability and growth.",
+          "document": "10-K",
+          "line": 268,
+          "quote": "Our strategic plans and initiatives may not be successful, which could negatively affect our profitability and growth."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "A disclosed risk is the potential inability to anticipate or react to shifting consumer preferences.",
+          "document": "10-K",
+          "line": 276,
+          "quote": "We may not timely identify or effectively respond to consumer needs, expectations, or trends, which could adversely affect our relationship with customers, the demand for our products and services and our market share."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Seasonality concentrates the majority of sales and cash flow in the later part of the calendar year.",
+          "document": "10-K",
+          "line": 295,
+          "quote": "Our business is seasonal, with a high proportion of revenues and operating cash flows generated during the second half of the year, which includes the fall and the months of November and December."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Technology infrastructure underpins data handling and transaction processing.",
+          "document": "10-K",
+          "line": 323,
+          "quote": "We rely extensively on information technology systems and related personnel to collect, analyze, process, store, manage, transmit and protect transactions and data."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "The firm reports no material cybersecurity breach to date.",
+          "document": "10-K",
+          "line": 341,
+          "quote": "To date, no cybersecurity incident or attack has had a material impact on our business or results of operations."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Supply chain dependence is heavily weighted to overseas manufacturers.",
+          "document": "10-K",
+          "line": 346,
+          "quote": "We source the majority of our merchandise from manufacturers located outside the U.S., primarily Asia."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Logistics bottlenecks and labor shortages have disrupted inventory flow.",
+          "document": "10-K",
+          "line": 347,
+          "quote": "We have experienced delays in merchandise inventory receipts and product delivery due to a shortage of vessels and air freight, port congestion, worker shortage impacting shipping and ports, truck driver shortages, rail congestion at major freight hubs and increased demand for consumer goods."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Total debt stood at roughly $2.4 billion at the start of the fiscal year.",
+          "document": "10-K",
+          "line": 400,
+          "quote": "As of January 31, 2026, the aggregate principal amount of our total outstanding indebtedness was $2,432 million."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Management reports that a set of 125 reimagined stores delivered superior performance relative to the broader fleet.",
+          "document": "10-Q",
+          "line": 509,
+          "quote": "◦Reimagine 125 Locations: In early February 2025, we overlaid successful initiatives from the First 50 locations to an additional 75 stores for a total of 125 reimagined Macy's locations. The investments in the additional 75 stores have continued emphasis on customer experience, and build on learnings from the first year of our Bold New Chapter strategy. The Reimagine 125 locations outperformed the rest of the Macy's fleet in 2025. These locations are now better organized, easier to shop and have a more compelling visual presentation."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "The company claims a record high net promoter score for 2025.",
+          "document": "10-Q",
+          "line": 511,
+          "quote": "Through these efforts, in 2025, Macy's delivered its best net promoter score on record."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Bluemercury has posted twenty straight quarters of comparable‑sales growth.",
+          "document": "10-Q",
+          "line": 514,
+          "quote": "◦Bluemercury: Bluemercury achieved its 20th consecutive quarter and sixth consecutive year of comparable sales growth."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Bluemercury’s comparable sales rose modestly in the latest period.",
+          "document": "10-Q",
+          "line": 526,
+          "quote": "Bluemercury comparable sales were up 1.6%."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "EBITDA declined from the prior year.",
+          "document": "10-Q",
+          "line": 711,
+          "quote": "EBITDA | $ | 1,873 | | | $ | 1,760"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Adjusted EBITDA fell relative to the prior year.",
+          "document": "10-Q",
+          "line": 715,
+          "quote": "Adjusted EBITDA | $ | 1,842 | | | $ | 1,977"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Store‑closure fallout depressed full‑year net sales.",
+          "document": "10-Q",
+          "line": 561,
+          "quote": "Net sales for 2025 were down $529 million, or 2.4%, compared to 2024. The decline was mainly due to store closures at the end of fiscal year 2024, which contributed approximately $700 million of annual net sales in the prior year."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Credit‑card and media‑network revenues rose sharply, bolstering other revenue.",
+          "document": "10-Q",
+          "line": 568,
+          "quote": "The increase in other revenues from 2024 to 2025 was driven by a $132 million, or 25% increase, in credit card revenues which continued to be driven by a strong credit portfolio. Macy Media Network grew $12 million, or 7% from 2024, driven by benefits from our Amazon ad partnership which started this year."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Tariff pressures compressed gross margin.",
+          "document": "10-Q",
+          "line": 574,
+          "quote": "Gross margin rate decreased by 40 basis points from 2024 to 2025. The decline was driven by the impact of tariffs, net of the Company's tariff mitigation efforts."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Litigation settlement contributed a sizable one‑time gain.",
+          "document": "10-Q",
+          "line": 589,
+          "quote": "The $328 million of income recognized in 2025 relates to the settlement of agreements to resolve credit card interchange fee litigation matters, net of legal fees."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Management judges that liquidity will meet near‑term obligations.",
+          "document": "10-Q",
+          "line": 605,
+          "quote": "We believe that our available cash, together with expected future cash generated from operations, the amount available under our credit facility and credit available in the market will be sufficient to satisfy our anticipated needs for working capital, capital expenditures and cash dividends for at least the next 12 months and the foreseeable future thereafter."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Cash balances fell modestly year‑over‑year.",
+          "document": "10-Q",
+          "line": 610,
+          "quote": "The Company ended the year with a cash and cash equivalents balance of $1,246 million, a decrease from $1,306 million in 2024."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Long‑term lease commitments and short‑term purchase obligations represent significant future outlays.",
+          "document": "10-Q",
+          "line": 617,
+          "quote": "The Company's future material contractual obligations and commitments as it relates to operating activities as of January 31, 2026 are approximately $6.0 billion of operating lease obligations primarily due after 2030 and $3.6 billion of other obligations, the majority consisting of merchandise purchase obligations due in less than one year."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Capital spending is projected at roughly eight hundred million for the fiscal year.",
+          "document": "10-Q",
+          "line": 620,
+          "quote": "The Company expects capital expenditures to be approximately $800 million during 2026."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "The firm conducted a senior‑note redemption in the summer of 2025.",
+          "document": "10-Q",
+          "line": 636,
+          "quote": "On August 28, 2025, the Company redeemed $194 million aggregate principal amount of senior notes and debentures, related to the July 29, 2025 debt transactions."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Debt‑extinguishment charges reduced earnings in 2025.",
+          "document": "10-Q",
+          "line": 637,
+          "quote": "The Company recognized $33 million of losses related to the extinguishment of debt on the Consolidated Statements of Income in 2025."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "ABL facility activity netted a borrowing‑and‑repayment flow in the prior year.",
+          "document": "10-Q",
+          "line": 640,
+          "quote": "The Company borrowed and repaid $301 million under the ABL Credit Facility in 2024."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Inventory level at year‑end was just over four thousand four hundred twelve.",
+          "document": "10-K",
+          "line": 800,
+          "quote": "The Company’s merchandise inventories were $4,412 as of January 31, 2026."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Fiscal‑year net sales were roughly twenty‑one point seven six four billion.",
+          "document": "10-K",
+          "line": 813,
+          "quote": "Net sales | $ | 21,764"
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Net income for the fiscal year topped six hundred forty‑two million.",
+          "document": "10-K",
+          "line": 828,
+          "quote": "Net income | $ | 642"
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Diluted earnings per share before adjustments were two dollars and thirty‑seven cents.",
+          "document": "10-K",
+          "line": 829,
+          "quote": "Basic earnings per share | $ | 2.37"
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Liquidity sitting at roughly one thousand two hundred forty‑six million.",
+          "document": "10-K",
+          "line": 855,
+          "quote": "Cash and cash equivalents | $ | 1,246"
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Balance‑sheet assets summed to about sixteen point two three eight billion.",
+          "document": "10-K",
+          "line": 866,
+          "quote": "Total Assets | $ | 16,238"
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Shareholders’ equity was four thousand eight hundred sixty million.",
+          "document": "10-K",
+          "line": 884,
+          "quote": "Total Shareholders' Equity | 4,860"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "A settlement of interchange‑fee litigation added three hundred twenty‑eight million of net income.",
+          "document": "10-K",
+          "line": 820,
+          "quote": "Interchange fee settlement, net | 328"
+        },
+        {
+          "section": "Overview",
+          "claim": "Bold New Chapter was launched to drive enterprise growth and unlock value.",
+          "document": "10-K",
+          "line": 1122,
+          "quote": "On February 27, 2024, the Company announced its new strategy, Bold New Chapter, which is designed to return the Company to enterprise growth, unlock shareholder value and better serve its customers."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Comparable sales grew modestly and beat guidance.",
+          "document": "EX-99.1",
+          "line": 15,
+          "quote": "Macy’s, Inc. comparable sales1 rose 1.0% exceeding guidance, with go-forward1,2 comparable sales up 1.1%."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Net sales slipped slightly year‑over‑year, with a small positive impact when store‑closure effects are stripped out.",
+          "document": "EX-99.1",
+          "line": 16,
+          "quote": "Macy’s, Inc. net sales of $4.7 billion decreased 0.3% versus last year, and increased 0.4% excluding the impact of fiscal 2025 store closures."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Digital growth offset flat comparable sales across the broader business.",
+          "document": "EX-99.1",
+          "line": 17,
+          "quote": "Macy’s comparable sales were flat, led by digital channel growth."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Bloomingdale’s posted double‑digit comparable‑sales expansion across categories and regions.",
+          "document": "EX-99.1",
+          "line": 18,
+          "quote": "Bloomingdale’s comparable sales increased 5.8%, with broad-based growth across all major categories, channels and geographies."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Bluemercury delivered low‑single‑digit comparable‑sales growth.",
+          "document": "EX-99.1",
+          "line": 19,
+          "quote": "Bluemercury comparable sales increased 2.1%."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Guidance was lifted for both comparable‑sales growth and adjusted EBITDA margin.",
+          "document": "EX-99.1",
+          "line": 20,
+          "quote": "Macy’s, Inc. raised its full year 2026 outlook for comparable sales growth to 1.2% - 1.6% and Adjusted EBITDA as a percentage of revenue to 7.9% - 8.1%."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Gross margin saw a modest increase in the latest quarter.",
+          "document": "EX-99.1",
+          "line": 34,
+          "quote": "Gross margin rate of 39.6% increased 20 basis points."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Inventory rose modestly and is deemed suitably stocked for the holiday push.",
+          "document": "EX-99.1",
+          "line": 40,
+          "quote": "Merchandise inventories increased 2.0% year-over-year. The company believes the composition and level of inventories are well‑positioned for the holiday season."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Cash surged and borrowing capacity expanded ahead of the holiday period.",
+          "document": "EX-99.1",
+          "line": 41,
+          "quote": "The company ended the third quarter of 2026 with cash and cash equivalents of $1.2 billion versus $0.4 billion last year and had $2.0 billion of available borrowing capacity under its asset‑based credit facility."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Debt held at roughly two point four billion at quarter‑end.",
+          "document": "EX-99.1",
+          "line": 42,
+          "quote": "As of the end of the third quarter of 2026, total debt was $2.4 billion."
+        }
+      ],
+      "gaps": [
+        "Line 509 – quantitative performance metrics (e.g., sales or traffic differentials) for the Reimagine 125 locations are not provided.",
+        "Line 511 – the actual net promoter score value and prior benchmarks are omitted.",
+        "Line 514 – the underlying quarterly comparable‑sales percentages that substantiate the twenty‑quarter streak are not disclosed.",
+        "Line 518 (MD&A) – description of the China Grove fulfillment center’s impact on delivery accuracy and cost reduction is management‑provided without independent verification (gap noted in revision feedback).",
+        "Lines 276‑285 – risk statements about consumer‑trend responsiveness and advertising effectiveness lack supporting data on whether those risks materialized.",
+        "Lines 317‑321 – discussion of potential IT system failures and third‑party provider risks is not backed by incident data.",
+        "Lines 328‑329 – AI governance and ethical risk discussion lacks concrete examples of AI‑related incidents.",
+        "Lines 354‑357 – vendor manufacturing quality and human‑rights risk statements are not accompanied by compliance outcome data."
+      ],
+      "insight": ""
+    },
+    "financial": {
+      "observations": [
+        "Net sales were $4,700 million — EX-99.1 line 107: Net sales | $ | 4,700 | | | | $ | 4,713",
+        "Other revenue was $227 million — EX-99.1 line 108: Other revenue (Note 2) | 227 | | | 4.8 | % | | | | 200 | | | 4.2 | %",
+        "Total revenue for the 13‑week period was $4,927 million — EX-99.1 line 109: Total revenue | 4,927 | | | | | | | 4,913",
+        "Cost of sales amounted to $2,838 million — EX-99.1 line 110: Cost of sales | (2,838) | | | (60.4 | %) | | | | (2,855) | | | (60.6 | %)",
+        "SG&A expense was $2,094 million — EX-99.1 line 111: Selling, general and administrative expenses | (2,094) | | | | | (42.5 | %) | | (2,024) | | | | | (41.2 | %)",
+        "Gains on sale of real estate were $29 million — EX-99.1 line 112: Gains on sale of real estate | 29 | | | | | 0.6 | % | | 12 | | | | | 0.2 | %",
+        "Operating income was $30 million — EX-99.1 line 114: Operating income | 30 | | | | | 0.6 | % | | 42 | | | | | 0.9 | %",
+        "Net income for the quarter was $16 million — EX-99.1 line 120: Net income | $ | 16 | | | | | | | $ | 11",
+        "Diluted earnings per share were $0.06 — EX-99.1 line 122: Diluted earnings per share | $ | 0.06 | | | | | | | $ | 0.04",
+        "Cash and cash equivalents at period end were $1,220 million — EX-99.1 line 176: Cash and cash equivalents | $ | 1,220 | | | $ | 1,246 | | | $ | 447",
+        "Merchandise inventories were $6,424 million — EX-99.1 line 178: Merchandise inventories | 6,424 | | | 4,412 | | | 6,298",
+        "Long‑term debt was $2,399 million — EX-99.1 line 195: Long-Term Debt | 2,399 | | | 2,432 | | | 2,432",
+        "Net cash provided by operating activities was $586 million — EX-99.1 line 225: Net cash provided by operating activities | 586 | | | 247",
+        "Net cash used by investing activities was $(383) million — EX-99.1 line 231: Net cash used by investing activities | (383) | | | (425)",
+        "Net cash used by financing activities was $(229) million — EX-99.1 line 241: Net cash used by financing activities | (229) | | | (683)",
+        "Total revenue for the 39‑week period was $14,879 million — EX-99.1 line 145: Total revenue | 14,879 | | | | | | | 14,705",
+        "Net sales for the 39‑week period were $14,248 million — EX-99.1 line 143: Net sales | $ | 14,248 | | | | | | | $ | 14,125",
+        "Operating income for the 39‑week period was $387 million — EX-99.1 line 150: Operating income | 387 | | | | | 2.6 | % | | 285 | | | | | 1.9 | %",
+        "Net income for the 39‑week period was $249 million — EX-99.1 line 156: Net income | $ | 249 | | | | | | | $ | 135",
+        "Diluted EPS for the 39‑week period was $0.92 — EX-99.1 line 158: Diluted earnings per share | $ | 0.92 | | | | | | | $ | 0.48"
+      ],
+      "gaps": [
+        "The 10‑K filing provides annual totals for revenue, operating income, net income and EPS, but no line‑numbered excerpts containing those figures are present in the supplied excerpts; therefore the drivers of the FY 2025 changes (e.g., revenue decline of 1.6%, operating‑income increase of $94 million) cannot be linked to specific business actions in the filing.",
+        "The 10‑K discussion of the FY 2025 operating‑income change does not disclose the specific mix of store‑reimagination, merchandise‑mix or cost‑saving initiatives that generated the increase; the filing excerpt for Item 7 contains the claim of “Reimagine 125 Locations outperformed” but no quantitative evidence, creating a gap for the operating‑income driver.",
+        "The filing does not provide a line‑by‑line reconciliation explaining the FY 2025 increase in diluted EPS to $2.32; only the annual EPS figure is given without narrative on contributions from net‑income growth or share‑repurchase effects.",
+        "Future‑period impact statements for store‑closure‑related sales reductions are limited to a generic comment in Item 7; no quantitative forward guidance or cash‑flow effect is disclosed in the supplied excerpts.",
+        "The cash‑flow statement shows aggregate net cash from operations ($586 million) but the filing does not break out the specific working‑capital changes (e.g., inventory increase, receivables decrease) that drove the quarterly cash‑flow, leaving a gap in the cash‑flow driver analysis."
+      ],
+      "insight": "Insight: Macy’s comparable sales rose 1.0% in the third quarter of 2026 — EX-99.1 line 15: •Macy’s, Inc. comparable sales1 rose 1.0% exceeding guidance, with go-forward1,2 comparable sales up 1.1%.",
+      "calculator_results": {
+        "revenue_growth_percent": "-1.673476484395375119534034600",
+        "operating_margin_percent": "4.553291189602581671897794085",
+        "return_on_average_equity_percent": "13.64215894602634934126646834",
+        "debt_to_equity": "0.5004115226337448559670781893",
+        "free_cash_flow_usd": "1057000000",
+        "price_to_earnings": null,
+        "inputs": {
+          "price_usd_per_share": null,
+          "price_date": null,
+          "price_source": null,
+          "debt_tag": "us-gaap:LongTermDebtAndCapitalLeaseObligations"
+        }
+      }
+    },
+    "cited_filing_excerpts": {
+      "10-K": "[Only excerpts are shown; other filing lines were omitted.]\n[Excerpt selected from filing; omitted lines are not evidence of absence.]\n143: PART I\n144: Item 1. Business.\n145: General\n146: Macy’s, Inc. (the “Company”, “we”, “us” or “our”) is a premier omnichannel retail organization that operates 665 stores, websites and mobile applications under three iconic brands: Macy's, Bloomingdale's and Bluemercury. The Company sells a wide range of merchandise, including apparel and accessories, cosmetics, home furnishings and other consumer goods and operates across a broad spectrum that spans from value-conscious, off-price shoppers to premium luxury consumers. Macy’s, Inc. leverages its multi-brand, multi-category and multi-channel model to provide a high level of flexibility to read and react to shifting consumer demand and caters to an annual customer base of nearly 40 million active consumers.\n147: •Macy’s is a modern department store that provides a wide range of merchandise, encompassing men's, women's and children's apparel and accessories, cosmetics, home furnishings and other consumer goods. Macy's seeks to attract a broad, middle-to-higher-income customer base by offering compelling, high-quality products, competitive pricing and trusted customer service across its physical and digital channels. To serve different customer segments and trade areas, Macy’s operates full-line and smaller format locations and provides an off-price retail concept through its Macy’s Backstage nameplate.\n148: •Founded over 150 years ago, Bloomingdale’s represents the Company's upscale, premium contemporary-to-luxury department store offering. Bloomingdale's caters to an affluent, multigenerational customer base and positions itself as a store of discovery through vibrant, highly curated shopping environments anchored by exceptional customer service. Bloomingdale’s serves different customer segments and trade areas through its full-line and smaller format locations, Bloomies, as well as its off-price retail concept, Bloomingdale’s The Outlet. In addition, Bloomingdale’s maintains a global presence through its licensed partnerships in Dubai, United Arab Emirates and Al Zahra, Kuwait.\n149: •Bluemercury is a premier luxury beauty and spa services retailer that pioneered a unique, client-first service model through its emphasis on hyper-personalized, high-quality and agnostic beauty interactions in convenient neighborhood locations. Bluemercury's product mix targets the affluent beauty enthusiast, focusing heavily on premium dermatological skincare, clinical treatments and an elevated fragrance assortment.\n151: Strategy\n152: Our multi‑year enterprise strategy, Bold New Chapter, is designed to help the Company return to sustainable, profitable growth by improving the customer experience, elevating product relevance, evolving our store and digital footprint, investing in the growth areas of our business and modernizing our operating model. The strategy is organized around three pillars:\n153: •Strengthen and Reimagine the Macy's Nameplate: We are focused on creating a more relevant and consistent omni-channel experience at Macy's by improving customer service, elevating and modernizing our merchandise assortments and brand curations and prioritizing investments in our go-forward store locations.\n154: •Accelerate and Differentiate Luxury: We view Bloomingdale’s and Bluemercury as differentiated growth platforms within our portfolio and are investing in these brands to support differentiated product curation, enhance customer service and expand digital and selective physical locations.\n155: •Simplify and Modernize End-to-End Operations: We are modernizing our operating model to reduce complexity, improve speed, reliability and inventory productivity and self‑fund customer‑facing investments with cost savings driven by operational efficiencies.\n156: Merchandise\n158: 3\n265: Item 1A. Risk Factors.\n266: In evaluating the Company, the risks described below and the matters described under “Forward-Looking Statements” should be considered carefully. Such risks and matters are numerous and diverse, may be experienced continuously or intermittently, and may vary in intensity and effect. Although the risks are organized by heading, and each risk is described separately, many of the risks are interrelated. Any of such risks and matters, individually or in combination, could have a material adverse effect on our business, financial condition, results of operations and cash flows, as well as on the attractiveness and value of an investment in the Company's securities. While we believe we have identified and discussed below the key risk factors affecting our business, there may be additional risks and uncertainties that are not presently known or that are not currently believed to be significant that may adversely affect our business, financial condition, results of operations or cash flows in the future.\n267: Strategic, Operational and Competitive Risks\n268: Our strategic plans and initiatives may not be successful, which could negatively affect our profitability and growth.\n269: We completed the second year executing Bold New Chapter, a strategy that prioritizes improving the shopping environment and elevating the customer experience, while closing unproductive Macy's stores to focus resources and investments on the go-forward enterprises. Progress on the three pillars within the strategy included:\n271: •Accelerate luxury growth: new brand launches and exclusive partnerships at Bloomingdale's and continued comparable sales growth at Bluemercury; and\n274: •Simplify and modernize end-to-end operations: opened new state-of-the-art fulfillment and store replenishment center, China Grove, helping to modernize our supply chain and providing the opportunity to increase accuracy and timeliness of deliveries, reduce delivery costs, invest in growth ambitions and simplify our business model.\n275: We plan to continue to make value-enhancing investments to support these initiatives primarily focused on digital and technology, data and analytics, supply chain modernization and omni-channel capabilities. These initiatives have required and will continue to require our management, colleagues and contractors to make changes in our business operations and to improve productivity and profitability, and are subject to the ability to attract and retain skilled personnel to support the initiatives. We face challenges in executing the Bold New Chapter strategy and initiatives in the current environment of heightened inflation, tariffs, economic uncertainty, geopolitical disruption and other macroeconomic conditions that may impact discretionary spending. Our ability to achieve sustainable, profitable growth is subject to the successful implementation of our strategic plans and realization of anticipated benefits and savings. If we are unable to successfully execute our strategic plans and initiatives to achieve the intended results or these investments or initiatives do not perform as expected or create implementation or operational challenges, our profitability and growth could suffer.\n276: We may not timely identify or effectively respond to consumer needs, expectations, or trends, which could adversely affect our relationship with customers, the demand for our products and services and our market share.\n277: The success of our business depends in part on our ability to identify and respond to evolving trends in demographics and shifts in consumer preferences, expectations and needs. It is difficult to successfully predict the products and services our customers will demand. As customers expect a more personalized experience, our ability to collect, use and protect relevant customer data is important to our ability to effectively meet their expectations, but is subject to the impact of legislation or regulations governing data privacy, security and other external factors. Customer preferences and expectations related to sustainability of products and operations are also increasing. If we do not successfully differentiate the shopping experience to meet the individual needs and expectations of or within a customer group, we may lose market share with respect to those customers.\n279: We depend on our advertising, marketing and loyalty programs to increase awareness of our brands and build a personalized customer experience. If these programs are not successful, our sales and results of operations could be adversely affected.\n292: We may not be able to successfully execute our real estate strategy.\n293: We continue to explore opportunities to monetize our real estate portfolio, including sales of stores as well as non-store real estate, such as warehouses, outparcels and parking garages. We also continue to evaluate our real estate portfolio to identify opportunities where the redevelopment value of our real estate exceeds the value of non-strategic operating locations. This strategy is multi-pronged and may include transactions, strategic alliances or other arrangements with developers or other unrelated third-parties. Where feasible, we may subdivide an existing parcel, continue to operate a store and redevelop any excess parcel for mixed-use, or close the store and redevelop an entire parcel into a mixed-use development, in either event selling the parcel once the site development plan is approved by governmental authorities. Due to the cyclical nature of real estate markets and the risks of real estate development, the performance of our real estate strategy is inherently volatile and could have a significant impact on our results of operations or financial condition.\n294: Our revenues and cash requirements are affected by the seasonal nature of our business.\n295: Our business is seasonal, with a high proportion of revenues and operating cash flows generated during the second half of the year, which includes the fall and the months of November and December. A disproportionate amount of our revenues is realized in the fourth quarter due to this seasonality. Should sales during this period fall below our expectations, a disproportionately negative impact on our annual results of operations could occur.\n296: We generally incur significant additional expenses in the period leading up to the months of November and December in anticipation of higher sales volume in those periods, including costs for additional inventory, advertising and employees. If we are not successful in executing our sales strategy during this period, we may have to sell the inventory at significantly reduced prices or may not be able to sell the inventory at all, which could have a material adverse effect on our results of operations and cash flows.\n298: Our business is dependent upon attracting, training, developing and retaining quality employees at all levels of the organization, and management personnel to develop and effectively execute successful business strategies. Macy's, Inc. has a large number of employees, many of whom are in entry level or part-time positions with historically high rates of turnover. Our ability to meet labor needs while controlling costs associated with hiring and training new employees is subject to external factors such as unemployment levels, prevailing wage rates, minimum wage legislation and changing demographics. In recent years, low unemployment, labor shortages, intense competition for talent and a competitive wage environment have impacted our ability to attract, recruit and retain talent.\n320: Failure of a key information technology system or process could adversely affect our business.\n321: 10\n323: We rely extensively on information technology systems and related personnel to collect, analyze, process, store, manage, transmit and protect transactions and data. Some of these systems are managed or provided by third-party service providers, including certain cloud platform providers. In managing our business, we also rely heavily on the integrity and security of, and consistent access to, this operational and financial data for information such as sales, customer data, employee data, demand forecasting, merchandise ordering, inventory replenishment, supply chain management, payment processing, order fulfillment, customer service and post-purchase matters. For these information technology systems, applications and processes to operate effectively, we or our service providers must maintain and update them. Delays in the maintenance, updates, upgrading or patching of these systems, applications or processes could impair, and on occasion have impaired, their effectiveness or expose us to security risks.\n324: Our systems and the third-party systems with which we interact are subject to, and on occasion have experienced, damage or interruption from a number of causes, including power and other critical infrastructure outages, computer and telecommunications failures, computer viruses, security breaches, internal or external data theft or misuse, cyberattacks, responsive containment measures by us that may involve voluntarily taking systems off line, natural disasters and catastrophic events such as fires, floods, earthquakes, tornadoes, hurricanes or other extreme weather events, public health concerns such as pandemics, military conflicts, acts of war, terrorism or civil unrest, other systems outages, inadequate or ineffective redundancy and design or usage errors or malfeasance by our employees, contractors or third-party service providers. Although we and our third-party service providers seek to maintain our respective systems effectively and to successfully address the risk of compromise of the integrity, security and consistent operations of these systems, these efforts are not always successful. As a result, we or our service providers could experience errors, interruptions, delays or cessations of service in key portions of our information technology infrastructure, which could significantly disrupt our operations or impair data security, impact our ability to operate or access communications, financial or banking systems, be costly, time consuming and resource-intensive to remedy and adversely impact our reputation and relationship with customers, suppliers, shareholders or regulators.\n325: We are making, and expect to continue to make, substantial investments in our information technology systems, infrastructure and personnel, in some cases with the assistance of strategic partners and other third-party service providers. These investments involve replacing existing systems, some of which are older, legacy systems, outsourcing certain technology and business processes to third-party service providers, including the adoption of generative and agentic artificial intelligence (\"AI\") in certain processes, making changes to existing systems including the migration of applications to the cloud, maintaining or enhancing legacy systems, or designing or acquiring new systems. These efforts can result in significant potential risks, including failure of the systems to operate as designed, potential loss or corruption of data, changes in security processes and internal controls, cost overruns, implementation delays or errors and disruption of operations.\n326: 11\n338: Cyber threats are increasing in scope, sophistication and frequency and bad actors are exploiting vulnerabilities to gain access to networks for the purpose of implementing ransomware, which is used to encrypt and steal data both from main and backup systems and causes public-facing business interruptions. Our ability to react, mitigate and restore services from an interruption of our systems and processes is key to avoiding adverse financial impacts resulting from loss of sales, services and the cost of paying a ransom.\n341: Remote work has also created additional challenges to our ability to protect remote workers, corporate networks and cloud environments. We are identifying, tracking and mitigating advanced phishing, malware and attempted credential compromises daily. These attacks are typically occurring on home networks and migrate to the corporate network. However, despite instituting controls for the protection of information, the techniques used to obtain unauthorized access, disable or degrade service change frequently and our systems and networks may nevertheless remain vulnerable to threats and attacks. To date, no cybersecurity incident or attack has had a material impact on our business or results of operations. During the normal course of business, we have experienced and expect to continue to experience attempts to compromise our information systems. We may be unable to protect the integrity of our systems or company data. An alleged or actual unauthorized access or unauthorized disclosure of non-public personal information could:\n342: •materially damage our reputation and brand, negatively affect customer satisfaction and loyalty, expose us to individual claims or consumer class actions, administrative, civil or criminal investigations or actions and infringe on proprietary information; and\n343: •cause us to incur substantial costs, including costs associated with remediation of information technology systems, customer protection costs and incentive payments for the maintenance of business relationships, litigation costs, lost revenues resulting from negative changes in consumer shopping patterns, unauthorized use of proprietary information or the failure to retain or attract customers following an attack. While we maintain insurance coverage that may, subject to policy terms and conditions, cover certain aspects of cyber risks, such insurance coverage may be unavailable or insufficient to cover all losses or all types of claims that may arise in the continually evolving area of cyber risk.\n344: Supply Chain and Third-Party Risks\n345: We depend on vendors and other sources of merchandise, goods and services outside the U.S. Our business has been and could in the future continue to be affected by disruptions in, or other legal, regulatory, political, economic or public health issues associated with, our supply network.\n346: We depend on vendors for timely and efficient access to products we sell. We source the majority of our merchandise from manufacturers located outside the U.S., primarily Asia. In the normal course of business, we provide credit enhancement to our vendors to support accounts receivable factoring and financing with third parties. Current economic conditions may adversely impact our vendors and they may be unable to access financing or become insolvent and unable to supply us with products, or we may be required to increase cash collateral levels or provide guarantees to support our vendors' financing arrangements. Any major changes in tax policy, such as the disallowance of tax deductions for imported merchandise could have a material adverse effect on our business, results of operations and liquidity.\n347: We have experienced delays in merchandise inventory receipts and product delivery due to a shortage of vessels and air freight, port congestion, worker shortage impacting shipping and ports, truck driver shortages, rail congestion at major freight hubs and increased demand for consumer goods. Although these delays have not materially impacted our operations to date, they could potentially have a material adverse impact on future product availability, product mix and sales if the delays escalate. We have also experienced increases in shipping rates from Trans-Pacific ocean carriers due to increases in spot market rates and shortage of shipping capacity from China and other parts of Asia and increases in trucking costs due to truck driver shortages and fuel costs.\n397: Inability to access capital markets could adversely affect our business or financial condition.\n814: Other revenue | 857 | | | 713 | | | 774\n815: Total revenue | 22,621 | | | 23,006 | | | 23,866\n829: Basic earnings per share | $ | 2.37 | | | $ | 2.10 | | | $ | 0.16",
+      "EX-99.1": "[Only excerpts are shown; other filing lines were omitted.]\n12: Raised outlook for annual comparable sales and Adjusted EBITDA\n13: NEW YORK—December 2, 2026— Macy’s, Inc. (NYSE: M) today reported financial results for the third quarter 2026 and updated its annual guidance.\n14: Third Quarter 2026 Highlights\n15: •Macy’s, Inc. comparable sales1 rose 1.0% exceeding guidance, with go-forward1,2 comparable sales up 1.1%.\n16: •Macy’s, Inc. net sales of $4.7 billion decreased 0.3% versus last year, and increased 0.4% excluding the impact of fiscal 2025 store closures.3\n17: •Macy’s comparable sales were flat, led by digital channel growth.\n18: •Bloomingdale’s comparable sales increased 5.8%, with broad-based growth across all major categories, channels and geographies.\n19: •Bluemercury comparable sales increased 2.1%.\n20: •Macy’s, Inc. raised its full year 2026 outlook for comparable sales growth to 1.2% - 1.6% and Adjusted EBITDA as a percentage of revenue to 7.9% - 8.1%.\n21: \"Our team delivered results ahead of guidance this quarter and continued to make steady progress on the Bold New Chapter,\" said Tony Spring, chairman and chief executive officer of Macy's, Inc. \"This performance reflects the durable foundation we’re building for long-term growth. We increased our outlook for a third time this year driven by strong execution and ongoing confidence in the strategy. Following our landmark 100th Macy’s Thanksgiving Day Parade, we have officially kicked off the holiday season.\"\n22: Third Quarter 2026 Results1 (comparisons are to the third quarter of 2025)\n23: Macy’s, Inc. net sales decreased 0.3% to $4.7 billion. Net sales increased 0.4% excluding the impact of fiscal 2025 store closures.3\n31: Other revenue of $227 million increased $27 million, or 13.5%. Within other revenue:\n32: •Credit card net revenues increased $20 million, or 12.7%, to $178 million, supported by the company’s healthy credit portfolio and stable net credit losses.\n33: •Macy’s Media Network net revenue increased $7 million, or 16.7%, to $49 million, reflecting growth in advertiser engagement.\n34: Gross margin rate of 39.6% increased 20 basis points. Underlying gross margin rate was up approximately 40 basis points when excluding a 20 basis point headwind from incremental fuel costs and tariffs. Gross margin expansion reflects favorable brand mix, continued benefits of Reimagine expansion and lower supply chain costs.\n35: Selling, general and administrative (“SG&A”) expense of $2.1 billion increased $70 million, reflecting the timing of planned investments heading into the holiday season. As a percent of total revenue, SG&A expense increased 130 basis points to 42.5%.\n36: GAAP net income was $16 million, or 0.3% of total revenue, and Adjusted net loss was $15 million, or (0.3)% of total revenue. In the third quarter of 2025, net income was $11 million, or 0.2% of total revenue, and Adjusted net income was $14 million, or 0.3% of total revenue.\n37: GAAP EPS was $0.06 and Adjusted diluted EPS was $(0.06). In the third quarter of 2025, GAAP and Adjusted diluted EPS were $0.04 and $0.05, respectively.\n39: Balance Sheet and Liquidity\n40: Merchandise inventories increased 2.0% year-over-year. The company believes the composition and level of inventories are well-positioned for the holiday season.\n41: The company ended the third quarter of 2026 with cash and cash equivalents of $1.2 billion versus $0.4 billion last year and had $2.0 billion of available borrowing capacity under its asset-based credit facility.\n42: As of the end of the third quarter of 2026, total debt was $2.4 billion. The company has no material debt maturities until 2030.\n43: Shareholder Returns\n44: Through its quarterly dividend, the company returned $50 million in cash to shareholders in the third quarter of 2026 and $151 million in the year-to-date period. Additionally, on October 23, 2026, Macy’s, Inc.’s board of directors declared a regular quarterly dividend of 19.15 cents per share on Macy’s, Inc.’s common stock, payable on January 4, 2027 to shareholders of record at the close of business on December 15, 2026.\n45: During the third quarter of 2026, the company repurchased 2.2 million of its shares for $50 million, bringing total year-to-date repurchases to 7.0 million shares for $150 million. The company had $974 million remaining under its $2.0 billion share repurchase authorization as of the end of the third quarter of 2026.\n105: Net sales | | % to\n106: Total revenue\n107: Net sales | $ | 4,700 | | | | | | | $ | 4,713\n108: Other revenue (Note 2) | 227 | | | 4.8 | % | | | | 200 | | | 4.2 | %\n109: Total revenue | 4,927 | | | | | | | 4,913\n110: Cost of sales | (2,838) | | | (60.4 | %) | | | | (2,855) | | | (60.6 | %)\n111: Selling, general and administrative expenses | (2,094) | | | | | (42.5 | %) | | (2,024) | | | | | (41.2 | %)\n112: Gains on sale of real estate | 29 | | | | | 0.6 | % | | 12 | | | | | 0.2 | %\n113: Impairment, restructuring and other benefits (costs) | 6 | | | | | 0.1 | % | | (4) | | | | | (0.1 | %)\n114: Operating income | 30 | | | | | 0.6 | % | | 42 | | | | | 0.9 | %\n115: Benefit plan income, net | 6 | | | | | | | 4\n116: Interest expense, net | (23) | | | | | | | (25)\n117: Loss on extinguishment of debt | — | | | | | | | (16)\n118: Income before income taxes | 13 | | | | | | | 5\n119: Federal, state and local income tax benefit (Note 3) | 3 | | | | | | | 6\n120: Net income | $ | 16 | | | | | | | $ | 11\n121: Basic earnings per share | $ | 0.06 | | | | | | | $ | 0.04\n122: Diluted earnings per share | $ | 0.06 | | | | | | | $ | 0.04\n123: Average common shares:\n124: Basic | 261.6 | | | | | | 267.7\n125: Diluted | 270.3 | | | | | | 274.6\n140: Total revenue | | $ | | % to\n141: Net sales | | % to\n142: Total revenue\n143: Net sales | $ | 14,248 | | | | | | | $ | 14,125\n144: Other revenue (Note 2) | 631 | | | 4.4 | % | | | | 580 | | | 4.1 | %\n145: Total revenue | 14,879 | | | | | | | 14,705\n146: Cost of sales | (8,546) | | | (60.0 | %) | | | | (8,550) | | | (60.5 | %)\n147: Selling, general and administrative expenses | (6,005) | | | | | (40.4 | %) | | (5,881) | | | | | (40.0 | %)\n148: Gains on sale of real estate | 52 | | | | | 0.3 | % | | 44 | | | | | 0.3 | %\n149: Impairment, restructuring and other benefits (costs) | 7 | | | | | — | % | | (33) | | | | | (0.2 | %)\n150: Operating income | 387 | | | | | 2.6 | % | | 285 | | | | | 1.9 | %\n151: Benefit plan income, net | 18 | | | | | | | 12\n152: Interest expense, net | (71) | | | | | | | (77)\n153: Loss on extinguishment of debt | — | | | | | | | (33)\n154: Income before income taxes | 334 | | | | | | | 187\n155: Federal, state and local income tax expense (Note 3) | (85) | | | | | | | (52)\n156: Net income | $ | 249 | | | | | | | $ | 135\n157: Basic earnings per share | $ | 0.95 | | | | | | | $ | 0.50\n158: Diluted earnings per share | $ | 0.92 | | | | | | | $ | 0.48\n159: Average common shares:\n160: Basic | 263.2 | | | | | | 272.4\n161: Diluted | 271.6 | | | | | | 277.1\n173: 2025\n174: ASSETS:\n175: Current Assets:\n176: Cash and cash equivalents | $ | 1,220 | | | $ | 1,246 | | | $ | 447\n177: Receivables | 226 | | | 628 | | | 187\n178: Merchandise inventories | 6,424 | | | 4,412 | | | 6,298\n179: Prepaid expenses and other current assets | 418 | | | 387 | | | 433\n180: Income taxes receivable | — | | | — | | | 20\n181: Total Current Assets | 8,288 | | | 6,673 | | | 7,385\n192: Accounts payable and accrued liabilities | 2,374 | | | 2,615 | | | 2,452\n193: Income taxes payable | 54 | | | 71 | | | —\n194: Total Current Liabilities | 6,050 | | | 4,493 | | | 5,888\n195: Long-Term Debt | 2,399 | | | 2,432 | | | 2,432\n196: Long-Term Lease Liabilities | 2,564 | | | 2,772 | | | 2,811\n197: Deferred Income Taxes | 815 | | | 805 | | | 727\n198: Other Liabilities | 848 | | | 876 | | | 878\n222: Decrease in accounts payable and accrued liabilities | (225) | | | (193)\n223: Decrease in current income taxes | (12) | | | (4)\n224: Change in other assets and liabilities | (119) | | | (107)\n225: Net cash provided by operating activities | 586 | | | 247\n226: Cash flows from investing activities:\n227: Purchase of property and equipment | (260) | | | (272)\n228: Capitalized software | (251) | | | (253)\n229: Proceeds from disposition of assets, net | 128 | | | 95\n230: Other, net | — | | | 5\n231: Net cash used by investing activities | (383) | | | (425)\n232: Cash flows from financing activities:\n233: Debt issued | — | | | 500\n234: Debt issuance costs | — | | | (13)\n238: Increase in outstanding checks | 75 | | | 52\n239: Acquisition of treasury stock | (154) | | | (200)\n240: Issuance of common stock, net | 3 | | | —\n241: Net cash used by financing activities | (229) | | | (683)\n242: Net decrease in cash, cash equivalents and restricted cash | (26) | | | (861)\n243: Cash, cash equivalents and restricted cash beginning of period | 1,249 | | | 1,310\n244: Cash, cash equivalents and restricted cash end of period | $ | 1,223 | | | $ | 449"
+    },
+    "revision_feedback": [
+      "No Insight line was supplied for the advisor role.",
+      "No Insight line was supplied.",
+      "Insight review unassessed: No explanation supplied."
+    ]
+  },
+  "expected_output": "Return a recommendation, a thesis without digits that weighs the evidence on both sides, one calculator key and risks. A risk that states a number must end with \" — 10-K line 913: <exact text of that line>\" (document 10-K, 10-Q or EX-99.1, no brackets). The Insight may contain a sourced number. End with an insight field containing exactly one line: \"Insight: <one supported claim> — <10-K, 10-Q, 8-K or EX-99.1> line <number>: <exact quote>\". The claim must add more than a figure repeated from the release first paragraph. If no evidence supports such a claim, use an empty insight field and explain the gap."
+}

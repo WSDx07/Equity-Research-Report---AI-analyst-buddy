@@ -1,16 +1,56 @@
 import json
 import tempfile
+import threading
 import unittest
 from decimal import Decimal
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from desk_flow import EquityDeskFlow, purdue_client, ResearchWithInsight, FinancialWithInsight, AdviceWithInsight, ManagerReview
+from desk_flow import EquityDeskFlow, purdue_client, ResearchWithInsight, FinancialWithInsight, AdviceWithInsight, ManagerReview, SectionEvidence
 from equity_desk.equity_research_roles import Advice, Financial, Research, Review, SECTIONS
 
 
 class FlowTest(unittest.TestCase):
+    def test_section_calls_run_in_parallel_and_reject_wrong_quotes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            barrier = threading.Barrier(2, timeout=5)
+            class Models:
+                def generate_content(self, **kwargs):
+                    payload = json.loads(kwargs['contents'])
+                    if payload['item'] in ('1', '1A'):
+                        barrier.wait()
+                    n = payload['coverage']['start_line']
+                    heading = payload['numbered_text'].splitlines()[0].split(': ', 1)[1]
+                    return SimpleNamespace(parsed=SectionEvidence(claims=[{'claim': 'Valid', 'line': n, 'quote': heading},
+                                                                 {'claim': 'Corrected', 'line': n + 1, 'quote': heading},
+                                                                 {'claim': 'Invalid', 'line': n, 'quote': 'invented'}], gaps=[]), text=None)
+            flow = EquityDeskFlow(client=SimpleNamespace(models=Models()))
+            flow.state.folder = tmp
+            flow.model = 'test'
+            flow.desk = SimpleNamespace(filing_text={'10-K': '\n'.join(['Item 1. Business', 'Business', 'Item 1A. Risk Factors', 'Risk', 'Item 1B. Other', 'Item 7. MD&A', 'Discussion', 'Item 7A. Market Risk', 'Item 8. Financial Statements', 'Statements', 'Item 9. Other'])})
+            evidence = flow.collect_section_evidence()
+            self.assertEqual(list(evidence), ['1', '1A', '7', '8'])
+            self.assertTrue(all(len(row['claims']) == 2 for row in evidence.values()))
+            self.assertTrue(all(row['claims'][0]['line'] == row['claims'][1]['line'] for row in evidence.values()))
+            self.assertTrue(all(any('omitted' in gap for gap in row['gaps']) for row in evidence.values()))
+
+    def test_advisor_receives_only_verified_citations_and_neighbors(self):
+        flow = EquityDeskFlow(client=SimpleNamespace())
+        flow.desk = SimpleNamespace(filing_text={'10-K': '\n'.join(['secret opening'] + [f'line {i}' for i in range(2, 20)] + ['cited fact', 'neighbor', 'secret ending']), 'EX-99.1': 'uncited release'})
+        flow.contexts = {'source_form': '10-K', 'financial': {'calculator_results': {'operating_margin_percent': '1'}}}
+        flow.state.research = {'claims': [{'document': '10-K', 'line': 20, 'quote': 'cited fact'}], 'gaps': [], 'insight': ''}
+        flow.state.financial = {'observations': [], 'gaps': [], 'insight': ''}
+        with patch.object(flow, 'role', return_value={'recommendation': 'Hold', 'thesis': '', 'deciding_metric': 'operating_margin_percent', 'risks': []}) as role:
+            flow.do_advisor()
+        context = role.call_args.args[3]
+        excerpt = context['cited_filing_excerpts']['10-K']
+        self.assertIn('20: cited fact', excerpt)
+        self.assertIn('21: neighbor', excerpt)
+        self.assertNotIn('secret opening', excerpt)
+        self.assertNotIn('EX-99.1', context['cited_filing_excerpts'])
+        self.assertNotIn('filing_10k', context)
+
     def test_role_serializes_decimal_exactly_in_saved_and_sent_input(self):
         with tempfile.TemporaryDirectory() as tmp:
             class Models:

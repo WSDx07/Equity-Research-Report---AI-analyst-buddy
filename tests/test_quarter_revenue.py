@@ -35,6 +35,10 @@ class QuarterRevenueTest(unittest.TestCase):
         out = picked("Total revenue was $461.5 million, a 32% increase compared to $350.2 million.")
         self.assertIn("Quarter revenue (saved release line 1): Total revenue was $461.5 million", out)
 
+    def test_reported_revenue_for_quarter(self):
+        line = "NVIDIA today reported revenue for the third quarter ended October 25, 2026, of $115.8 billion."
+        self.assertIn("Quarter revenue (saved release line 1): " + line, picked(line))
+
 
 if __name__ == "__main__":
     unittest.main()

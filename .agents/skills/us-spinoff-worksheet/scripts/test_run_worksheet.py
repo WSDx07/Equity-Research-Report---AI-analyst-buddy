@@ -12,9 +12,28 @@ import run_worksheet
 import worksheet_evidence
 import worksheet_math
 import worksheet_guard
+import share_fallback
+import marked_worksheet
 
 
 class WorksheetWorkflowTests(unittest.TestCase):
+    def test_diluted_eps_proxy_uses_dated_quarter_and_rejects_future_filing(self):
+        accession = '0000000000-25-000002'
+        (self.run_dir / 'filings.json').write_text(json.dumps({'filings': {'filing_list': [
+            {'form': '10-Q', 'filingDate': '2025-01-20', 'accessionNumber': accession}]} }), encoding='utf-8')
+        (self.run_dir / f'XYZ_10-Q_{accession}.txt').write_text(
+            '13 Weeks Ended\nDecember 31, 2024 | November 1, 2023\nNet Income | Shares | Net Income | Shares\n'
+            '(millions, except per share data)\nEffect of dilutive securities:\n'
+            'Restricted stock units | 8.7 | 6.9\n'
+            '$ | 16 | 270.3 | $ | 11 | 274.6\nDiluted earnings per share | 0.06 | 0.04\n', encoding='utf-8')
+        result = worksheet_evidence.diluted_eps_proxy(self.run_dir, '2025-02-01')
+        self.assertEqual(result['value'], '270300000')
+        self.assertIn('fallback proxy', result['description'])
+        self.assertIsNone(worksheet_evidence.diluted_eps_proxy(self.run_dir, '2025-01-19'))
+
+    def test_statement_header_accepts_dated_columns(self):
+        self.assertEqual(worksheet_evidence._header_years(['Jan 25, 2026 | | Jan 26, 2025 | | Jan 28, 2024']), [2026, 2025, 2024])
+        self.assertEqual(worksheet_evidence._header_years(['Results discussed on Jan 25, 2026']), [])
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
@@ -131,6 +150,57 @@ class WorksheetWorkflowTests(unittest.TestCase):
     def test_mismatched_bars_fail_closed(self):
         with self.assertRaisesRegex(ValueError, 'ticker'):
             worksheet_evidence.load_bars(self.bars, 'OTHER', '123', '2025-02-01')
+
+    def test_narrative_cover_shares_require_dated_filing_and_are_not_diluted(self):
+        source = self.run_dir / f'XYZ_10-Q_{self.accession}.txt'
+        source.write_text('As of January 14, 2025, the registrant had 632,020,915 shares of common stock, $0.0001 par value per share, outstanding.\n', encoding='utf-8')
+        (self.run_dir / 'filings.json').write_text(json.dumps({'filings': {'filing_list': [
+            {'form': '10-Q', 'filingDate': '2025-01-15', 'accessionNumber': self.accession}]}}), encoding='utf-8')
+        item = worksheet_evidence._cover_share_count(self.run_dir, None, '2025-02-01')
+        self.assertEqual(item['value'], '632020915')
+        self.assertEqual(item['period'], 'as of 2025-01-14')
+        self.assertIsNone(worksheet_evidence._cover_share_count(self.run_dir, None, '2025-01-14'))
+
+    def test_yahoo_share_fallback_is_not_a_diluted_input(self):
+        fallback = {'shares': 123, 'date': '2025-01-14', 'ticker': 'XYZ', 'file': 'source.json'}
+        self.facts['concepts'].pop('diluted_shares_outstanding')
+        (self.run_dir / 'facts.json').write_text(json.dumps(self.facts), encoding='utf-8')
+        with patch('share_fallback.read_yahoo_common_shares', return_value=fallback):
+            bundle = run_worksheet.snapshot(self.run_dir, {}, None, use_share_fallback=True)
+        self.assertEqual(bundle['inputs']['inputs']['common_shares_fallback'], fallback)
+        self.assertNotIn('diluted_shares', bundle['inputs']['inputs'])
+
+    def test_yahoo_share_record_guard_and_date_cutoff(self):
+        older = SimpleNamespace(date=lambda: date(2025, 1, 14))
+        future = SimpleNamespace(date=lambda: date(2025, 2, 2))
+        series = SimpleNamespace(items=lambda: [(older, 123), (future, 456)])
+        fake = SimpleNamespace(Ticker=lambda ticker: SimpleNamespace(get_shares_full=lambda **kw: series))
+        with patch.dict('sys.modules', {'yfinance': fake}):
+            record = share_fallback.read_yahoo_common_shares(self.run_dir, 'XYZ', '2025-02-01')
+        self.assertEqual(record['shares'], 123)
+        line = marked_worksheet._input_section('', {'inputs': {'inputs': {'common_shares_fallback': record}}, 'run': self.run_dir},
+                                                {'owner_cash_flow': {'value_usd': None}}, 'target')[-2]
+        self.assertIn('Yahoo Finance fallback; unverified; not diluted', line)
+        self.assertEqual(worksheet_guard.visible_numbers(line), ['123'])
+        marker = {'file': record['file'], 'ticker': 'XYZ', 'date': '2025-01-14', 'source_run': 'target'}
+        self.assertIsNone(worksheet_guard.validate_marker('provider', marker, [worksheet_math.dec('123', 'shares')],
+            line=1, line_text='', text='', run=self.run_dir, rules={}, reader_path=None, live_reader_path=None))
+        marker['ticker'] = 'OTHER'
+        self.assertIn('does not match', worksheet_guard.validate_marker('provider', marker, [worksheet_math.dec('123', 'shares')],
+            line=1, line_text='', text='', run=self.run_dir, rules={}, reader_path=None, live_reader_path=None))
+
+    def test_yahoo_fallback_preserves_source_and_pre_release_cutoff(self):
+        data = json.loads(self.bars.read_text(encoding='utf-8'))
+        data['basis'] = 'yahoo_close_fallback'
+        for row in data['bars']:
+            row['basis'] = 'yahoo_close_fallback'
+        self.bars.write_text(json.dumps(data), encoding='utf-8')
+        bundle = run_worksheet.snapshot(self.run_dir, {}, self.bars,
+                                        cutoff=datetime(2025, 1, 10, 15, tzinfo=timezone.utc))
+        price = bundle['inputs']['inputs']['market_price']
+        self.assertEqual(price['date'], '2025-01-09')
+        self.assertEqual(price['basis'], 'yahoo_close_fallback')
+        self.assertIn('Yahoo Finance', price['reader_source'])
 
     def test_financing_facts_require_a_dated_registry_accession_and_section(self):
         accession = self.accession.replace('-', '')

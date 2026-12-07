@@ -1,0 +1,322 @@
+{
+  "marks": [
+    {
+      "line": 7,
+      "value": "665",
+      "supported": false,
+      "reason": "The report cites 10‑K line 146 for the 665 stores, but the filing excerpt does not contain that line; no fact or source confirms the number for the same period."
+    },
+    {
+      "line": 9,
+      "value": "1985",
+      "supported": false,
+      "reason": "The claim that the company was organized in 1985 is cited to 10‑K line 150, but the excerpt does not include that line; no supporting fact is provided."
+    },
+    {
+      "line": 9,
+      "value": "1830",
+      "supported": false,
+      "reason": "The claim that predecessors have operated since 1830 is cited to 10‑K line 150, which is not present in the excerpt; no supporting fact is available."
+    },
+    {
+      "line": 16,
+      "value": "1.0%",
+      "supported": true,
+      "reason": "EX‑99.1 line 15 explicitly states Macy’s comparable sales rose 1.0%; the excerpt contains this line."
+    },
+    {
+      "line": 17,
+      "value": "5.8%",
+      "supported": true,
+      "reason": "EX‑99.1 line 18 reports Bloomingdale’s comparable sales increased 5.8%; the excerpt includes this line."
+    },
+    {
+      "line": 18,
+      "value": "2.1%",
+      "supported": true,
+      "reason": "EX‑99.1 line 19 reports Bluemercury comparable sales increased 2.1%; the excerpt includes this line."
+    },
+    {
+      "line": 19,
+      "value": "39.6%",
+      "supported": true,
+      "reason": "EX‑99.1 line 34 states a gross‑margin rate of 39.6%; the excerpt contains this line."
+    },
+    {
+      "line": 20,
+      "value": "1.2%",
+      "supported": true,
+      "reason": "EX‑99.1 line 20 gives the low end of the comparable‑sales outlook range; the excerpt contains this line."
+    },
+    {
+      "line": 20,
+      "value": "1.6%",
+      "supported": true,
+      "reason": "EX‑99.1 line 20 gives the high end of the comparable‑sales outlook range; the excerpt contains this line."
+    },
+    {
+      "line": 20,
+      "value": "7.9%",
+      "supported": true,
+      "reason": "EX‑99.1 line 20 gives the low end of the Adjusted EBITDA outlook range; the excerpt contains this line."
+    },
+    {
+      "line": 20,
+      "value": "8.1%",
+      "supported": true,
+      "reason": "EX‑99.1 line 20 gives the high end of the Adjusted EBITDA outlook range; the excerpt contains this line."
+    },
+    {
+      "line": 22,
+      "value": "1.2% to 1.6%",
+      "supported": true,
+      "reason": "FINANCIAL_CLAIM comment cites the comparable‑sales outlook; the same range appears in EX‑99.1 line 20, which is present."
+    },
+    {
+      "line": 23,
+      "value": "1.2% to 1.6% and 7.9% to 8.1%",
+      "supported": true,
+      "reason": "FINANCIAL_CLAIM comment repeats the outlook ranges that are present in EX‑99.1 line 20; both ranges are supported by the same source."
+    },
+    {
+      "line": 27,
+      "value": "21,764",
+      "supported": false,
+      "reason": "The claim references 10‑K line 813 for FY 2025 net sales, but the provided 10‑K excerpt does not contain line 813; no XBRL fact matches this exact figure."
+    },
+    {
+      "line": 28,
+      "value": "$27",
+      "supported": true,
+      "reason": "EX‑99.1 line 31 states other revenue increased $27 million; the excerpt contains this line."
+    },
+    {
+      "line": 29,
+      "value": "$20",
+      "supported": true,
+      "reason": "EX‑99.1 line 32 states credit‑card net revenues increased $20 million; the excerpt contains this line."
+    },
+    {
+      "line": 30,
+      "value": "$7",
+      "supported": true,
+      "reason": "EX‑99.1 line 33 states Macy’s Media Network net revenue increased $7 million; the excerpt contains this line."
+    },
+    {
+      "line": 31,
+      "value": "1,246",
+      "supported": false,
+      "reason": "Citation is 10‑K line 855, which is not present in the provided excerpt, and no XBRL fact matches $1,246 million for cash & cash equivalents."
+    },
+    {
+      "line": 32,
+      "value": "$2.4 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 42 explicitly says total debt was $2.4 billion; the excerpt includes this line."
+    },
+    {
+      "line": 33,
+      "value": "$16 million",
+      "supported": true,
+      "reason": "EX‑99.1 line 36 reports GAAP net income of $16 million; the excerpt contains this line."
+    },
+    {
+      "line": 35,
+      "value": "4.55 %",
+      "supported": false,
+      "reason": "The operating‑margin statement in line 35 is not tied to a specific source in the excerpts; while the same value appears later as a DESK metric, this particular claim lacks citation."
+    },
+    {
+      "line": 39,
+      "value": "22621000000",
+      "supported": true,
+      "reason": "XBRL fact us‑gaap:Revenues (current) matches the reported total‑revenue‑current value."
+    },
+    {
+      "line": 40,
+      "value": "23006000000",
+      "supported": true,
+      "reason": "XBRL fact us‑gaap:Revenues (prior) matches the reported total‑revenue‑prior value."
+    },
+    {
+      "line": 41,
+      "value": "1030000000",
+      "supported": true,
+      "reason": "XBRL fact us‑gaap:OperatingIncomeLoss (current) matches the reported operating‑income‑current value."
+    },
+    {
+      "line": 42,
+      "value": "909000000",
+      "supported": true,
+      "reason": "XBRL fact us‑gaap:OperatingIncomeLoss (prior) matches the reported operating‑income‑prior value."
+    },
+    {
+      "line": 43,
+      "value": "642000000",
+      "supported": true,
+      "reason": "XBRL fact us‑gaap:NetIncomeLoss (current) matches the reported net‑income‑current value."
+    },
+    {
+      "line": 44,
+      "value": "582000000",
+      "supported": true,
+      "reason": "XBRL fact us‑gaap:NetIncomeLoss (prior) matches the reported net‑income‑prior value."
+    },
+    {
+      "line": 45,
+      "value": "2.32",
+      "supported": true,
+      "reason": "XBRL fact us‑gaap:EarningsPerShareDiluted (current) matches the reported diluted‑eps‑current value."
+    },
+    {
+      "line": 46,
+      "value": "2.07",
+      "supported": true,
+      "reason": "XBRL fact us‑gaap:EarningsPerShareDiluted (prior) matches the reported diluted‑eps‑prior value."
+    },
+    {
+      "line": 47,
+      "value": "4860000000",
+      "supported": true,
+      "reason": "XBRL fact us‑gaap:StockholdersEquity (current) matches the reported stockholders‑equity‑current value."
+    },
+    {
+      "line": 48,
+      "value": "4552000000",
+      "supported": true,
+      "reason": "XBRL fact us‑gaap:StockholdersEquity (prior) matches the reported stockholders‑equity‑prior value."
+    },
+    {
+      "line": 49,
+      "value": "2432000000",
+      "supported": true,
+      "reason": "XBRL fact us‑gaap:LongTermDebtAndCapitalLeaseObligations (current) matches the reported long‑term‑debt‑noncurrent‑current value."
+    },
+    {
+      "line": 50,
+      "value": "2773000000",
+      "supported": true,
+      "reason": "XBRL fact us‑gaap:LongTermDebtAndCapitalLeaseObligations (prior) matches the reported long‑term‑debt‑noncurrent‑prior value."
+    },
+    {
+      "line": 51,
+      "value": "0",
+      "supported": true,
+      "reason": "XBRL fact us‑gaap:DebtCurrent (current) matches the reported long‑term‑debt‑current‑current value."
+    },
+    {
+      "line": 52,
+      "value": "6000000",
+      "supported": true,
+      "reason": "XBRL fact us‑gaap:DebtCurrent (prior) matches the reported long‑term‑debt‑current‑prior value."
+    },
+    {
+      "line": 53,
+      "value": "1430000000",
+      "supported": true,
+      "reason": "XBRL fact us‑gaap:NetCashProvidedByUsedInOperatingActivities (current) matches the reported cash‑from‑operations‑current value."
+    },
+    {
+      "line": 54,
+      "value": "1278000000",
+      "supported": true,
+      "reason": "XBRL fact us‑gaap:NetCashProvidedByUsedInOperatingActivities (prior) matches the reported cash‑from‑operations‑prior value."
+    },
+    {
+      "line": 55,
+      "value": "373000000",
+      "supported": true,
+      "reason": "XBRL fact us‑gaap:PaymentsToAcquirePropertyPlantAndEquipment (current) matches the reported additions‑to‑property‑and‑equipment‑current value."
+    },
+    {
+      "line": 56,
+      "value": "518000000",
+      "supported": true,
+      "reason": "XBRL fact us‑gaap:PaymentsToAcquirePropertyPlantAndEquipment (prior) matches the reported additions‑to‑property‑and‑equipment‑prior value."
+    },
+    {
+      "line": 57,
+      "value": "-1.67 %",
+      "supported": true,
+      "reason": "Using the XBRL revenue facts (22.621 bn current vs 23.006 bn prior) yields –1.67 % revenue growth, matching the reported result."
+    },
+    {
+      "line": 58,
+      "value": "4.55 %",
+      "supported": true,
+      "reason": "Operating income 1.03 bn ÷ revenue 22.621 bn = 4.55 %, matching the reported operating‑margin result."
+    },
+    {
+      "line": 59,
+      "value": "13.64 %",
+      "supported": true,
+      "reason": "Net income 0.642 bn ÷ average equity ((4.86 bn+4.552 bn)/2) = 13.64 %, matching the reported return‑on‑average‑equity."
+    },
+    {
+      "line": 60,
+      "value": "0.5004 ratio",
+      "supported": true,
+      "reason": "Total debt (2.432 bn + 0) ÷ equity 4.86 bn = 0.5004, matching the reported debt‑to‑equity ratio."
+    },
+    {
+      "line": 61,
+      "value": "1057000000 USD",
+      "supported": true,
+      "reason": "Cash from operations 1.43 bn – CAPEX 0.373 bn = 1.057 bn, matching the reported free‑cash‑flow."
+    },
+    {
+      "line": 62,
+      "value": "4927",
+      "supported": true,
+      "reason": "10‑Q line 103 lists total revenue as 4,927 (USD million); this matches the claim."
+    },
+    {
+      "line": 63,
+      "value": "0.28 %",
+      "supported": true,
+      "reason": "Quarter‑revenue growth calculation (4,927 – 4,913) ÷ 4,913 = 0.28 %, matching the reported figure."
+    },
+    {
+      "line": 64,
+      "value": "0.06 USD/share",
+      "supported": true,
+      "reason": "10‑Q line 116 shows diluted EPS of $0.06; the claim matches the source."
+    },
+    {
+      "line": 71,
+      "value": "$27 million",
+      "supported": true,
+      "reason": "Same as line 28; EX‑99.1 line 31 confirms the $27 million increase."
+    },
+    {
+      "line": 75,
+      "value": "125",
+      "supported": false,
+      "reason": "The claim about “125 reimagined Macy’s locations” has no cited filing line or XBRL fact; the excerpt does not contain the supporting statement."
+    },
+    {
+      "line": 77,
+      "value": "$2,432 million",
+      "supported": false,
+      "reason": "Cited to 10‑K line 400, but that line is not included in the provided excerpt and no XBRL fact matches the amount."
+    },
+    {
+      "line": 78,
+      "value": "$1.2 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 41 states cash and cash equivalents of $1.2 billion; the excerpt contains this line."
+    },
+    {
+      "line": 78,
+      "value": "$0.4 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 41 also gives the prior‑year cash amount of $0.4 billion; the excerpt contains this line."
+    },
+    {
+      "line": 79,
+      "value": "$2.4 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 42 reports total debt of $2.4 billion; the excerpt contains this line."
+    }
+  ]
+}

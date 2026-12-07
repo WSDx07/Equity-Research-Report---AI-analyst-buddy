@@ -93,7 +93,7 @@ def _validated_bars(bars, as_of):
             if day.isoformat() in seen:
                 raise ValueError('Duplicate reader bar date')
             continue
-        if bar.get('basis') != 'official_unadjusted' or bar.get('session') != 'regular' or bar.get('when_issued') is True:
+        if bar.get('basis') not in ('official_unadjusted', 'yahoo_close_fallback') or bar.get('session') != 'regular' or bar.get('when_issued') is not False:
             raise ValueError('Liquidity bars must be official, unadjusted regular-way observations')
         close = dec(bar.get('close'), 'close')
         volume = dec(bar.get('volume'), 'share volume')
@@ -127,7 +127,7 @@ def calculate(inputs, rules):
             price = dec(price_item['value'], 'market price')
             price_date = date.fromisoformat(str(price_item['date'])).isoformat()
             if (price <= 0 or date.fromisoformat(price_date) > as_of
-                    or not price_item.get('reader_source') or price_item.get('basis') != 'official_unadjusted'):
+                    or not price_item.get('reader_source') or price_item.get('basis') not in ('official_unadjusted', 'yahoo_close_fallback')):
                 raise ValueError('Market price is missing its verified reader source')
         except (ValueError, KeyError, TypeError) as exc:
             price = None

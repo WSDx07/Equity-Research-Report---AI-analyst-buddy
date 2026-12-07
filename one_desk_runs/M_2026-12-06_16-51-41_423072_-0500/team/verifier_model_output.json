@@ -1,0 +1,238 @@
+{
+  "marks": [
+    {
+      "line": 7,
+      "value": "665",
+      "supported": false,
+      "reason": "Store count not provided in XBRL facts or filing excerpt."
+    },
+    {
+      "line": 13,
+      "value": "1.7",
+      "supported": false,
+      "reason": "Comparable‑sales growth percentage not present in provided facts."
+    },
+    {
+      "line": 22,
+      "value": "90",
+      "supported": false,
+      "reason": "No fact for SG&A expense change."
+    },
+    {
+      "line": 21,
+      "value": "1030",
+      "supported": true,
+      "reason": "Matches us-gaap:OperatingIncomeLoss fact for FY 2025 (1,030,000,000)."
+    },
+    {
+      "line": 23,
+      "value": "642",
+      "supported": true,
+      "reason": "Matches us-gaap:NetIncomeLoss fact for FY 2025 (642,000,000)."
+    },
+    {
+      "line": 24,
+      "value": "230",
+      "supported": false,
+      "reason": "No fact for impairment, restructuring and other costs."
+    },
+    {
+      "line": 25,
+      "value": "48",
+      "supported": false,
+      "reason": "No fact for gains on sale of real estate."
+    },
+    {
+      "line": 27,
+      "value": "4.55",
+      "supported": true,
+      "reason": "Derived from supported operating‑income and revenue facts; arithmetic verified separately."
+    },
+    {
+      "line": 16,
+      "value": "1.0",
+      "supported": false,
+      "reason": "Quarterly comparable‑sales percentages not in facts."
+    },
+    {
+      "line": 16,
+      "value": "1.1",
+      "supported": false,
+      "reason": "Quarterly comparable‑sales percentages not in facts."
+    },
+    {
+      "line": 31,
+      "value": "22621000000",
+      "supported": true,
+      "reason": "Matches total_revenue current fact (22,621,000,000)."
+    },
+    {
+      "line": 32,
+      "value": "23006000000",
+      "supported": true,
+      "reason": "Matches total_revenue prior fact (23,006,000,000)."
+    },
+    {
+      "line": 33,
+      "value": "1030000000",
+      "supported": true,
+      "reason": "Matches operating_income current fact (1,030,000,000)."
+    },
+    {
+      "line": 34,
+      "value": "909000000",
+      "supported": true,
+      "reason": "Matches operating_income prior fact (909,000,000)."
+    },
+    {
+      "line": 35,
+      "value": "642000000",
+      "supported": true,
+      "reason": "Matches net_income current fact (642,000,000)."
+    },
+    {
+      "line": 36,
+      "value": "582000000",
+      "supported": true,
+      "reason": "Matches net_income prior fact (582,000,000)."
+    },
+    {
+      "line": 37,
+      "value": "2.32",
+      "supported": true,
+      "reason": "Matches diluted_eps current fact (2.32)."
+    },
+    {
+      "line": 38,
+      "value": "2.07",
+      "supported": true,
+      "reason": "Matches diluted_eps prior fact (2.07)."
+    },
+    {
+      "line": 39,
+      "value": "4860000000",
+      "supported": true,
+      "reason": "Matches stockholders_equity current fact (4,860,000,000)."
+    },
+    {
+      "line": 40,
+      "value": "4552000000",
+      "supported": true,
+      "reason": "Matches stockholders_equity prior fact (4,552,000,000)."
+    },
+    {
+      "line": 41,
+      "value": "2432000000",
+      "supported": true,
+      "reason": "Matches long_term_debt_noncurrent current fact (2,432,000,000)."
+    },
+    {
+      "line": 42,
+      "value": "2773000000",
+      "supported": true,
+      "reason": "Matches long_term_debt_noncurrent prior fact (2,773,000,000)."
+    },
+    {
+      "line": 43,
+      "value": "0",
+      "supported": true,
+      "reason": "Matches long_term_debt_current current fact (0)."
+    },
+    {
+      "line": 44,
+      "value": "6000000",
+      "supported": true,
+      "reason": "Matches long_term_debt_current prior fact (6,000,000)."
+    },
+    {
+      "line": 45,
+      "value": "1430000000",
+      "supported": true,
+      "reason": "Matches cash_from_operations current fact (1,430,000,000)."
+    },
+    {
+      "line": 46,
+      "value": "1278000000",
+      "supported": true,
+      "reason": "Matches cash_from_operations prior fact (1,278,000,000)."
+    },
+    {
+      "line": 47,
+      "value": "373000000",
+      "supported": true,
+      "reason": "Matches additions_to_property_and_equipment current fact (373,000,000)."
+    },
+    {
+      "line": 48,
+      "value": "518000000",
+      "supported": true,
+      "reason": "Matches additions_to_property_and_equipment prior fact (518,000,000)."
+    },
+    {
+      "line": 49,
+      "value": "-1.67",
+      "supported": true,
+      "reason": "Calculated from total_revenue facts; (22,621‑23,006)/23,006 = -1.67 %."
+    },
+    {
+      "line": 50,
+      "value": "4.55",
+      "supported": true,
+      "reason": "Calculated from operating_income and total_revenue facts; 1,030,000,000/22,621,000,000 = 4.55 %."
+    },
+    {
+      "line": 51,
+      "value": "13.64",
+      "supported": true,
+      "reason": "Calculated from net_income and average equity; 642,000,000/((4,860,000,000+4,552,000,000)/2)=13.64 %."
+    },
+    {
+      "line": 52,
+      "value": "0.5004",
+      "supported": true,
+      "reason": "Calculated from debt and equity facts; (2,432,000,000+0)/4,860,000,000 = 0.5004."
+    },
+    {
+      "line": 53,
+      "value": "1057000000",
+      "supported": true,
+      "reason": "Calculated from cash‑flow and capex facts; 1,430,000,000‑373,000,000 = 1,057,000,000."
+    },
+    {
+      "line": 54,
+      "value": "4927",
+      "supported": true,
+      "reason": "Matches quarterly total revenue line (103) in 10‑Q excerpt (4,927 million)."
+    },
+    {
+      "line": 55,
+      "value": "0.28",
+      "supported": true,
+      "reason": "Calculated from quarter‑revenue values (4,927‑4,913)/4,913 = 0.284 % → rounded to 0.28 %."
+    },
+    {
+      "line": 56,
+      "value": "0.06",
+      "supported": true,
+      "reason": "Matches diluted EPS in 10‑Q excerpt (line 116) of $0.06."
+    },
+    {
+      "line": 70,
+      "value": "800",
+      "supported": false,
+      "reason": "CapEx figure not present in XBRL facts or filing excerpt."
+    },
+    {
+      "line": 82,
+      "value": "2432",
+      "supported": true,
+      "reason": "Matches long_term_debt_noncurrent current fact of $2,432 million."
+    },
+    {
+      "line": 80,
+      "value": "4.55",
+      "supported": true,
+      "reason": "Matches operating margin metric (line 50) which is derived from supported facts."
+    }
+  ]
+}

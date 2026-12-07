@@ -20,7 +20,7 @@ CONCEPTS = {
 }
 
 STATEMENT_HEADINGS = {
-    'after_tax_earnings': re.compile(r'^(?:(?:unaudited|consolidated|combined|pro forma)\s+)*(?:statements?\s+of\s+(?:operations|income|earnings)|(?:income|operations)\s+statements?)$', re.I),
+    'after_tax_earnings': re.compile(r'^(?:(?:unaudited|consolidated|combined|pro forma)\s+)*(?:statements?\s+of\s+(?:operations|income|earnings)(?:\s+and\s+comprehensive\s+(?:income|loss))?|(?:income|operations)\s+statements?)$', re.I),
     'depreciation': re.compile(r'^(?:(?:unaudited|consolidated|combined|pro forma)\s+)*(?:statements?\s+of\s+cash\s+flows|cash\s+flows?\s+statements?)$', re.I),
     'capital_spending': re.compile(r'^(?:(?:unaudited|consolidated|combined|pro forma)\s+)*(?:statements?\s+of\s+cash\s+flows|cash\s+flows?\s+statements?)$', re.I),
     'diluted_shares': re.compile(r'^(?:diluted\s+shares\s+outstanding|common\s+shares\s+outstanding)$', re.I),
@@ -28,7 +28,7 @@ STATEMENT_HEADINGS = {
 ROW_LABELS = {
     'after_tax_earnings': re.compile(r'^net\s+(?:(?:income|earnings)(?:\s*\(loss\))?|loss)\s*$', re.I),
     'depreciation': re.compile(r'^depreciation(?:\s+(?:and|&)\s+amortization)?\s*$', re.I),
-    'capital_spending': re.compile(r'^(?:additions\s+to\s+property\s+(?:and|&)\s+equipment|capital\s+expenditures|purchases?\s+of\s+(?:property(?:,?\s+plant)?\s+and\s+equipment|fixed\s+assets)|payments\s+to\s+acquire\s+property,?\s+plant\s+and\s+equipment)\s*$', re.I),
+    'capital_spending': re.compile(r'^(?:additions\s+to\s+property\s+(?:and|&)\s+equipment|capital\s+expenditures|purchases?\s+of\s+(?:property(?:,?\s+plant)?\s+and\s+equipment|property,\s*equipment\s+and\s+software|fixed\s+assets)|payments\s+to\s+acquire\s+property,?\s+plant\s+and\s+equipment)\s*$', re.I),
     'diluted_shares': re.compile(r'^diluted\s+shares\s+outstanding\s*$', re.I),
 }
 
@@ -92,6 +92,8 @@ def _header_years(header):
         match = re.fullmatch(r'\s*(20\d\d)(?:\s*\|\s*(?:20\d\d)?)*\s*', line)
         if match:
             years.append(int(match.group(1)))
+        elif re.fullmatch(r'\s*[A-Za-z]+\s+\d{1,2},\s*20\d{2}(?:\s*\|\s*(?:[A-Za-z]+\s+\d{1,2},\s*20\d{2})?)*\s*', line):
+            years.extend(int(year) for year in re.findall(r'\b20\d{2}\b', line))
     return years
 
 
@@ -189,11 +191,40 @@ def _text_annual_input(run, target, distribution_date, as_of, ticker=None):
 def _cover_share_count(run, distribution_date, as_of):
     """Read the explicitly labeled common-share count from a saved cover page."""
     candidates = []
+    filings_path = Path(run) / 'filings.json'
+    try:
+        manifest = json.loads(filings_path.read_text(encoding='utf-8'))
+        filings = (manifest.get('filings') or {}).get('filing_list') or []
+        filed_dates = {re.sub(r'\D', '', str(item.get('accessionNumber', ''))): item.get('filingDate')
+                       for item in filings if item.get('form') in ('10-K', '10-Q', '10-K/A', '10-Q/A')}
+    except (OSError, ValueError, TypeError):
+        filed_dates = {}
+    narrative = re.compile(r'\bas of\s+([A-Za-z]+\s+\d{1,2},?\s+\d{4}),?\s+(?:the\s+)?(?:registrant|company)\s+(?:had|has)\s+([\d,]+)\s+shares? of common stock\b.{0,180}?\boutstanding\b', re.I)
     for source in Path(run).rglob('*.txt'):
         lower_name = source.name.lower()
         if lower_name.startswith(('parent_', 'live_', 'distribution_', 'form4_')):
             continue
         lines = _source_lines(source)
+        accession_match = re.search(r'(\d{10}-\d{2}-\d{6}|\d{18})', source.name)
+        accession = re.sub(r'\D', '', accession_match.group(1)) if accession_match else ''
+        filed = filed_dates.get(accession)
+        if filed and filed <= as_of:
+            for row, line in enumerate(lines[:150]):
+                match = narrative.search(line)
+                if not match:
+                    continue
+                try:
+                    observed = datetime.strptime(match.group(1).replace(',', ''), '%B %d %Y').date().isoformat()
+                except ValueError:
+                    continue
+                if observed > as_of or observed > filed:
+                    continue
+                tag = 'reported after the spin' if distribution_date and observed >= distribution_date else 'historical'
+                candidates.append((observed, {'value': match.group(2).replace(',', ''), 'unit': 'shares',
+                    'tag': tag, 'period': 'as of ' + observed, 'filing': accession,
+                    'section': 'Cover page: common shares outstanding',
+                    'source_file': str(source.relative_to(Path(run))), 'line': row + 1,
+                    'description': 'basic common shares; see filing line for any exclusions'}))
         for row, line in enumerate(lines):
             if not re.fullmatch(r'common stock, shares outstanding', line, re.I):
                 continue
@@ -341,6 +372,71 @@ def dated_registry(entity, as_of):
     return prepare_worksheet.registry_as_of(entity, as_of)
 
 
+def diluted_eps_proxy(run, as_of):
+    """Use an explicitly reported quarterly diluted EPS denominator as a fallback proxy.
+
+    This historical weighted average is not a current diluted share count. It can
+    miss later issuances and securities excluded from EPS as antidilutive.
+    Accept only a dated, unambiguous EPS reconciliation in a saved 10-Q.
+    """
+    run = Path(run)
+    try:
+        manifest = json.loads((run / 'filings.json').read_text(encoding='utf-8'))
+        filings = (manifest.get('filings') or {}).get('filing_list') or []
+    except (OSError, ValueError, TypeError):
+        return None
+    for filing in sorted(filings, key=lambda f: f.get('filingDate', ''), reverse=True):
+        filed = filing.get('filingDate', '')
+        if filing.get('form') != '10-Q' or not filed or filed > as_of:
+            continue
+        accession = str(filing.get('accessionNumber') or '')
+        compact = re.sub(r'\D', '', accession)
+        if not compact:
+            continue
+        for source in run.glob('*10-Q*.txt'):
+            if compact not in re.sub(r'\D', '', source.name):
+                continue
+            lines = _source_lines(source)
+            candidates = []
+            for i, line in enumerate(lines):
+                if not re.match(r'^diluted earnings per share\b', line, re.I) or i < 1:
+                    continue
+                prior = lines[max(0, i-20):i]
+                if not any(re.search(r'effect of dilutive securities', x, re.I) for x in prior):
+                    continue
+                dates = [(j, re.search(r'([A-Za-z]+\s+\d{1,2},\s+20\d{2})', lines[j]))
+                         for j in range(max(0, i-35), i)]
+                dates = [(j, m) for j, m in dates if m]
+                if not dates:
+                    continue
+                try:
+                    end = datetime.strptime(dates[-1][1].group(1), '%B %d, %Y').date()
+                except ValueError:
+                    continue
+                if end.isoformat() > filed or not any(re.search(r'13\s+weeks\s+ended', x, re.I) for x in lines[max(0, dates[-1][0]-4):dates[-1][0]+1]):
+                    continue
+                header = ' '.join(lines[dates[-1][0]:i])
+                if not re.search(r'net\s+income\s*\|[\s|]*shares\s*\|[\s|]*net\s+income\s*\|[\s|]*shares', header, re.I):
+                    continue
+                units = next((HEADER_UNIT.search(x) for x in lines[dates[-1][0]:i] if HEADER_UNIT.search(x)), None)
+                if not units or units.group(1).lower() not in ('thousands', 'millions'):
+                    continue
+                tokens = [x.strip() for x in lines[i-1].split('|') if x.strip() and x.strip() != '$']
+                if len(tokens) != 4 or any(not re.fullmatch(r'[\d,]+(?:\.\d+)?', x) for x in tokens):
+                    continue
+                scale = {'thousands': 1000, 'millions': 1000000}[units.group(1).lower()]
+                shares = Decimal(tokens[1].replace(',', '')) * scale
+                if shares <= 0:
+                    continue
+                candidates.append({'value': _decimal_text(shares), 'unit': 'shares', 'tag': 'historical',
+                    'period': 'quarter ended ' + end.isoformat(), 'filing': accession,
+                    'section': 'Earnings per share reconciliation', 'source_file': str(source.relative_to(run)),
+                    'line': i, 'description': 'fallback proxy: historical weighted-average diluted EPS shares, not current diluted shares; excluded securities and later changes may affect valuation'})
+            if len(candidates) == 1:
+                return candidates[0]
+    return None
+
+
 def read_financial_inputs(run, facts, distribution_date=None):
     """Accept only annual XBRL facts traceable to a saved filing in this run."""
     run = Path(run)
@@ -403,6 +499,9 @@ def read_financial_inputs(run, facts, distribution_date=None):
         item = _cover_share_count(run, distribution_date, as_of.isoformat())
         if item:
             found['common_shares'] = item
+        proxy = diluted_eps_proxy(run, as_of.isoformat())
+        if proxy:
+            found['diluted_shares'] = proxy
     # Mixing different annual periods would produce an invented cash flow.
     periods = {found[k]['period'] for k in ('after_tax_earnings', 'depreciation', 'capital_spending') if k in found}
     if len(periods) > 1:
@@ -420,13 +519,16 @@ def load_bars(path, ticker, cik, as_of):
         raise ValueError('Reader ticker does not match the saved run')
     if str(data.get('cik', '')).zfill(10) != str(cik).zfill(10):
         raise ValueError('Reader CIK does not match the saved run')
-    if data.get('basis') not in ('official_unadjusted', 'user_asserted_official_unadjusted') or data.get('session') != 'regular' or data.get('when_issued') is not False:
+    if data.get('basis') not in ('official_unadjusted', 'user_asserted_official_unadjusted', 'yahoo_close_fallback') or data.get('session') != 'regular' or data.get('when_issued') is not False:
         raise ValueError('Reader data is not verified regular-way official closes')
     bars = data.get('bars')
     if not isinstance(bars, list):
         raise ValueError('Reader output has no bars list')
     if any(str(row.get('ticker', '')).upper() != ticker.upper() for row in bars):
         raise ValueError('A reader bar has a different ticker')
+    expected = 'yahoo_close_fallback' if data['basis'] == 'yahoo_close_fallback' else 'official_unadjusted'
+    if any(row.get('basis') != expected for row in bars):
+        raise ValueError('Reader bar basis does not match its source')
     import worksheet_math
     return worksheet_math._validated_bars(bars, as_of)
 

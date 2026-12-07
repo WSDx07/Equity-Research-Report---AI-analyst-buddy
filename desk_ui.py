@@ -28,18 +28,25 @@ TICKER = re.compile(r"^[A-Z0-9][A-Z0-9.\-]{0,14}$")
 ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 NODES = re.compile(r"^(?:Step \d+ started|Research Analyst|Financial Analyst|Investment Advisor|Strategy Manager|Verifier|Financial Datasets cross-check|Credit desk:|Credit review:|Gathering macro)")
 renderer = MarkdownIt("commonmark", {"html": False}).enable("table")
+BRIEF_ANCHOR = re.compile(
+    r'<a href="([^"]+)" target="_blank" rel="noopener noreferrer">'
+    r"Open interactive investor brief</a>\s*<!-- INVESTOR_BRIEF_LINK -->"
+)
 jobs: dict[str, dict] = {}
 lock = threading.Lock()
 
 
 def render_report(text: str, report_path: Path) -> str:
     """Route relative evidence links through the local run-file endpoint."""
+    text = BRIEF_ANCHOR.sub(lambda match: f"[Open interactive investor brief]({match.group(1)})", text)
     tokens = renderer.parse(text)
     for token in tokens:
         for child in token.children or []:
             if child.type != 'link_open':
                 continue
             href = child.attrGet('href') or ''
+            child.attrSet('target', '_blank')
+            child.attrSet('rel', 'noopener noreferrer')
             parsed = urlsplit(href)
             if parsed.scheme or parsed.netloc or not parsed.path or parsed.path.startswith('/'):
                 continue

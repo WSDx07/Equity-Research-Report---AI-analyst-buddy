@@ -131,6 +131,10 @@ class ReviewTests(unittest.TestCase):
 
 
 class ReadableQuestionsTest(unittest.TestCase):
+    def test_json_object_question_is_readable_and_syntax_fragments_are_dropped(self):
+        raw = ['{"kind":"unresolved_question","text":"When does debt mature?"}', '{', '},', '[]']
+        self.assertEqual(cp.readable_questions(raw), ['When does debt mature?'])
+
     def test_json_pieces_and_repeats_are_dropped(self):
         raw = ['What is the interest expense?', 'kind": "unresolved_question"', 'evidence_id": ""',
                'text": "What is the interest expense?"', 'What is the interest expense?', '  ']

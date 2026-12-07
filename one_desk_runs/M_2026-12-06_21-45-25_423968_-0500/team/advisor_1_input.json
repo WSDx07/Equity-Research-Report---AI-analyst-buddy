@@ -1,0 +1,201 @@
+{
+  "task": "Synthesize the specialist evidence into an investment view.",
+  "context": {
+    "research": {
+      "claims": [
+        {
+          "section": "Overview",
+          "claim": "The company describes itself as a premier omnichannel retail organization operating stores, websites and mobile applications under three iconic brands.",
+          "document": "10-K",
+          "line": 146,
+          "quote": "Macy’s, Inc. (the “Company”, “we”, “us” or “our”) is a premier omnichannel retail organization that operates 665 stores, websites and mobile applications under three iconic brands: Macy's, Bloomingdale's and Bluemercury."
+        },
+        {
+          "section": "Overview",
+          "claim": "The core offering includes a broad assortment of apparel, accessories, cosmetics, home furnishings and other consumer goods.",
+          "document": "10-K",
+          "line": 147,
+          "quote": "Macy’s is a modern department store that provides a wide range of merchandise, encompassing men's, women's and children's apparel and accessories, cosmetics, home furnishings and other consumer goods."
+        },
+        {
+          "section": "Overview",
+          "claim": "Management’s multi‑year strategy, termed Bold New Chapter, focuses on customer experience, product relevance, store and digital evolution, growth‑area investment and operating‑model modernization.",
+          "document": "10-K",
+          "line": 152,
+          "quote": "Our multi‑year enterprise strategy, Bold New Chapter, is designed to help the Company return to sustainable, profitable growth by improving the customer experience, elevating product relevance, evolving our store and digital footprint, investing in the growth areas of our business and modernizing our operating model."
+        },
+        {
+          "section": "Overview",
+          "claim": "Bloomingdale’s and Bluemercury are positioned as differentiated growth platforms receiving dedicated investment for curation, service and digital expansion.",
+          "document": "10-K",
+          "line": 154,
+          "quote": "We view Bloomingdale’s and Bluemercury as differentiated growth platforms within our portfolio and are investing in these brands to support differentiated product curation, enhance customer service and expand digital and selective physical locations."
+        },
+        {
+          "section": "Overview",
+          "claim": "The operating‑model modernization aims to reduce complexity, increase speed and reliability, improve inventory productivity and fund customer‑facing initiatives through cost savings.",
+          "document": "10-K",
+          "line": 155,
+          "quote": "We are modernizing our operating model to reduce complexity, improve speed, reliability and inventory productivity and self‑fund customer‑facing investments with cost savings driven by operational efficiencies."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Comparable sales grew modestly in the most recent quarter, exceeding guidance and prompting an upward revision of the annual outlook.",
+          "document": "EX-99.1",
+          "line": 15,
+          "quote": "Macy’s, Inc. comparable sales1 rose 1.0% exceeding guidance, with go-forward1,2 comparable sales up 1.1%."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Digital channels contributed to flat performance for the flagship nameplate, while the luxury nameplate posted strong growth.",
+          "document": "EX-99.1",
+          "line": 17,
+          "quote": "Macy’s comparable sales were flat, led by digital channel growth."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "The luxury nameplate reported double‑digit comparable‑sales expansion across categories, channels and geographies.",
+          "document": "EX-99.1",
+          "line": 18,
+          "quote": "Bloomingdale’s comparable sales increased 5.8%, with broad-based growth across all major categories, channels and geographies."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "The beauty‑focused nameplate delivered low‑double‑digit comparable‑sales growth.",
+          "document": "EX-99.1",
+          "line": 19,
+          "quote": "Bluemercury comparable sales increased 2.1%."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Management raised the full‑year comparable‑sales guidance to a range above prior expectations.",
+          "document": "EX-99.1",
+          "line": 20,
+          "quote": "Macy’s, Inc. raised its full year 2026 outlook for comparable sales growth to 1.2% - 1.6% and Adjusted EBITDA as a percentage of revenue to 7.9% - 8.1%."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Guidance for net sales is presented as a range that reflects assumptions about seasonal demand and macroeconomic factors.",
+          "document": "EX-99.1",
+          "line": 60,
+          "quote": "$21.725 billion to $21.825 billion"
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Adjusted EBITDA as a percent of revenue is projected within a defined band.",
+          "document": "EX-99.1",
+          "line": 68,
+          "quote": "7.9% to 8.1%"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Risk disclosures outline a plan to strengthen and reimagine the flagship nameplate by extending successful initiatives to additional stores.",
+          "document": "10-K",
+          "line": 270,
+          "quote": "•Strengthen and reimagine the Macy's nameplate: overlaying successful initiatives from the First 50 to an additional 75 stores for a total 125 reimagined Macy's locations, and revitalizing merchandise assortment with a mix of newness and fashion;"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "The company intends to accelerate luxury growth through new brand launches and exclusive partnerships at the luxury nameplate and continued comparable‑sales expansion at the beauty nameplate.",
+          "document": "10-K",
+          "line": 271,
+          "quote": "•Accelerate luxury growth: new brand launches and exclusive partnerships at Bloomingdale's and continued comparable sales growth at Bluemercury;"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Credit‑card revenues are a material component of net sales, with a disclosed amount for the most recent fiscal year.",
+          "document": "10-K",
+          "line": 306,
+          "quote": "Credit card revenues, net were $669 million, or approximately 3.1% of net sales, for 2025."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "The credit‑card program agreement runs through 2030, assigning receivable ownership to a partner bank while the company retains fee‑based upside.",
+          "document": "10-K",
+          "line": 306,
+          "quote": "Under the Program Agreement, which extends until March 31, 2030, Citibank owns the credit card receivables generated from sales through the credit cards and the Company receives fees and shares in profits based on a tiered return on the receivables portfolio net of program expenses."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Total outstanding indebtedness as of the most recent fiscal year end is disclosed, providing a baseline for capital‑structure considerations.",
+          "document": "10-K",
+          "line": 400,
+          "quote": "As of January 31, 2026, the aggregate principal amount of our total outstanding indebtedness was $2,432 million."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Management’s forward‑looking statement acknowledges reliance on successful execution of Bold New Chapter and enumerates competitive and macro‑economic uncertainties that could affect results.",
+          "document": "EX-99.1",
+          "line": 86,
+          "quote": "All statements in this press release that are not statements of historical fact are forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995. Such statements are based upon the current beliefs and expectations of Macy’s management and are subject to significant risks and uncertainties."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Judgment: Continue allocating capital to the Reimagine store program to capture incremental comparable‑sales uplift.",
+          "document": "10-K",
+          "line": 270,
+          "quote": "•Strengthen and reimagine the Macy's nameplate: overlaying successful initiatives from the First 50 to an additional 75 stores for a total 125 reimagined Macy's locations, and revitalizing merchandise assortment with a mix of newness and fashion;"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Hypothesis: Expansion of luxury‑brand partnerships at the luxury nameplate will improve comparable‑sales velocity; evidence needed includes post‑launch same‑store sales data and customer‑segment response metrics.",
+          "document": "10-K",
+          "line": 271,
+          "quote": "•Accelerate luxury growth: new brand launches and exclusive partnerships at Bloomingdale's and continued comparable sales growth at Bluemercury;"
+        }
+      ],
+      "gaps": [
+        "Business section – quantitative claim about the size of the store network (“operates 665 stores”) is quoted but not contextualized with market share data; no independent evidence of competitive positioning.",
+        "Business section – statements on loyalty‑program integration lack performance metrics; the effect on sales or customer retention is not quantified.",
+        "Risk Factors – forward‑looking statements about the success of the “Bold New Chapter” strategy are noted as risks, not proven outcomes; no evidence of execution to date.",
+        "MD&A – references to external reconciliation tables are missing; financial detail cannot be verified in this excerpt."
+      ],
+      "insight": "Insight: Macy’s raised its full‑year 2026 outlook for comparable sales growth to 1.2%‑1.6% and Adjusted EBITDA as a percentage of revenue to 7.9%‑8.1% — EX-99.1 line 20: Macy’s, Inc. raised its full year 2026 outlook for comparable sales growth to 1.2% - 1.6% and Adjusted EBITDA as a percentage of revenue to 7.9% - 8.1%."
+    },
+    "financial": {
+      "observations": [
+        "Annual net sales were $21,764 million — 10-K line 813: Net sales | $ | 21,764",
+        "Annual net income was $642 million — 10-K line 828: Net income | $ | 642",
+        "Diluted earnings per share were $2.32 — 10-K line 830: Diluted earnings per share | $ | 2.32",
+        "Cash and cash equivalents totaled $1,246 million — 10-K line 855: Cash and cash equivalents | $ | 1,246",
+        "Long‑term debt was $2,399 million — 10-K line 195: Long-Term Debt | 2,399",
+        "Benefit‑plan income (net) contributed $16 million — 10-K line 822: Benefit plan income, net | 16",
+        "Third‑quarter net sales were $4.7 billion, a 0.3% decline versus last year — EX-99.1 line 16: Macy’s, Inc. net sales of $4.7 billion decreased 0.3% versus last year",
+        "Operating income for the third quarter was $30 million, down from $42 million a year ago — EX-99.1 line 114: Operating income | 30",
+        "SG&A expense rose $70 million to $2.1 billion in the third quarter — EX-99.1 line 35: SG&A expense of $2.1 billion increased $70 million",
+        "Gross‑margin rate improved to 39.6%, up 20 basis points — EX-99.1 line 34: Gross margin rate of 39.6% increased 20 basis points",
+        "Cash and cash equivalents increased to $1.2 billion versus $0.4 billion a year ago — EX-99.1 line 41: ended the third quarter of 2026 with cash and cash equivalents of $1.2 billion versus $0.4 billion last year",
+        "Total debt at quarter‑end was $2.4 billion — EX-99.1 line 42: As of the end of the third quarter of 2026, total debt was $2.4 billion",
+        "The company repurchased 2.2 million shares for $50 million in the quarter — EX-99.1 line 45: repurchased 2.2 million of its shares for $50 million",
+        "Net cash provided by operating activities for the quarter was $586 million — 10-Q line 225: Net cash provided by operating activities | 586"
+      ],
+      "gaps": [
+        "The 10‑K does not disclose a driver for the year‑over‑year change in total revenue; the filing provides the amount but no narrative explaining the cause.",
+        "The 10‑K provides operating‑income figures but does not include a discussion of what specific segment, product or cost change drove the annual operating‑income movement.",
+        "The 10‑K contains no explicit explanation for the change in diluted EPS beyond the reported number; no drivers such as tax effects or share‑count changes are described.",
+        "The 10‑K balance‑sheet section lists cash and debt balances but offers no forward‑looking commentary on how these capital‑structure items will affect future periods.",
+        "The quarter release (EX‑99.1) attributes the quarter‑level net‑sales decline to overall comparable‑sales trends, but does not quantify the contribution of individual nameplates beyond the headline 0.3% figure; segment‑level drivers are missing."
+      ],
+      "insight": "Macy’s raised its full‑year 2026 comparable‑sales outlook to 1.2%‑1.6%, indicating management expects the modest sales recovery seen in the third quarter to continue — EX-99.1 line 20: Macy’s, Inc. raised its full year 2026 outlook for comparable sales growth to 1.2% - 1.6%",
+      "calculator_results": {
+        "revenue_growth_percent": "-1.673476484395375119534034600",
+        "operating_margin_percent": "4.553291189602581671897794085",
+        "return_on_average_equity_percent": "13.64215894602634934126646834",
+        "debt_to_equity": "0.5004115226337448559670781893",
+        "free_cash_flow_usd": "1057000000",
+        "price_to_earnings": null,
+        "inputs": {
+          "price_usd_per_share": null,
+          "price_date": null,
+          "price_source": null,
+          "debt_tag": "us-gaap:LongTermDebtAndCapitalLeaseObligations"
+        }
+      }
+    },
+    "cited_filing_excerpts": {
+      "10-K": "[Only excerpts are shown; other filing lines were omitted.]\n143: PART I\n144: Item 1. Business.\n145: General\n146: Macy’s, Inc. (the “Company”, “we”, “us” or “our”) is a premier omnichannel retail organization that operates 665 stores, websites and mobile applications under three iconic brands: Macy's, Bloomingdale's and Bluemercury. The Company sells a wide range of merchandise, including apparel and accessories, cosmetics, home furnishings and other consumer goods and operates across a broad spectrum that spans from value-conscious, off-price shoppers to premium luxury consumers. Macy’s, Inc. leverages its multi-brand, multi-category and multi-channel model to provide a high level of flexibility to read and react to shifting consumer demand and caters to an annual customer base of nearly 40 million active consumers.\n147: •Macy’s is a modern department store that provides a wide range of merchandise, encompassing men's, women's and children's apparel and accessories, cosmetics, home furnishings and other consumer goods. Macy's seeks to attract a broad, middle-to-higher-income customer base by offering compelling, high-quality products, competitive pricing and trusted customer service across its physical and digital channels. To serve different customer segments and trade areas, Macy’s operates full-line and smaller format locations and provides an off-price retail concept through its Macy’s Backstage nameplate.\n148: •Founded over 150 years ago, Bloomingdale’s represents the Company's upscale, premium contemporary-to-luxury department store offering. Bloomingdale's caters to an affluent, multigenerational customer base and positions itself as a store of discovery through vibrant, highly curated shopping environments anchored by exceptional customer service. Bloomingdale’s serves different customer segments and trade areas through its full-line and smaller format locations, Bloomies, as well as its off-price retail concept, Bloomingdale’s The Outlet. In addition, Bloomingdale’s maintains a global presence through its licensed partnerships in Dubai, United Arab Emirates and Al Zahra, Kuwait.\n149: •Bluemercury is a premier luxury beauty and spa services retailer that pioneered a unique, client-first service model through its emphasis on hyper-personalized, high-quality and agnostic beauty interactions in convenient neighborhood locations. Bluemercury's product mix targets the affluent beauty enthusiast, focusing heavily on premium dermatological skincare, clinical treatments and an elevated fragrance assortment.\n150: Macy’s, Inc. was organized as a Delaware corporation in 1985, and, along with its predecessors, have operated department stores since 1830.\n151: Strategy\n152: Our multi‑year enterprise strategy, Bold New Chapter, is designed to help the Company return to sustainable, profitable growth by improving the customer experience, elevating product relevance, evolving our store and digital footprint, investing in the growth areas of our business and modernizing our operating model. The strategy is organized around three pillars:\n153: •Strengthen and Reimagine the Macy's Nameplate: We are focused on creating a more relevant and consistent omni-channel experience at Macy's by improving customer service, elevating and modernizing our merchandise assortments and brand curations and prioritizing investments in our go-forward store locations.\n154: •Accelerate and Differentiate Luxury: We view Bloomingdale’s and Bluemercury as differentiated growth platforms within our portfolio and are investing in these brands to support differentiated product curation, enhance customer service and expand digital and selective physical locations.\n155: •Simplify and Modernize End-to-End Operations: We are modernizing our operating model to reduce complexity, improve speed, reliability and inventory productivity and self‑fund customer‑facing investments with cost savings driven by operational efficiencies.\n156: Merchandise\n157: We sell a wide range of merchandise, including apparel and accessories (men's, women's and kids'), cosmetics, home furnishings and other consumer goods. The specific assortments vary by size of store, merchandising assortments and\n158: 3\n267: Strategic, Operational and Competitive Risks\n268: Our strategic plans and initiatives may not be successful, which could negatively affect our profitability and growth.\n269: We completed the second year executing Bold New Chapter, a strategy that prioritizes improving the shopping environment and elevating the customer experience, while closing unproductive Macy's stores to focus resources and investments on the go-forward enterprises. Progress on the three pillars within the strategy included:\n270: •Strengthen and reimagine the Macy's nameplate: overlaying successful initiatives from the First 50 to an additional 75 stores for a total 125 reimagined Macy's locations, and revitalizing merchandise assortment with a mix of newness and fashion;\n271: •Accelerate luxury growth: new brand launches and exclusive partnerships at Bloomingdale's and continued comparable sales growth at Bluemercury; and\n272: 7\n273: Table of Contents\n274: •Simplify and modernize end-to-end operations: opened new state-of-the-art fulfillment and store replenishment center, China Grove, helping to modernize our supply chain and providing the opportunity to increase accuracy and timeliness of deliveries, reduce delivery costs, invest in growth ambitions and simplify our business model.\n303: In 2005, in connection with the sale of most of the Company's credit card accounts and related receivable balances to Citibank, N.A. (\"Citibank\"), the Company and Citibank entered into a long-term marketing and servicing alliance pursuant to the terms of a Credit Card Program Agreement (\"Credit Card Program\"). Subsequent to this initial arrangement and associated amendments, on December 13, 2021, the Company entered into the sixth amendment to the amended and restated Credit Card Program with Citibank (the \"Program Agreement\"), pursuant to which Citibank issues, maintains and\n304: 9\n305: Table of Contents\n306: services Macy's and Bloomingdale's private label and co-branded credit cards. Under the Program Agreement, which extends until March 31, 2030, Citibank owns the credit card receivables generated from sales through the credit cards and the Company receives fees and shares in profits based on a tiered return on the receivables portfolio net of program expenses. Credit card revenues, net were $669 million, or approximately 3.1% of net sales, for 2025. Deterioration in economic conditions could adversely affect the volume of new credit accounts, the amount of credit card program balances and the ability of credit card holders to pay their balances. These conditions could result in the Company receiving lower payments under the credit card program.\n307: In addition, shifts from sales through our proprietary credit cards to debit products and alternative buy-now-pay-later payment methods may result in increased costs and could have a negative impact to credit card revenues due to potentially reduced credit card receivable balances.\n308: Credit card operations are subject to many federal and state laws that may impose certain requirements and limitations on credit card providers. Citibank and our subsidiary Macy's Credit Operations, LLC, may be required to comply with regulations that may negatively impact the operation of our proprietary credit card. This negative impact may affect our revenue streams derived from the credit cards receivables portfolio and our financial results.\n309: In March 2024, the Consumer Financial Protection Bureau finalized a rule to amend Regulation Z to lower the safe harbor dollar amount credit card companies can charge for late fees to $8 from the current level of up to $41 for a missed payment. A federal court vacated the rule in April 2025. The Company continues to closely monitor developments on this matter.\n810: CONSOLIDATED STATEMENTS OF INCOME\n811: (millions, except per share data)\n812: 2025 | | 2024 | | 2023\n813: Net sales | $ | 21,764 | | | $ | 22,293 | | | $ | 23,092\n814: Other revenue | 857 | | | 713 | | | 774\n815: Total revenue | 22,621 | | | 23,006 | | | 23,866\n816: Cost of sales | (13,497) | | | (13,740) | | | (14,224)\n819: Impairment, restructuring and other costs | (230) | | | (171) | | | (1,027)\n820: Interchange fee settlement, net | 328 | | | — | | | —\n821: Operating income | 1,030 | | | 909 | | | 301\n822: Benefit plan income, net | 16 | | | 16 | | | 11\n823: Pension settlement charges | (67) | | | (46) | | | (134)\n824: Interest expense, net | (97) | | | (115) | | | (135)\n825: Loss on extinguishment of debt | (33) | | | (1) | | | —\n826: Income before income taxes | 849 | | | 763 | | | 43\n827: Federal, state and local income tax (expense) benefit | (207) | | | (181) | | | 2\n828: Net income | $ | 642 | | | $ | 582 | | | $ | 45\n829: Basic earnings per share | $ | 2.37 | | | $ | 2.10 | | | $ | 0.16\n830: Diluted earnings per share | $ | 2.32 | | | $ | 2.07 | | | $ | 0.16\n831: The accompanying notes are an integral part of these Consolidated Financial Statements.\n832: 37\n833: Table of Contents\n852: January 31, 2026 | | February 1, 2025\n853: ASSETS\n854: Current Assets:\n855: Cash and cash equivalents | $ | 1,246 | | | $ | 1,306\n856: Receivables | 628 | | | 303\n857: Merchandise inventories | 4,412 | | | 4,468\n858: Prepaid expenses and other current assets | 387 | | | 385",
+      "EX-99.1": "[Only excerpts are shown; other filing lines were omitted.]\n12: Raised outlook for annual comparable sales and Adjusted EBITDA\n13: NEW YORK—December 2, 2026— Macy’s, Inc. (NYSE: M) today reported financial results for the third quarter 2026 and updated its annual guidance.\n14: Third Quarter 2026 Highlights\n15: •Macy’s, Inc. comparable sales1 rose 1.0% exceeding guidance, with go-forward1,2 comparable sales up 1.1%.\n16: •Macy’s, Inc. net sales of $4.7 billion decreased 0.3% versus last year, and increased 0.4% excluding the impact of fiscal 2025 store closures.3\n17: •Macy’s comparable sales were flat, led by digital channel growth.\n18: •Bloomingdale’s comparable sales increased 5.8%, with broad-based growth across all major categories, channels and geographies.\n19: •Bluemercury comparable sales increased 2.1%.\n20: •Macy’s, Inc. raised its full year 2026 outlook for comparable sales growth to 1.2% - 1.6% and Adjusted EBITDA as a percentage of revenue to 7.9% - 8.1%.\n21: \"Our team delivered results ahead of guidance this quarter and continued to make steady progress on the Bold New Chapter,\" said Tony Spring, chairman and chief executive officer of Macy's, Inc. \"This performance reflects the durable foundation we’re building for long-term growth. We increased our outlook for a third time this year driven by strong execution and ongoing confidence in the strategy. Following our landmark 100th Macy’s Thanksgiving Day Parade, we have officially kicked off the holiday season.\"\n22: Third Quarter 2026 Results1 (comparisons are to the third quarter of 2025)\n23: Macy’s, Inc. net sales decreased 0.3% to $4.7 billion. Net sales increased 0.4% excluding the impact of fiscal 2025 store closures.3\n31: Other revenue of $227 million increased $27 million, or 13.5%. Within other revenue:\n32: •Credit card net revenues increased $20 million, or 12.7%, to $178 million, supported by the company’s healthy credit portfolio and stable net credit losses.\n33: •Macy’s Media Network net revenue increased $7 million, or 16.7%, to $49 million, reflecting growth in advertiser engagement.\n34: Gross margin rate of 39.6% increased 20 basis points. Underlying gross margin rate was up approximately 40 basis points when excluding a 20 basis point headwind from incremental fuel costs and tariffs. Gross margin expansion reflects favorable brand mix, continued benefits of Reimagine expansion and lower supply chain costs.\n35: Selling, general and administrative (“SG&A”) expense of $2.1 billion increased $70 million, reflecting the timing of planned investments heading into the holiday season. As a percent of total revenue, SG&A expense increased 130 basis points to 42.5%.\n36: GAAP net income was $16 million, or 0.3% of total revenue, and Adjusted net loss was $15 million, or (0.3)% of total revenue. In the third quarter of 2025, net income was $11 million, or 0.2% of total revenue, and Adjusted net income was $14 million, or 0.3% of total revenue.\n37: GAAP EPS was $0.06 and Adjusted diluted EPS was $(0.06). In the third quarter of 2025, GAAP and Adjusted diluted EPS were $0.04 and $0.05, respectively.\n38: Adjusted earnings before interest, taxes, and depreciation and amortization (“EBITDA”) was $238 million, or 4.8% of total revenue. In the third quarter of 2025, Adjusted EBITDA was $269 million, or 5.5% of total revenue.\n39: Balance Sheet and Liquidity\n40: Merchandise inventories increased 2.0% year-over-year. The company believes the composition and level of inventories are well-positioned for the holiday season.\n41: The company ended the third quarter of 2026 with cash and cash equivalents of $1.2 billion versus $0.4 billion last year and had $2.0 billion of available borrowing capacity under its asset-based credit facility.\n42: As of the end of the third quarter of 2026, total debt was $2.4 billion. The company has no material debt maturities until 2030.\n43: Shareholder Returns\n44: Through its quarterly dividend, the company returned $50 million in cash to shareholders in the third quarter of 2026 and $151 million in the year-to-date period. Additionally, on October 23, 2026, Macy’s, Inc.’s board of directors declared a regular quarterly dividend of 19.15 cents per share on Macy’s, Inc.’s common stock, payable on January 4, 2027 to shareholders of record at the close of business on December 15, 2026.\n45: During the third quarter of 2026, the company repurchased 2.2 million of its shares for $50 million, bringing total year-to-date repurchases to 7.0 million shares for $150 million. The company had $974 million remaining under its $2.0 billion share repurchase authorization as of the end of the third quarter of 2026.\n46: 1: Comparable sales refers to owned-plus-licensed-plus-marketplace sales. All reported nameplate comparable sales results are on a go-forward basis.\n47: 2: Inclusive of go-forward locations and digital, unless otherwise specified. For Macy’s, Inc. this reflects go-forward locations and digital across all three nameplates.\n48: 3: Fiscal 2025 store closures contributed approximately $30 million of net sales in the third quarter of 2025.\n57: Guidance as of\n58: March 18, 2026\n59: Net sales1\n60: $21.725 billion to $21.825 billion\n61: $21.675 billion to $21.825 billion\n62: $21.40 billion to $21.65 billion\n63: Comparable sales change2\n65: 1.0% to 1.5%\n66: (0.5)% to 0.5%\n67: Adjusted EBITDA3 as a percent of total revenue\n68: 7.9% to 8.1%\n69: 7.8% to 8.0%\n70: 7.7% to 7.9%\n71: Adjusted diluted EPS3,4\n111: Selling, general and administrative expenses | (2,094) | | | | | (42.5 | %) | | (2,024) | | | | | (41.2 | %)\n112: Gains on sale of real estate | 29 | | | | | 0.6 | % | | 12 | | | | | 0.2 | %\n113: Impairment, restructuring and other benefits (costs) | 6 | | | | | 0.1 | % | | (4) | | | | | (0.1 | %)\n114: Operating income | 30 | | | | | 0.6 | % | | 42 | | | | | 0.9 | %\n115: Benefit plan income, net | 6 | | | | | | | 4\n116: Interest expense, net | (23) | | | | | | | (25)\n117: Loss on extinguishment of debt | — | | | | | | | (16)"
+    }
+  },
+  "expected_output": "Return a recommendation, a thesis without digits that weighs the evidence on both sides, one calculator key and risks. A risk that states a number must end with \" — 10-K line 913: <exact text of that line>\" (document 10-K, 10-Q or EX-99.1, no brackets). The Insight may contain a sourced number. End with an insight field containing exactly one line: \"Insight: <one supported claim> — <10-K, 10-Q, 8-K or EX-99.1> line <number>: <exact quote>\". The claim must add more than a figure repeated from the release first paragraph. If no evidence supports such a claim, use an empty insight field and explain the gap."
+}

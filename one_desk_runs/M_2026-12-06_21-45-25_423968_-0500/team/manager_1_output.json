@@ -1,0 +1,35 @@
+{
+  "research_issues": [
+    "Claim 17 has an invalid or non‑verbatim document line and quote.",
+    "Claim 18 has an invalid or non‑verbatim document line and quote.",
+    "Valuation Insights section is empty – no claims or supporting evidence were provided, breaching the requirement that all five sections be populated."
+  ],
+  "financial_issues": [
+    "Observation 5: 2,399 – quoted text does not match the cited filing line; claim cannot be verified.",
+    "Observation 7: combines two numbers (4.7 billion, 0.3 %); each observation must contain a single numeric value and exclude program names with digits.",
+    "Observation 8: combines two numbers (30, 42); each observation must contain a single numeric value and exclude program names with digits.",
+    "Observation 9: combines two numbers (70, 2.1); each observation must contain a single numeric value and exclude program names with digits.",
+    "Observation 10: provides a ratio/margin without specifying the metric‑table row name.",
+    "Observation 11: combines two numbers (1.2, 0.4); each observation must contain a single numeric value and exclude program names with digits.",
+    "Observation 13: combines two numbers (2.2, 50); each observation must contain a single numeric value and exclude program names with digits.",
+    "Observation 14: 586 – quoted text does not match the cited filing line; claim cannot be verified."
+  ],
+  "advisor_issues": [
+    "No Insight line was supplied in the advisor block."
+  ],
+  "overall_issues": [
+    "The required five report sections are not all populated – Valuation Insights and Investment Recommendation lack specific claims or narrative content."
+  ],
+  "research_insight": {
+    "status": "pass",
+    "reason": "Insight is present and does not merely restate a figure from the release's first paragraph (which contains no numeric data)."
+  },
+  "financial_insight": {
+    "status": "pass",
+    "reason": "Insight is present and does not merely restate a figure from the release's first paragraph (which contains no numeric data)."
+  },
+  "advisor_insight": {
+    "status": "fail",
+    "reason": "Insight field is empty; a single‑sentence Insight is required."
+  }
+}

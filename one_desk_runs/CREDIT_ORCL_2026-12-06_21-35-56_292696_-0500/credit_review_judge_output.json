@@ -1,0 +1,104 @@
+{
+  "takeaway": {
+    "kind": "judgment",
+    "text": "Oracle holds a $36.4 bn cash buffer that comfortably meets short‑term debt, but a $5.4 bn quarterly free‑cash‑flow deficit and $89 bn net‑debt mean it still depends on market financing to stay liquid.",
+    "source_file": "facts.json",
+    "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"36369000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-08-31\",\n        \"filed\": \"2026-09-11\",\n",
+    "evidence_id": "E013",
+    "evidence_ids": []
+  },
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Cash of $36.369 bn as of 31 Aug 2026 (E013) exceeds current notes payable of $7.625 bn (E015) and covers about 29 % of total notes and loans ($125.337 bn, derived from E015+E016).",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"36369000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-08-31\",\n        \"filed\": \"2026-09-11\",\n",
+      "evidence_id": "E013",
+      "evidence_ids": [
+        "E015",
+        "E016"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Operating income of $6.728 bn (E014) divided by interest expense of $1.428 bn (E022) gives an interest‑coverage ratio of 4.71× (calculation: 6,728 / 1,428 = 4.71).",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"6728000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-06-01\",\n        \"end\": \"2026-08-31\",\n        \"filed\": \"2026-09-11\",\n",
+      "evidence_id": "E014",
+      "evidence_ids": [
+        "E022",
+        "E025"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Operating cash flow of $23.103 bn (E017) was lower than capex of $28.499 bn (E018), producing negative free‑cash‑flow of $‑5.396 bn (calculation: 23,103 ‑ 28,499 = ‑5,396).",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"23103000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-06-01\",\n        \"end\": \"2026-08-31\",\n        \"filed\": \"2026-09-11\",\n",
+      "evidence_id": "E017",
+      "evidence_ids": [
+        "E018",
+        "E025"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Net‑debt (notes and loans less cash) equals $125.337 bn ‑ $36.369 bn = $88.968 bn (calculation: 125,337 ‑ 36,369 = 88,968).",
+      "source_file": "calculations.json",
+      "quote": "    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": \"125337000000\",\n    \"notes_and_loans_less_cash_usd\": \"88968000000\",\n    \"interest_coverage_x\": \"4.711484593837535014005602241\",\n    \"operating_cash_flow_less_capex_usd\": \"-5396000000\"\n  }\n",
+      "evidence_id": "E025",
+      "evidence_ids": [
+        "E013",
+        "E015",
+        "E016"
+      ]
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "unverifiable",
+      "text": "The $25.6 bn cash increase from $10.786 bn (2025‑05‑31, E033) to $36.369 bn (2026‑08‑31, E013) is not broken down; the filings do not disclose how much came from operating cash versus financing activities, so the source of the cushion is unclear.",
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"cash_and_cash_equivalents\",\n          \"slot\": \"prior\",\n          \"value\": \"10786000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"start\": null,\n          \"end\": \"2025-05-31\",\n",
+      "evidence_id": "E033",
+      "evidence_ids": [
+        "E013"
+      ]
+    },
+    {
+      "kind": "unverifiable",
+      "text": "Only notes payable and long‑term notes are detailed (E005‑E016). Other liabilities such as lease obligations or revolving credit facilities are absent, meaning the net‑debt figure could be understated.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing long_term_debt_noncurrent.prior; missing values are not zero.\"\n",
+      "evidence_id": "E038",
+      "evidence_ids": []
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "If the negative free‑cash‑flow trend continues (‑$5.4 bn in the latest quarter, flagged in E031), Oracle will need to raise additional financing, increasing leverage and refinancing risk.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-23686000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"31977000000 - 55663000000 = -23686000000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+      "evidence_id": "E031",
+      "evidence_ids": [
+        "E025"
+      ]
+    },
+    {
+      "kind": "scenario",
+      "text": "Senior‑note maturities extending to 2046 (issued in 2026) could become more expensive to refinance if Treasury yields stay elevated; the exact schedule and coupon mix are not captured in the available evidence.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What is the total amount of Oracle’s other liabilities (lease obligations, revolving credit facilities, etc.) that are not captured in the notes‑payable schedule?",
+    "How does Oracle intend to allocate the $10 bn proceeds from the February 2026 6.50 % mandatory convertible preferred‑stock offering and the $20 bn ATM equity program?",
+    "When do the highest‑coupon senior notes (7.00 %‑8.65 %) mature, and what cash‑flow coverage is expected for those dates under plausible revenue‑growth scenarios?",
+    "overall_judgment\": \"Both CFOs cite the same core metrics, but the company‑CFO’s statements are directly traceable to filed numbers (cash balance, interest‑coverage, free‑cash‑flow, net‑debt). The rival‑CFO raises valid concerns about the composition of cash sources and hidden liabilities, yet those points are not supported by explicit evidence in the filings. Consequently, the company‑CFO’s argument is better substantiated, while the rival‑CFO correctly flags areas where evidence is missing. The credit picture is mixed: strong liquidity and coverage are offset by persistent negative free‑cash‑flow and a sizable net‑debt burden that will require ongoing market financing, especially as senior‑note maturities approach.",
+    "judgment_details\": "
+  ]
+}

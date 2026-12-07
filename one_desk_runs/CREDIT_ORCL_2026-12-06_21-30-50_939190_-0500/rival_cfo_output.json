@@ -1,0 +1,92 @@
+{
+  "takeaway": null,
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Cash balance rose from $31,289 million on 2026‑05‑31 to $36,369 million on 2026‑08‑31, a $5,080 million increase (calculated as 36,369‑31,289).",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"31289000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E003",
+      "evidence_ids": [
+        "E013",
+        "E044"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Net debt (notes payable + long‑term notes less cash) remained high at $98,252 million after the FY‑2026 filing and $88,968 million after the 2026‑08‑31 quarter, indicating a large debt burden despite higher cash.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": \"129541000000\",\n    \"notes_and_loans_less_cash_usd\": \"98252000000\",\n    \"interest_coverage_x\": \"4.480539247662535333768210481\",\n",
+      "evidence_id": "E023",
+      "evidence_ids": [
+        "E025"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Operating cash flow was insufficient to cover capital spending, with a shortfall of $23,686 million for FY 2025‑26 and $5,396 million for the three‑month quarter ending 2026‑08‑31 (calculated as cash from operations minus capex).",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-23686000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"31977000000 - 55663000000 = -23686000000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+      "evidence_id": "E031",
+      "evidence_ids": [
+        "E025"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Interest coverage based on operating income was 4.48× for FY 2025‑26 and 4.71× for the most recent quarter, showing operating income exceeds interest expense but not indicating cash‑based coverage.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": \"129541000000\",\n    \"notes_and_loans_less_cash_usd\": \"98252000000\",\n    \"interest_coverage_x\": \"4.480539247662535333768210481\",\n",
+      "evidence_id": "E023",
+      "evidence_ids": [
+        "E025"
+      ]
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The rise in cash does **not** eliminate liquidity risk because the firm still generates a negative cash‑flow‑after‑capex ($5.4 bn in the latest quarter) and must fund sizable debt repayments ($4.2 bn in the quarter). The cash increase merely offsets part of the financing need, not the operating shortfall.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"5080000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"36369000000 - 31289000000 = 5080000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E044",
+      "evidence_ids": [
+        "E031",
+        "E025"
+      ]
+    },
+    {
+      "kind": "judgment",
+      "text": "Relying on the accounting‑based interest‑coverage ratio is misleading; the company’s cash‑interest coverage (cash from operations ÷ interest expense) is much lower (≈ 5.2× for FY 2025‑26 and ≈ 16.2× for the quarter, using cash‑flow numbers) and the metric is not presented in the filings. Therefore the ratio does **not** guarantee the ability to meet near‑term interest payments.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": \"129541000000\",\n    \"notes_and_loans_less_cash_usd\": \"98252000000\",\n    \"interest_coverage_x\": \"4.480539247662535333768210481\",\n",
+      "evidence_id": "E023",
+      "evidence_ids": [
+        "E025"
+      ]
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "If Treasury yields continue to rise (two‑year yield was 4.86 % on 2026‑12‑03), the cost of refinancing existing floating‑rate debt could increase, pressuring cash flow because a portion of Oracle’s debt portfolio is likely tied to variable rates.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": \"129541000000\",\n    \"notes_and_loans_less_cash_usd\": \"98252000000\",\n    \"interest_coverage_x\": \"4.480539247662535333768210481\",\n",
+      "evidence_id": "E023",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "Alphabet’s aggressive expansion of Google Cloud and AI services, coupled with regulatory scrutiny of Microsoft that could shift market share to competitors, may intensify competitive pressure on Oracle’s cloud and SaaS offerings, potentially eroding revenue growth needed to fund the cash‑flow gap.",
+      "source_file": "10K_2026-06-22_0001193125-26-277521.txt",
+      "quote": "Oracle provides products and services that build, run and support enterprise information technology (IT) frameworks. Our products and services include enterprise applications and infrastructure offerings that incorporate and are enhanced by artificial intelligence (AI) technologies, including embedded AI-driven automation and analytics and generative AI capabilities. These offerings are delivered worldwide through a variety of flexible and interoperable IT deployment models. These models include cloud-based, on-premise and hybrid deployments, such as Oracle Exadata Cloud@Customer and multicloud options that enable customers to use Oracle cloud offerings in conjunction with other public clouds. We provide choice and flexibility to our customers as to when and how they deploy Oracle applications and infrastructure technologies. We believe that offering customers broad, comprehensive, flexible and interoperable deployment models for Oracle applications and infrastructure technologies is i",
+      "evidence_id": "E094",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What is the total amount of debt obligations beyond the disclosed notes payable and long‑term notes (e.g., lease liabilities, revolving credit facilities, and other borrowings)?",
+    "What are the specific maturity dates and coupon rates of the $10 bn senior notes issued in November 2026, and how much of the debt is at floating versus fixed rates?",
+    "What are Oracle’s internal cash‑flow forecasts for its cloud and AI segments that could offset the ongoing capex shortfall?"
+  ]
+}

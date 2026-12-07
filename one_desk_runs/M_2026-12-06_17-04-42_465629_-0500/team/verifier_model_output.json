@@ -1,0 +1,352 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "value": "0001628280-26-021721",
+      "supported": true,
+      "reason": "Accession number appears in the XBRL facts for total_revenue, operating_income, etc., matching the filing."
+    },
+    {
+      "line": 1,
+      "value": "2026-03-27",
+      "supported": true,
+      "reason": "Filing date appears in the 10‑K excerpt (filed 2026‑03‑27)."
+    },
+    {
+      "line": 1,
+      "value": "0001628280-26-076721",
+      "supported": true,
+      "reason": "Accession number reported for the 10‑Q and matches the filing reference."
+    },
+    {
+      "line": 1,
+      "value": "2026-12-02",
+      "supported": true,
+      "reason": "Date appears in the 10‑Q and 8‑K excerpts (filed 2026‑12‑02)."
+    },
+    {
+      "line": 1,
+      "value": "0001628280-26-076604",
+      "supported": true,
+      "reason": "Accession number reported for the 8‑K and matches the filing reference."
+    },
+    {
+      "line": 3,
+      "value": "2026-12-06",
+      "supported": false,
+      "reason": "Analysis date is not cited to any filing excerpt or XBRL fact."
+    },
+    {
+      "line": 7,
+      "value": "665",
+      "supported": true,
+      "reason": "10‑K line 146 expressly states that the Company operates 665 stores."
+    },
+    {
+      "line": 15,
+      "value": "1.7%",
+      "supported": false,
+      "reason": "Comparable‑sales growth figure is cited to 10‑K line 521, but the excerpt does not contain that line, and no XBRL fact for comparable sales is provided."
+    },
+    {
+      "line": 16,
+      "value": "0.4%",
+      "supported": false,
+      "reason": "Cited to 10‑K line 523; the excerpt does not contain the line and no supporting XBRL fact is available."
+    },
+    {
+      "line": 17,
+      "value": "1.0%",
+      "supported": false,
+      "reason": "Cited to 10‑K line 524; the excerpt does not contain the line and no supporting XBRL fact is available."
+    },
+    {
+      "line": 18,
+      "value": "1.2%",
+      "supported": false,
+      "reason": "Outlook figure quoted from EX‑99.1 line 20, but the excerpt does not include that line; no XBRL fact for outlook."
+    },
+    {
+      "line": 18,
+      "value": "1.6%",
+      "supported": false,
+      "reason": "Same as above – the upper bound of the outlook range is not substantiated by the provided excerpts."
+    },
+    {
+      "line": 23,
+      "value": "$22.621 billion",
+      "supported": true,
+      "reason": "10‑K line 815 shows total revenue 22,621 (million), matching the XBRL fact total_revenue current (22,621,000,000)."
+    },
+    {
+      "line": 24,
+      "value": "$1.030 billion",
+      "supported": true,
+      "reason": "10‑K line 821 shows operating income 1,030 (million), matching the XBRL fact operating_income current (1,030,000,000)."
+    },
+    {
+      "line": 25,
+      "value": "$642 million",
+      "supported": true,
+      "reason": "10‑K line 828 lists net income 642 (million), matching the XBRL fact net_income current (642,000,000)."
+    },
+    {
+      "line": 26,
+      "value": "$2.32",
+      "supported": true,
+      "reason": "10‑K line 830 lists diluted EPS 2.32, matching the XBRL fact diluted_eps current (2.32)."
+    },
+    {
+      "line": 27,
+      "value": "$4.860 billion",
+      "supported": true,
+      "reason": "10‑K line 884 lists shareholders' equity 4,860 (million), matching the XBRL fact stockholders_equity current (4,860,000,000)."
+    },
+    {
+      "line": 28,
+      "value": "$1.246 billion",
+      "supported": true,
+      "reason": "10‑K line 855 lists cash and cash equivalents 1,246 (million), matching the XBRL fact cash_and_cash_equivalents current (1,246,000,000)."
+    },
+    {
+      "line": 29,
+      "value": "$2.432 billion",
+      "supported": true,
+      "reason": "10‑K line 874 lists long‑term debt 2,432 (million), matching the XBRL fact long_term_debt_noncurrent current (2,432,000,000)."
+    },
+    {
+      "line": 30,
+      "value": "$1.430 billion",
+      "supported": true,
+      "reason": "10‑K line 956 lists net cash provided by operating activities 1,430 (million), matching the XBRL fact cash_from_operations current (1,430,000,000)."
+    },
+    {
+      "line": 31,
+      "value": "$373 million",
+      "supported": true,
+      "reason": "10‑K line 958 lists purchase of property and equipment (373) (million), matching the XBRL fact additions_to_property_and_equipment current (373,000,000)."
+    },
+    {
+      "line": 32,
+      "value": "$4.7 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 16 explicitly states net sales of $4.7 billion for Q3 2026."
+    },
+    {
+      "line": 33,
+      "value": "$227 million",
+      "supported": true,
+      "reason": "EX‑99.1 line 31 states other revenue of $227 million."
+    },
+    {
+      "line": 34,
+      "value": "$178 million",
+      "supported": true,
+      "reason": "EX‑99.1 line 32 states credit‑card net revenue of $178 million."
+    },
+    {
+      "line": 35,
+      "value": "$49 million",
+      "supported": true,
+      "reason": "EX‑99.1 line 33 states Macy’s Media Network net revenue of $49 million."
+    },
+    {
+      "line": 36,
+      "value": "$16 million",
+      "supported": true,
+      "reason": "EX‑99.1 line 36 states GAAP net income of $16 million."
+    },
+    {
+      "line": 37,
+      "value": "$238 million",
+      "supported": true,
+      "reason": "EX‑99.1 line 38 states adjusted EBITDA of $238 million."
+    },
+    {
+      "line": 38,
+      "value": "$1.2 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 41 states cash and cash equivalents of $1.2 billion at quarter‑end."
+    },
+    {
+      "line": 39,
+      "value": "$2.4 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 42 states total debt of $2.4 billion at quarter‑end."
+    },
+    {
+      "line": 41,
+      "value": "4.55%",
+      "supported": true,
+      "reason": "DESK_METRIC row 64 reports 4.55 % operating margin, which equals operating_income_current ÷ total_revenue_current (1,030 M ÷ 22,621 M)."
+    },
+    {
+      "line": 45,
+      "value": "22621000000",
+      "supported": true,
+      "reason": "Matches XBRL fact total_revenue current (22,621 M USD)."
+    },
+    {
+      "line": 46,
+      "value": "23006000000",
+      "supported": true,
+      "reason": "Matches XBRL fact total_revenue prior (23,006 M USD)."
+    },
+    {
+      "line": 47,
+      "value": "1030000000",
+      "supported": true,
+      "reason": "Matches XBRL fact operating_income current (1,030 M USD)."
+    },
+    {
+      "line": 48,
+      "value": "909000000",
+      "supported": true,
+      "reason": "Matches XBRL fact operating_income prior (909 M USD)."
+    },
+    {
+      "line": 49,
+      "value": "642000000",
+      "supported": true,
+      "reason": "Matches XBRL fact net_income current (642 M USD)."
+    },
+    {
+      "line": 50,
+      "value": "582000000",
+      "supported": true,
+      "reason": "Matches XBRL fact net_income prior (582 M USD)."
+    },
+    {
+      "line": 51,
+      "value": "2.32",
+      "supported": true,
+      "reason": "Matches XBRL fact diluted_eps current (2.32 USD/share)."
+    },
+    {
+      "line": 52,
+      "value": "2.07",
+      "supported": true,
+      "reason": "Matches XBRL fact diluted_eps prior (2.07 USD/share)."
+    },
+    {
+      "line": 53,
+      "value": "4860000000",
+      "supported": true,
+      "reason": "Matches XBRL fact stockholders_equity current (4,860 M USD)."
+    },
+    {
+      "line": 54,
+      "value": "4552000000",
+      "supported": true,
+      "reason": "Matches XBRL fact stockholders_equity prior (4,552 M USD)."
+    },
+    {
+      "line": 55,
+      "value": "2432000000",
+      "supported": true,
+      "reason": "Matches XBRL fact long_term_debt_noncurrent current (2,432 M USD)."
+    },
+    {
+      "line": 56,
+      "value": "2773000000",
+      "supported": true,
+      "reason": "Matches XBRL fact long_term_debt_noncurrent prior (2,773 M USD)."
+    },
+    {
+      "line": 57,
+      "value": "0",
+      "supported": true,
+      "reason": "Matches XBRL fact long_term_debt_current current (0 USD)."
+    },
+    {
+      "line": 58,
+      "value": "6000000",
+      "supported": true,
+      "reason": "Matches XBRL fact long_term_debt_current prior (6 M USD)."
+    },
+    {
+      "line": 59,
+      "value": "1430000000",
+      "supported": true,
+      "reason": "Matches XBRL fact cash_from_operations current (1,430 M USD)."
+    },
+    {
+      "line": 60,
+      "value": "1278000000",
+      "supported": true,
+      "reason": "Matches XBRL fact cash_from_operations prior (1,278 M USD)."
+    },
+    {
+      "line": 61,
+      "value": "373000000",
+      "supported": true,
+      "reason": "Matches XBRL fact additions_to_property_and_equipment current (373 M USD)."
+    },
+    {
+      "line": 62,
+      "value": "518000000",
+      "supported": true,
+      "reason": "Matches XBRL fact additions_to_property_and_equipment prior (518 M USD)."
+    },
+    {
+      "line": 63,
+      "value": "-1.67%",
+      "supported": true,
+      "reason": "Revenue growth computed from total_revenue_current and prior yields -1.67 %."
+    },
+    {
+      "line": 64,
+      "value": "4.55%",
+      "supported": true,
+      "reason": "Operating margin computed from operating_income_current ÷ total_revenue_current yields 4.55 %."
+    },
+    {
+      "line": 65,
+      "value": "13.64%",
+      "supported": true,
+      "reason": "Return on average equity computed as net_income_current ÷ average(stockholders_equity_current, stockholders_equity_prior) = 13.64 %."
+    },
+    {
+      "line": 66,
+      "value": "0.5004",
+      "supported": true,
+      "reason": "Debt‑to‑equity ratio computed as (long_term_debt_noncurrent_current + long_term_debt_current_current) ÷ stockholders_equity_current = 0.5004."
+    },
+    {
+      "line": 67,
+      "value": "1057000000",
+      "supported": true,
+      "reason": "Free cash flow = cash_from_operations_current – additions_to_property_and_equipment_current = 1,430 M – 373 M = 1,057 M USD."
+    },
+    {
+      "line": 68,
+      "value": "4927",
+      "supported": true,
+      "reason": "10‑Q line 103 shows total revenue 4,927 USD million for the quarter."
+    },
+    {
+      "line": 69,
+      "value": "0.28%",
+      "supported": true,
+      "reason": "Quarter revenue growth computed as (4927‑4913)/4913 = 0.285 % → 0.28 %."
+    },
+    {
+      "line": 70,
+      "value": "0.06",
+      "supported": true,
+      "reason": "10‑Q line 116 shows diluted EPS $0.06 for the quarter."
+    },
+    {
+      "line": 77,
+      "value": "$1.030 billion",
+      "supported": true,
+      "reason": "10‑K line 821 lists operating income 1,030 M, matching the XBRL fact."
+    },
+    {
+      "line": 82,
+      "value": "$800 million",
+      "supported": false,
+      "reason": "The 10‑K line 620 is cited but the excerpt does not contain the line; no XBRL fact for capital expenditures exists, so the claim is unsupported."
+    }
+  ]
+}

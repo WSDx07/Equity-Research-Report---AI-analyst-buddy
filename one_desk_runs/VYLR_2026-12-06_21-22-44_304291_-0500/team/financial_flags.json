@@ -1,0 +1,36 @@
+{
+  "analysis_date": "2026-12-06",
+  "notice": "Investigation flags only: they do not prove financial distress or imply Buy/Sell. No flag applies only to the checked metric and dates. This is distinct from bond repayment risk and is not model verification.",
+  "flags": [
+    {
+      "key": "negative_fcf",
+      "label": "Negative free cash flow",
+      "formula": "operating cash flow - normalized capex outflow",
+      "unit": "USD",
+      "inputs": [],
+      "value": null,
+      "status": "insufficient_evidence",
+      "note": "Missing cash_from_operations.current; missing values are not zero."
+    },
+    {
+      "key": "declining_cash",
+      "label": "Declining cash",
+      "formula": "current cash - prior cash",
+      "unit": "USD",
+      "inputs": [],
+      "value": null,
+      "status": "insufficient_evidence",
+      "note": "Missing cash_and_cash_equivalents.prior; missing values are not zero."
+    },
+    {
+      "key": "rising_debt",
+      "label": "Rising debt (defined coverage)",
+      "formula": "current (noncurrent + current debt) - prior (noncurrent + current debt)",
+      "unit": "USD",
+      "inputs": [],
+      "value": null,
+      "status": "insufficient_evidence",
+      "note": "Missing long_term_debt_noncurrent.prior; missing values are not zero."
+    }
+  ]
+}

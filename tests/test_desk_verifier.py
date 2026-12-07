@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-from equity_desk.desk_verifier import SemanticMark, SemanticReview, annual_revenue_growth, check_fact_source, check_line_source, claim_numbers_text, diluted_eps_line, numbers, quote_in_line, quoted_line_matches, scaled_match, semantic_lookup, structured_semantic_lookup, verify
+from equity_desk.desk_verifier import SemanticMark, SemanticReview, annual_revenue_growth, check_fact_source, check_line_source, claim_numbers_text, diluted_eps_line, numbers, quote_in_line, quoted_line_matches, scaled_match, semantic_lookup, structured_semantic_lookup, repair_range_quote, verify
 from equity_desk.structured_claims import check_claim, formula_value
 from decimal import Decimal
 from equity_desk.report_metrics import metrics, render_metric
@@ -54,7 +54,7 @@ class VerifierTest(unittest.TestCase):
                 (folder / f"TEST_{form}_id.txt").write_text("Unresolved staff comments.\n", encoding="utf-8")
             verified = verify(folder, folder, SimpleNamespace(models=Model()), "fake").read_text(encoding="utf-8")
             self.assertNotIn("Filing text, 10-K line 1: Unresolved staff comments", verified)
-            self.assertIn("wrong", verified)
+            self.assertIn("unsupported", verified)
 
     def test_repeated_invalid_quotes_have_one_notice_and_separate_marks(self):
         class Model:
@@ -227,7 +227,8 @@ class VerifierTest(unittest.TestCase):
         self.assertEqual(check_line_source("68.6%", line, filings)[0], "candidate")
         self.assertTrue(quoted_line_matches(line, filings))
         self.assertEqual(check_line_source("68.6%", line.replace("Cloud & AI revenue", "Cloud revenue"), filings)[0], "unsupported")
-        self.assertEqual(check_line_source("68.7%", line.replace("68.6%", "68.7%"), filings)[0], "wrong")
+        self.assertEqual(check_line_source("68.7%", line.replace("68.6%", "68.7%", 1), filings)[0], "wrong")
+        self.assertEqual(check_line_source("68.7%", line.replace("68.6%", "68.7%"), filings)[0], "unsupported")
 
     def test_a_quote_mismatch_with_the_number_on_the_line_is_not_wrong(self):
         # Shape of the Macy's release: the table label is on an earlier line.
@@ -236,7 +237,30 @@ class VerifierTest(unittest.TestCase):
         status, reason, _ = check_line_source("1.2%", line, filings)
         self.assertEqual(status, "unsupported")
         self.assertIn("the number is on that line", reason)
-        self.assertEqual(check_line_source("1.5%", line.replace("1.2%", "1.5%", 1), filings)[0], "wrong")
+        self.assertEqual(check_line_source("1.5%", line.replace("1.2%", "1.5%", 1), filings)[0], "unsupported")
+
+    def test_range_quote_repair_uses_the_actual_filing_line(self):
+        filings = {'EX-99.1': 'Comparable sales change\n1.2% to 1.6%\n'}
+        line = 'Insight: comparable sales outlook was 1.2% to 1.6% — EX-99.1 line 2: Comparable sales change 1.2% to 1.6%'
+        repaired = repair_range_quote(line, filings)
+        self.assertTrue(repaired.endswith('line 2: 1.2% to 1.6%'))
+        self.assertEqual(check_line_source('1.2%', repaired, filings)[0], 'candidate')
+        self.assertEqual(repair_range_quote(line.replace('1.2%', '1.3%', 1), filings), line.replace('1.2%', '1.3%', 1))
+
+    def test_outlook_insight_survives_repaired_quote_when_semantics_confirmed(self):
+        class Model:
+            def generate_content(self, **kwargs):
+                return SimpleNamespace(parsed=SemanticReview(marks=[
+                    SemanticMark(line=3, value='1.2%', supported=True, reason='matching outlook'),
+                    SemanticMark(line=3, value='1.6%', supported=True, reason='matching outlook')]), text=None)
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / 'facts.json').write_text('{}', encoding='utf-8')
+            for form in ('10-K', '10-Q', '8-K', 'EX-99.1'):
+                (folder / f'TEST_{form}_id.txt').write_text('Comparable sales change\n1.2% to 1.6%\n' if form == 'EX-99.1' else 'Test.\n', encoding='utf-8')
+            (folder / 'equity_research_report.md').write_text('Filings: sample\n## Outlook\nInsight: comparable sales outlook was 1.2% to 1.6% — EX-99.1 line 2: Comparable sales change 1.2% to 1.6%\n', encoding='utf-8')
+            output = verify(folder, folder, SimpleNamespace(models=Model()), 'fake').read_text(encoding='utf-8')
+            self.assertIn('Insight: comparable sales outlook was 1.2% to 1.6% — EX-99.1 line 2: 1.2% to 1.6%', output)
 
     def test_scale_change_matches_only_at_the_claim_precision(self):
         source = "Revenue | 4,022 | 3,751"

@@ -1,0 +1,950 @@
+{
+  "task": "Check all five sections for completeness and consistency; assign issues to each specialist. For each role independently inspect its Insight and the supplied release first paragraph. Fail if the Insight is missing or its claim only restates a figure from that paragraph; consider metric, period, and meaning, not just matching numbers. Use unassessed if the paragraph or evidence is insufficient.",
+  "context": {
+    "sections": [
+      "Overview",
+      "Market Positioning and Growth Outlook",
+      "Valuation Insights",
+      "Future Developments and Strategic Recommendations",
+      "Investment Recommendation"
+    ],
+    "research": {
+      "claims": [
+        {
+          "section": "Overview",
+          "claim": "The company offers a full suite of launch, spacecraft, and on‑orbit services, positioning itself as a vertically integrated space provider.",
+          "document": "10-K",
+          "line": 179,
+          "quote": "Rocket Lab is an end-to-end space company with an established track record of mission success."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Its unique launch vehicle and global infrastructure give it a competitive edge in a market with few regular commercial orbital providers.",
+          "document": "10-K",
+          "line": 180,
+          "quote": "As one of select few commercial companies delivering regular access to orbit, our proven launch vehicle, spacecraft technology and global infrastructure uniquely position us to grow in this dynamic market."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "The Electron vehicle’s composite structure and 3D‑printed engines support a high launch cadence at lower cost.",
+          "document": "10-K",
+          "line": 183,
+          "quote": "We provide customers with frequent, reliable and cost-effective access to orbit with Electron, a fully carbon composite launch vehicle powered by Rutherford, our electric turbopump 3D printed engines."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "The kick stage adds orbit‑precision capability that enhances payload flexibility and reduces overall mission cost.",
+          "document": "10-K",
+          "line": 191,
+          "quote": "A unique kick stage that delivers spacecraft to precise and individual orbits increasing deployment flexibility and cost effectiveness for our customers."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Owning a private launch complex eliminates slot‑availability constraints that affect competing providers.",
+          "document": "10-K",
+          "line": 195,
+          "quote": "Rocket Lab operates two launch pads at its private orbital launch complex, LC‑1, in Mahia, New Zealand. This launch complex can support up to 120 launches every year."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Management outlines a multi‑pronged growth plan that leverages current market position, expands launch capability, and broadens spacecraft offerings.",
+          "document": "10-K",
+          "line": 202,
+          "quote": "Our Growth Strategy"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "The company plans to convert its certification and launch record into higher‑value contracts and pricing power.",
+          "document": "10-K",
+          "line": 203,
+          "quote": "Leverage our market position as the U.S.’ first commercially operational, dedicated small, orbital launch provider with NASA Category 1 certification, 75 successful launches and over 200 spacecraft deployed as of December 31, 2025 to win increasing numbers of launch services contracts, be entrusted with higher value payloads, and drive an increasing average selling price of our launch services."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Neutron is intended to capture medium‑lift markets and increase per‑launch revenue.",
+          "document": "10-K",
+          "line": 205,
+          "quote": "Expand our addressable launch market with the development of the medium‑lift Neutron launch vehicle, where the additional lift capacity will enable significantly higher revenue per launch."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Reusable first‑stage design aims to boost launch frequency while lowering cost per launch.",
+          "document": "10-K",
+          "line": 225,
+          "quote": "Neutron will be a two‑stage launch vehicle that stands 43 meters tall with a 5.5‑meter diameter fairings. Neutron will feature a reusable first stage designed to return to launch site as well as land on an ocean platform, enabling flexibility of use, higher launch cadence, and decreased launch costs for customers."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "The upcoming LC‑3 site will add U.S.‑based launch capacity for both commercial and government missions.",
+          "document": "10-K",
+          "line": 286,
+          "quote": "LC‑3 will represent a new responsive launch capability within the United States. The complex is designed to support both commercial and U.S. government launch services and is licensed to support 2 missions per year, with the potential for an increased number of missions pending ongoing assessments."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "The filing acknowledges a competitive landscape across launch, spacecraft, and component markets.",
+          "document": "10-K",
+          "line": 291,
+          "quote": "Competition"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Rival firms possess greater financial resources, creating pricing and technology pressure.",
+          "document": "10-K",
+          "line": 430,
+          "quote": "We operate in highly competitive industries and many of our competitors are larger and have substantially greater resources than we have."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Technology‑development risk is explicitly noted for Neutron and other new offerings.",
+          "document": "10-K",
+          "line": 425,
+          "quote": "We may not be successful in developing new technology, including our Neutron launch vehicle, and the technology we are successful in developing may not meet the needs of our customers or potential new customers."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Customer concentration poses a material revenue risk.",
+          "document": "10-K",
+          "line": 418,
+          "quote": "We derive a substantial amount of our revenues from only a few of our customers. A loss of, or default by, one or more of these major customers, or a material adverse change in any such customer’s business or financial condition, could materially reduce our future revenues and contracted backlog."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Supply‑chain reliance on sole‑source vendors could disrupt production.",
+          "document": "10-K",
+          "line": 460,
+          "quote": "Many raw materials, major components, and product equipment items are procured or subcontracted on a single or sole‑source basis."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Launch or spacecraft failures would directly impair revenue and reputation.",
+          "document": "10-K",
+          "line": 447,
+          "quote": "Delays in the manufacturing of spacecraft, launch delays, damage or destruction during pre‑launch operations, launch failures or incorrect orbital placement could have a material adverse effect on our business, financial condition and results of operations."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "The most recent quarter delivered record revenue, indicating strong demand momentum.",
+          "document": "10-Q",
+          "line": 14,
+          "quote": "Record quarterly revenue of $268 million, a 73% increase year‑on‑year."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Backlog growth reflects growing customer commitment across all launch vehicles.",
+          "document": "10-Q",
+          "line": 17,
+          "quote": "Approximately $1 billion in new launch contracts signed across Electron, HASTE, and Neutron, bringing Rocket Lab’s total launch backlog to 117 launches: a new record."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Neutron demand is already generating multi‑hundred‑million contracts and higher pricing.",
+          "document": "10-Q",
+          "line": 18,
+          "quote": "Secured over $515M in Neutron launch contracts from constellation operators in Q3, growing the rocket’s backlog to 16 missions ahead of its debut and lifting the base launch price to $70 million for several of these missions as industry launch capacity tightens."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "The Iridium acquisition is being financed and cleared by lenders, signaling strategic intent to expand services.",
+          "document": "10-Q",
+          "line": 21,
+          "quote": "Fully funded Rocket Lab’s pending acquisition of Iridium Communications through a completed ATM equity offering and received approval by Iridium lenders to maintain Iridium’s credit facility post‑transaction."
+        }
+      ],
+      "gaps": [
+        "The filing does not provide quantitative forecasts for post‑launch revenue growth beyond the qualitative guidance language, so specific projected growth rates cannot be cited.",
+        "No explicit statement quantifies market share relative to competitors; only qualitative positioning is provided.",
+        "Management‑only forward‑looking statements about future profitability are present but lack independent verification; they are noted as forward‑looking."
+      ],
+      "insight": ""
+    },
+    "financial": {
+      "observations": [
+        "FY 2025 total revenue was $601,799,000 — 10-K line 1616: Total revenue by recognition model | $ | 199,042 | | | $ | 402,757 | | | $ | 601,799",
+        "FY 2024 total revenue was $436,214,000 — 10-K line 1624: Total revenue by recognition model | $ | 125,376 | | | $ | 310,838 | | | $ | 436,214",
+        "Cash and cash equivalents at year‑end 2025 were $828,660,000 — 10-K line 103: Cash and cash equivalents | $ | 828,660 | | | $ | 271,042",
+        "Total stockholders’ equity at year‑end 2025 was $1,721,854,000 — 10-K line 145: Total stockholders’ equity | 5,802,570 | | | 1,721,854",
+        "Q3 2026 GAAP operating loss was $(79,189,000) — 10-Q line 263: GAAP Operating loss | $ | (79,189) | | | $ | (58,969) | | | $ | (192,672) | | | $ | (177,796)",
+        "Q3 2026 research and development expense was $98,388,000 — 10-Q line 76: Research and development, net | $ | 98,388",
+        "Q3 2026 selling, general and administrative expense was $70,872,000 — 10-Q line 71: Selling, general and administrative | $ | 70,872",
+        "Q3 2026 total operating expenses were $169,260,000 — 10-Q line 75: Total operating expenses | $ | 169,260",
+        "Q3 2026 net cash used in operating activities was $(127,254,000) — 10-Q line 184: Net cash used in operating activities | (127,254) | | | (100,990)",
+        "Q3 2026 revenue was a record $268,000,000 — EX-99.1 line 12: Rocket Lab founder and CEO, Sir Peter Beck, says: “Q3 2026 was a defining quarter for Rocket Lab. We delivered a record $268 million in revenue ($34 million higher than Q2 2026) alongside a record backlog which has grown to $3.57 billion.",
+        "The release states the $268 million Q3 2026 revenue represents a 73 % year‑on‑year increase — EX-99.1 line 14: •Record quarterly revenue of $268 million, a 73% increase year‑on‑year."
+      ],
+      "gaps": [
+        "The filing does not break out FY 2025 revenue by segment or contract type, so the specific contribution of new launch contracts to the FY increase cannot be quantified.",
+        "Operating‑loss drivers are not detailed; the filing lists total operating expenses but does not explain which expense categories caused the loss to widen versus the prior year.",
+        "Positive GAAP operating cash flow of $7.2 million reported in the press release is not presented in any of the 10‑Q or 10‑K tables, so the statement lacks filing evidence.",
+        "The quarter’s cash‑flow reconciliation does not disclose a separate line for “operating cash flow” that matches the $7.2 million figure, leaving a gap between the release and the filing.",
+        "Long‑term debt figures are provided in the facts dataset but no corresponding line appears in the excerpted 10‑K tables, so the reduction in long‑term debt cannot be directly cited."
+      ],
+      "insight": "Insight: Revenue grew to $601.8 million in FY 2025, reflecting the new launch contracts that boosted quarterly revenue to a record $268 million in Q3 2026 — 10-K line 1616: Total revenue by recognition model | $ | 199,042 | | | $ | 402,757 | | | $ | 601,799"
+    },
+    "advisor": {
+      "recommendation": "Hold",
+      "thesis": "Rocket Lab is expanding its top line through a record backlog and new medium‑lift vehicle plans, but persistent operating deficits and cash burn temper enthusiasm for near‑term profitability.",
+      "deciding_metric": "revenue_growth_percent",
+      "risks": [
+        "Customer concentration — 10-K line 418: We derive a substantial amount of our revenues from only a few of our customers.",
+        "Technology‑development risk — 10-K line 425: We may not be successful in developing new technology, including our Neutron launch vehicle."
+      ],
+      "insight": ""
+    },
+    "release_first_paragraph": {
+      "status": "candidate",
+      "document": "EX-99.1",
+      "line": 49,
+      "text": "This press release contains forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995. We intend such forward-looking statements to be covered by the safe harbor provisions for forward looking statements contained in Section 27A of the Securities Act of 1933, as amended (the “Securities Act”) and Section 21E of the Securities Exchange Act of 1934, as amended (the “Exchange Act”). All statements contained in this press release other than statements of historical fact, including, without limitation, statements regarding our expectations of financial results for the fourth quarter of 2026, launch and space systems operations, launch schedule and window, safe and repeatable access to space, Neutron development and anticipated timeline to launch, operational expansion, business strategy, our backlog, revenue momentum, and contract activity; and the anticipated benefits or impacts of our pending acquisition of Iridium Communications are forward-looking statements. The words “believe,” “may,” “will,” “estimate,” “potential,” “continue,” “anticipate,” “intend,” “expect,” “strategy,” “future,” “could,” “would,” “project,” “plan,” “target,” and similar expressions are intended to identify forward-looking statements, though not all forward-looking statements use these words or expressions. These statements are neither promises nor guarantees, but involve known and unknown risks, uncertainties and other important factors that may cause our actual results, performance or achievements to be materially different from any future results, performance or achievements expressed or implied by the forward-looking statements, including but not limited to the factors, risks and uncertainties included in our Annual Report on Form 10-K for the fiscal year ended December 31, 2025, as such factors may be updated from time to time in our other filings with the Securities and Exchange Commission (the “SEC”), accessible on the SEC’s website at www.sec.gov and the Investor Relations section of our website at www.investors.rocketlabcorp.com, which could cause our actual results to differ materially from those indicated by the forward-looking statements made in this press release. Any such forward-looking statements represent management’s estimates as of the date of this press release. While we may elect to update such forward-looking statements at some point in the future, we disclaim any obligation to do so, even if subsequent events cause our views to change.",
+      "limitation": "Saved text has no original HTML paragraph boundaries; confirm this is the release's first paragraph."
+    },
+    "facts": {
+      "company": {
+        "ticker": "RKLB",
+        "name": "Rocket Lab Corp",
+        "cik": 1819994,
+        "source": "https://www.sec.gov/files/company_tickers.json"
+      },
+      "as_of": "2026-12-06",
+      "retrieved_at": "2026-12-06T16:25:18.209710-05:00",
+      "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001819994.json",
+      "fiscal_year_end": "2025-12-31",
+      "prior_fiscal_year_end": "2024-12-31",
+      "preferred_10k_accession": "0001819994-26-000013",
+      "concepts": {
+        "total_revenue": {
+          "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "unit": "USD",
+          "current": {
+            "val": 601799000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 436214000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "operating_income": {
+          "tag": "us-gaap:OperatingIncomeLoss",
+          "unit": "USD",
+          "current": {
+            "val": -228838000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": -189801000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "net_income": {
+          "tag": "us-gaap:NetIncomeLoss",
+          "unit": "USD",
+          "current": {
+            "val": -198209000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": -190175000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "diluted_eps": {
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "unit": "USD/shares",
+          "current": {
+            "val": -0.37,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": -0.38,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "stockholders_equity": {
+          "tag": "us-gaap:StockholdersEquity",
+          "unit": "USD",
+          "current": {
+            "val": 1721854000,
+            "end": "2025-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 382453000,
+            "end": "2024-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "cash_and_cash_equivalents": {
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "unit": "USD",
+          "current": {
+            "val": 828660000,
+            "end": "2025-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 271042000,
+            "end": "2024-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "long_term_debt_noncurrent": {
+          "tag": "us-gaap:LongTermDebtNoncurrent",
+          "unit": "USD",
+          "current": {
+            "val": 1716000,
+            "end": "2025-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 44049000,
+            "end": "2024-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "long_term_debt_current": {
+          "tag": "us-gaap:LongTermDebtCurrent",
+          "unit": "USD",
+          "current": {
+            "val": 0,
+            "end": "2025-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 12045000,
+            "end": "2024-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "cash_from_operations": {
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "unit": "USD",
+          "current": {
+            "val": -165521000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": -48890000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "additions_to_property_and_equipment": {
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "unit": "USD",
+          "current": {
+            "val": 156285000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 67093000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        }
+      }
+    },
+    "calculator_results": {
+      "revenue_growth_percent": "37.95957947246076467055160999",
+      "operating_margin_percent": "-38.02565308350462529848005729",
+      "return_on_average_equity_percent": "-18.83841093528653376147111614",
+      "debt_to_equity": "0.0009966001763215696568930931426",
+      "free_cash_flow_usd": "-321806000",
+      "price_to_earnings": null,
+      "inputs": {
+        "price_usd_per_share": null,
+        "price_date": null,
+        "price_source": null,
+        "debt_tag": "us-gaap:LongTermDebtNoncurrent"
+      }
+    },
+    "financialdatasets_crosscheck": {
+      "source": "https://api.financialdatasets.ai/financials/",
+      "retrieved_at": "2026-12-06T16:25:18.996416-05:00",
+      "analysis_date": "2026-12-06",
+      "basis": "Both sources derive from SEC filings; numeric agreement does not independently establish correctness or definition equivalence.",
+      "rows": [
+        {
+          "concept": "total_revenue",
+          "period_label": "current",
+          "sec_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 601799000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "revenue",
+          "provider_fact": {
+            "ticker": "RKLB",
+            "report_period": "2025-12-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-02-26",
+            "accession_number": "0001819994-26-000013",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000013/0001819994-26-000013-index.htm",
+            "value": "601799000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "total_revenue",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 436214000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "revenue"
+        },
+        {
+          "concept": "operating_income",
+          "period_label": "current",
+          "sec_tag": "us-gaap:OperatingIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": -228838000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "operating_income",
+          "provider_fact": {
+            "ticker": "RKLB",
+            "report_period": "2025-12-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-02-26",
+            "accession_number": "0001819994-26-000013",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000013/0001819994-26-000013-index.htm",
+            "value": "-228838000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "operating_income",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:OperatingIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": -189801000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "operating_income"
+        },
+        {
+          "concept": "net_income",
+          "period_label": "current",
+          "sec_tag": "us-gaap:NetIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": -198209000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "net_income",
+          "provider_fact": {
+            "ticker": "RKLB",
+            "report_period": "2025-12-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-02-26",
+            "accession_number": "0001819994-26-000013",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000013/0001819994-26-000013-index.htm",
+            "value": "-198209000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "net_income",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:NetIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": -190175000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "net_income"
+        },
+        {
+          "concept": "diluted_eps",
+          "period_label": "current",
+          "sec_tag": "us-gaap:EarningsPerShareDiluted",
+          "sec_unit": "USD/shares",
+          "sec_fact": {
+            "val": -0.37,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "earnings_per_share_diluted",
+          "provider_fact": {
+            "ticker": "RKLB",
+            "report_period": "2025-12-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-02-26",
+            "accession_number": "0001819994-26-000013",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000013/0001819994-26-000013-index.htm",
+            "value": "-0.37"
+          },
+          "difference_provider_minus_sec": "0.00"
+        },
+        {
+          "concept": "diluted_eps",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:EarningsPerShareDiluted",
+          "sec_unit": "USD/shares",
+          "sec_fact": {
+            "val": -0.38,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "earnings_per_share_diluted"
+        },
+        {
+          "concept": "stockholders_equity",
+          "period_label": "current",
+          "sec_tag": "us-gaap:StockholdersEquity",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 1721854000,
+            "end": "2025-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "balance_sheets",
+          "provider_field": "shareholders_equity",
+          "provider_fact": {
+            "ticker": "RKLB",
+            "report_period": "2025-12-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-02-26",
+            "accession_number": "0001819994-26-000013",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000013/0001819994-26-000013-index.htm",
+            "value": "1721854000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "stockholders_equity",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:StockholdersEquity",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 382453000,
+            "end": "2024-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "balance_sheets",
+          "provider_field": "shareholders_equity"
+        },
+        {
+          "concept": "cash_and_cash_equivalents",
+          "period_label": "current",
+          "sec_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 828660000,
+            "end": "2025-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "cash_and_cash_equivalents",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 271042000,
+            "end": "2024-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_noncurrent",
+          "period_label": "current",
+          "sec_tag": "us-gaap:LongTermDebtNoncurrent",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 1716000,
+            "end": "2025-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_noncurrent",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:LongTermDebtNoncurrent",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 44049000,
+            "end": "2024-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_current",
+          "period_label": "current",
+          "sec_tag": "us-gaap:LongTermDebtCurrent",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 0,
+            "end": "2025-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_current",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:LongTermDebtCurrent",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 12045000,
+            "end": "2024-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "cash_from_operations",
+          "period_label": "current",
+          "sec_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": -165521000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "cash_flow_statements",
+          "provider_field": "net_cash_flow_from_operations",
+          "provider_fact": {
+            "ticker": "RKLB",
+            "report_period": "2025-12-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-02-26",
+            "accession_number": "0001819994-26-000013",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000013/0001819994-26-000013-index.htm",
+            "value": "-165521000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "cash_from_operations",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": -48890000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "cash_flow_statements",
+          "provider_field": "net_cash_flow_from_operations"
+        },
+        {
+          "concept": "additions_to_property_and_equipment",
+          "period_label": "current",
+          "sec_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 156285000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "additions_to_property_and_equipment",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 67093000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001819994-26-000013",
+            "filed": "2026-02-26",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        }
+      ],
+      "status": "completed"
+    },
+    "automatic_checks": {
+      "research_issues": [
+        "Claim 3 has an invalid or non-verbatim document line and quote.",
+        "Claim 4 has an invalid or non-verbatim document line and quote.",
+        "Claim 5 has an invalid or non-verbatim document line and quote.",
+        "Claim 7 has an invalid or non-verbatim document line and quote.",
+        "Claim 8 has an invalid or non-verbatim document line and quote.",
+        "Claim 9 has an invalid or non-verbatim document line and quote.",
+        "Claim 10 has an invalid or non-verbatim document line and quote.",
+        "Claim 15 has an invalid or non-verbatim document line and quote.",
+        "Claim 16 has an invalid or non-verbatim document line and quote.",
+        "Claim 17 has an invalid or non-verbatim document line and quote.",
+        "Claim 18 has an invalid or non-verbatim document line and quote.",
+        "Claim 19 has an invalid or non-verbatim document line and quote.",
+        "Claim 20 has an invalid or non-verbatim document line and quote.",
+        "No Insight line was supplied."
+      ],
+      "financial_issues": [
+        "Observation 1: 601,799,000: The cited line does not contain this number.",
+        "Observation 2: 436,214,000: The cited line does not contain this number.",
+        "Observation 3: states 2 numbers (2025, 828,660,000); state one number per observation and name programs without digits.",
+        "Observation 4: states 2 numbers (2025, 1,721,854,000); state one number per observation and name programs without digits.",
+        "Observation 5: 79,189,000: Quoted text does not match the cited filing line.",
+        "Observation 6: 98,388,000: Quoted text does not match the cited filing line.",
+        "Observation 7: 70,872,000: Quoted text does not match the cited filing line.",
+        "Observation 8: 169,260,000: Quoted text does not match the cited filing line.",
+        "Observation 9: 127,254,000: Quoted text does not match the cited filing line.",
+        "Observation 10: 268,000,000: The cited line does not contain this number.",
+        "Observation 11: states 2 numbers (268, 73); state one number per observation and name programs without digits."
+      ],
+      "advisor_issues": [
+        "No Insight line was supplied."
+      ]
+    }
+  },
+  "expected_output": "Return issue lists by role and unresolved overall issues. Set research_insight, financial_insight and advisor_insight to objects with status pass, fail or unassessed and a reason."
+}

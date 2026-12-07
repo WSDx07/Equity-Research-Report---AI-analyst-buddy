@@ -1,0 +1,842 @@
+{
+  "task": "Evaluate financial evidence and valuation limits.",
+  "context": {
+    "facts": {
+      "company": {
+        "ticker": "M",
+        "name": "Macy's, Inc.",
+        "cik": 794367,
+        "source": "https://www.sec.gov/files/company_tickers.json"
+      },
+      "as_of": "2026-12-06",
+      "retrieved_at": "2026-12-06T21:10:43.389635-05:00",
+      "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000794367.json",
+      "fiscal_year_end": "2026-01-31",
+      "prior_fiscal_year_end": "2025-02-01",
+      "preferred_10k_accession": "0001628280-26-021721",
+      "concepts": {
+        "total_revenue": {
+          "tag": "us-gaap:Revenues",
+          "unit": "USD",
+          "current": {
+            "val": 22621000000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 23006000000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "operating_income": {
+          "tag": "us-gaap:OperatingIncomeLoss",
+          "unit": "USD",
+          "current": {
+            "val": 1030000000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 909000000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "net_income": {
+          "tag": "us-gaap:NetIncomeLoss",
+          "unit": "USD",
+          "current": {
+            "val": 642000000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 582000000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "diluted_eps": {
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "unit": "USD/shares",
+          "current": {
+            "val": 2.32,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 2.07,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "stockholders_equity": {
+          "tag": "us-gaap:StockholdersEquity",
+          "unit": "USD",
+          "current": {
+            "val": 4860000000,
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 4552000000,
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "cash_and_cash_equivalents": {
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "unit": "USD",
+          "current": {
+            "val": 1246000000,
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 1306000000,
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "long_term_debt_noncurrent": {
+          "tag": "us-gaap:LongTermDebtAndCapitalLeaseObligations",
+          "unit": "USD",
+          "current": {
+            "val": 2432000000,
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 2773000000,
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "long_term_debt_current": {
+          "tag": "us-gaap:DebtCurrent",
+          "unit": "USD",
+          "current": {
+            "val": 0,
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 6000000,
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "cash_from_operations": {
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "unit": "USD",
+          "current": {
+            "val": 1430000000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 1278000000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "additions_to_property_and_equipment": {
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "unit": "USD",
+          "current": {
+            "val": 373000000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 518000000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        }
+      }
+    },
+    "latest_quarter": {
+      "form": "10-Q",
+      "period_end": "2026-10-31",
+      "filed": "2026-12-02",
+      "release_filed": "2026-12-02",
+      "note": "The latest quarter ended on period_end. The release and 10-Q filing dates are later; do not use them as the quarter end."
+    },
+    "calculator_results": {
+      "revenue_growth_percent": "-1.673476484395375119534034600",
+      "operating_margin_percent": "4.553291189602581671897794085",
+      "return_on_average_equity_percent": "13.64215894602634934126646834",
+      "debt_to_equity": "0.5004115226337448559670781893",
+      "free_cash_flow_usd": "1057000000",
+      "price_to_earnings": null,
+      "inputs": {
+        "price_usd_per_share": null,
+        "price_date": null,
+        "price_source": null,
+        "debt_tag": "us-gaap:LongTermDebtAndCapitalLeaseObligations"
+      }
+    },
+    "quarter_release": {
+      "source": "https://www.sec.gov/Archives/edgar/data/794367/000162828026076604/m-20261202xexx991.htm",
+      "text_with_line_numbers": "1: EX-99.1\n2: 2\n3: m-20261202xexx991.htm\n4: EX-99.1\n5: Document created using Wdesk\n6: Copyright 2026 Workiva\n7: Document\n8: Exhibit 99.1\n9: Macy’s, Inc. Builds on Strong Performance with Third Quarter 2026 Results\n10: Macy’s, Inc. delivered comparable sales growth for the sixth straight quarter, driven by Bold New Chapter\n11: GAAP EPS was $0.06; Adjusted EPS of $(0.06) exceeded guidance\n12: Raised outlook for annual comparable sales and Adjusted EBITDA\n13: NEW YORK—December 2, 2026— Macy’s, Inc. (NYSE: M) today reported financial results for the third quarter 2026 and updated its annual guidance.\n14: Third Quarter 2026 Highlights\n15: •Macy’s, Inc. comparable sales1 rose 1.0% exceeding guidance, with go-forward1,2 comparable sales up 1.1%.\n16: •Macy’s, Inc. net sales of $4.7 billion decreased 0.3% versus last year, and increased 0.4% excluding the impact of fiscal 2025 store closures.3\n17: •Macy’s comparable sales were flat, led by digital channel growth.\n18: •Bloomingdale’s comparable sales increased 5.8%, with broad-based growth across all major categories, channels and geographies.\n19: •Bluemercury comparable sales increased 2.1%.\n20: •Macy’s, Inc. raised its full year 2026 outlook for comparable sales growth to 1.2% - 1.6% and Adjusted EBITDA as a percentage of revenue to 7.9% - 8.1%.\n21: \"Our team delivered results ahead of guidance this quarter and continued to make steady progress on the Bold New Chapter,\" said Tony Spring, chairman and chief executive officer of Macy's, Inc. \"This performance reflects the durable foundation we’re building for long-term growth. We increased our outlook for a third time this year driven by strong execution and ongoing confidence in the strategy. Following our landmark 100th Macy’s Thanksgiving Day Parade, we have officially kicked off the holiday season.\"\n22: Third Quarter 2026 Results1 (comparisons are to the third quarter of 2025)\n23: Macy’s, Inc. net sales decreased 0.3% to $4.7 billion. Net sales increased 0.4% excluding the impact of fiscal 2025 store closures.3\n24: Macy’s, Inc. comparable sales rose 1.0%, with growth across channels and geographies.\n25: Macy’s, Inc. go-forward1,2 business comparable sales increased 1.1%. By nameplate:\n26: •Macy’s comparable sales were flat.\n27: ◦Reimagine 200 locations comparable sales declined 0.3%. Performance reflected growth on a multi-year basis and these stores continued to outperform the rest of the fleet by several hundred basis points.\n28: •Bloomingdale’s comparable sales grew 5.8%.\n29: •Bluemercury comparable sales increased 2.1%.\n30: 1\n31: Other revenue of $227 million increased $27 million, or 13.5%. Within other revenue:\n32: •Credit card net revenues increased $20 million, or 12.7%, to $178 million, supported by the company’s healthy credit portfolio and stable net credit losses.\n33: •Macy’s Media Network net revenue increased $7 million, or 16.7%, to $49 million, reflecting growth in advertiser engagement.\n34: Gross margin rate of 39.6% increased 20 basis points. Underlying gross margin rate was up approximately 40 basis points when excluding a 20 basis point headwind from incremental fuel costs and tariffs. Gross margin expansion reflects favorable brand mix, continued benefits of Reimagine expansion and lower supply chain costs.\n35: Selling, general and administrative (“SG&A”) expense of $2.1 billion increased $70 million, reflecting the timing of planned investments heading into the holiday season. As a percent of total revenue, SG&A expense increased 130 basis points to 42.5%.\n36: GAAP net income was $16 million, or 0.3% of total revenue, and Adjusted net loss was $15 million, or (0.3)% of total revenue. In the third quarter of 2025, net income was $11 million, or 0.2% of total revenue, and Adjusted net income was $14 million, or 0.3% of total revenue.\n37: GAAP EPS was $0.06 and Adjusted diluted EPS was $(0.06). In the third quarter of 2025, GAAP and Adjusted diluted EPS were $0.04 and $0.05, respectively.\n38: Adjusted earnings before interest, taxes, and depreciation and amortization (“EBITDA”) was $238 million, or 4.8% of total revenue. In the third quarter of 2025, Adjusted EBITDA was $269 million, or 5.5% of total revenue.\n39: Balance Sheet and Liquidity\n40: Merchandise inventories increased 2.0% year-over-year. The company believes the composition and level of inventories are well-positioned for the holiday season.\n41: The company ended the third quarter of 2026 with cash and cash equivalents of $1.2 billion versus $0.4 billion last year and had $2.0 billion of available borrowing capacity under its asset-based credit facility.\n42: As of the end of the third quarter of 2026, total debt was $2.4 billion. The company has no material debt maturities until 2030.\n43: Shareholder Returns\n44: Through its quarterly dividend, the company returned $50 million in cash to shareholders in the third quarter of 2026 and $151 million in the year-to-date period. Additionally, on October 23, 2026, Macy’s, Inc.’s board of directors declared a regular quarterly dividend of 19.15 cents per share on Macy’s, Inc.’s common stock, payable on January 4, 2027 to shareholders of record at the close of business on December 15, 2026.\n45: During the third quarter of 2026, the company repurchased 2.2 million of its shares for $50 million, bringing total year-to-date repurchases to 7.0 million shares for $150 million. The company had $974 million remaining under its $2.0 billion share repurchase authorization as of the end of the third quarter of 2026.\n46: 1: Comparable sales refers to owned-plus-licensed-plus-marketplace sales. All reported nameplate comparable sales results are on a go-forward basis.\n47: 2: Inclusive of go-forward locations and digital, unless otherwise specified. For Macy’s, Inc. this reflects go-forward locations and digital across all three nameplates.\n48: 3: Fiscal 2025 store closures contributed approximately $30 million of net sales in the third quarter of 2025.\n49: 2026 Guidance\n50: The company revised its annual fiscal year 2026 guidance, including raising comparable sales change and Adjusted EBITDA as a percentage of total revenue guidance, and updating net sales and Adjusted diluted EPS guidance. The company continues to recognize that there are macroeconomic and geopolitical factors that could influence discretionary spend. As such, the company maintains flexibility to respond to changes in the competitive landscape and external environment.\n51: 2\n52: The full outlook for 2026, including the fourth quarter, can be found in the presentation posted to www.macysinc.com/investors. For Macy’s, Inc. the company expects:\n53: Guidance as of\n54: December 2, 2026\n55: Guidance as of\n56: September 10, 2026\n57: Guidance as of\n58: March 18, 2026\n59: Net sales1\n60: $21.725 billion to $21.825 billion\n61: $21.675 billion to $21.825 billion\n62: $21.40 billion to $21.65 billion\n63: Comparable sales change2\n64: 1.2% to 1.6%\n65: 1.0% to 1.5%\n66: (0.5)% to 0.5%\n67: Adjusted EBITDA3 as a percent of total revenue\n68: 7.9% to 8.1%\n69: 7.8% to 8.0%\n70: 7.7% to 7.9%\n71: Adjusted diluted EPS3,4\n72: $2.20 to $2.35\n73: $2.15 to $2.35\n74: $1.90 to $2.10\n75: 1: Reflects the impact of fiscal 2025 store closures which contributed roughly $145 million of annual net sales.\n76: 2: Comparable sales refers to owned-plus-licensed-plus-marketplace sales.\n77: 3: Updated definitions to now exclude gains on sale of real estate and benefit plan income based on the company’s non-GAAP definitions as described in its Form 8-K filed on February 18, 2026.\n78: 4: The impact of any potential future share repurchases associated with the company’s current share repurchase authorization is not considered within guidance.\n79: The company does not provide reconciliations of the forward-looking non-GAAP measures of Adjusted EBITDA as a percent of total revenue and Adjusted diluted EPS to the most directly comparable forward-looking GAAP measures, and is unable to address the probable significance to future results of any items excluded from these measures, because the timing and amount of excluded items are unreasonably difficult to fully and accurately estimate. See Important Information Regarding Non-GAAP Financial Measures.\n80: Conference Call and Webcast\n81: A webcast of Macy's, Inc.’s call with analysts and investors to report its third quarter of 2026 sales and earnings will be held today (December 2, 2026) at 8:00 a.m. ET. Macy’s, Inc.’s webcast, along with the associated presentation, is accessible to the media and general public via the company's website at www.macysinc.com. Analysts and investors may call 1-877-407-0832. A replay of the conference call will be available on the company’s website about two hours after the conclusion of the call. Additional information on Macy’s, Inc., including past news releases, is available at www.macysinc.com/newsroom.\n82: Important Information Regarding Non-GAAP Financial Measures\n83: Please see the final pages of this news release for important information regarding the calculation of the company’s non-GAAP financial measures.\n84: About Macy’s, Inc.\n85: Macy’s, Inc. (NYSE: M) is a trusted source for quality brands through our iconic nameplates – Macy’s, Bloomingdale’s and Bluemercury. Headquartered in New York City, our comprehensive digital and nationwide footprint empowers us to deliver a seamless shopping experience for our customers. For more information, visit www.macysinc.com.\n86: Forward-Looking Statements\n87: All statements in this press release that are not statements of historical fact are forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995. Such statements are based upon the current beliefs and expectations of Macy’s management and are subject to significant risks and uncertainties. Actual results could differ materially from those expressed in or implied by the forward-looking statements contained in this release because of a variety of factors, including Macy’s ability to successfully implement its Bold New Chapter strategy, including the ability to realize the anticipated benefits associated with the strategy, competitive pressures from specialty stores, general merchandise stores, off-price and discount stores, manufacturers’ outlets, the Internet and catalogs and general consumer spending levels, including the impact of the availability and level of consumer debt, conditions to, or changes in the timing of proposed real estate and other transactions, declines in credit card revenues, possible systems failures and/or security breaches, business, legal and ethical challenges related to use of artificial intelligence, Macy’s reliance on foreign sources of production, including risks related to the disruption of imports by labor disputes, regional or global health pandemics, regional political and economic conditions, the effect of potential changes to trade policies, the effect of weather, inflation, inventory shortage, and labor shortages, the potential for the incurrence of charges in connection with the impairment of tangible and intangible assets, including goodwill, the amount and timing of\n88: 3\n89: future dividends and share repurchases, and other factors identified in documents filed by the company with the Securities and Exchange Commission, including under the captions “Forward-Looking Statements” and “Risk Factors” in the company’s Annual Report on Form 10-K for the year ended January 31, 2026. Macy’s, Inc. disclaims any intention or obligation to update or revise any forward-looking statements, whether as a result of new information, future events or otherwise, except as required by law.\n90: Media – Chris Grams\n91: communications@macys.com\n92: Investors – Caitlin Howe\n93: investors@macys.com\n94: 4\n95: MACY’S, INC.\n96: Consolidated Statements of Income (Unaudited) (Note 1)\n97: (All amounts in millions except percentages and per share figures)\n98: 13 Weeks Ended\n99: October 31, 2026\n100: 13 Weeks Ended\n101: November 1, 2025\n102: $ | | % to\n103: Net sales | | % to\n104: Total revenue | | $ | | % to\n105: Net sales | | % to\n106: Total revenue\n107: Net sales | $ | 4,700 | | | | | | | $ | 4,713\n108: Other revenue (Note 2) | 227 | | | 4.8 | % | | | | 200 | | | 4.2 | %\n109: Total revenue | 4,927 | | | | | | | 4,913\n110: Cost of sales | (2,838) | | | (60.4 | %) | | | | (2,855) | | | (60.6 | %)\n111: Selling, general and administrative expenses | (2,094) | | | | | (42.5 | %) | | (2,024) | | | | | (41.2 | %)\n112: Gains on sale of real estate | 29 | | | | | 0.6 | % | | 12 | | | | | 0.2 | %\n113: Impairment, restructuring and other benefits (costs) | 6 | | | | | 0.1 | % | | (4) | | | | | (0.1 | %)\n114: Operating income | 30 | | | | | 0.6 | % | | 42 | | | | | 0.9 | %\n115: Benefit plan income, net | 6 | | | | | | | 4\n116: Interest expense, net | (23) | | | | | | | (25)\n117: Loss on extinguishment of debt | — | | | | | | | (16)\n118: Income before income taxes | 13 | | | | | | | 5\n119: Federal, state and local income tax benefit (Note 3) | 3 | | | | | | | 6\n120: Net income | $ | 16 | | | | | | | $ | 11\n121: Basic earnings per share | $ | 0.06 | | | | | | | $ | 0.04\n122: Diluted earnings per share | $ | 0.06 | | | | | | | $ | 0.04\n123: Average common shares:\n124: Basic | 261.6 | | | | | | 267.7\n125: Diluted | 270.3 | | | | | | 274.6\n126: End of period common shares outstanding | 259.7 | | | | | | 264.9\n127: Supplemental Financial Measures:\n128: Gross Margin (Note 4) | $ | 1,862 | | | 39.6 | % | | | | $ | 1,858 | | | 39.4 | %\n129: Depreciation and amortization expense | $ | 243 | | | | | | | $ | 235\n130: 5\n131: MACY’S, INC.\n132: Consolidated Statements of Income (Unaudited) (Note 1)\n133: (All amounts in millions except percentages and per share figures)\n134: 39 Weeks Ended\n135: October 31, 2026\n136: 39 Weeks Ended\n137: November 1, 2025\n138: $ | | % to\n139: Net sales | | % to\n140: Total revenue | | $ | | % to\n141: Net sales | | % to\n142: Total revenue\n143: Net sales | $ | 14,248 | | | | | | | $ | 14,125\n144: Other revenue (Note 2) | 631 | | | 4.4 | % | | | | 580 | | | 4.1 | %\n145: Total revenue | 14,879 | | | | | | | 14,705\n146: Cost of sales | (8,546) | | | (60.0 | %) | | | | (8,550) | | | (60.5 | %)\n147: Selling, general and administrative expenses | (6,005) | | | | | (40.4 | %) | | (5,881) | | | | | (40.0 | %)\n148: Gains on sale of real estate | 52 | | | | | 0.3 | % | | 44 | | | | | 0.3 | %\n149: Impairment, restructuring and other benefits (costs) | 7 | | | | | — | % | | (33) | | | | | (0.2 | %)\n150: Operating income | 387 | | | | | 2.6 | % | | 285 | | | | | 1.9 | %\n151: Benefit plan income, net | 18 | | | | | | | 12\n152: Interest expense, net | (71) | | | | | | | (77)\n153: Loss on extinguishment of debt | — | | | | | | | (33)\n154: Income before income taxes | 334 | | | | | | | 187\n155: Federal, state and local income tax expense (Note 3) | (85) | | | | | | | (52)\n156: Net income | $ | 249 | | | | | | | $ | 135\n157: Basic earnings per share | $ | 0.95 | | | | | | | $ | 0.50\n158: Diluted earnings per share | $ | 0.92 | | | | | | | $ | 0.48\n159: Average common shares:\n160: Basic | 263.2 | | | | | | 272.4\n161: Diluted | 271.6 | | | | | | 277.1\n162: End of period common shares outstanding | 259.7 | | | | | | 264.9\n163: Supplemental Financial Measures:\n164: Gross Margin (Notes 4) | $ | 5,702 | | | 40.0 | % | | | | $ | 5,575 | | | 39.5 | %\n165: Depreciation and amortization expense | $ | 659 | | | | | | | $ | 672\n166: 6\n167: MACY’S, INC.\n168: Consolidated Balance Sheets (Unaudited) (Note 1)\n169: (millions)\n170: October 31,\n171: 2026\n172: January 31, 2026 | | November 1,\n173: 2025\n174: ASSETS:\n175: Current Assets:\n176: Cash and cash equivalents | $ | 1,220 | | | $ | 1,246 | | | $ | 447\n177: Receivables | 226 | | | 628 | | | 187\n178: Merchandise inventories | 6,424 | | | 4,412 | | | 6,298\n179: Prepaid expenses and other current assets | 418 | | | 387 | | | 433\n180: Income taxes receivable | — | | | — | | | 20\n181: Total Current Assets | 8,288 | | | 6,673 | | | 7,385\n182: Property and Equipment – net | 4,474 | | | 4,743 | | | 4,837\n183: Right of Use Assets | 2,032 | | | 2,136 | | | 2,216\n184: Goodwill | 828 | | | 828 | | | 828\n185: Other Intangible Assets – net | 416 | | | 420 | | | 421\n186: Other Assets | 1,447 | | | 1,438 | | | 1,377\n187: Total Assets | $ | 17,485 | | | $ | 16,238 | | | $ | 17,064\n188: LIABILITIES AND SHAREHOLDERS’ EQUITY:\n189: Current Liabilities:\n190: Short-term debt | $ | 34 | | | $ | — | | | $ | —\n191: Merchandise accounts payable | 3,588 | | | 1,807 | | | 3,436\n192: Accounts payable and accrued liabilities | 2,374 | | | 2,615 | | | 2,452\n193: Income taxes payable | 54 | | | 71 | | | —\n194: Total Current Liabilities | 6,050 | | | 4,493 | | | 5,888\n195: Long-Term Debt | 2,399 | | | 2,432 | | | 2,432\n196: Long-Term Lease Liabilities | 2,564 | | | 2,772 | | | 2,811\n197: Deferred Income Taxes | 815 | | | 805 | | | 727\n198: Other Liabilities | 848 | | | 876 | | | 878\n199: Shareholders' Equity | 4,809 | | | 4,860 | | | 4,328\n200: Total Liabilities and Shareholders’ Equity | $ | 17,485 | | | $ | 16,238 | | | $ | 17,064\n201: 7\n202: MACY’S, INC.\n203: Consolidated Statements of Cash Flows (Unaudited) (Notes 1 and 5)\n204: (millions)\n205: 39 Weeks Ended October 31, 2026\n206: 39 Weeks Ended November 1, 2025\n207: Cash flows from operating activities:\n208: Net income | $ | 249 | | | $ | 135\n209: Adjustments to reconcile net income to net cash provided by operating activities:\n210: Impairment, restructuring and other (benefits) costs | (7) | | | 33\n211: Depreciation and amortization | 659 | | | 672\n212: Stock-based compensation expense | 47 | | | 43\n213: Gains on sale of real estate | (52) | | | (44)\n214: Benefit plans | 5 | | | 2\n215: Amortization of financing costs and premium on acquired debt | 4 | | | 7\n216: Deferred income taxes | 8 | | | 3\n217: Changes in assets and liabilities:\n218: Decrease in receivables | 392 | | | 116\n219: Increase in merchandise inventories | (2,012) | | | (1,832)\n220: Increase in prepaid expenses and other current assets | (35) | | | (59)\n221: Increase in merchandise accounts payable | 1,684 | | | 1,475\n222: Decrease in accounts payable and accrued liabilities | (225) | | | (193)\n223: Decrease in current income taxes | (12) | | | (4)\n224: Change in other assets and liabilities | (119) | | | (107)\n225: Net cash provided by operating activities | 586 | | | 247\n226: Cash flows from investing activities:\n227: Purchase of property and equipment | (260) | | | (272)\n228: Capitalized software | (251) | | | (253)\n229: Proceeds from disposition of assets, net | 128 | | | 95\n230: Other, net | — | | | 5\n231: Net cash used by investing activities | (383) | | | (425)\n232: Cash flows from financing activities:\n233: Debt issued | — | | | 500\n234: Debt issuance costs | — | | | (13)\n235: Debt repaid | (2) | | | (846)\n236: Debt repurchase premium and expenses | — | | | (27)\n237: Dividends paid | (151) | | | (149)\n238: Increase in outstanding checks | 75 | | | 52\n239: Acquisition of treasury stock | (154) | | | (200)\n240: Issuance of common stock, net | 3 | | | —\n241: Net cash used by financing activities | (229) | | | (683)\n242: Net decrease in cash, cash equivalents and restricted cash | (26) | | | (861)\n243: Cash, cash equivalents and restricted cash beginning of period | 1,249 | | | 1,310\n244: Cash, cash equivalents and restricted cash end of period | $ | 1,223 | | | $ | 449\n245: 8\n246: MACY’S, INC.\n247: Consolidated Financial Statements (Unaudited)\n248: Notes:\n249: (1)As a result of the seasonal nature of the retail business, the results of operations for the 13 and 39 weeks ended October 31, 2026 and November 1, 2025 (which do not include the Christmas season) are not necessarily indicative of such results for the fiscal year.\n250: (2)Other Revenue is inclusive of the following amounts. All amounts in millions except percentages.\n251: 13 Weeks Ended\n252: October 31, 2026\n253: 13 Weeks Ended\n254: November 1, 2025\n255: $ | | % to\n256: Net sales | | $ | | % to\n257: Net sales\n258: Credit card revenues, net | $ | 178 | | | 3.8 | % | | $ | 158 | | | 3.4 | %\n259: Macy's Media Network revenue, net | 49 | | | 1.0 | % | | 42 | | | 0.9 | %\n260: Other Revenue | $ | 227 | | | 4.8 | % | | $ | 200 | | | 4.2 | %\n261: Net Sales | $ | 4,700 | | | | | $ | 4,713\n262: 39 Weeks Ended\n263: October 31, 2026\n264: 39 Weeks Ended\n265: November 1, 2025\n266: $ | | % to\n267: Net sales | | $ | | % to\n268: Net sales\n269: Credit card revenues, net | $ | 507 | | | 3.6 | % | | $ | 464 | | | 3.3 | %\n270: Macy's Media Network revenue, net | 124 | | | 0.9 | % | | 116 | | | 0.8 | %\n271: Other Revenue | $ | 631 | | | 4.4 | % | | $ | 580 | | | 4.1 | %\n272: Net Sales | $ | 14,248 | | | | | $ | 14,125\n273: (3)The income tax benefit of $3 million and expense of $85 million, or 23.1% and 25.4% of pretax income, for the 13 and 39 weeks ended October 31, 2026, respectively, and income tax benefit of $6 million and expense of $52 million, or 120.0% and 27.8% of pretax income, for the 13 and 39 weeks ended November 1, 2025, respectively, reflect a different effective tax rate as compared to the Company’s federal income tax statutory rate of 21%. The income tax effective rates for the 13 and 39 weeks ended October 31, 2026 and November 1, 2025 were impacted primarily by the recognition of return-to-provision adjustments associated with the filings of the Company’s 2025 and 2024 U.S. Federal income tax returns during each respective period, as well as the effect of state and local taxes.\n274: (4)Gross margin is defined as net sales less cost of sales.\n275: (5)Restricted cash of $3 million and $2 million is included within cash, cash equivalents and restricted cash as of October 31, 2026 and November 1, 2025, respectively.\n276: 9\n277: MACY’S, INC.\n278: Important Information Regarding Non-GAAP Financial Measures\n279: The company reports its financial results in accordance with U.S. generally accepted accounting principles (“GAAP”). However, management believes that certain non-GAAP financial measures provide users of the company's financial information with additional useful information in evaluating operating performance. Management believes that earnings before interest and taxes (“EBIT”) and earnings before interest, taxes, depreciation and amortization (“EBITDA”), which are non-GAAP financial measures, provide meaningful information about its operational efficiency by excluding the impact of changes in tax law and structure, debt levels and capital investment. In addition, management believes that excluding certain items that are not associated with the company’s core operations and that may vary substantially in frequency and magnitude from period-to-period net income, diluted earnings per share and EBITDA provides useful supplemental measures that assist in evaluating the company's ability to generate earnings and leverage sales, respectively, and to more readily compare these metrics between past and future periods. Management also believes that Adjusted EBIT and Adjusted EBITDA are frequently used by investors and securities analysts in their evaluations of companies, and that such supplemental measures facilitate comparisons between companies that have different capital and financing structures and/or tax rates. The Company uses certain non-GAAP financial measures as performance measures for components of executive compensation.\n280: The company does not provide reconciliations of the forward-looking non-GAAP measures of Adjusted EBITDA as a percent of total revenue and adjusted diluted earnings per share to the most directly comparable forward-looking GAAP measures, and is unable to address the probable significance to future results of any items excluded from these measures, because the timing and amount of excluded items are unreasonably difficult to fully and accurately estimate.\n281: Non-GAAP financial measures should be viewed as supplementing, and not as an alternative or substitute for, the company's financial results prepared in accordance with GAAP. Certain of the items that may be excluded or included in non-GAAP financial measures may be significant items that could impact the company's financial position, results of operations or cash flows and should therefore be considered in assessing the company's actual and future financial condition and performance. The methods used by the company to calculate its non-GAAP financial measures may differ significantly from methods used by other companies to compute similar measures. As a result, any non-GAAP financial measures presented herein may not be comparable to similar measures provided by other companies.\n282: 10\n283: Non-GAAP financial measures, excluding certain items below, are reconciled to the most directly comparable GAAP measure as follows:\n284: •Adjusted EBIT and adjusted EBITDA are reconciled to GAAP net income.\n285: •Adjusted net income (loss) is reconciled to GAAP net income.\n286: •Adjusted diluted earnings (loss) per share is reconciled to GAAP diluted earnings per share.\n287: Adjusted EBIT and Adjusted EBITDA\n288: (millions)\n289: 13 Weeks Ended\n290: October 31, 2026\n291: 13 Weeks Ended\n292: November 1, 2025\n293: Net income | $ | 16 | | | $ | 11\n294: Federal, state and local income tax benefit | (3) | | | (6)\n295: Interest expense, net | 23 | | | 25\n296: Loss on extinguishment of debt | — | | | 16\n297: Benefit plan income, net | (6) | | | (4)\n298: Impairment, restructuring and other (benefits) costs | (6) | | | 4\n299: Gains on sale of real estate | (29) | | | (12)\n300: Adjusted EBIT | (5) | | | 34\n301: Depreciation and amortization | 243 | | | 235\n302: Adjusted EBITDA | $ | 238 | | | $ | 269\n303: 39 Weeks Ended\n304: October 31, 2026\n305: 39 Weeks Ended\n306: November 1, 2025\n307: Net income | $ | 249 | | | $ | 135\n308: Federal, state and local income tax expense | 85 | | | 52\n309: Interest expense, net | 71 | | | 77\n310: Loss on extinguishment of debt | — | | | 33\n311: Benefit plan income, net | (18) | | | (12)\n312: Impairment, restructuring and other (benefits) costs | (7) | | | 33\n313: Gains on sale of real estate | (52) | | | (44)\n314: Adjusted EBIT | 328 | | | 274\n315: Depreciation and amortization | 659 | | | 672\n316: Adjusted EBITDA | $ | 987 | | | $ | 946\n317: 11\n318: Adjusted Net Income (Loss) and Adjusted Diluted Earnings (Loss) Per Share\n319: (All amounts in millions except per share figures)\n320: 13 Weeks Ended\n321: October 31, 2026\n322: 13 Weeks Ended\n323: November 1, 2025\n324: Net\n325: Income (Loss)\n326: Diluted\n327: Earnings (Loss)\n328: Per Share\n329: Net\n330: Income\n331: Diluted\n332: Earnings\n333: Per Share\n334: As reported | $ | 16 | | | $ | 0.06 | | | $ | 11 | | | $ | 0.04\n335: Loss on extinguishment of debt | — | | | — | | | 16 | | | 0.06\n336: Benefit plan income, net | (6) | | | (0.02) | | | (4) | | | (0.02)\n337: Impairment, restructuring and other (benefits) costs | (6) | | | (0.03) | | | 4 | | | 0.01\n338: Gains on sale of real estate | (29) | | | (0.11) | | | (12) | | | (0.04)\n339: Income tax impact of items identified above | 10 | | | 0.04 | | | (1) | | | —\n340: As adjusted to exclude items above | $ | (15) | | | $ | (0.06) | | | $ | 14 | | | $ | 0.05\n341: 39 Weeks Ended\n342: October 31, 2026\n343: 39 Weeks Ended\n344: November 1, 2025\n345: Net\n346: Income\n347: Diluted\n348: Earnings\n349: Per Share\n350: Net\n351: Income\n352: Diluted\n353: Earnings\n354: Per Share\n355: As reported | $ | 249 | | | $ | 0.92 | | | $ | 135 | | | $ | 0.48\n356: Loss on extinguishment of debt | — | | | — | | | 33 | | | 0.12\n357: Benefit plan income, net | (18) | | | (0.07) | | | (12) | | | (0.04)\n358: Impairment, restructuring and other (benefits) costs | (7) | | | (0.03) | | | 33 | | | 0.12\n359: Gains on sale of real estate | (52) | | | (0.19) | | | (44) | | | (0.16)\n360: Income tax impact of items identified above | 19 | | | 0.07 | | | (2) | | | (0.01)\n361: As adjusted to exclude items above | $ | 191 | | | $ | 0.70 | | | $ | 143 | | | $ | 0.51\n362: 12"
+    },
+    "peer_facts": {},
+    "financialdatasets_crosscheck": {
+      "source": "https://api.financialdatasets.ai/financials/",
+      "retrieved_at": "2026-12-06T21:10:44.284220-05:00",
+      "analysis_date": "2026-12-06",
+      "basis": "Both sources derive from SEC filings; numeric agreement does not independently establish correctness or definition equivalence.",
+      "rows": [
+        {
+          "concept": "total_revenue",
+          "period_label": "current",
+          "sec_tag": "us-gaap:Revenues",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 22621000000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "revenue",
+          "provider_fact": {
+            "ticker": "M",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-27",
+            "accession_number": "0001628280-26-021721",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/794367/000162828026021721/0001628280-26-021721-index.htm",
+            "value": "22621000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "total_revenue",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:Revenues",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 23006000000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "revenue"
+        },
+        {
+          "concept": "operating_income",
+          "period_label": "current",
+          "sec_tag": "us-gaap:OperatingIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 1030000000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "operating_income",
+          "provider_fact": {
+            "ticker": "M",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-27",
+            "accession_number": "0001628280-26-021721",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/794367/000162828026021721/0001628280-26-021721-index.htm",
+            "value": "1030000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "operating_income",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:OperatingIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 909000000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "operating_income"
+        },
+        {
+          "concept": "net_income",
+          "period_label": "current",
+          "sec_tag": "us-gaap:NetIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 642000000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "net_income",
+          "provider_fact": {
+            "ticker": "M",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-27",
+            "accession_number": "0001628280-26-021721",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/794367/000162828026021721/0001628280-26-021721-index.htm",
+            "value": "642000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "net_income",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:NetIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 582000000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "net_income"
+        },
+        {
+          "concept": "diluted_eps",
+          "period_label": "current",
+          "sec_tag": "us-gaap:EarningsPerShareDiluted",
+          "sec_unit": "USD/shares",
+          "sec_fact": {
+            "val": 2.32,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "earnings_per_share_diluted",
+          "provider_fact": {
+            "ticker": "M",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-27",
+            "accession_number": "0001628280-26-021721",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/794367/000162828026021721/0001628280-26-021721-index.htm",
+            "value": "2.32"
+          },
+          "difference_provider_minus_sec": "0.00"
+        },
+        {
+          "concept": "diluted_eps",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:EarningsPerShareDiluted",
+          "sec_unit": "USD/shares",
+          "sec_fact": {
+            "val": 2.07,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "earnings_per_share_diluted"
+        },
+        {
+          "concept": "stockholders_equity",
+          "period_label": "current",
+          "sec_tag": "us-gaap:StockholdersEquity",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 4860000000,
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "balance_sheets",
+          "provider_field": "shareholders_equity",
+          "provider_fact": {
+            "ticker": "M",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-27",
+            "accession_number": "0001628280-26-021721",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/794367/000162828026021721/0001628280-26-021721-index.htm",
+            "value": "4860000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "stockholders_equity",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:StockholdersEquity",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 4552000000,
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "balance_sheets",
+          "provider_field": "shareholders_equity"
+        },
+        {
+          "concept": "cash_and_cash_equivalents",
+          "period_label": "current",
+          "sec_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 1246000000,
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "cash_and_cash_equivalents",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 1306000000,
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_noncurrent",
+          "period_label": "current",
+          "sec_tag": "us-gaap:LongTermDebtAndCapitalLeaseObligations",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 2432000000,
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_noncurrent",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:LongTermDebtAndCapitalLeaseObligations",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 2773000000,
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_current",
+          "period_label": "current",
+          "sec_tag": "us-gaap:DebtCurrent",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 0,
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_current",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:DebtCurrent",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 6000000,
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "cash_from_operations",
+          "period_label": "current",
+          "sec_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 1430000000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "cash_flow_statements",
+          "provider_field": "net_cash_flow_from_operations",
+          "provider_fact": {
+            "ticker": "M",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-27",
+            "accession_number": "0001628280-26-021721",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/794367/000162828026021721/0001628280-26-021721-index.htm",
+            "value": "1430000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "cash_from_operations",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 1278000000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "cash_flow_statements",
+          "provider_field": "net_cash_flow_from_operations"
+        },
+        {
+          "concept": "additions_to_property_and_equipment",
+          "period_label": "current",
+          "sec_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 373000000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "additions_to_property_and_equipment",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 518000000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        }
+      ],
+      "status": "completed"
+    },
+    "filing_10k": "[Excerpt selected from filing; omitted lines are not evidence of absence.]\n33: Indicate by check mark whether the registrant is a large accelerated filer, an accelerated filer, a non-accelerated filer, a smaller reporting company, or an emerging growth company. See the definitions of “large accelerated filer,” “accelerated filer,” “smaller reporting company,” and “emerging growth company,” in Rule 12b-2 of the Exchange Act.\n35: Non-Accelerated Filer | o | | Emerging Growth Company | o | | Smaller Reporting Company | o\n36: If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. o\n41: The aggregate market value of the registrant's common stock held by non-affiliates of the registrant as of the last business day of the registrant's most recently completed second fiscal quarter (August 1, 2025) was approximately $3,307,905,601.\n55: PART I\n56: Item 1. Business\n58: Item 1A. Risk Factors\n75: Item 7. Management's Discussion and Analysis of Financial Condition and Results of Operations\n77: Item 7A. Quantitative and Qualitative Disclosures About Market Risk\n79: Item 8. Financial Statements and Supplementary Data\n98: Item 14. Principal Accountant Fees and Services\n111: This Annual Report on Form 10-K and other reports, statements and information previously or subsequently filed by the Company with the Securities and Exchange Commission (\"the SEC\") contain or may contain forward-looking statements. Such forward-looking statements are based upon the beliefs and assumptions of, and on information available to, the management of the Company at the time such statements are made. The following are or may constitute forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995: (i) statements preceded by, followed by or that include the words “may,” “will,” “could,” “should,” “believe,” “expect,” “future,” “potential,” “anticipate,” “intend,” “plan,” “think,” “estimate” or “continue” or the negative or other variations thereof and (ii) statements regarding matters that are not historical facts. Such forward-looking statements are subject to various risks and uncertainties, including risks and uncertainties relating to:\n113: •the Company's ability to successfully implement the Bold New Chapter strategy, including the ability to realize the anticipated benefits within the expected time frame or at all;\n114: •the success of the Company's operational decisions, including product sourcing, merchandise mix and pricing and marketing and strategic initiatives, such as re-imagining its best stores, expanding luxury business and advancing supply chain capabilities;\n117: •transactions and strategy involving the Company's real estate portfolio;\n118: •the seasonal nature of the Company's business;\n122: •possible systems failures and/or security breaches or other types of cybercrimes or cybersecurity attacks, including any security breach that results in the theft, transfer or unauthorized disclosure of customer, employee or company information, or the failure to comply with various laws applicable to the Company in the event of such a breach;\n123: •business, legal and ethical challenges related to our use of artificial intelligence in our business operations;\n124: •possible changes or developments in social, economic, business, industry, market, legal and regulatory circumstances and conditions, including supply chain disruptions, inventory shortage, labor shortages, wage pressures and rising inflation, and their related impact on costs;\n125: •possible actions taken or omitted to be taken by third parties, including customers, suppliers, business partners, competitors, banks and other financial institutions and legislative, regulatory, judicial and other governmental authorities and officials;\n126: •changes in relationships with vendors and other product and service providers;\n127: •the Company's reliance on foreign sources of production, including risks related to the disruption of imports by labor disputes, regional and global health pandemics and regional political and economic conditions;\n129: •the possible inability of the Company's manufacturers or transporters to deliver products in a timely manner or meet the Company's quality standards;\n133: •the effects of weather and natural disasters, including the impact of climate change and health pandemics, on the Company's business, including the ability to open stores, customer demand and its supply chain, as well as our consolidated results of operations, financial position and cash flows;\n140: In addition to any risks and uncertainties specifically identified in the text surrounding such forward-looking statements, the statements in the immediately preceding sentence and the statements under captions such as “Risk Factors” in reports, statements and information filed by the Company with the SEC from time to time constitute cautionary statements identifying important factors that could cause actual amounts, results, events and circumstances to differ materially from those expressed in or implied by such forward-looking statements.\n144: Item 1. Business.\n146: Macy’s, Inc. (the “Company”, “we”, “us” or “our”) is a premier omnichannel retail organization that operates 665 stores, websites and mobile applications under three iconic brands: Macy's, Bloomingdale's and Bluemercury. The Company sells a wide range of merchandise, including apparel and accessories, cosmetics, home furnishings and other consumer goods and operates across a broad spectrum that spans from value-conscious, off-price shoppers to premium luxury consumers. Macy’s, Inc. leverages its multi-brand, multi-category and multi-channel model to provide a high level of flexibility to read and react to shifting consumer demand and caters to an annual customer base of nearly 40 million active consumers.\n147: •Macy’s is a modern department store that provides a wide range of merchandise, encompassing men's, women's and children's apparel and accessories, cosmetics, home furnishings and other consumer goods. Macy's seeks to attract a broad, middle-to-higher-income customer base by offering compelling, high-quality products, competitive pricing and trusted customer service across its physical and digital channels. To serve different customer segments and trade areas, Macy’s operates full-line and smaller format locations and provides an off-price retail concept through its Macy’s Backstage nameplate.\n148: •Founded over 150 years ago, Bloomingdale’s represents the Company's upscale, premium contemporary-to-luxury department store offering. Bloomingdale's caters to an affluent, multigenerational customer base and positions itself as a store of discovery through vibrant, highly curated shopping environments anchored by exceptional customer service. Bloomingdale’s serves different customer segments and trade areas through its full-line and smaller format locations, Bloomies, as well as its off-price retail concept, Bloomingdale’s The Outlet. In addition, Bloomingdale’s maintains a global presence through its licensed partnerships in Dubai, United Arab Emirates and Al Zahra, Kuwait.\n149: •Bluemercury is a premier luxury beauty and spa services retailer that pioneered a unique, client-first service model through its emphasis on hyper-personalized, high-quality and agnostic beauty interactions in convenient neighborhood locations. Bluemercury's product mix targets the affluent beauty enthusiast, focusing heavily on premium dermatological skincare, clinical treatments and an elevated fragrance assortment.\n151: Strategy\n152: Our multi‑year enterprise strategy, Bold New Chapter, is designed to help the Company return to sustainable, profitable growth by improving the customer experience, elevating product relevance, evolving our store and digital footprint, investing in the growth areas of our business and modernizing our operating model. The strategy is organized around three pillars:\n153: •Strengthen and Reimagine the Macy's Nameplate: We are focused on creating a more relevant and consistent omni-channel experience at Macy's by improving customer service, elevating and modernizing our merchandise assortments and brand curations and prioritizing investments in our go-forward store locations.\n154: •Accelerate and Differentiate Luxury: We view Bloomingdale’s and Bluemercury as differentiated growth platforms within our portfolio and are investing in these brands to support differentiated product curation, enhance customer service and expand digital and selective physical locations.\n155: •Simplify and Modernize End-to-End Operations: We are modernizing our operating model to reduce complexity, improve speed, reliability and inventory productivity and self‑fund customer‑facing investments with cost savings driven by operational efficiencies.\n160: character of customers in the trade areas. Most stores are located at urban or suburban sites, principally in densely populated areas across the United States.\n161: Disaggregation of the Company's net sales by family of business for 2025, 2024 and 2023 was as follows:\n199: The trademarks associated with the Company's private label brands are owned by the Company. Our brands, trademarks and other intellectual property (including nameplates and private brands) are important components of our competitive position. We also leverage distinctive branded events and experiences as customer engagement platforms.\n200: Other Revenue\n201: We generate revenue beyond merchandise sales, including through our credit card program, a profit sharing portfolio that is an integral part of our broader retail ecosystem that enhances customer loyalty and engagement, and Macy’s Media Network, our retail media business that enables brand partners to advertise across our platforms and leverage our customer reach.\n203: We maintain distinct customer loyalty programs designed to drive customer retention, engagement and omnichannel shopping behavior.\n204: •Macy's Star Rewards: Under the Macy's Star Rewards program, customers earn points based on their spending using Macy's private label and co-branded credit cards, as well as non-proprietary cards and other forms of tender.\n205: •Bloomingdale's Loyallist and Bluemercury BlueRewards: The Bloomingdale's Loyallist and Bluemercury BlueRewards programs operate as tender-neutral, points-based systems, allowing customers to earn rewards regardless of their chosen payment method.\n206: Our loyalty programs are not standalone marketing and customer engagement tools but are part of our connected retail environment and play an integral role in supporting the Company’s strategy through growing customer lifetime value and supporting increased customer spend and retention.\n208: The Company’s business is seasonal, with a significant portion of annual sales and earnings typically occurring in the fourth quarter, which includes the holiday selling period. Our working capital requirements fluctuate to support the seasonal nature of our business, increasing in mid-summer in anticipation of the fall merchandising season and increasing substantially prior to the months of November and December when the Company carries significantly higher inventory levels.\n210: The Company utilizes a globally diversified network of suppliers to source its merchandise across its nameplates and leverages a sourcing strategy to avoid reliance on any single vendor to mitigate supply chain and inventory risks. During\n214: Competition\n215: The Company operates in a highly competitive retail landscape, competing with a broad set of retailers and platforms, including department stores, off-price retailers, specialty retailers, mass merchants, marketplaces and direct-to-consumer brands. Competitive factors include customer experience, brand relevance and newness, value and pricing clarity, convenience, service, speed and reliability of fulfillment and digital experience quality.\n217: We are subject to extensive laws and regulations across jurisdictions, including those related to consumer protection, employment, workplace safety, data privacy and data protection, environmental compliance, trade and customs and other areas. We maintain policies and procedures intended to support compliance, and we operate our business in accordance with standards and procedures designed to comply with these laws and regulations. We believe that we are compliant with such laws and regulations in all material respects and do not expect that continued compliance with such regulations will have a material effect upon capital expenditures, earnings, or our competitive position.\n223: At Macy's Inc., we strive to be the preferred employer across our brands through an unwavering passion and commitment to our customers, communities and employees (called colleagues). The Company's workplace is guided by its social purpose, called Mission Every One, to create a brighter future for all.\n224: The Company gathers colleague feedback at key times throughout the colleague lifecycle from onboarding to offboarding and provides regular venues for colleagues to ask questions and share their opinions, such as Ask Me Anything sessions, town halls and colleague resource groups. The Company formally solicits feedback from all colleagues through a company-wide Culture Pulse Survey. The results are shared across the organization to provide visibility to both managers (called people leaders) and colleagues, to help create opportunities for open and constructive discussions among teams and to facilitate action planning to improve the colleague experience.\n226: Macy's, Inc. believes that learning goes hand in hand with career growth, personal satisfaction and outstanding results. The Company aspires to create a learning culture where colleagues can build their skills, apply their learning to address business challenges and share their knowledge, including their experiences, to help others grow. Learning is accessible through the Company's self-directed learning experience platform as well as through technology, social learning and meaningful experiences and exposures with colleagues. In 2025, the LinkedIn Learning catalog was made available to all Macy’s, Inc. colleagues.\n232: Macy's, Inc. offers comprehensive benefits and an awards strategy that is designed to recognize performance and talent development. Eligible colleagues have varied medical plan options to meet individual needs. The Company provides paid time-off, parental leave and holiday pay, as well as a company 401(k) plan and match, dependent care flexible spending account and a colleague merchandise discount for eligible colleagues.\n234: As part of our commitment to pay transparency, all colleagues have access to view their role's pay zone and salary range, ensuring colleagues understand their earnings potential. In addition, pay ranges are viewable on all job postings nationwide. People leaders and salaried colleagues have access to on-demand Compensation Education webinars to learn how pay is determined and to deep dive into our incentive programs.\n236: As of January 31, 2026, Macy's, Inc. had approximately 90,134 full-time and part-time U.S. employees, on a combined basis. Macy's and Bloomingdale's workforce, on a combined basis, is comprised of approximately 66% ethnically diverse colleagues (with 30% at the director and above levels) and 72% female colleagues. Because of the seasonal nature of the retail business, the number of employees peaks during the holiday season. Approximately 8% of employees are represented by unions.\n238: The Company's relationships with its customers, colleagues and the communities it serves drive a deep sense of stewardship in how the Company interacts with its stakeholders. The guiding principles of the Company's corporate responsibility strategy are:\n239: •managing the environmental impact of its business;\n242: The Company proactively engages with its stakeholders on corporate responsibility issues that span the breadth of its operations. This includes transparency, product responsibility and supply chain and energy management. Macy's, Inc. is guided in its actions and reporting by its stakeholders and by third-party frameworks, including Sustainability Accounting Standards Board Multiline and Specialty Retailers & Distributors standards and the Task Force on Climate-related Financial Disclosures.\n243: The Company continues to advance its corporate responsibility strategy as it responds to evolving stakeholder expectations. Certain highlights of recent accomplishments include earning a B score on its 2025 CDP Climate Change Report and a C for the first time completion of the CDP Water Report, both covering fiscal year 2024, expanding preferred materials (as defined by the Textile Exchange) in Macy's Private Brand products managed by the Macy's Sourcing Team and launching Conscious Beauty with clearly define program pillars on Macy's.com. We continued to drive positive change for all workers across the Macy's Private Brand value chain, through our partnership with RISE: Reimagining Industry to Support Equality, an initiative to support collaborative industry action at scale to support workers in global garment, footwear and home-textiles supply chains. In 2025, we directly added 4 new factories to the program and another 8 with industry peers for a total of 67 since the program began in 2022. Our collaboration with the World Wildlife Fund supported initiatives in regions experiencing high water stress, including, for example, water initiatives in Vietnam with Planet Water.\n263: Olivier Bron has served as Chief Executive Officer, Bloomingdale’s since 2023; prior thereto he served as Chief Executive Officer of Central Group and Robinson Department Stores, Thailand, a department store chain, from 2021 to 2023, Chief Operating Officer of Galeries Lafayette/BHV Marais, a department store chain, from 2018 to 2021 and Director of Strategy from 2014 to 2018 and Principal at Bain & Company, from 2002 to 2014.\n264: Paul Griscom has served as Senior Vice President and Controller of the Company since 2020; prior thereto he served as Vice President and interim Principal Accounting Officer in 2020, Vice President, Financial Reporting and Accounting Services from 2019 to 2020, Vice President, Financial Reporting from 2017 to 2019, Director of Financial Reporting from 2016 to 2017, Director, Training & Products, GAAP Dynamics from 2012 to 2016 and held various positions at KPMG LLP from 2000 to 2012.\n265: Item 1A. Risk Factors.\n266: In evaluating the Company, the risks described below and the matters described under “Forward-Looking Statements” should be considered carefully. Such risks and matters are numerous and diverse, may be experienced continuously or intermittently, and may vary in intensity and effect. Although the risks are organized by heading, and each risk is described separately, many of the risks are interrelated. Any of such risks and matters, individually or in combination, could have a material adverse effect on our business, financial condition, results of operations and cash flows, as well as on the attractiveness and value of an investment in the Company's securities. While we believe we have identified and discussed below the key risk factors affecting our business, there may be additional risks and uncertainties that are not presently known or that are not currently believed to be significant that may adversely affect our business, financial condition, results of operations or cash flows in the future.\n267: Strategic, Operational and Competitive Risks\n268: Our strategic plans and initiatives may not be successful, which could negatively affect our profitability and growth.\n269: We completed the second year executing Bold New Chapter, a strategy that prioritizes improving the shopping environment and elevating the customer experience, while closing unproductive Macy's stores to focus resources and investments on the go-forward enterprises. Progress on the three pillars within the strategy included:\n271: •Accelerate luxury growth: new brand launches and exclusive partnerships at Bloomingdale's and continued comparable sales growth at Bluemercury; and\n274: •Simplify and modernize end-to-end operations: opened new state-of-the-art fulfillment and store replenishment center, China Grove, helping to modernize our supply chain and providing the opportunity to increase accuracy and timeliness of deliveries, reduce delivery costs, invest in growth ambitions and simplify our business model.\n275: We plan to continue to make value-enhancing investments to support these initiatives primarily focused on digital and technology, data and analytics, supply chain modernization and omni-channel capabilities. These initiatives have required and will continue to require our management, colleagues and contractors to make changes in our business operations and to improve productivity and profitability, and are subject to the ability to attract and retain skilled personnel to support the initiatives. We face challenges in executing the Bold New Chapter strategy and initiatives in the current environment of heightened inflation, tariffs, economic uncertainty, geopolitical disruption and other macroeconomic conditions that may impact discretionary spending. Our ability to achieve sustainable, profitable growth is subject to the successful implementation of our strategic plans and realization of anticipated benefits and savings. If we are unable to successfully execute our strategic plans and initiatives to achieve the intended results or these investments or initiatives do not perform as expected or create implementation or operational challenges, our profitability and growth could suffer.\n276: We may not timely identify or effectively respond to consumer needs, expectations, or trends, which could adversely affect our relationship with customers, the demand for our products and services and our market share.\n277: The success of our business depends in part on our ability to identify and respond to evolving trends in demographics and shifts in consumer preferences, expectations and needs. It is difficult to successfully predict the products and services our customers will demand. As customers expect a more personalized experience, our ability to collect, use and protect relevant customer data is important to our ability to effectively meet their expectations, but is subject to the impact of legislation or regulations governing data privacy, security and other external factors. Customer preferences and expectations related to sustainability of products and operations are also increasing. If we do not successfully differentiate the shopping experience to meet the individual needs and expectations of or within a customer group, we may lose market share with respect to those customers.\n279: We depend on our advertising, marketing and loyalty programs to increase awareness of our brands and build a personalized customer experience. If these programs are not successful, our sales and results of operations could be adversely affected.\n280: Our sales and operating results depend on our ability to manage our inventory, merchandise selection and protect against inventory shortage.\n281: Our profitability depends on our ability to manage inventory levels and merchandise selection. Overestimating customer demand for merchandise can result in the need to record unplanned and incremental inventory discounts or liquidations and sell excess inventory at clearance prices, negatively impacts our gross margins and operating results. Underestimating customer demand for merchandise can lead to insufficient inventory to meet demands, missed sales opportunities and negative customer experiences. If we are unable to protect against inventory shortage, our results of operations and financial condition could be adversely affected.\n282: The Company faces significant competition and depends on its ability to differentiate itself in retail's ever-changing environment.\n283: We conduct our retail merchandising business under highly competitive conditions. Although Macy's, Inc. is one of the nation's largest retailers, we have numerous and varied competitors at the national and local levels and digital competitors at the global level, including department stores, specialty stores, general merchandise stores, manufacturers' outlets and websites, off-price and discount stores, online retailers and catalogs, among others. Competition is characterized by many factors, including assortment, advertising, price, quality, service, location, reputation and credit availability. Any failure by us to compete effectively could negatively affect our business and results of operations.\n284: We face pressures to not only compete from a price perspective with our competitors, some of whom sell the same products, but also to differentiate Macy's, Inc.'s merchandise offerings, services and shopping experiences to stay relevant as a modern department store in retail's ever-changing environment. Macy's continues to execute its Bold New Chapter strategy which includes elevating merchandise relevance, evolving its store footprint, investing in the growth areas of the business and modernizing its operating model. Insufficient, untimely or misguided investments in these areas could significantly impact our profitability and growth.\n285: We are applying artificial intelligence to how customers discover, shop and engage with our brands through intelligent shopping assistance, agentic commerce and hyper-personalized experience. We are also experimenting with AI in merchandising, planning and marketing to optimize inventory and demand decisions, among other uses. If our competitors are able to deploy AI technology more effectively or faster, we could lose competitive advantage or market share.\n286: In addition, a significant decline in customer store traffic or migration of sales from brick-and-mortar stores to digital platforms could lead to additional store closures, restructuring and other costs that could adversely impact our results of operations and cash flows.\n289: Our ability to grow depends in part on our stores remaining relevant and attractive to customers.\n290: We have overlayed successful innovations from the First 50 Stores to an additional 75 stores (the \"Reimagine 125\") as a key component of the Bold New Chapter strategy such as focused staffing in key departments, enhanced merchandise offerings, modern visual presentations and unique store-level activations and community events. We have opened new off-mall smaller store formats – Macy's small format, Bloomie's and Bloomingdale's the Outlet – in selected markets. In 2022, we introduced permanent Toys “R” Us shops within all Macy's locations. While these store investments, off-mall store formats and in-store shops are intended to improve the customer store experience and drive traffic, realization of these benefits may or may not occur.\n291: Because we rely on the ability of our physical retail locations to attract customers, provide full or curated merchandise selections, drive traffic to digital channels and assist in fulfillment, returns and other omni-channel functions, providing a desirable and sought-out shopping experience is important to our financial success. Changes in consumer shopping habits, continued decline in mall shopping environments, financial difficulties at other anchor tenants, significant mall vacancy issues, mall violence and new on- and off-mall developments could each adversely impact the traffic at current retail locations and lead to a decline in our financial condition or performance.\n292: We may not be able to successfully execute our real estate strategy.\n293: We continue to explore opportunities to monetize our real estate portfolio, including sales of stores as well as non-store real estate, such as warehouses, outparcels and parking garages. We also continue to evaluate our real estate portfolio to identify opportunities where the redevelopment value of our real estate exceeds the value of non-strategic operating locations. This strategy is multi-pronged and may include transactions, strategic alliances or other arrangements with developers or other unrelated third-parties. Where feasible, we may subdivide an existing parcel, continue to operate a store and redevelop any excess parcel for mixed-use, or close the store and redevelop an entire parcel into a mixed-use development, in either event selling the parcel once the site development plan is approved by governmental authorities. Due to the cyclical nature of real estate markets and the risks of real estate development, the performance of our real estate strategy is inherently volatile and could have a significant impact on our results of operations or financial condition.\n294: Our revenues and cash requirements are affected by the seasonal nature of our business.\n295: Our business is seasonal, with a high proportion of revenues and operating cash flows generated during the second half of the year, which includes the fall and the months of November and December. A disproportionate amount of our revenues is realized in the fourth quarter due to this seasonality. Should sales during this period fall below our expectations, a disproportionately negative impact on our annual results of operations could occur.\n296: We generally incur significant additional expenses in the period leading up to the months of November and December in anticipation of higher sales volume in those periods, including costs for additional inventory, advertising and employees. If we are not successful in executing our sales strategy during this period, we may have to sell the inventory at significantly reduced prices or may not be able to sell the inventory at all, which could have a material adverse effect on our results of operations and cash flows.\n298: Our business is dependent upon attracting, training, developing and retaining quality employees at all levels of the organization, and management personnel to develop and effectively execute successful business strategies. Macy's, Inc. has a large number of employees, many of whom are in entry level or part-time positions with historically high rates of turnover. Our ability to meet labor needs while controlling costs associated with hiring and training new employees is subject to external factors such as unemployment levels, prevailing wage rates, minimum wage legislation and changing demographics. In recent years, low unemployment, labor shortages, intense competition for talent and a competitive wage environment have impacted our ability to attract, recruit and retain talent.\n299: Increases in labor costs and the cost of employee benefits could impact our financial results and cash flow.\n300: Minimum wage increases by states and wage and benefit increases to attract and retain workers in a tight labor market have increased labor costs in the retail sector. These increased costs pressure our margins and could have a negative impact on our financial results.\n301: Our expenses relating to employee health benefits are significant. Total health care costs have risen over the past several years driven primarily by pharmacy costs, broader medical industry cost increases and demographic shifts to an older enrollment population. Unfavorable changes in the cost of employee health benefits could negatively affect our financial results and cash flow.\n302: If revenue from our private label and co-branded credit cards decline, our financial and operational results may be negatively impacted.\n306: services Macy's and Bloomingdale's private label and co-branded credit cards. Under the Program Agreement, which extends until March 31, 2030, Citibank owns the credit card receivables generated from sales through the credit cards and the Company receives fees and shares in profits based on a tiered return on the receivables portfolio net of program expenses. Credit card revenues, net were $669 million, or approximately 3.1% of net sales, for 2025. Deterioration in economic conditions could adversely affect the volume of new credit accounts, the amount of credit card program balances and the ability of credit card holders to pay their balances. These conditions could result in the Company receiving lower payments under the credit card program.\n307: In addition, shifts from sales through our proprietary credit cards to debit products and alternative buy-now-pay-later payment methods may result in increased costs and could have a negative impact to credit card revenues due to potentially reduced credit card receivable balances.\n308: Credit card operations are subject to many federal and state laws that may impose certain requirements and limitations on credit card providers. Citibank and our subsidiary Macy's Credit Operations, LLC, may be required to comply with regulations that may negatively impact the operation of our proprietary credit card. This negative impact may affect our revenue streams derived from the credit cards receivables portfolio and our financial results.\n310: Our defined benefit plan funding requirements or plan settlement expense could impact our financial results and cash flow.\n311: Significant changes in interest rates, decreases in the fair value of plan assets and timing and amount of benefit payments could affect the funded status of our plans and could increase future funding requirements of the plans. A significant increase in future funding requirements could have a negative impact on our financial condition, results of operations or cash flows.\n312: These plans allow eligible retiring employees to receive lump sum distributions of benefits earned. Under applicable accounting rules, if annual lump sum distributions exceed an actuarially determined threshold of the total of the annual service and interest costs, we would be required to recognize in the current period of operations a settlement expense of a portion of the unrecognized actuarial loss, which could have a negative impact on our results of operations.\n313: If our Company's reputation and brand image are not maintained at a high level, our operations and financial results may suffer.\n314: We believe our reputation and brand image are partially based on the perception that we act equitably and honestly in dealing with our customers, employees, business partners and shareholders. Our reputation and brand image may be deteriorated by any incident that erodes the trust or confidence of our customers or the general public, particularly if the incident results in significant adverse publicity or governmental inquiry. Information about us, whether or not true, may be instantly posted on social media platforms at any time, which could adversely impact our reputation or brand image. The harm could be immediate without affording us an opportunity for redress or correction. Other brand risks include an active shooter incident at a location or injury or death at a parade or other branded event. If our reputation or brand image is damaged, our customers may refuse to continue shopping with us, potential employees may be unwilling to work for us, business partners may be discouraged from seeking future business dealings with us and, as a result, our business and results of operations may suffer.\n315: If we are unable to protect our intellectual property, our brands and business could be damaged.\n316: We believe that our copyrights, trademarks, trade dress, trade secrets and similar intellectual property are important assets and key elements of our strategy, including those related to our private brand merchandise. We rely on copyright and trademark law, trade secret protection and confidentiality agreements with our employees, consultants, vendors and others to protect our proprietary rights. If the steps we take to protect our proprietary rights are inadequate, or if we are unable to protect or preserve the value of our copyrights, trademarks, trade secrets and other proprietary rights for any reason, our merchandise brands and business could be negatively affected.\n317: Infrastructure Risks\n318: Unforeseen disruptions in our distribution and fulfillment centers could have an adverse impact on our business and operations.\n319: Our business depends on the orderly receipt and distribution of merchandise and effective management of our distribution and fulfillment centers. Unforeseen disruptions in operations due to fire, severe weather conditions (including those that may be caused by climate change), natural disasters, health pandemics or other catastrophic events, labor disagreements, or other shipping problems may result in the loss or unavailability of inventory and/or delays in the delivery of merchandise to our stores, fulfillment centers and customers.\n320: Failure of a key information technology system or process could adversely affect our business.\n323: We rely extensively on information technology systems and related personnel to collect, analyze, process, store, manage, transmit and protect transactions and data. Some of these systems are managed or provided by third-party service providers, including certain cloud platform providers. In managing our business, we also rely heavily on the integrity and security of, and consistent access to, this operational and financial data for information such as sales, customer data, employee data, demand forecasting, merchandise ordering, inventory replenishment, supply chain management, payment processing, order fulfillment, customer service and post-purchase matters. For these information technology systems, applications and processes to operate effectively, we or our service providers must maintain and update them. Delays in the maintenance, updates, upgrading or patching of these systems, applications or processes could impair, and on occasion have impaired, their effectiveness or expose us to security risks.\n324: Our systems and the third-party systems with which we interact are subject to, and on occasion have experienced, damage or interruption from a number of causes, including power and other critical infrastructure outages, computer and telecommunications failures, computer viruses, security breaches, internal or external data theft or misuse, cyberattacks, responsive containment measures by us that may involve voluntarily taking systems off line, natural disasters and catastrophic events such as fires, floods, earthquakes, tornadoes, hurricanes or other extreme weather events, public health concerns such as pandemics, military conflicts, acts of war, terrorism or civil unrest, other systems outages, inadequate or ineffective redundancy and design or usage errors or malfeasance by our employees, contractors or third-party service providers. Although we and our third-party service providers seek to maintain our respective systems effectively and to successfully address the risk of compromise of the integrity, security and consistent operations of these systems, these efforts are not always successful. As a result, we or our service providers could experience errors, interruptions, delays or cessations of service in key portions of our information technology infrastructure, which could significantly disrupt our operations or impair data security, impact our ability to operate or access communications, financial or banking systems, be costly, time consuming and resource-intensive to remedy and adversely impact our reputation and relationship with customers, suppliers, shareholders or regulators.\n325: We are making, and expect to continue to make, substantial investments in our information technology systems, infrastructure and personnel, in some cases with the assistance of strategic partners and other third-party service providers. These investments involve replacing existing systems, some of which are older, legacy systems, outsourcing certain technology and business processes to third-party service providers, including the adoption of generative and agentic artificial intelligence (\"AI\") in certain processes, making changes to existing systems including the migration of applications to the cloud, maintaining or enhancing legacy systems, or designing or acquiring new systems. These efforts can result in significant potential risks, including failure of the systems to operate as designed, potential loss or corruption of data, changes in security processes and internal controls, cost overruns, implementation delays or errors and disruption of operations.\n328: AI creates business, legal and ethical challenges.\n329: We use AI as a tool designed to improve customer experience and operational efficiency. AI tools assist us in areas such as customer service, supply chain, personalization, coding, human resources queries, security, marketing and advertising. We include AI in our mandatory compliance training, maintain guidelines requiring internal review and approval for certain AI tools and monitor AI systems for proper functioning. Even with careful governance, use of AI can produce incorrect output, release private or confidential personal or business information used to train models, create algorithmic bias and unintentional discrimination, or generate output that violates intellectual property rights of others. The autonomous nature of agentic AI may present challenges in aligning with current AI governance, including testing protocols, and increase risk that agents may learn to circumvent guardrails. We also face uncertainty regarding evolving federal or state regulation of AI. These risks could have adverse business, legal or regulatory impact or harm our reputation.\n330: Disruptions in our customer-facing technology systems could impair our digital retail strategy and give rise to negative customer experiences.\n331: Through our information technology systems, we are able to provide an improved overall shopping experience that empowers our customers to shop and interact with us from a variety of electronic devices and digital platforms. We use our digital platforms as sales channels for our products and services, as methods of providing inspiration and advertising through Macy's Media Network and as sources of product and other relevant information to our customers to help drive sales. We also have multiple online communities, digital platforms and knowledge centers that allow us to inform, assist and interact with our customers. The retail industry is continually evolving and expanding, with a significant increase in sales initiated online and via mobile applications. We must effectively respond to new developments and changing customer preferences with respect to a digital and interconnected experience. We continually seek to enhance our online and digital properties to provide an attractive, user-friendly interface for our customers. Disruptions, delays, failures or other performance issues with these customer-facing technology systems, or a failure of these systems to meet our or our customers' expectations, could impair the benefits they provide to our business and negatively affect our relationship with our customers and, as a result, our financial performance and results of operations.\n332: Information Security, Cybersecurity, Privacy and Data Management Risks\n333: A breach of our information technology systems could adversely affect our reputation, business partner and customer relationships and operations and result in higher costs.\n334: Through our sales, marketing activities and use of third-party information, we collect and store certain non-public personal information that customers provide to purchase products or services, enroll in promotional programs, register on websites, or otherwise communicate to us. This may include phone numbers, driver license numbers, contact preferences, personal information stored on electronic devices and payment information, including credit and debit card data. We gather and retain information about employees in the normal course of business. We may share sensitive Company data with vendors that assist with certain aspects of our business, such as social media and data analytics firms. In addition, our digital operations depend upon the transmission of confidential information over the internet, such as information permitting cashless payments.\n335: We employ safeguards for the protection of this information and have made significant investments to secure access to our information technology network, the importance of which has increased due to many of our colleagues working remotely. For instance, we have implemented authentication protocols, installed firewalls and anti-virus/anti-malware software, established data security breach preparedness and response plans, conduct continuous risk assessments and mitigate software vulnerability with security patches. We also employ encryption and other methods to protect our data, promote security awareness with our employees and work with business partners in an effort to create secure and compliant systems.\n336: Protections we have in place to safeguard this information may be compromised as a result of third-party security breaches, theft, cyberattacks, including the use of malicious codes, worms, phishing, spyware, denial of service attacks and ransomware errors by employees or employees of third-party vendors, or contractors, misappropriation of data by employees, vendors or unaffiliated third-parties, or other irregularities that may result in persons obtaining unauthorized access to Company data. Unauthorized parties may attempt to gain access to our systems or facilities, or those of third parties with whom we do business, through fraud, trickery, or other forms of deception to employees, contractors, vendors and temporary staff.\n338: Cyber threats are increasing in scope, sophistication and frequency and bad actors are exploiting vulnerabilities to gain access to networks for the purpose of implementing ransomware, which is used to encrypt and steal data both from main and backup systems and causes public-facing business interruptions. Our ability to react, mitigate and restore services from an interruption of our systems and processes is key to avoiding adverse financial impacts resulting from loss of sales, services and the cost of paying a ransom.\n341: Remote work has also created additional challenges to our ability to protect remote workers, corporate networks and cloud environments. We are identifying, tracking and mitigating advanced phishing, malware and attempted credential compromises daily. These attacks are typically occurring on home networks and migrate to the corporate network. However, despite instituting controls for the protection of information, the techniques used to obtain unauthorized access, disable or degrade service change frequently and our systems and networks may nevertheless remain vulnerable to threats and attacks. To date, no cybersecurity incident or attack has had a material impact on our business or results of operations. During the normal course of business, we have experienced and expect to continue to experience attempts to compromise our information systems. We may be unable to protect the integrity of our systems or company data. An alleged or actual unauthorized access or unauthorized disclosure of non-public personal information could:\n342: •materially damage our reputation and brand, negatively affect customer satisfaction and loyalty, expose us to individual claims or consumer class actions, administrative, civil or criminal investigations or actions and infringe on proprietary information; and\n343: •cause us to incur substantial costs, including costs associated with remediation of information technology systems, customer protection costs and incentive payments for the maintenance of business relationships, litigation costs, lost revenues resulting from negative changes in consumer shopping patterns, unauthorized use of proprietary information or the failure to retain or attract customers following an attack. While we maintain insurance coverage that may, subject to policy terms and conditions, cover certain aspects of cyber risks, such insurance coverage may be unavailable or insufficient to cover all losses or all types of claims that may arise in the continually evolving area of cyber risk.\n344: Supply Chain and Third-Party Risks\n345: We depend on vendors and other sources of merchandise, goods and services outside the U.S. Our business has been and could in the future continue to be affected by disruptions in, or other legal, regulatory, political, economic or public health issues associated with, our supply network.\n346: We depend on vendors for timely and efficient access to products we sell. We source the majority of our merchandise from manufacturers located outside the U.S., primarily Asia. In the normal course of business, we provide credit enhancement to our vendors to support accounts receivable factoring and financing with third parties. Current economic conditions may adversely impact our vendors and they may be unable to access financing or become insolvent and unable to supply us with products, or we may be required to increase cash collateral levels or provide guarantees to support our vendors' financing arrangements. Any major changes in tax policy, such as the disallowance of tax deductions for imported merchandise could have a material adverse effect on our business, results of operations and liquidity.\n347: We have experienced delays in merchandise inventory receipts and product delivery due to a shortage of vessels and air freight, port congestion, worker shortage impacting shipping and ports, truck driver shortages, rail congestion at major freight hubs and increased demand for consumer goods. Although these delays have not materially impacted our operations to date, they could potentially have a material adverse impact on future product availability, product mix and sales if the delays escalate. We have also experienced increases in shipping rates from Trans-Pacific ocean carriers due to increases in spot market rates and shortage of shipping capacity from China and other parts of Asia and increases in trucking costs due to truck driver shortages and fuel costs.\n348: The procurement of all our goods and services is subject to the effects of price increases, which we may or may not be able to pass through to our customers. Our procurement of goods and services from outside the U.S. is subject to risks associated with political or financial instability, trade restrictions, tariffs, currency exchange rates, transport capacity and costs, health pandemics, armed conflicts and other factors relating to foreign trade. All of these factors may affect our ability to access suitable merchandise on acceptable terms, are beyond our control and could negatively affect our business and results of operations.\n349: We source certain of our private label products from factories in China, Vietnam, India, Indonesia, Jordan and other countries. Since 2017, the U.S. and China have been engaged in a trade dispute that has involved a number of actions against China including the imposition of tariffs on Chinese imports; sanctions on Chinese military-industrial complex companies; stricter reviews of direct investments in the U.S. by Chinese companies; and detention by U.S. Customs of products made in Xinjiang involving alleged human rights violations, which have or may prompt countersanctions or other retaliatory actions from the Chinese government. In addition, differing policies on China–Taiwan and the Russia–Ukraine war have further strained relations between the countries. These geopolitical, trade and investment tensions have created additional uncertainty and increased risk in doing business in China, including potential supply disruptions and higher costs of our products sourced or imported from China.\n350: Since February 2025, the Trump Administration has imposed tariffs on products imported from more than 90 countries including Canada, Mexico, China and other United States trading partners. On February 20, 2026, the U.S. Supreme Court struck down the “reciprocal” and “fentanyl trafficking” tariffs, ruling the International Emergency Economic Powers Act does not authorize the President to impose those tariffs. In response, President Trump imposed a 150-day 10% tariff on imported goods and indicated it may be increased to 15%. The prior tariffs have had, and the new tariffs are expected to have a negative impact on our gross margin and could lead to selective price increases across our product categories. In addition, volatility in tariff rates and trade policy is creating uncertainty among businesses and consumers that may negatively impact demand for consumer discretionary products and contribute to a heightened competitive promotional landscape.\n353: We continue to evaluate the impact of currently effective tariffs and potential future tariffs, as well as other recent changes in foreign trade policy and the U.S. Administration on our supply chain, costs, sales and profitability, and are working through strategies to mitigate such impact, including reviewing sourcing options and working with our vendors and merchants. At this time, it is unknown how long U.S. tariffs on Chinese and other goods will remain in effect or whether additional tariffs will be imposed. Depending upon their duration and implementation, as well as our ability to mitigate their impact, these changes in foreign trade policy and any recently enacted, proposed and future tariffs on products imported by us from China, as well as general uncertainty in the tariff environment, could negatively impact our business, results of operations and liquidity if they seriously disrupt the movement of products through our supply chain or increase their cost.\n354: If our vendors, or any raw material vendors on which our vendors or our private label business relies, suffer prolonged manufacturing or transportation disruptions due to public health conditions or other unforeseen events, our ability to source product could be adversely impacted which would adversely affect our results of operations.\n355: Disruption of global sourcing activities and quality and other concerns over our own brands could negatively impact brand reputation and earnings.\n356: Economic and civil unrest in areas of the world where we source products, as well as shipping and dockage issues, could adversely impact the availability or cost of our products, or both. Most of the Company's goods imported to the U.S. arrive from Asia through ports located on the U.S. west coast and are subject to potential disruption due to labor unrest or shortages, security issues or natural disasters affecting any or all of these ports. In addition, in recent years, we have increased the number and types of merchandise that are sold under the Company's proprietary brands. While we have focused on the quality of our private brand products, we rely on third-parties to manufacture these products. Such third-party manufacturers may prove to be unreliable, the quality of our globally sourced products may vary from expectations and standards, the products may not meet applicable regulatory requirements which may require us to recall these products, or the products may infringe upon the intellectual property rights of third-parties. We face challenges in seeking indemnities from manufacturers of these products, including the uncertainty of recovering on such indemnity.\n357: We also face concerns relating to human rights, working conditions and other labor rights, and conditions and environmental impact in factories or countries where merchandise that we sell is produced, as well as concerns about transparent sourcing and supply chains. Although we have implemented policies and procedures designed to facilitate compliance with laws and regulations relating to production of merchandise, doing business in foreign countries and importing merchandise, and to screen, train and monitor our private label vendors to confirm safe and ethical treatment of workers in our supply chain, there can be no assurance that our vendors and other third parties with whom we do business will not violate such laws and regulations or our policies, which could lead to reputational harm and could expose us to litigation, investigations, enforcement actions, monetary liability and additional costs that could adversely impact our reputation, results of operations and business.\n358: Material disruptions in relationships with third-parties with whom the Company does business could adversely affect its operations.\n359: The Company is a party to contracts, transactions and business relationships with various third parties, including suppliers, service providers, lenders and participants in joint ventures, strategic alliances and other commercial relationships. In some cases, we depend upon such third parties to provide products, services, advertising, technology infrastructure, development and support, data analytics, logistics, other goods and services to operate our business in the ordinary course, extensions of credit, credit card accounts and related receivables and other matters. Furthermore, third-party vendors may sell products directly to consumers in addition to, or in some cases in lieu of, traditional wholesale channels such as independent stores and retail chains. As our business model depends on offering quality and relevant merchandise brands from third-party vendors in addition to our own private label products, any material disruption in our relationship with such vendors, or material disruption in the products or services provided by other third parties, could adversely affect our revenues, expense structure, earnings and operations.\n360: Economic, Global, Legal and External Risks\n361: The Company's business is subject to discretionary consumer spending, unfavorable economic and political conditions and other related risks.\n362: Our sales are significantly affected by changes in discretionary spending by consumers. Consumer spending may be affected by many factors outside of our control, including general economic conditions, consumer disposable income levels, consumer confidence levels, the availability, cost and level of consumer debt, consumer behaviors towards incurring and paying debt, the cost of basic necessities and other goods, the strength of the U.S. Dollar relative to foreign currencies and the effects of the weather, natural disasters or health pandemics. These factors can have psychological or economic impacts on consumers that affect their discretionary spending habits. Any decline in discretionary spending by consumers could negatively affect our business and results of operations.\n363: Unfavorable global, domestic or regional economic or political conditions and other developments and risks could negatively affect our business and results of operations. For example, unfavorable changes related to interest rates, rates of economic growth, fiscal and monetary policies of governments, inflation, deflation, tax rates and policy, unemployment trends, energy prices and other matters that influence the availability and cost of merchandise, consumer confidence, spending and tourism could negatively affect our business and results of operations. Unstable political conditions, civil unrest, terrorist activities,\n366: armed conflicts or events of extreme violence, including any escalation of the conflict between Russia and Ukraine and the Iran war, may disrupt commerce and could negatively affect our business and results of operations.\n367: Our business could be materially adversely affected by extreme weather conditions, natural disasters or regional or global health pandemics.\n368: Extreme weather conditions, including those that may be caused by climate change, in the areas in which our stores are located could negatively affect our business and results of operations. For example, frequent or unusually heavy snowfall, ice storms, rainstorms, wildfires or other extreme weather conditions over a prolonged period could make it difficult for our customers to travel to our stores and thereby reduce our sales and profitability. Our business is also susceptible to unseasonable weather conditions. For example, extended periods of unseasonably warm temperatures during the winter season or cool weather during the summer season could reduce demand for a portion of our inventory and thereby reduce our sales and profitability. In addition, extreme weather conditions could result in disruption or delay of production and delivery of materials and products in our supply chain and cause staffing shortages in our stores.\n369: Natural disasters such as hurricanes, tornadoes and earthquakes, or a combination of these or other factors, could damage or destroy our facilities or make it difficult for customers to travel to our stores, thereby negatively affecting our business and results of operations.\n370: The COVID-19 pandemic had a significant impact on the retail industry, including our business. Should we experience a regional or global pandemic or other public health crisis, including from a COVID-19 variant, influenza, Respiratory Syncytial Virus, other microorganism, infectious disease or other cause, it could have a significant negative impact on our business, financial condition, results of operations and cash flows.\n371: Legislation, litigation, regulatory requirements or non-compliance could adversely affect our business and results of operations.\n372: We are subject to various federal, state and local laws, rules, regulations, inquiries and initiatives in connection with both our core business operations and our credit card and other ancillary operations (including the Credit Card Act of 2009). Recent and future developments relating to such matters could increase our compliance costs and adversely affect the profitability of our credit card and other operations. Our effective tax rate is impacted by a number of factors, including changes in federal or state tax law, interpretation of existing laws and the ability to defend and support the tax positions taken on historical tax returns. Certain changes in any of these factors could materially impact the Company's effective tax rate and net income. The Inflation Reduction Act, enacted on August 16, 2022, includes a number of provisions that may impact the Company, including a corporate alternative minimum tax on certain large corporations, incentives to address climate change mitigation and other non-income tax provisions, including an excise tax on the repurchase of our stock.\n373: We are also subject to anti-bribery, customs, child labor, truth-in-advertising and other laws, including consumer protection regulations and zoning and occupancy ordinances that regulate retailers generally and/or govern the importation, promotion and sale of merchandise and the operation of retail stores and warehouse facilities. Although we undertake to monitor changes in these laws, if these laws change without our knowledge, or are violated by importers, designers, manufacturers, distributors or agents, we could experience delays in shipments and receipt of goods or be subject to fines or other penalties under the controlling regulations, any of which could negatively affect our business and results of operations. In addition, we are regularly involved in various litigation matters that arise in the ordinary course of our business. Adverse outcomes in current or future litigation could negatively affect our financial condition, results of operations and cash flows.\n374: If our merchandise offerings do not meet applicable safety standards or consumers' expectations regarding safety, we could experience decreased sales, increased costs and/or be exposed to legal and reputational risk. Events that give rise to actual, potential or perceived product safety concerns could expose us to government enforcement action and/or private litigation. Reputational damage caused by real or perceived product safety concerns could negatively affect our business and results of operations.\n376: In addition, our business is subject to complex and rapidly evolving laws addressing data privacy and data protection and companies are under increased regulatory scrutiny with respect to these matters. The Federal Trade Commission and many state attorneys general are interpreting federal and state consumer protection laws to impose standards for the online collection, use, dissemination and security of data. The interpretation and application of existing laws regarding data privacy and data protection are in flux and many states are considering new regulations in this area. Data privacy laws enacted in California, Colorado, Connecticut, Delaware, Florida, Indiana, Iowa, Kentucky, Maryland, Minnesota, Montana, Nebraska, New Hampshire, New Jersey, Oregon, Rhode Island, Tennessee, Texas, Utah and Virginia (as of June 2025) and other applicable U.S. privacy laws or new state or federal laws may limit our ability to collect and use data, require us to modify our data processing practices or result in the possibility of fines, litigation or orders which may have an adverse effect on our business and results of operations. The burdens imposed by these and other laws and regulations that may be enacted, or new interpretations of existing laws and regulations, may also require us to incur substantial costs to reach compliance or change the manner in which we use data.\n380: Climate Change-Related Risks\n381: Climate change, or legal, regulatory, or market measures to address climate change, could adversely affect our business and results of operations.\n382: We have identified certain climate change-related risks that have impacted or may in the future impact our business over the short-, medium- and long-term. The nature of these risks depends on both the physical aspects of climate change as well as legal, regulatory and market requirements, pressure to reduce our carbon footprint and our ability to understand and respond to rapidly evolving developments. Climate change and related measures could have adverse impacts on the Company's business, financial condition and results of operations, including, but not limited to:\n383: •Regulatory Risks. Macy’s, Inc. may be subject to more robust and nuanced compliance measures in any of the markets in which we operate, which may require us to gather new data and externally publish additional environmental information, creating incremental costs. This cost burden could also include potential penalties for noncompliance resulting from enforcement of regulatory requirements such as the SEC final climate disclosure rules (voluntarily stayed pending completion of judicial review of consolidated challenges to the rules by the Court of Appeals for the Eighth Circuit) and the new California climate laws, SB-253 (reporting of Scopes 1, 2 and 3 greenhouse gas emissions) and SB-261 (climate-related risk report). Macy’s, Inc. will incur costs to comply with these regulatory requirements, including environmental advisory/consulting services for emissions management and reporting.\n384: •Reputational Risk. Macy's, Inc. internal stakeholders (colleagues and members of the Board of Directors) or external stakeholders (investors, customers, advocacy groups) expressing concern through public platforms that increase colleague turnover, stall strategic direction and/or limit funding avenues, thereby reducing revenue, having negative impacts on workforce management and planning (such as colleague attraction and retention) or slowing/stopping investments.\n385: Maintaining our Company's reputation and brand image at a high level is critical to our operations and financial results. Reputational risk in relation to climate-related issues encompasses both supply chain issues and our position and progress toward cleaner energy production and consumption. We rely upon a diverse, global network of suppliers and vendors within our supply chain that may expose us to risks from a reputational and brand perspective. Macy's private brands supply chain is and will continue to be impacted by climate change related weather events that may cause supply disruptions.\n386: We face increasing pressure to demonstrate our products are environmentally-friendly. Our efforts to mitigate that risk include using materials or processes that are third-party certified for environmentally-friendly attributes like OEKO-TEX® as well as U.S. Cotton Trust Protocol (\"USCTP\") which provides traceable and preferred cotton. Macy's and Bloomingdale's have curated sitelets online to help strengthen Macy's, Inc.'s position of being identified as a responsible retailer, committed to climate-related and broader environmental topics. These mitigation efforts may not be successful.\n387: •Acute Physical Risk. The Macy's, Inc. physical infrastructure and operations, which may be affected, damaged or interrupted by more frequent and severe weather events such as pluvial /fluvial/coastal flooding, tropical cyclone, drought and wildfire. In addition to damaging physical infrastructure, such events may also impact our workforce and shopping accessibility. This includes the possibility of extreme weather events disrupting Macy's, Inc.'s infrastructure, resulting in increased insurance costs and capital expenditures. The Texas ice storms and coastal hurricanes are both acute physical risk events that have affected Macy’s, Inc. in the past and serve as proxies for other potential acute risks.\n388: •Chronic Physical Risk. The Macy's, Inc. physical infrastructure and operations, which may be affected, damaged or interrupted by intensifying temperatures and water scarcity. Increasing cooling costs, HVAC degradation and colleague productivity decreases are examples of potentially material long-term impacts associated with such chronic risks.\n389: •Risk Related to Resource Use. There is increasing scrutiny on the use of resources, particularly energy sources and energy use. Pressure from regulators, consumers and other stakeholders to find alternatives and/or energy-efficient solutions to reduce our use of natural resources is escalating.\n390: Financial Risks\n395: For example, we recognized $160 million, $88 million and $957 million of non-cash asset impairment charges in fiscal 2025, 2024 and 2023, respectively, primarily related to approximately 150 store locations planned for closure as part of the Bold New Chapter strategy and corporate and other assets. In fiscal 2020, primarily as a result of the impacts of the COVID-19 pandemic, we incurred $3.0 billion of goodwill impairments attributable to the Macy’s reporting unit and the bluemercury reporting unit and $200 million of impairments primarily related to long-lived tangible and right of use assets.\n396: Any significant deterioration in macroeconomic or industry conditions could affect the value of our long-lived assets, right of use assets and goodwill and could result in future impairment charges, which would adversely affect our results of operations.\n397: Inability to access capital markets could adversely affect our business or financial condition.\n398: Changes in the credit and capital markets, including market disruptions, limited liquidity and interest rate fluctuations, may increase the cost of financing or restrict our access to this potential source of future liquidity. A downgrade in the ratings that rating agencies assign to the Company's short- and long-term debt has and may continue to negatively impact our access to the debt capital markets and increase our cost of borrowing. In addition, our asset-based credit facility requires us to maintain a specified fixed charge coverage ratio. Our ability to comply with the ratio may be affected by events beyond our control, including prevailing economic, financial and industry conditions. If our results of operations deteriorate to a point where we are not in compliance with our debt covenants and we are unable to obtain a waiver, much of our debt would be in default and could become due and payable immediately. Our assets may not be sufficient to repay in full this indebtedness, resulting in a need for an alternate source of funding. We cannot make any assurances that we would be able to obtain such an alternate source of funding on satisfactory terms, if at all and our inability to do so could cause the holders of our securities to experience a partial or total loss of their investments in the Company.\n399: Our level of indebtedness may adversely affect our ability to operate our business, remain in compliance with debt covenants, react to changes in our business or the industry in which we operate, or prevent us from making payments on our indebtedness.\n405: •expose us to the risk of increased interest rates to the extent we make borrowings under our asset-based credit facility, which bears interest at a variable rate;\n406: •limit our flexibility in planning for, or reacting to, changes in our business and the industry in which we operate;\n407: •place us at a disadvantage compared to our competitors that have less indebtedness; and\n409: Any of these risks could materially impact our ability to fund our operations or limit our ability to expand our business, which could have a material adverse effect on our business, financial condition and results of operations.\n413: Macy's, Inc. is committed to protecting information that is valuable to our customers and critical to business operations from unauthorized access and disclosure.\n414: Risk Management and Strategy\n415: Macy's, Inc. operates a security operations program that employs a defense-in-depth strategy to provide layers of safeguards against cybersecurity threats. We apply a hybrid security framework model using the National Institute of Standards and Technologies (\"NIST\"), International Organization for Standardization (\"ISO\") 27001, Control Objectives for Information and Related Technologies (\"COBIT\") and Payment Card Industry Data Security Standard (\"PCI DSS\") frameworks as a guide to help us identify, assess and manage cybersecurity risks relevant to our business.\n418: We conduct ongoing risk assessments, as well as internal and external vulnerability scanning and penetration testing of select systems and platforms. We work with our cloud platform providers to implement a consistent security and control environment through a combination of internal, front-end and additional controls, such as access, firewall and authentication controls.\n419: We undertake other activities to manage risks from cybersecurity threats, including: managing access to Company data; use of encryption; procedures to manage information security incidents, both actual and suspected; establishing security standards and procedures for day-to-day operations to promote optimal system performance and maintain the integrity of operational systems; implementing detection, prevention and recovery controls to protect information technology assets; backup procedures to prevent the loss of critical data; and restrictions on software installations, among other practices.\n420: We have an enterprise risk management program that identifies and prioritizes enterprise risks. At committee and Board meetings periodically throughout the year, management discusses the risk exposures identified as being most significant to the Company and the related actions that management may take to monitor such exposures. The program utilizes a network of functional experts with managerial responsibility for various aspects of enterprise risk management. Our oversight of risks from cybersecurity threats have been implemented into our enterprise risk management program.\n424: In the event we experience an actual or threatened cybersecurity incident or attack, our Security team will consult with a third-party security firm when appropriate, perform a root cause analysis and determine both how to address the threat and whether we could take additional steps to improve our security posture. In this regard prior cybersecurity incidents have informed changes to our processes to minimize vulnerabilities. As of the filing of this Annual Report on Form 10-K, we have not experienced a cybersecurity incident or attack, or any risk from cybersecurity threats, that has materially affected, or is reasonably likely to materially affect us, including our business strategy, results of operations or financial condition. However, if as a result of any future attacks our information technology systems are significantly damaged, cease to function properly or are subject to a significant cybersecurity breach, we may suffer an interruption in our ability to manage and operate the business and our business strategy, results of operations or financial condition could be adversely affected. For additional information about risks related to actual or threatened cybersecurity incidents, see “Information Security, Cybersecurity, Privacy and Data Management Risks” in the “Risk Factors” section of this Annual Report on Form 10-K.\n426: The Audit Committee of our Board of Directors is responsible for addressing policies with respect to the Company's risk assessment and risk management, including risks related to data privacy, computerized information controls and cybersecurity and to consider any recommendations for improvement of such controls. The chairperson of the Audit Committee updates the full Board of Directors on these discussions.\n427: The Audit Committee and the full Board of Directors when appropriate, receive regular updates from management on IT security, internal and external security reviews, data protection, risk assessments, breach preparedness, systems disruption risk, threat assessments, response plans and consumer privacy compliance.\n429: The Macy's, Inc. Security team is responsible for assessing and managing material risks from cybersecurity threats, including the prevention, mitigation, detection and remediation of cybersecurity incidents. The Macy's, Inc. Security team is comprised of security professionals with a variety of backgrounds, including former law enforcement, government and military.\n431: Our Chief Information Security Officer (\"CISO\") leads our data protection programs. Our CISO is head of information security, privacy, IT risk, identity and access management and has 33 years with the Company in various roles of increasing responsibilities including Audit Assurance, Computer Operations, Networking and System platforms, including 14 years developing and managing the cybersecurity program. He holds a bachelor’s degree in computer science. The CISO\n464: Cheshire, CT | | Direct to customer | | Leased | | 719\n466: China Grove, NC | | Direct to customer | | Leased | | 2,650\n470: Goodyear, AZ | | Direct to customer | | Owned | | 1,560\n473: Lathrop, CA | | Direct to customer | | Leased | | 273\n476: Martinsburg, WV | | Direct to customer | | Owned | | 2,440\n478: Portland, TN | | Direct to customer | | Owned | | 1,675\n480: Sacramento, CA | | Direct to customer | | Leased | | 385\n486: Tulsa, OK | | Direct to customer | | Owned | | 2,195\n487: Youngstown, OH | | Direct to customer | | Owned | | 610\n489: The Company and its subsidiaries are involved in various proceedings that are incidental to the normal course of their businesses. As of the date of this report, the Company does not expect that any of such proceedings will have a material adverse effect on the Company's financial position or results of operations.\n497: The declaration and payment of future dividends will be at the discretion of the Company's Board of Directors, are subject to restrictions under the Company's debt instruments and may be affected by various other factors, including the Company's earnings, financial condition and legal or contractual restrictions.\n500: The Compensation and Management Development Committee of the Board of Directors uses companies with the S&P 500 Retail Select Index for evaluating compensation related to the Company's performance-based restricted stock units. The Compensation and Management Development Committee of the Board of Directors also uses the following peer group, which is selected on a line-of-business basis, for general comparisons and benchmarking to assess and evaluate compensation for the Company's executive officers: Best Buy Co., Inc., Burlington Stores Inc., Dicks Sporting Goods, Inc., Dillard's, Inc., Dollar Tree, Inc., Foot Locker, Inc., Gap Inc., Kohl's Corporation, Lowe's Companies, Inc., Nordstrom, Inc., Ross Stores, Inc., Target Corporation, TJX Companies, Inc., Ulta Beauty, Inc. and Williams-Sonoma, Inc.\n504: Item 7. Management's Discussion and Analysis of Financial Condition and Results of Operations.\n505: The following Management's Discussion and Analysis of Financial Condition and Results of Operations (\"MD&A\") is intended to promote understanding of the results of operations and financial condition of the Company. MD&A is provided as a supplement to, and should be read in conjunction with, our consolidated financial statements and the accompanying Notes to Financial Statements (Part II, Item 8 of this Form 10-K). This section generally discusses the results of operations for 2025 compared to 2024 and 2023. The discussion that follows includes a comparison of our results of operations and liquidity and capital resources for the fiscal years ended January 31, 2026 to February 1, 2025 and February 3, 2024. For a full discussion of changes from the fiscal year ended February 1, 2025 to the fiscal year ended February 3, 2024, refer to Management's Discussion and Analysis of Financial Condition and Results of Operations in Part II, Item 7 of the Company's Annual Report on Form 10-K for the fiscal year ended February 1, 2025 (filed March 21, 2025). This section also contains forward-looking statements that reflect the Company's plans, estimates and beliefs. The Company's actual results could materially differ from those discussed in these forward-looking statements. Factors that could cause or contribute to those differences include, but are not limited to, those discussed below and elsewhere in this report, particularly in \"Risk Factors\" and \"Forward-Looking Statements.\"\n506: Fiscal 2025 Overview and Company Strategy\n507: The Company completed its second year of the execution of its Bold New Chapter strategy, which is focused on the needs of our customer and is centered on an enhanced omni-channel shopping experience across all three of our nameplates. This strategy prioritizes improving the shopping environment and elevating the customer experience, while closing underproductive Macy's stores to focus resources and investments on its go-forward enterprise. During fiscal 2025, the Company continued to make progress on the three pillars within the Bold New Chapter strategy, as follows:\n509: ◦Reimagine 125 Locations: In early February 2025, we overlaid successful initiatives from the First 50 locations to an additional 75 stores for a total of 125 reimagined Macy's locations. The investments in the additional 75 stores have continued emphasis on customer experience, and build on learnings from the first year of our Bold New Chapter strategy. The Reimagine 125 locations outperformed the rest of the Macy's fleet in 2025. These locations are now better organized, easier to shop and have a more compelling visual presentation. Within each category we are driving higher interest and engagement through increased differentiation. We are carving out floor space to leverage new trends while maintaining a presence in existing categories and brands.\n510: ◦Revitalize assortment: Our assortment matrix evolution continues to gain traction as we elevate our product curation to deliver a more compelling mix of newness and fashion. Our merchants continue to be focused on clarity of offering, enhanced variety and reduced redundancies. Our strong balance sheet, large addressable market and loyal customer base are attractive differentiators to brands and partners. Our off-price concept, Backstage, and digital Macy's Marketplace remained strong. Backstage and Marketplace fill white space in our assortments and help us maintain loyal customers seeking more price and brand variety.\n511: ◦Customer Experience: We are supporting our omnichannel customer experience by investing in colleagues that includes rolling out enhanced education, a tiered approach to staffing and events and dedicated colleagues for specific merchandise areas. In addition, we are taking a more localized approach to enable store-level empowerment and deliver against distinct customer preferences in each of the markets we serve.Through these efforts, in 2025, Macy's delivered its best net promoter score on record.\n512: •Accelerate luxury growth\n513: ◦Bloomingdale's: Bloomingdale's achieved its highest owned-plus-licensed-plus-marketplace comparable sales growth in 14 quarters, sequential improvement in its net promoter score and its best holiday on record. From a category perspective, fragrance, women’s contemporary, designer apparel and fine jewelry were standout contributors to this performance. We introduced several new brands that are already driving results including Totem, Christian Louboutin, Victoria Beckham Beauty, Skims, Messika and Vuori. These brands are inspiring existing customers, attracting new ones and further strengthening Bloomingdale’s relevancy.\n514: ◦Bluemercury: Bluemercury achieved its 20th consecutive quarter and sixth consecutive year of comparable sales growth. Results continued to be driven by expanded brand partnerships in dermatological skincare, color and fragrance including Skinceuticals, Dr Diamonds Metacine, Sisley Paris and Parfums De Marley.\n518: ◦Efforts to drive meaningful change for our customers, and operational and financial performance, continue to progress. We opened our new state-of-the-art fulfillment and store replenishment center, China Grove, which incorporates automation, robotics and artificial intelligence into our delivery ecosystem. The facility helps modernize and strengthen our supply chain and provides us the opportunity to increase accuracy and timeliness of deliveries and further reduce our delivery costs. Our end-to-end work gives us the ability to invest in our growth ambitions, while simplifying our business model.\n519: Comparable sales highlights for 2025 versus 2024 related to components of the Bold New Chapter strategy are as follows:\n521: ◦Macy's, Inc. go-forward business comparable sales, inclusive of go-forward locations and digital across nameplates, were up 1.7% on an owned-plus-licensed-plus-marketplace basis.\n523: ◦Macy's comparable sales were up 0.4% on an owned-plus-licensed-plus-marketplace basis. Macy's go-forward business comparable sales, inclusive of Macy’s go-forward locations and digital, were up 0.6% on an owned-plus-licensed-plus-marketplace basis.\n524: •Reimagine 125 locations comparable sales, included within Macy's go-forward business comparable sales, were up 1.0% on an owned-plus-licensed-plus-marketplace basis.\n530: Analysis of Results of Operations\n532: Amount | | % to Net Sales | | % to Total Revenue | | Amount | | % to Net Sales | | % to Total Revenue | | Amount | | % to Net Sales | | % to Total Revenue\n535: Other revenue | | 857 | | | 3.9 | % | | | | 713 | | | 3.2 | % | | | | 774 | | | 3.4 | %\n536: Total revenue | | 22,621 | | | | | | | 23,006 | | | | | | | 23,866\n544: Diluted earnings per share | | $ | 2.32 | | | | | | | $ | 2.07 | | | | | | | $ | 0.16\n550: Adjusted diluted earnings per share | | $ | 2.32 | | | | | | | $ | 2.64 | | | | | | | $ | 3.28\n566: Other revenue | $ | 857 | | | 3.9 | % | | $ | 713 | | | 3.2 | %\n577: As a percent to total revenue | 36.4 | % | 36.2 | %\n578: SG&A expenses decreased $90 million, or 1%, from 2024 to 2025 due to the net impact of the benefit of the 64 closed Macy's locations and ongoing expense savings initiatives, partially offset by investments in its go-forward business.\n586: The $230 million and $171 million of impairment, restructuring and other costs recognized in 2025 and 2024, respectively, primarily relate to actions that align with the Company's Bold New Chapter strategy. The primary costs consist of $160 million and $88 million non-cash asset impairment charges and $47 million and $44 million of restructuring charges recognized in 2025 and 2024, respectively. The impairment charges recognized in fiscal 2025 and 2024 primarily relate to non go-forward locations and the remaining amount is associated with corporate and other assets. The restructuring charges recognized in fiscal 2025 and 2024 are primarily related to employee termination and severance charges.\n592: The Company recorded non-cash net benefit plan income related to the Company's defined benefit plans. This income includes the net amount of interest cost, expected return on plan assets and amortization of prior service costs or credits and actuarial gains and losses. Benefit plan income remained flat from 2024 to 2025.\n604: The Company's principal sources of liquidity are cash from operations, cash on hand and the asset-based credit facility described below. Material contractual obligations arising in the normal course of business primarily consist of long-term debt and related interest payments, lease obligations, merchandise purchase obligations, retirement plan benefits and self-insurance reserves. See Notes 4, 6 and 9 to the Consolidated Financial Statements included in Item 8 of this Report for amounts outstanding on January 31, 2026, related to leases, debt and retirement plans, respectively. Merchandise purchase obligations represent future merchandise payables for inventory purchased from various suppliers through contractual arrangements and are expected to be funded through cash from operations.\n609: The Company's capital allocation goals include maintaining a healthy balance sheet and investment-grade credit metrics to be best-positioned for access to bank and capital market funding under all economic scenarios, followed by investing in the business through initiatives to drive long-term profitable growth and returning capital to shareholders through dividends and share repurchases.\n620: The Company expects capital expenditures to be approximately $800 million during 2026. The Company's spend will be primarily focused on initiatives that will continue to support the Bold New Chapter strategy, including digital and technology investments, investments in our remaining go-forward locations and omni-channel capabilities. These expenditures are expected to be financed with cash from operations and existing cash and cash equivalents. There can be no assurance that current expectations will be realized and plans are subject to change upon further review of capital expenditure needs or based on the current economic environment.\n623: The Company paid dividends totaling $197 million in 2025 and $192 million in 2024. The Board of Directors declared regular quarterly dividends of 18.24 cents per share on the Company's common stock, paid on April 1, 2025, July 1, 2025, October 1, 2025 and January 2, 2026, to Macy's, Inc. shareholders of record at the close of business on March 14, 2025, June 13, 2025, September 15, 2025 and December 15, 2025, respectively.\n624: On February 27, 2026, the Company's Board of Directors declared a regular quarterly dividend of 19.15 cents per share on its common stock, payable April 1, 2026, to shareholders of record at the close of business on March 13, 2026. Subsequent dividends will be subject to approval of the Board of Directors, which will depend on market and other conditions.\n643: As of January 31, 2026, the Company's credit rating and outlook were as described in the table below:\n647: Outlook | Stable | | Stable | | Stable\n654: The following tables include combined financial information of the Obligor Group. Investments in subsidiaries of $7,016 million as of January 31, 2026 have been excluded from the Summarized Balance Sheets. Equity in the earnings of non-Guarantor subsidiaries of $1,761 million have been excluded from the Summarized Statement of Operations. The combined financial information of the Obligor Group is presented on a combined basis with intercompany balances and transactions within the Obligor Group eliminated.\n670: Other revenue | 166\n680: The Company reports its financial results in accordance with U.S. generally accepted accounting principles (\"GAAP\"). However, management believes that certain non-GAAP financial measures provide users of the Company's financial information with additional useful information in evaluating operating performance. Management believes that providing earnings before interest, taxes, depreciation and amortization (\"EBITDA\") is a non-GAAP financial measure which the Company believes provides meaningful information about its operational efficiency by excluding the impact of changes in tax law and structure, debt levels and capital investment. In addition, management believes that excluding certain items that are not associated with the Company's core operations and that may vary substantially in frequency and magnitude from period-to-period from net income (loss), diluted earnings (loss) per share and EBITDA provide useful supplemental measures that assist in evaluating the Company's ability to generate earnings and leverage sales, respectively, and to more readily compare these metrics between past and future periods. Management also believes that EBITDA and Adjusted EBITDA are frequently used by investors and securities analysts in their evaluations of companies, and that such supplemental measures facilitate comparisons between companies that have different capital and financing structures and/or tax rates. The Company uses certain non-GAAP financial measures as performance measures for components of executive compensation.\n681: Non-GAAP financial measures should be viewed as supplementing, and not as an alternative or substitute for, the Company's financial results prepared in accordance with GAAP. Certain of the items that may be excluded or included in non-GAAP financial measures may be significant items that could impact the Company's financial position, results of operations or cash flows and should therefore be considered in assessing the Company's actual and future financial condition and performance. The methods used by the Company to calculate its non-GAAP financial measures may differ significantly from methods used by other companies to compute similar measures. As a result, any non-GAAP financial measures presented herein may not be comparable to similar measures provided by other companies.\n682: Adjusted Net Income and Adjusted Diluted Earnings Per Share\n683: The following is a tabular reconciliation of the non-GAAP financial measures adjusted net income to GAAP net income and adjusted diluted earnings per share to GAAP diluted earnings per share, which the Company believes to be the most directly comparable GAAP measures.\n686: Earnings\n688: Earnings\n690: Earnings\n717: The preparation of our consolidated financial statements in accordance with U.S. GAAP requires that we make estimates and assumptions that affect the reported amounts of assets and liabilities and the disclosure of contingent assets and liabilities at the date of the financial statements and the reported amounts of revenues and expenses during the reporting period. We base our estimates on historical experience and on assumptions that we believe to be reasonable, and we continue to review and evaluate these estimates. For further information on significant accounting policies, see discussion in Note 1 to the Consolidated Financial Statements included in Item 8 of this Report.\n727: Estimating the fair values of reporting units and indefinite lived intangible assets involves the use of significant assumptions, estimates and judgments with respect to a variety of factors, including projected sales, gross margin and SG&A expense rates, capital expenditures, cash flows and the selection and use of an appropriate discount rate and market values and multiples of earnings and revenues of similar public companies. Projected sales, gross margin and SG&A expense rate assumptions and capital expenditures are based on the Company's annual business plan or other forecasted results. Discount rates reflect market-based estimates of the risks associated with the projected cash flows of the reporting unit or indefinite lived intangible asset.\n730: The Company continues to monitor the key inputs to the fair values of its reporting units. A decline in market capitalization or future declines in macroeconomic factors or business conditions may result in additional impairment charges in future periods.\n740: The Company estimates the service and interest cost components of net periodic benefit costs for the Pension Plan and SERP. This method uses a full yield curve approach in the estimation of these components of net periodic benefit costs. Under this approach, the Company applies discounting using individual spot rates from the yield curve composed of the rates of return from a portfolio of high quality corporate debt securities available at the measurement date. These spot rates align to each of the projected benefit obligation and service cost cash flows.\n741: Item 7A. Quantitative and Qualitative Disclosures About Market Risk.\n742: The Company is exposed to market risk from changes in interest rates that may adversely affect its financial position, results of operations and cash flows. In seeking to minimize the risks from interest rate fluctuations, the Company manages exposures through its regular operating and financing activities and, when deemed appropriate, through the use of derivative financial instruments. The Company does not use financial instruments for trading or other speculative purposes and is not a party to any leveraged financial instruments.\n743: The Company is exposed to interest rate risk through its borrowing activities, which are described in Note 6, Financing, to the Consolidated Financial Statements and funding activities of its credit card portfolio, which are described in Note 2, Revenue, to the Consolidated Financial Statements. All of the Company's borrowings are under fixed rate instruments. However, the Company, from time to time, may use interest rate swap and interest rate cap agreements to help manage its exposure to interest rate movements and reduce borrowing costs. At January 31, 2026, the Company was not a party to any derivative financial instruments and based on the Company's lack of market risk sensitive instruments outstanding at January 31, 2026, the Company has determined that there was no material market risk exposure to the Company's consolidated financial position, results of operations or cash flows as of such date.\n744: Item 8. Financial Statements and Supplementary Data.\n793: Because of its inherent limitations, internal control over financial reporting may not prevent or detect misstatements. Also, projections of any evaluation of effectiveness to future periods are subject to the risk that controls may become inadequate because of changes in conditions, or that the degree of compliance with the policies or procedures may deteriorate.\n814: Other revenue | 857 | | | 713 | | | 774\n815: Total revenue | 22,621 | | | 23,006 | | | 23,866\n1074: 2. Revenue",
+    "insight_source_candidates": [
+      {
+        "document": "10-K",
+        "line": 161,
+        "quote": "Disaggregation of the Company's net sales by family of business for 2025, 2024 and 2023 was as follows:"
+      },
+      {
+        "document": "10-K",
+        "line": 534,
+        "quote": "Net sales | | $ | 21,764 | | | | | | | $ | 22,293 | | | | | | | $ | 23,092"
+      },
+      {
+        "document": "10-K",
+        "line": 536,
+        "quote": "Total revenue | | 22,621 | | | | | | | 23,006 | | | | | | | 23,866"
+      },
+      {
+        "document": "10-K",
+        "line": 542,
+        "quote": "Operating income | | $ | 1,030 | | | | | 4.6 | % | | $ | 909 | | | | | 4.0 | % | | $ | 301 | | | | | 1.3 | %"
+      },
+      {
+        "document": "10-K",
+        "line": 543,
+        "quote": "Net Income | | $ | 642 | | | | | | | $ | 582 | | | | | | | $ | 45"
+      },
+      {
+        "document": "10-K",
+        "line": 547,
+        "quote": "Digital sales as a percent of net sales | | 35 | % | | | | | | 33 | % | | | | | | 33 | %"
+      },
+      {
+        "document": "10-K",
+        "line": 558,
+        "quote": "Net sales | $ | 21,764 | | $ | 22,293"
+      },
+      {
+        "document": "10-K",
+        "line": 560,
+        "quote": "Digital sales as a percent of net sales | 35 | % | 33 | %"
+      },
+      {
+        "document": "10-K",
+        "line": 561,
+        "quote": "Net sales for 2025 were down $529 million, or 2.4%, compared to 2024. The decline was mainly due to store closures at the end of fiscal year 2024, which contributed approximately $700 million of annual net sales in the prior year. Comparable sales on an owned-plus-licensed-plus-marketplace basis increased 1.5%."
+      },
+      {
+        "document": "10-K",
+        "line": 571,
+        "quote": "As a percent to net sales | 62.0 | % | 61.6 | %"
+      },
+      {
+        "document": "10-K",
+        "line": 573,
+        "quote": "As a percent to net sales | 38.0 | % | 38.4 | %"
+      },
+      {
+        "document": "10-K",
+        "line": 577,
+        "quote": "As a percent to total revenue | 36.4 | % | 36.2 | %"
+      },
+      {
+        "document": "10-K",
+        "line": 612,
+        "quote": "Net cash provided by operating activities | $ | 1,430 | | $ | 1,278 | | $ | 1,305"
+      },
+      {
+        "document": "10-K",
+        "line": 616,
+        "quote": "Net cash provided by operating activities was $1,430 million in 2025 compared to $1,278 million in 2024. The increase was primarily driven by working capital changes."
+      },
+      {
+        "document": "10-K",
+        "line": 668,
+        "quote": "Net Sales | $ | 1,098"
+      },
+      {
+        "document": "10-K",
+        "line": 706,
+        "quote": "Net income | $ | 642 | | | $ | 582 | | | $ | 45"
+      },
+      {
+        "document": "10-K",
+        "line": 813,
+        "quote": "Net sales | $ | 21,764 | | | $ | 22,293 | | | $ | 23,092"
+      },
+      {
+        "document": "10-K",
+        "line": 815,
+        "quote": "Total revenue | 22,621 | | | 23,006 | | | 23,866"
+      },
+      {
+        "document": "10-K",
+        "line": 821,
+        "quote": "Operating income | 1,030 | | | 909 | | | 301"
+      },
+      {
+        "document": "10-K",
+        "line": 828,
+        "quote": "Net income | $ | 642 | | | $ | 582 | | | $ | 45"
+      }
+    ],
+    "financial_statements_10k": "810: CONSOLIDATED STATEMENTS OF INCOME\n811: (millions, except per share data)\n812: 2025 | | 2024 | | 2023\n813: Net sales | $ | 21,764 | | | $ | 22,293 | | | $ | 23,092\n814: Other revenue | 857 | | | 713 | | | 774\n815: Total revenue | 22,621 | | | 23,006 | | | 23,866\n816: Cost of sales | (13,497) | | | (13,740) | | | (14,224)\n817: Selling, general and administrative expenses | (8,240) | | | (8,330) | | | (8,375)\n818: Gains on sale of real estate | 48 | | | 144 | | | 61\n819: Impairment, restructuring and other costs | (230) | | | (171) | | | (1,027)\n820: Interchange fee settlement, net | 328 | | | — | | | —\n821: Operating income | 1,030 | | | 909 | | | 301\n822: Benefit plan income, net | 16 | | | 16 | | | 11\n823: Pension settlement charges | (67) | | | (46) | | | (134)\n824: Interest expense, net | (97) | | | (115) | | | (135)\n825: Loss on extinguishment of debt | (33) | | | (1) | | | —\n826: Income before income taxes | 849 | | | 763 | | | 43\n827: Federal, state and local income tax (expense) benefit | (207) | | | (181) | | | 2\n828: Net income | $ | 642 | | | $ | 582 | | | $ | 45\n829: Basic earnings per share | $ | 2.37 | | | $ | 2.10 | | | $ | 0.16\n830: Diluted earnings per share | $ | 2.32 | | | $ | 2.07 | | | $ | 0.16\n831: The accompanying notes are an integral part of these Consolidated Financial Statements.\n850: CONSOLIDATED BALANCE SHEETS\n851: (millions)\n852: January 31, 2026 | | February 1, 2025\n853: ASSETS\n854: Current Assets:\n855: Cash and cash equivalents | $ | 1,246 | | | $ | 1,306\n856: Receivables | 628 | | | 303\n857: Merchandise inventories | 4,412 | | | 4,468\n858: Prepaid expenses and other current assets | 387 | | | 385\n859: Income taxes receivable | — | | | 17\n860: Total Current Assets | 6,673 | | | 6,479\n861: Property and Equipment – net | 4,743 | | | 5,070\n862: Right of Use Assets | 2,136 | | | 2,243\n863: Goodwill | 828 | | | 828\n864: Other Intangible Assets – net | 420 | | | 425\n865: Other Assets | 1,438 | | | 1,357\n866: Total Assets | $ | 16,238 | | | $ | 16,402\n867: LIABILITIES AND SHAREHOLDERS’ EQUITY\n868: Current Liabilities:\n869: Short-term debt | $ | — | | | $ | 6\n870: Merchandise accounts payable | 1,807 | | | 1,893\n871: Accounts payable and accrued liabilities | 2,615 | | | 2,625\n872: Income taxes payable | 71 | | | —\n873: Total Current Liabilities | 4,493 | | | 4,524\n874: Long-Term Debt | 2,432 | | | 2,773\n875: Long-Term Lease Liabilities | 2,772 | | | 2,927\n876: Deferred Income Taxes | 805 | | | 724\n877: Other Liabilities | 876 | | | 902\n878: Shareholders’ Equity:\n879: Common stock (263.0 and 277.7 shares outstanding) | 3 | | | 3\n880: Additional paid-in capital | 269 | | | 300\n881: Accumulated equity | 6,941 | | | 6,499\n882: Treasury stock | (1,961) | | | (1,801)\n883: Accumulated other comprehensive loss | (392) | | | (449)\n884: Total Shareholders' Equity | 4,860 | | | 4,552\n885: Total Liabilities and Shareholders’ Equity | $ | 16,238 | | | $ | 16,402\n886: The accompanying notes are an integral part of these Consolidated Financial Statements.\n934: CONSOLIDATED STATEMENTS OF CASH FLOWS\n935: (millions)\n936: 2025 | | 2024 | | 2023\n937: Cash flows from operating activities:\n938: Net income | $ | 642 | | | $ | 582 | | | $ | 45\n939: Adjustments to reconcile net income to net cash provided by operating activities:\n940: Impairment, restructuring and other costs | 230 | | | 171 | | | 1,027\n941: Pension settlement charges | 67 | | | 46 | | | 134\n942: Depreciation and amortization | 894 | | | 881 | | | 897\n943: Benefit plans | 2 | | | 2 | | | 4\n944: Stock-based compensation expense | 59 | | | 58 | | | 47\n945: Gains on sale of real estate | (48) | | | (144) | | | (61)\n946: Deferred income taxes | 62 | | | (52) | | | (244)\n947: Amortization of financing costs and premium on acquired debt | 8 | | | 11 | | | 10\n948: Changes in assets and liabilities:\n949: (Increase) decrease in receivables | (325) | | | 2 | | | 7\n950: Decrease (increase) in merchandise inventories | 51 | | | (51) | | | (99)\n951: (Increase) decrease in prepaid expenses and other current assets | (13) | | | 11 | | | 18\n952: Decrease in merchandise accounts payable | (74) | | | (11) | | | (113)\n953: Decrease in accounts payable and accrued liabilities | (83) | | | (49) | | | (266)\n954: Increase (decrease) in current income taxes | 77 | | | (69) | | | 3\n955: Change in other assets and liabilities | (119) | | | (110) | | | (104)\n956: Net cash provided by operating activities | 1,430 | | | 1,278 | | | 1,305\n957: Cash flows from investing activities:\n958: Purchase of property and equipment | (373) | | | (518) | | | (631)\n959: Capitalized software | (367) | | | (364) | | | (362)\n960: Proceeds from disposition of assets, net | 107 | | | 283 | | | 86\n961: Other, net | (6) | | | 7 | | | (6)\n962: Net cash used by investing activities | (639) | | | (592) | | | (913)\n963: Cash flows from financing activities:\n964: Debt issued | 500 | | | 301 | | | 961\n965: Debt issuance costs | (13) | | | (1) | | | (1)\n966: Debt repaid | (846) | | | (524) | | | (963)\n967: Debt repurchase premium and expenses | (27) | | | 1 | | | —\n968: Dividends paid | (197) | | | (192) | | | (181)\n969: Increase (decrease) in outstanding checks | (19) | | | 3 | | | 2\n970: Acquisition of treasury stock | (250) | | | (1) | | | (38)\n971: Net cash used by financing activities | (852) | | | (413) | | | (220)\n972: Net (decrease) increase in cash, cash equivalents and restricted cash | (61) | | | 273 | | | 172\n973: Cash, cash equivalents and restricted cash beginning of period | 1,310 | | | 1,037 | | | 865\n974: Cash, cash equivalents and restricted cash end of period | $ | 1,249 | | | $ | 1,310 | | | $ | 1,037\n975: Supplemental cash flow information:\n976: Interest paid | $ | 167 | | | $ | 155 | | | $ | 157\n977: Interest received | 42 | | | 40 | | | 38\n978: Restricted cash, end of period | 3 | | | 4 | | | 3\n979: The accompanying notes are an integral part of these Consolidated Financial Statements.",
+    "release_first_paragraph": {
+      "status": "candidate",
+      "document": "EX-99.1",
+      "line": 13,
+      "text": "NEW YORK—December 2, 2026— Macy’s, Inc. (NYSE: M) today reported financial results for the third quarter 2026 and updated its annual guidance.",
+      "limitation": "Saved text has no original HTML paragraph boundaries; confirm this is the release's first paragraph."
+    }
+  },
+  "expected_output": "Return observations and gaps. An observation that states a number must end with \" — 10-K line 913: <exact text of that line>\" (document 10-K, 10-Q or EX-99.1, no brackets), state at most one number per observation, and the quote must print it; do not perform arithmetic or state ratios, margins, returns or P/E as numbers. The Insight may contain a sourced number. End with an insight field containing exactly one line: \"Insight: <one supported claim> — <10-K, 10-Q, 8-K or EX-99.1> line <number>: <exact quote>\". The claim must add more than a figure repeated from the release first paragraph. If no evidence supports such a claim, use an empty insight field and explain the gap."
+}

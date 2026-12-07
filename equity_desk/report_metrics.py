@@ -38,7 +38,7 @@ def metrics(facts, peers, price=None):
     add('operating_margin_percent', 'Operating margin', [op('operating_income'),op('total_revenue')], lambda a,b:a/b*100, '%', extra='; formula: operating income / total revenue × 100', same_period=True)
     add('return_on_average_equity_percent', 'Return on average equity', [op('net_income'),op('stockholders_equity'),op('stockholders_equity','prior')], lambda a,b,c:a/((b+c)/2)*100, '%', extra='; formula: net income / ((current equity + prior equity) / 2) × 100')
     if facts.get('concepts',{}).get('long_term_debt_noncurrent',{}).get('tag') in ('us-gaap:LongTermDebtNoncurrent', 'us-gaap:LongTermDebtAndCapitalLeaseObligations'):
-        add('debt_to_equity', 'Debt to equity', [op('long_term_debt_noncurrent'),op('long_term_debt_current'),op('stockholders_equity')], lambda a,b,c:(a+b)/c, 'ratio', 4, '; formula: (noncurrent debt + current debt) / equity')
+        add('debt_to_equity', 'Debt to equity', [op('long_term_debt_noncurrent'),op('long_term_debt_current'),op('stockholders_equity')], lambda a,b,c:(a+b)/c, 'ratio', 4, '; formula: (noncurrent debt + current debt) / equity', same_period=True)
     add('free_cash_flow_usd', 'Free cash flow', [op('cash_from_operations'),op('additions_to_property_and_equipment')], lambda a,b:a-b, 'USD', 0, '; formula: operating cash flow - property and equipment additions', same_period=True)
     for ticker, peer in peers.items():
         add('peer_'+ticker, ticker+' operating margin', [(peer,'operating_income','current'),(peer,'total_revenue','current')], lambda a,b:a/b*100, '%', extra='; formula: operating income / total revenue × 100', same_period=True)
@@ -60,3 +60,13 @@ def render_metric(key, row, price=None):
     if key == 'price_to_earnings':
         meta['price'] = str(price)
     return f"| {label} | {value} {unit} | {detail} | <!-- DESK_METRIC {json.dumps(meta, separators=(',', ':'))} -->"
+
+
+def render_operating_commentary(facts, rows):
+    row = rows.get('operating_margin_percent')
+    if not row:
+        return None
+    period = facts['concepts']['operating_income']['current']['end']
+    return (f"Operating margin was {row[1]}% for the fiscal year ended {period}: "
+            f"operating income divided by total revenue. The inputs and formula are in the table below. "
+            f"<!-- METRIC_COMMENTARY {json.dumps({'key': 'operating_margin_percent'}, separators=(',', ':'))} -->")

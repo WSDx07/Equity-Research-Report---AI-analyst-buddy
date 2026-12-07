@@ -1,0 +1,100 @@
+{
+  "takeaway": null,
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Cash balances fell from $122.90 M at 2025‑12‑31 to $63.92 M at 2026‑09‑30, a decline of $58.98 M.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-58982000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"63916000 - 122898000 = -58982000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E055",
+      "evidence_ids": [
+        "E005",
+        "E016"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Defined long‑term debt increased from $307.25 M (current $16.27 M + non‑current $290.99 M) to $369.48 M (current $20.01 M + non‑current $349.47 M), a rise of $62.23 M.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"62225000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"(current noncurrent + current portion) - (prior noncurrent + current portion): 369478000 - 307253000 = 62225000 USD\",\n      \"note\": \"Current plus noncurrent long-term debt only; excludes other short-term borrowings, leases, guarantees, and other obligations.\"\n    }\n",
+      "evidence_id": "E065",
+      "evidence_ids": [
+        "E003",
+        "E004",
+        "E014",
+        "E015"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Operating cash flow exceeded capital spending in both periods (2025: $63.71 M – $6.86 M = $56.85 M; 2026 Q3: $67.58 M – $9.20 M = $58.38 M), but this surplus was outweighed by large investing outflows and acquisition payments.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"56849000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"63705000 - 6856000 = 56849000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+      "evidence_id": "E033",
+      "evidence_ids": [
+        "E007",
+        "E008",
+        "E018",
+        "E019"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "The company financed the 2026 cash drain largely through debt issuance ($75.0 M) and a new revolving loan (up to CDN $20 M), while repaying only $13.1 M of principal.",
+      "source_file": "facts.json",
+      "quote": "      \"debt_proceeds\": {\n        \"tag\": \"us-gaap:ProceedsFromIssuanceOfDebt\",\n        \"value\": \"75000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-01-01\",\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-11-04\",\n",
+      "evidence_id": "E023",
+      "evidence_ids": [
+        "E023",
+        "E024",
+        "E056"
+      ]
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The claim that operating cash flow alone “covers” the company’s obligations is misleading because investing cash flow was strongly negative (‑$174.62 M in 2026 Q3) and acquisition payments totaled $164.77 M, creating a net cash outflow far larger than the operating surplus.",
+      "source_file": "facts.json",
+      "quote": "      \"investing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInInvestingActivities\",\n        \"value\": \"-174623000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-01-01\",\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-11-04\",\n",
+      "evidence_id": "E020",
+      "evidence_ids": [
+        "E020",
+        "E022"
+      ]
+    },
+    {
+      "kind": "judgment",
+      "text": "The statement that interest coverage is “adequate” cannot be verified; the filings do not provide matching operating income and interest expense for the same period, so any coverage ratio is speculative.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "If the company pursues additional acquisitions similar in size to the $120 M cash component of the Safariland deal, it will need to raise further debt or equity, stretching its already higher leverage and possibly triggering higher loan‑margin floors on the revolving facility.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "Rising market interest rates could increase the effective cost of the revolving loan (margin 0.5‑1.5 % over SOFR/CORRA for base‑rate borrowing, 1.5‑2.5 % for SOFR/CORRA borrowing). With net‑debt now > $300 M, higher rates would pressure cash‑flow‑to‑interest ratios.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What are the specific covenant thresholds (e.g., leverage, minimum cash) that could be breached given the current net‑debt of $305.6 M?",
+    "What is the company’s pipeline of future acquisitions and their expected financing mix?",
+    "Will the revolving loan be fully utilized, and how will its interest‑rate spread adjust if the company’s leverage exceeds the loan’s covenant‑linked floor?",
+    "hypothetical_benefit_to_rival: \"A competitor with stronger balance‑sheet flexibility could capture Cadre’s growth opportunities, especially in the orthopaedic market, by offering price‑competitive products or financing to Cadre’s customers while Cadre scrambles for liquidity.\"",
+    "takeaway\": \"Cash has dropped sharply and debt has risen, leaving a net‑debt position that consumes most of the firm’s operating cash surplus. This limits Cadre’s ability to meet future obligations without further financing, which matters because it raises liquidity risk for investors."
+  ]
+}

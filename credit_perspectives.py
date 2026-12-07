@@ -197,6 +197,14 @@ def readable_questions(questions):
     kept = []
     for question in questions:
         text = question.strip()
+        if text.startswith('{'):
+            try:
+                parsed = json.loads(text)
+                text = str(parsed.get('text', '')).strip() if isinstance(parsed, dict) else ''
+            except (ValueError, TypeError):
+                continue
+        elif re.fullmatch(r'[\[\]{},\s]+', text):
+            continue
         if text and not JSON_FRAGMENT.match(text) and text not in kept:
             kept.append(text)
     return kept

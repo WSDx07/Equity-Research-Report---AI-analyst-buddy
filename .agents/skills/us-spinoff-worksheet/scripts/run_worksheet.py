@@ -16,6 +16,7 @@ import prepare_worksheet
 import worksheet_evidence
 import worksheet_math
 import marked_worksheet
+import share_fallback
 
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -35,7 +36,7 @@ def settings(path):
     return values
 
 
-def snapshot(run, registry, bars_path, cutoff=None):
+def snapshot(run, registry, bars_path, cutoff=None, use_share_fallback=False):
     run = Path(run).resolve()
     facts = load(run / 'facts.json')
     company = facts.get('company') or {}
@@ -54,24 +55,31 @@ def snapshot(run, registry, bars_path, cutoff=None):
     spin_date = prepare_worksheet.registry_value(entity, 'distribution_date') if present else None
     dated_facts = dict(facts, as_of=financial_as_of)
     financial = worksheet_evidence.read_financial_inputs(run, dated_facts, spin_date)
+    if use_share_fallback and cutoff is not False and not financial.get('common_shares'):
+        fallback = share_fallback.read_yahoo_common_shares(run, ticker, financial_as_of)
+        if fallback:
+            financial['common_shares_fallback'] = fallback
     bars = worksheet_evidence.load_bars(bars_path, ticker, cik, as_of)
     if cutoff is False:
         bars = []
     elif cutoff is not None:
         bars = [row for row in bars if datetime.combine(date.fromisoformat(row['date']), time(16), EASTERN) < cutoff]
     # Convert the reader's validated Decimal values into the calculator schema.
+    reader_data = load(bars_path) if bars_path else {}
+    basis = 'yahoo_close_fallback' if reader_data.get('basis') == 'yahoo_close_fallback' else 'official_unadjusted'
     clean_bars = [{'ticker': ticker, 'date': b['date'], 'close': str(b['close']),
-                   'volume': str(b['volume']), 'basis': 'official_unadjusted',
+                   'volume': str(b['volume']), 'basis': basis,
                    'session': 'regular', 'when_issued': False} for b in bars]
     if clean_bars:
         last = clean_bars[-1]
-        reader_data = load(bars_path)
         reader_source = str(Path(bars_path).resolve())
         if reader_data.get('basis') == 'user_asserted_official_unadjusted':
             reader_source += ' | LSEG TR.CLOSEPRICE(Adjusted=0), TR.Volume; field interpretation supplied by user; independent exchange comparison not completed'
+        if basis == 'yahoo_close_fallback':
+            reader_source += ' | Yahoo Finance via yfinance, fallback; not exchange-verified; historical prices may reflect splits'
         financial['market_price'] = {'value': last['close'], 'date': last['date'],
                                      'reader_source': reader_source,
-                                     'basis': 'official_unadjusted'}
+                                     'basis': basis}
     absences = worksheet_evidence.find_explicit_absences(run, dated_facts, financial_as_of, spin_date)
     unknowns = ['debt covenants', 'parent liabilities', 'parent restrictions'] if present else ['debt covenants']
     unknowns = [name for name in unknowns if name not in absences]
@@ -283,7 +291,7 @@ def run(args, prepare=prepare_worksheet.prepare, judge=model_judgment):
                                   as_of=None, output_dir=None)
     source_dir, manifest = prepare(source_args)
     # Form 10 files fetched by prepare can supply additional sourced inputs.
-    target = snapshot(args.run, registry, args.bars)
+    target = snapshot(args.run, registry, args.bars, use_share_fallback=getattr(args, 'shares_fallback', False))
     target['financing'] = worksheet_evidence.extract_financing_facts(
         args.run, manifest, target['registry'], target['as_of']) if target['present'] else {}
     target['parent_after_spin'] = worksheet_evidence.extract_parent_after_spin(
@@ -291,6 +299,11 @@ def run(args, prepare=prepare_worksheet.prepare, judge=model_judgment):
         target['as_of']) if target['present'] else None
     # An input the worksheet cannot print with its source scale is dropped before any calculation uses it.
     marked_worksheet.drop_unprintable_inputs(target)
+    target_inputs = target['inputs']['inputs']
+    if getattr(args, 'shares_fallback', False) and not target_inputs.get('common_shares') and not target_inputs.get('common_shares_fallback'):
+        fallback = share_fallback.read_yahoo_common_shares(target['run'], target['ticker'], target['financial_as_of'])
+        if fallback:
+            target_inputs['common_shares_fallback'] = fallback
     calculated = worksheet_math.calculate(target['inputs'], rules)
     release = manifest.get('live_release') or {}
     raw_time = (release.get('filing_time') or {}).get('value')
@@ -373,6 +386,7 @@ def main():
     parser.add_argument('--rules', type=Path, default=ROOT / 'docs' / 'lab07_worksheet_rules.md')
     parser.add_argument('--persona', type=Path, default=ROOT / 'personas' / 'investment_advisor.md')
     parser.add_argument('--bars', type=Path, help='Verified reader bars for the worksheet ticker')
+    parser.add_argument('--shares-fallback', action='store_true', help='Use Yahoo Finance for labeled basic shares when filing extraction fails')
     parser.add_argument('--live-run', type=Path, help='Saved team run for a separate live-release company')
     parser.add_argument('--live-bars', type=Path, help='Verified reader bars for the live-release ticker')
     parser.add_argument('--release-accession', help='Select the live release 8-K accession')

@@ -27,7 +27,7 @@ sys.path.insert(0, str(SCRIPT_DIR))
 from worksheet_math import dec, read_rules  # noqa: E402
 
 
-MARKER = re.compile(r'\[(fact|filing|form4|calc|rule|price)\s+([^\]]+)\]', re.I)
+MARKER = re.compile(r'\[(fact|filing|form4|calc|rule|price|provider)\s+([^\]]+)\]', re.I)
 NUMBER = re.compile(r'(?<![A-Za-z])[-+]?\$?\(?\d[\d,]*(?:\.\d+)?\)?%?')
 IDENTIFIERS = (
     re.compile(r'\b(?:CIK|line|page|accession|form|item|section|fiscal\s+year|FY|Q[1-4])\s*[:#-]?\s*\d+(?:\.\d+)*', re.I),
@@ -141,7 +141,7 @@ def read_bars(path, ticker):
     for row in rows:
         if str(row.get('ticker', ticker)).upper() != ticker.upper():
             continue
-        if row.get('basis') != 'official_unadjusted' or row.get('session') != 'regular' or row.get('when_issued') is True:
+        if row.get('basis') not in ('official_unadjusted', 'yahoo_close_fallback') or row.get('session') != 'regular' or row.get('when_issued') is not False:
             continue
         result.append({'date': date.fromisoformat(str(row['date'])).isoformat(),
                        'close': dec(row.get('close'), 'reader close'),
@@ -353,6 +353,24 @@ def validate_marker(kind, fields, claimed, *, line, line_text, text, run, rules,
             if expected not in supported:
                 return f'line {line}: fact value is not on filing line {source_line}'
         return None
+    if kind == 'provider':
+        try:
+            source_root = live_run if fields.get('source_run') == 'live' else run
+            if fields.get('source_run') not in ('target', 'live') or source_root is None:
+                raise ValueError('Invalid provider source run')
+            data = json.loads(source_file(source_root, fields['file']).read_text(encoding='utf-8'))
+            saved_facts = json.loads((Path(source_root) / 'facts.json').read_text(encoding='utf-8'))
+            if (data.get('source') != 'Yahoo Finance via yfinance' or data.get('ticker') != fields.get('ticker')
+                    or data.get('ticker') != (saved_facts.get('company') or {}).get('ticker')
+                    or data.get('date') != fields.get('date') or data.get('date', '') > data.get('as_of', '')
+                    or data.get('as_of', '') > saved_facts.get('as_of', '')):
+                raise ValueError('Yahoo basic-share source metadata does not match')
+            expected = dec(data['shares'], 'Yahoo basic shares')
+            if expected <= 0 or expected != expected.to_integral_value():
+                raise ValueError('Invalid Yahoo basic-share value')
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            return f'line {line}: {exc}'
+        return compare_tokens(claimed, [expected], 'Yahoo basic-share record')
     if kind == 'filing':
         filename = fields.get('file'); source_line = fields.get('line'); section = fields.get('section')
         if not filename or not source_line or not section or fields.get('tag') not in {'historical', 'pro forma', 'reported after the spin'} or not fields.get('period'):

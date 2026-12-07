@@ -1,0 +1,44 @@
+{
+  "research_issues": [
+    "Claim 3: invalid or non‑verbatim document line and quote.",
+    "Claim 7: invalid or non‑verbatim document line and quote.",
+    "Claim 8: invalid or non‑verbatim document line and quote.",
+    "Claim 9: invalid or non‑verbatim document line and quote.",
+    "Claim 12: invalid or non‑verbatim document line and quote.",
+    "Claim 14: invalid or non‑verbatim document line and quote.",
+    "Insight formatting: does not meet the required pattern of a single line beginning with \"Insight:\" followed by filing, line number and the exact quoted text."
+  ],
+  "financial_issues": [
+    "Insight must be a single line that begins exactly with \"Insight:\".",
+    "Observation 4: quoted EPS figure does not match the cited filing line; the number is present on that line but the surrounding text is not an exact quote.",
+    "Observation 5: contains two numbers (31, 1.246) in one observation; each observation should state a single figure and reference the program without digits.",
+    "Observation 6: contains two numbers (31, 2.432) in one observation; same formatting rule applies.",
+    "Observation 8: contains two numbers (31, 4.7) in one observation; same formatting rule applies.",
+    "Observation 9: contains two numbers (31, 227) in one observation; same formatting rule applies.",
+    "Observation 10: contains two numbers (31, 1.0%) in one observation; same formatting rule applies.",
+    "Observation 11: metric is presented as a ratio without naming the metrics‑table row; should identify the metric (e.g., \"Operating margin %\")."
+  ],
+  "advisor_issues": [
+    "Insight requires a filing reference, line number and the exact quoted text from that line; current entry does not satisfy the exact‑quote requirement.",
+    "Insight formatting does not conform to the mandated single‑line structure beginning with \"Insight:\".",
+    "Citation refers to EX‑99.1 line 518 but the quoted passage is paraphrased rather than an exact verbatim extract."
+  ],
+  "overall_issues": [
+    "Five required report sections (Overview, Market Positioning and Growth Outlook, Valuation Insights, Future Developments and Strategic Recommendations, Investment Recommendation) are not provided in the source text; content for Valuation Insights and Investment Recommendation is missing.",
+    "The release_first_paragraph is marked as “candidate” with a limitation that original HTML paragraph boundaries are not confirmed.",
+    "Research claim verification: claims 3, 7, 8, 9, 12 and 14 contain invalid or non‑verbatim document line numbers and quotes.",
+    "Advisor insight citation is incomplete or not an exact quote from the filing."
+  ],
+  "research_insight": {
+    "status": "unassessed",
+    "reason": ""
+  },
+  "financial_insight": {
+    "status": "unassessed",
+    "reason": ""
+  },
+  "advisor_insight": {
+    "status": "unassessed",
+    "reason": ""
+  }
+}

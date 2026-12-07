@@ -1,0 +1,119 @@
+{
+  "takeaway": {
+    "kind": "judgment",
+    "text": "Oracle’s balance‑sheet shows abundant cash, but persistent negative free cash flow and high‑coupon debt mean the cash cushion is financing‑driven and could evaporate if operating cash generation does not improve.",
+    "source_file": "facts.json",
+    "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"36369000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-08-31\",\n        \"filed\": \"2026-09-11\",\n",
+    "evidence_id": "E013",
+    "evidence_ids": []
+  },
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Cash increased by $20,503 million from $10,786 million on 2025‑05‑31 to $31,289 million on 2026‑05‑31.",
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"cash_and_cash_equivalents\",\n          \"slot\": \"current\",\n          \"value\": \"31289000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"start\": null,\n          \"end\": \"2026-05-31\",\n",
+      "evidence_id": "E035",
+      "evidence_ids": [
+        "E033"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Cash rose an additional $5,080 million to $36,369 million by 2026‑08‑31.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"36369000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-08-31\",\n        \"filed\": \"2026-09-11\",\n",
+      "evidence_id": "E013",
+      "evidence_ids": [
+        "E035"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Notes payable and long‑term notes and loans fell from $129,541 million (current $7,199 m + non‑current $122,342 m) on 2026‑05‑31 to $125,337 million (current $7,625 m + non‑current $117,712 m) on 2026‑08‑31, a reduction of $4,204 million.",
+      "source_file": "facts.json",
+      "quote": "      \"notes_current\": {\n        \"tag\": \"us-gaap:NotesPayableCurrent\",\n        \"value\": \"7199000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E005",
+      "evidence_ids": [
+        "E006",
+        "E015",
+        "E016"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Operating cash flow was $31,977 million for the year to 2026‑05‑31 but capex of $55,663 million produced a negative free‑cash‑flow (FCF) of –$23,686 million; the most recent quarter showed operating cash flow of $23,103 million versus capex of $28,499 million, giving a quarterly FCF of –$5,396 million.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"31977000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-06-01\",\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E007",
+      "evidence_ids": [
+        "E008",
+        "E017",
+        "E018"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Interest expense fell from $4,599 million for the year to 2026‑05‑31 to $1,428 million for the quarter to 2026‑08‑31, but the large senior‑note issue (average coupon ~7‑9 %) still generates a sizable interest burden.",
+      "source_file": "facts.json",
+      "quote": "      \"interest_expense\": {\n        \"tag\": \"us-gaap:InterestExpense\",\n        \"value\": \"4599000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-06-01\",\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E012",
+      "evidence_ids": [
+        "E022"
+      ]
+    },
+    {
+      "kind": "judgment",
+      "text": "The interest‑coverage ratio (operating income ÷ interest expense) stayed above 4× (4.48× year‑to‑date, 4.71× quarter) – a moderate cushion but still reliant on accounting income, not cash.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": \"129541000000\",\n    \"notes_and_loans_less_cash_usd\": \"98252000000\",\n    \"interest_coverage_x\": \"4.480539247662535333768210481\",\n",
+      "evidence_id": "E023",
+      "evidence_ids": [
+        "E025"
+      ]
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "unverifiable",
+      "text": "The credit‑review desk flags negative free cash flow but the filing does not disclose the source of the cash increase (e.g., equity raise, debt issuance, or asset sales). Without that breakdown we cannot confirm that operating performance, rather than financing, is sustaining the cash cushion.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-23686000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"31977000000 - 55663000000 = -23686000000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+      "evidence_id": "E031",
+      "evidence_ids": []
+    },
+    {
+      "kind": "unverifiable",
+      "text": "The report mentions “defined long‑term debt” but the filing provides only notes payable and long‑term notes and loans. Missing data on other borrowings (e.g., leases, revolving facilities) means the net‑debt figure could be understated.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing long_term_debt_noncurrent.prior; missing values are not zero.\"\n",
+      "evidence_id": "E038",
+      "evidence_ids": []
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "If Oracle’s high‑coupon senior notes mature in 2029‑2033, a rise in Treasury yields (2‑year at 4.86 % and 10‑year at 5.08 % on 2026‑12‑03) could increase refinancing spreads, raising interest expense and squeezing cash even further.",
+      "source_file": "facts.json",
+      "quote": "      \"debt_repayments\": {\n        \"tag\": \"us-gaap:RepaymentsOfDebt\",\n        \"value\": \"4202000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-06-01\",\n        \"end\": \"2026-08-31\",\n        \"filed\": \"2026-09-11\",\n",
+      "evidence_id": "E021",
+      "evidence_ids": [
+        "E011"
+      ]
+    },
+    {
+      "kind": "scenario",
+      "text": "Competitive pressure from Alphabet (Google) – which recently issued a broad slate of senior notes at lower spreads (e.g., 2.375 % to 6.125 % across 2028‑2126) – could allow Google to price new debt more cheaply, forcing Oracle to compete for financing on tighter terms while also vying for cloud‑infrastructure market share.",
+      "source_file": "agency_source.txt",
+      "quote": "Research Update: Oracle Corp. Downgraded To 'BBB- | S&P Global Ratings S&P Global Ratings ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ ‌ sourceId date 09-Jul-2026 timezone 13:57 EDT title Research Update: Oracle Corp. Downgraded To 'BBB-/A-3' From 'BBB/A-2' On Rising Business Risk And Weaker Cash Flow; Outlook Stable articleId contacts Andrew Chang 1-415-371-5043 andrew.chang@spglobal.com Primary Contact, San Francisco Primary Contact Christian Frank 1-415-371-5069 christian.frank@spglobal.com Secondary Contact, San Francisco Secondary Contact heading Rating Action Overview id2 heading Rating Action Rationale id3 heading Outlook id4 heading Company Description id5 heading Our Base-Case Scenario id6 heading Liquidity id7 heading Environmental, Social, And Governance id9 heading Issue Ratings--Subordination Risk Analysis id10 heading Related Criteria id12 heading Related Research id",
+      "evidence_id": "E054",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What is the total amount of Oracle’s debt beyond the disclosed notes payable and long‑term notes (e.g., lease liabilities, revolving credit facilities)?",
+    "How does Oracle intend to deploy the $10 billion proceeds from the 6.50 % mandatory convertible preferred‑stock offering – toward capex, debt repayment, or acquisitions?",
+    "When do the largest‑coupon senior notes (7.85 %‑8.65 %) mature, and what is the projected cash‑flow coverage at those dates under plausible revenue‑growth scenarios?"
+  ]
+}

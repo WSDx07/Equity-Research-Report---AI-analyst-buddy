@@ -1,0 +1,190 @@
+{
+  "marks": [
+    {
+      "line": 7,
+      "value": "665",
+      "supported": false,
+      "reason": "No saved XBRL fact or filing excerpt provides the number of stores; the report cites a 10‑K line but the fact is not supplied."
+    },
+    {
+      "line": 13,
+      "value": "1.7 %",
+      "supported": false,
+      "reason": "The report claims a positive comparable‑sales growth of 1.7 % but the saved revenue facts compute a negative growth of –1.67 %; the claim is not supported."
+    },
+    {
+      "line": 54,
+      "value": "1.03 billion",
+      "supported": true,
+      "reason": "Operating income for FY 2025 is 1,030 million USD in the 10‑K excerpt and matches the company fact us‑gaap:OperatingIncomeLoss for the current period."
+    },
+    {
+      "line": 58,
+      "value": "800 million",
+      "supported": false,
+      "reason": "The report’s capital‑expenditure figure of roughly eight hundred million dollars is not present in any saved fact or filing excerpt."
+    },
+    {
+      "line": 49,
+      "value": "4,927",
+      "supported": false,
+      "reason": "The EX‑99.1 excerpt lists total revenue of 4,927 (presumably million) for a quarter; no matching fact for that period is provided in the saved data."
+    },
+    {
+      "line": 50,
+      "value": "0.06",
+      "supported": false,
+      "reason": "GAAP EPS of $0.06 for the quarter is not found in the saved facts (diluted EPS is 2.32); the claim is unsupported."
+    },
+    {
+      "line": 50,
+      "value": "-0.06",
+      "supported": false,
+      "reason": "Adjusted diluted EPS of –$0.06 for the quarter is not present in the saved facts; the claim is unsupported."
+    },
+    {
+      "line": 23,
+      "value": "22621000000",
+      "supported": true,
+      "reason": "Matches company fact us‑gaap:Revenues for the current fiscal year (2025‑02‑02 to 2026‑01‑31)."
+    },
+    {
+      "line": 24,
+      "value": "23006000000",
+      "supported": true,
+      "reason": "Matches company fact us‑gaap:Revenues for the prior fiscal year (2024‑02‑04 to 2025‑02‑01)."
+    },
+    {
+      "line": 25,
+      "value": "1030000000",
+      "supported": true,
+      "reason": "Matches company fact us‑gaap:OperatingIncomeLoss for the current fiscal year."
+    },
+    {
+      "line": 26,
+      "value": "909000000",
+      "supported": true,
+      "reason": "Matches company fact us‑gaap:OperatingIncomeLoss for the prior fiscal year."
+    },
+    {
+      "line": 27,
+      "value": "642000000",
+      "supported": true,
+      "reason": "Matches company fact us‑gaap:NetIncomeLoss for the current fiscal year."
+    },
+    {
+      "line": 28,
+      "value": "582000000",
+      "supported": true,
+      "reason": "Matches company fact us‑gaap:NetIncomeLoss for the prior fiscal year."
+    },
+    {
+      "line": 29,
+      "value": "2.32",
+      "supported": true,
+      "reason": "Matches company fact us‑gaap:EarningsPerShareDiluted for the current fiscal year."
+    },
+    {
+      "line": 30,
+      "value": "2.07",
+      "supported": true,
+      "reason": "Matches company fact us‑gaap:EarningsPerShareDiluted for the prior fiscal year."
+    },
+    {
+      "line": 31,
+      "value": "4860000000",
+      "supported": true,
+      "reason": "Matches company fact us‑gaap:StockholdersEquity for the current fiscal year."
+    },
+    {
+      "line": 32,
+      "value": "4552000000",
+      "supported": true,
+      "reason": "Matches company fact us‑gaap:StockholdersEquity for the prior fiscal year."
+    },
+    {
+      "line": 33,
+      "value": "2432000000",
+      "supported": true,
+      "reason": "Matches company fact us‑gaap:LongTermDebtAndCapitalLeaseObligations for the current fiscal year."
+    },
+    {
+      "line": 34,
+      "value": "2773000000",
+      "supported": true,
+      "reason": "Matches company fact us‑gaap:LongTermDebtAndCapitalLeaseObligations for the prior fiscal year."
+    },
+    {
+      "line": 35,
+      "value": "0",
+      "supported": true,
+      "reason": "Matches company fact us‑gaap:DebtCurrent for the current fiscal year (value 0)."
+    },
+    {
+      "line": 36,
+      "value": "6000000",
+      "supported": true,
+      "reason": "Matches company fact us‑gaap:DebtCurrent for the prior fiscal year."
+    },
+    {
+      "line": 37,
+      "value": "1430000000",
+      "supported": true,
+      "reason": "Matches company fact us‑gaap:NetCashProvidedByUsedInOperatingActivities for the current fiscal year."
+    },
+    {
+      "line": 38,
+      "value": "1278000000",
+      "supported": true,
+      "reason": "Matches company fact us‑gaap:NetCashProvidedByUsedInOperatingActivities for the prior fiscal year."
+    },
+    {
+      "line": 39,
+      "value": "373000000",
+      "supported": true,
+      "reason": "Matches company fact us‑gaap:PaymentsToAcquirePropertyPlantAndEquipment for the current fiscal year."
+    },
+    {
+      "line": 40,
+      "value": "518000000",
+      "supported": true,
+      "reason": "Matches company fact us‑gaap:PaymentsToAcquirePropertyPlantAndEquipment for the prior fiscal year."
+    },
+    {
+      "line": 41,
+      "value": "-1.67 %",
+      "supported": true,
+      "reason": "Calculated from the two revenue facts: (22,621,000,000‑23,006,000,000)/23,006,000,000 = –1.6735 % → rounded to –1.67 %, matching the reported value."
+    },
+    {
+      "line": 42,
+      "value": "4.55 %",
+      "supported": true,
+      "reason": "Operating margin = 1,030,000,000 / 22,621,000,000 = 0.04553 → 4.55 %, matching the reported value (rounded)."
+    },
+    {
+      "line": 43,
+      "value": "13.64 %",
+      "supported": true,
+      "reason": "ROAE = 642,000,000 / ((4,860,000,000+4,552,000,000)/2) = 0.1364 → 13.64 %, matching the reported value."
+    },
+    {
+      "line": 44,
+      "value": "0.5004",
+      "supported": false,
+      "reason": "Debt‑to‑equity using the supplied facts is 2,432,000,000 / 4,860,000,000 = 0.5000; the report lists 0.5004, a slight mismatch beyond rounding."
+    },
+    {
+      "line": 45,
+      "value": "1057000000",
+      "supported": true,
+      "reason": "Free cash flow = cash from operations (1,430,000,000) – PPE additions (373,000,000) = 1,057,000,000, exactly the reported value."
+    },
+    {
+      "line": 72,
+      "value": "4.55 %",
+      "supported": true,
+      "reason": "Duplicate operating‑margin calculation appears in the advisor‑selection table; matches the earlier validated 4.55 % value."
+    }
+  ]
+}

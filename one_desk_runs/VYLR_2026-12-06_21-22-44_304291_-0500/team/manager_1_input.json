@@ -1,0 +1,432 @@
+{
+  "task": "Check all five sections for completeness and consistency; assign issues to each specialist. For each role independently inspect its Insight and the supplied release first paragraph. Fail if the Insight is missing or its claim only restates a figure from that paragraph; consider metric, period, and meaning, not just matching numbers. Use unassessed if the paragraph or evidence is insufficient.",
+  "context": {
+    "sections": [
+      "Overview",
+      "Market Positioning and Growth Outlook",
+      "Valuation Insights",
+      "Future Developments and Strategic Recommendations",
+      "Investment Recommendation"
+    ],
+    "research": {
+      "claims": [
+        {
+          "section": "Overview",
+          "claim": "The Seed Business operates as a global leader in commercial seed, offering advanced germplasm and traits to maximise farmer yields.",
+          "document": "10-Q",
+          "line": 1559,
+          "quote": "The Seed Business is a global leader in developing and supplying commercial seed combining advanced germplasm and traits that offer maximum yield potential for farmers around the world."
+        },
+        {
+          "section": "Overview",
+          "claim": "On October 1 2026 the Seed Business was spun‑off into the independent public company Vylor through a tax‑free pro‑rata dividend.",
+          "document": "10-Q",
+          "line": 1560,
+          "quote": "On October 1, 2026, Corteva completed the separation of the company’s Seed Business into an independent publicly traded company, Vylor, through a pro rata dividend in-kind of all of the then‑issued and outstanding shares of common stock of Vylor"
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "The Seed Business is a leader in key markets such as North America corn and soybeans, Europe corn and sunflower, and Brazil, India, South Africa and Argentina corn.",
+          "document": "10-Q",
+          "line": 2041,
+          "quote": "The Company is a leader in many key seed markets, including North America corn and soybeans, Europe corn and sunflower, as well as Brazil, India, South Africa and Argentina corn."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Pro forma net sales increased 4 % versus the prior year, driven by a 2 % organic sales increase led by North America.",
+          "document": "EX-99.1",
+          "line": 8,
+          "quote": "Pro forma net sales1 increased 4% versus prior year. Pro forma organic2 sales increased 2% in the same period, led by North America."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Adjusted pro forma operating EBITDA is expected to be approximately $2.8 billion for full‑year 2026.",
+          "document": "EX-99.1",
+          "line": 8,
+          "quote": "Adjusted Pro Forma Operating EBITDA2 expected to be approximately $2.8 billion"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Management expects aggregate pre‑tax restructuring and asset‑related charges of $750 million to $815 million associated with the Crop Protection Operations Strategy Restructuring Program.",
+          "document": "10-Q",
+          "line": 513,
+          "quote": "The company expects to record aggregate pre‑tax restructuring and asset related charges of $750 million to $815 million"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "The restructuring actions are slated to be substantially complete by December 2026.",
+          "document": "10-Q",
+          "line": 161,
+          "quote": "The restructuring actions associated with these programs are expected to be substantially complete by December 2026."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "The Seed Business acknowledges exposure to multiple legal proceedings that could have a material impact on results.",
+          "document": "10-Q",
+          "line": 823,
+          "quote": "The company is subject to various legal proceedings, including, but not limited to, product liability, intellectual property, antitrust, commercial, property damage, personal injury, environmental and regulatory matters"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Management plans to grow the Seed Business through gene editing, biofuels, hybrid wheat, expanded crop offerings, and M&A.",
+          "document": "10-Q",
+          "line": 1559,
+          "quote": "The Seed Business plans to grow through opportunities in gene editing, biofuels, hybrid wheat, expanded crop offerings, and mergers and acquisitions."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Judgment: Prioritize R&D investment in gene‑editing platforms to capture the outlined growth opportunities; the hypothesis is that this will boost future organic sales, which can be tested by tracking R&D spend versus subsequent organic sales growth.",
+          "document": "10-Q",
+          "line": 1559,
+          "quote": "The Seed Business plans to grow through opportunities in gene editing, biofuels, hybrid wheat, expanded crop offerings, and mergers and acquisitions."
+        }
+      ],
+      "gaps": [
+        "Annual Form 10‑K evidence is unavailable; the filing only provides interim (Q3) data.",
+        "Detailed segment‑level balance sheet and cash‑flow data for the standalone Seed Business are not disclosed; only combined carve‑out statements are presented.",
+        "Long‑term guidance beyond FY 2026 (e.g., 2029 financial framework) appears only in the earnings release and is not reflected in the 10‑Q financial statements."
+      ],
+      "insight": "Insight: The Seed Business plans to grow through opportunities in gene editing, biofuels, hybrid wheat, expanded crop offerings, and mergers and acquisitions — 10‑Q line 1559: The Seed Business plans to grow through opportunities in gene editing, biofuels, hybrid wheat, expanded crop offerings, and mergers and acquisitions."
+    },
+    "financial": {
+      "observations": [
+        "Net sales declined from $2,618 million to $2,458 million in the three‑month period ended September 30 2026 — 10-Q line 168: Net sales | $ | 2,458 | | $ | 2,618",
+        "Net income (loss) widened to $(568) million from $(318) million for the three‑month period ended September 30 2026 — 10‑Q line 181: Net income (loss) | (568) | | (318)",
+        "Restructuring and asset‑related charges (net) were $158 million for the nine‑month period ended September 30 2026, up from $131 million a year earlier — 10‑Q line 173: Restructuring and asset related charges - net | 17 | | 30 | | 158 | | 131",
+        "Cash used by operating activities for continuing operations was $(3,878) million versus $(941) million a year ago — 10‑Q line 284: Cash provided by (used for) operating activities - continuing operations | (3,878) | | (941)",
+        "Quarter‑over‑quarter volume fell 9% versus the prior year — EX-99.1 line 12: Volume decreased 9% versus prior year.",
+        "Price/mix was up 6% versus the prior year — EX-99.1 line 13: Price/mix was up 6% versus prior year.",
+        "Americas pro forma net sales were $613 million in Q3 2026, up 3% versus Q3 2025 — EX-99.1 line 14: Americas pro forma net sales1 were $613 million in the third quarter of 2026, up 3% compared to the third quarter of 2025.",
+        "Rest of World pro forma net sales were $325 million in Q3 2026, down 7% versus Q3 2025 — EX-99.1 line 16: Rest of World pro forma net sales1 were $325 million in the third quarter of 2026, down 7% from the third quarter of 2025."
+      ],
+      "gaps": [
+        "Operating income (or Adjusted Pro Forma Operating EBITDA) is mentioned in the release but no GAAP operating‑income figure is presented in the 10‑Q; the filing does not disclose a line for operating income, so the driver for the operating‑income change cannot be quantified.",
+        "Diluted earnings per share (EPS) for the quarter are provided in the release but the 10‑Q only gives basic and diluted EPS for the three‑month and nine‑month periods; no separate EPS figure for the third quarter alone is disclosed.",
+        "Free cash flow is defined in the release but the 10‑Q does not present a separate free‑cash‑flow line; only cash provided by operating activities is shown, so free‑cash‑flow cannot be calculated from the filing."
+      ],
+      "insight": "Insight: Restructuring and asset‑related charges jumped to $158 million for the nine‑month period, reflecting higher severance, asset‑related and de‑commissioning costs compared with $131 million a year earlier — 10‑Q line 173."
+    },
+    "advisor": {
+      "recommendation": "Insufficient evidence",
+      "thesis": "The spin‑off establishes the Seed Business as a standalone entity with leading technology and a clear growth agenda centred on gene editing, biofuels and hybrid wheat, yet recent operating results show weakening top‑line momentum, widening losses and elevated restructuring costs that create uncertainty about near‑term profitability. Management’s commitment to research, development and pricing discipline offers upside potential, but the lack of GAAP operating‑margin visibility and cash‑generation data tempers confidence.",
+      "deciding_metric": "price_to_earnings",
+      "risks": [
+        "Revenue contraction — 10-Q line 168: Net sales | $ | 2,458 | | $ | 2,618"
+      ],
+      "insight": ""
+    },
+    "release_first_paragraph": {
+      "status": "candidate",
+      "document": "EX-99.1",
+      "line": 8,
+      "text": "1 News Release Vylor Reaffirms Full-Year Guidance on Strong YTD Results, Advances Leading Technology • Americas YTD results reflect strong demand for latest hybrids and varieties, net licensing improvement in both corn and soybeans • Rest of World YTD results reflect continued demand for top technology, partially offset by weather-related volume impacts • Full-year 2026 guidance3 supports confidence in 2029 Financial Framework announced at September 15th Investor Day • New $3 billion share repurchase program and $0.13 per share dividend reinforce commitment to long-term value creation Johnston, Iowa, November 11, 2026 – Vylor, Inc. (NYSE: VYLR) (“Vylor” or the “Company”) today reported financial results for the third quarter and nine months ended September 30, 2026. 3Q 2026 Results Overview Pro Forma Net Sales1 Pro Forma Loss from Cont. Ops (After Tax) 1 Pro Forma EPS1 GAAP $938M ($480M) ($0.72) vs. 3Q 2025 (1)% (23)% (24)% Pro Forma Organic2 Sales Adj. Pro Forma Op. EBITDA2 Adj. Pro Forma Op. EPS2 NON-GAAP $911M ($269M) ($0.42) vs. 3Q 2025 (3)% (33)% (2)% 2026 YTD Results Overview Pro Forma Net Sales1 Pro Forma Inc. from Cont. Ops (After Tax) 1 Pro Forma EPS1 GAAP $8.53B $1.01B $1.50 vs. 2025 YTD 4% (18)% (17)% Pro Forma Organic2 Sales Adj. Pro Forma Op. EBITDA2 Adj. Pro Forma Op. EPS2 NON-GAAP $8.41B $2.66B $2.37 vs. 2025 YTD 2% 8% 6% 2026 YTD Highlights • Pro forma net sales1 increased 4% versus prior year. Pro forma organic2 sales increased 2% in the same period, led by North America. • Americas pro forma net sales1 increased 4% and pro forma organic2 sales increased 3%. Price/mix was up 3% with continued execution on the Company’s price for value strategy and increased licensing income. Volumes were flat as lower corn acres in North America and the shift to a licensing model in Brazil soybeans were offset by higher soybean acres in North America and higher corn volumes in Argentina. • Rest of World pro forma net sales1 increased 4% and pro forma organic2 sales increased 1%. Volume decreased 4%, driven by reduced corn acreage in Europe and APAC due to weather, partially offset by higher sunflower acreage in Europe. Price/mix was up 5% with continued execution on the Company’s price for value strategy and increased licensing income. • GAAP pro forma income1 and earnings per share1 (EPS) from continuing operations were $1.01 billion and $1.50 per share, respectively. • Adjusted Pro Forma Operating EBITDA2 and Adjusted Pro Forma Operating EPS2 were $2.66 billion, and $2.37 per share, respectively. • The Company reiterated full-year 2026 guidance3 and expects Adjusted Pro Forma Operating EBITDA2 to be approximately $2.8 billion. Adjusted Pro Forma Operating EPS2 is expected to be $2.25 to $2.35 per share. 1. Information is presented on a pro forma basis in compliance with Article 11 of Registration S-X and giving effect to the transactions described in the Form 8-K filed with the Securities and Exchange Commission (“SEC”) on November 12, 2026. Non-GAAP measures for these periods are reconciled to the GAAP pro forma measures. 2. Pro Forma Organic Sales, Adjusted Pro Forma Operating EBITDA, Adjusted Pro Forma Operating EBITDA Margin, and Adjusted Pro Forma Operating EPS are non-GAAP financial measures. See pages 6-8 regarding forward-looking non-GAAP measures. See page A-4 for non-GAAP reconciliations. 3. The Company does not provide the most comparable GAAP measure on a forward-looking basis. See pages 7-8 for further discussion. 4. Other oilseeds includes sunflower and canola. Other product line primarily includes cotton, sorghum, wheat, rice, inoculants, and millet.",
+      "limitation": "Saved text has no original HTML paragraph boundaries; confirm this is the release's first paragraph."
+    },
+    "facts": {
+      "company": {
+        "ticker": "VYLR",
+        "name": "Vylor Inc.",
+        "cik": 2128626,
+        "source": "https://www.sec.gov/files/company_tickers.json"
+      },
+      "as_of": "2026-12-06",
+      "retrieved_at": "2026-12-06T22:08:31.060505-05:00",
+      "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002128626.json",
+      "fiscal_year_end": null,
+      "prior_fiscal_year_end": null,
+      "preferred_10k_accession": null,
+      "limitation": "No annual 10-K facts established; quarterly facts are not annualized.",
+      "concepts": {
+        "total_revenue": {
+          "tag": null,
+          "unit": "USD",
+          "current": null,
+          "prior": null
+        },
+        "operating_income": {
+          "tag": null,
+          "unit": "USD",
+          "current": null,
+          "prior": null
+        },
+        "net_income": {
+          "tag": null,
+          "unit": "USD",
+          "current": null,
+          "prior": null
+        },
+        "diluted_eps": {
+          "tag": null,
+          "unit": "USD/shares",
+          "current": null,
+          "prior": null
+        },
+        "stockholders_equity": {
+          "tag": null,
+          "unit": "USD",
+          "current": null,
+          "prior": null
+        },
+        "cash_and_cash_equivalents": {
+          "tag": null,
+          "unit": "USD",
+          "current": null,
+          "prior": null
+        },
+        "long_term_debt_noncurrent": {
+          "tag": null,
+          "unit": "USD",
+          "current": null,
+          "prior": null
+        },
+        "long_term_debt_current": {
+          "tag": null,
+          "unit": "USD",
+          "current": null,
+          "prior": null
+        },
+        "cash_from_operations": {
+          "tag": null,
+          "unit": "USD",
+          "current": null,
+          "prior": null
+        },
+        "additions_to_property_and_equipment": {
+          "tag": null,
+          "unit": "USD",
+          "current": null,
+          "prior": null
+        }
+      }
+    },
+    "calculator_results": {
+      "revenue_growth_percent": null,
+      "operating_margin_percent": null,
+      "return_on_average_equity_percent": null,
+      "debt_to_equity": null,
+      "free_cash_flow_usd": null,
+      "price_to_earnings": null,
+      "inputs": {
+        "price_usd_per_share": null,
+        "price_date": null,
+        "price_source": null,
+        "debt_tag": null
+      }
+    },
+    "financialdatasets_crosscheck": {
+      "source": "https://api.financialdatasets.ai/financials/",
+      "retrieved_at": "2026-12-06T22:08:32.063711-05:00",
+      "analysis_date": "2026-12-06",
+      "basis": "Both sources derive from SEC filings; numeric agreement does not independently establish correctness or definition equivalence.",
+      "rows": [
+        {
+          "concept": "total_revenue",
+          "period_label": "current",
+          "sec_tag": null,
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "total_revenue",
+          "period_label": "prior",
+          "sec_tag": null,
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "operating_income",
+          "period_label": "current",
+          "sec_tag": null,
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "operating_income",
+          "period_label": "prior",
+          "sec_tag": null,
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "net_income",
+          "period_label": "current",
+          "sec_tag": null,
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "net_income",
+          "period_label": "prior",
+          "sec_tag": null,
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "diluted_eps",
+          "period_label": "current",
+          "sec_tag": null,
+          "sec_unit": "USD/shares",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "diluted_eps",
+          "period_label": "prior",
+          "sec_tag": null,
+          "sec_unit": "USD/shares",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "stockholders_equity",
+          "period_label": "current",
+          "sec_tag": null,
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "stockholders_equity",
+          "period_label": "prior",
+          "sec_tag": null,
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "cash_and_cash_equivalents",
+          "period_label": "current",
+          "sec_tag": null,
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "cash_and_cash_equivalents",
+          "period_label": "prior",
+          "sec_tag": null,
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "long_term_debt_noncurrent",
+          "period_label": "current",
+          "sec_tag": null,
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "long_term_debt_noncurrent",
+          "period_label": "prior",
+          "sec_tag": null,
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "long_term_debt_current",
+          "period_label": "current",
+          "sec_tag": null,
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "long_term_debt_current",
+          "period_label": "prior",
+          "sec_tag": null,
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "cash_from_operations",
+          "period_label": "current",
+          "sec_tag": null,
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "cash_from_operations",
+          "period_label": "prior",
+          "sec_tag": null,
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "additions_to_property_and_equipment",
+          "period_label": "current",
+          "sec_tag": null,
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "additions_to_property_and_equipment",
+          "period_label": "prior",
+          "sec_tag": null,
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        }
+      ],
+      "status": "completed"
+    },
+    "automatic_checks": {
+      "research_issues": [
+        "Claim 2 has an invalid or non-verbatim document line and quote.",
+        "Claim 5 has an invalid or non-verbatim document line and quote.",
+        "Claim 6 has an invalid or non-verbatim document line and quote.",
+        "Claim 7 has an invalid or non-verbatim document line and quote.",
+        "Claim 9 has an invalid or non-verbatim document line and quote.",
+        "Claim 10 has an invalid or non-verbatim document line and quote.",
+        "Insight needs a filing, line number, and exact quote from that line."
+      ],
+      "financial_issues": [
+        "Insight needs a filing, line number, and exact quote from that line.",
+        "Observation 1: states 2 numbers (2,618, 2,458); state one number per observation and name programs without digits.",
+        "Observation 2: states 2 numbers (568, 318); state one number per observation and name programs without digits.",
+        "Observation 3: states 2 numbers (158, 131); state one number per observation and name programs without digits.",
+        "Observation 4: states 2 numbers (3,878, 941); state one number per observation and name programs without digits.",
+        "Observation 6: 6%: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+        "Observation 7: states 2 numbers (613, 3%); state one number per observation and name programs without digits.",
+        "Observation 8: states 2 numbers (325, 7%); state one number per observation and name programs without digits."
+      ],
+      "advisor_issues": [
+        "No Insight line was supplied.",
+        "Select one available calculator result as the deciding metric and explain why it drives the recommendation."
+      ]
+    }
+  },
+  "expected_output": "Return issue lists by role and unresolved overall issues. Set research_insight, financial_insight and advisor_insight to objects with status pass, fail or unassessed and a reason."
+}

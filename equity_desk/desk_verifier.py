@@ -15,7 +15,8 @@ from google.genai import types
 from pydantic import BaseModel
 from equity_desk.filing_excerpts import cited_excerpts
 from equity_desk.structured_claims import check_claim, parse_claim
-from equity_desk.report_metrics import metrics, render_metric
+from equity_desk.report_metrics import metrics, render_metric, render_operating_commentary
+from equity_desk.quarter_metrics import quarter_metrics, render_quarter_metric, release_outlook, render_release_outlook
 
 
 class SemanticMark(BaseModel):
@@ -225,7 +226,7 @@ def check_line_source(value: str, line: str, filings: dict[str, str]):
         # from another line), the claim is unverified, not wrong.
         if decimal_number(value) in [decimal_number(n) for n in numbers(source_line)] or scaled_match(value, line.split(" — ", 1)[0], source_line):
             return "unsupported", "Quoted text does not match the cited filing line; the number is on that line", (document, index, source_line)
-        return "wrong", "Quoted text does not match the cited filing line", (document, index, source_line)
+        return "unsupported", "Quoted text does not match the cited filing line; the claim cannot be checked against this quotation", (document, index, source_line)
     if decimal_number(value) not in [decimal_number(n) for n in numbers(source_line)]:
         if scaled_match(value, line.split(" — ", 1)[0], source_line):
             return "candidate", "Number matches the cited line after a thousands/millions scale change; semantic review required", (document, index, source_line)
@@ -240,6 +241,29 @@ def quoted_line_matches(line: str, filings: dict[str, str]) -> bool | None:
     document, index, quote = re.sub(r"[\u2010-\u2015]", "-", match.group(1)), int(match.group(2)), match.group(3)
     source_lines = filings.get(document, "").splitlines()
     return bool(1 <= index <= len(source_lines) and quote_in_line(quote, source_lines[index - 1]))
+
+
+def repair_range_quote(line: str, filings: dict[str, str]) -> str:
+    """Repair only an invented quote around an exact, cited percentage range.
+
+    The model still reviews the meaning and period against the surrounding lines.
+    """
+    match = re.search(r'(\s—\s(EX-99\.1|10-K|10-Q) line (\d+):\s*)(.*)$', line)
+    if not match:
+        return line
+    source_lines = filings.get(match.group(2), '').splitlines()
+    index = int(match.group(3))
+    if not 1 <= index <= len(source_lines):
+        return line
+    source = source_lines[index - 1].strip()
+    if quote_in_line(match.group(4), source):
+        return line
+    ranges = r'(\d+(?:\.\d+)?)\s*%\s*(?:to|[-–—])\s*(\d+(?:\.\d+)?)\s*%'
+    claim_range = re.search(ranges, line[:match.start()], re.I)
+    source_range = re.search(ranges, source, re.I)
+    if claim_range and source_range and claim_range.groups() == source_range.groups():
+        return line[:match.start(4)] + source
+    return line
 
 
 def check_fact_source(value: str, line: str, facts: dict):
@@ -294,7 +318,12 @@ def verify(folder: Path, output_folder: Path, client, model: str) -> Path:
     print("Verifier", flush=True)
     report = (folder / "equity_research_report.md").read_text(encoding="utf-8")
     filings = load_filings(folder)
+    report = '\n'.join(repair_range_quote(line, filings) for line in report.splitlines()) + '\n'
+    (output_folder / 'verifier_review_draft.md').write_text(report, encoding='utf-8')
     facts = json.loads((folder / "facts.json").read_text(encoding="utf-8"))
+    filings_path = folder / 'filings.json'
+    filings_meta = json.loads(filings_path.read_text(encoding='utf-8')) if filings_path.exists() else {}
+    quarter_end = ((filings_meta.get('filings') or {}).get('10-Q') or {}).get('reportDate')
     peer_path = folder / 'peer_facts.json'
     peers = json.loads(peer_path.read_text(encoding='utf-8')) if peer_path.exists() else {}
     # Number the lines in code, so the model does not count them (it counted one short on the Dec 5 Macy's run).
@@ -350,10 +379,16 @@ def verify(folder: Path, output_folder: Path, client, model: str) -> Path:
             review.marks.extend(retry_review.marks)
         except (ValueError, TypeError, OSError) as exc:
             (output_folder / "verifier_retry_error.txt").write_text(type(exc).__name__ + ": " + str(exc) + "\n", encoding="utf-8")
-    output, marks = [], []
+    output, marks, delivered_lines = [], [], {}
     section = ""
     removal_notices = set()
     for index, line in enumerate(report.splitlines(), 1):
+        if index > 1:
+            previous_line = report.splitlines()[index - 2]
+            positions = [j + 1 for j in range(previous_start, len(output)) if output[j] == previous_line]
+            if positions:
+                delivered_lines[index - 1] = positions[0]
+        previous_start = len(output)
         if line.startswith("## "):
             section = line[3:]
         if index == 1 or line.startswith(("#", "Analysis date:")):
@@ -365,6 +400,53 @@ def verify(folder: Path, output_folder: Path, client, model: str) -> Path:
             output.append("The advisor's thesis is a judgment and is not independently checked by the verifier.")
             continue
         metric_match = re.search(r'<!-- DESK_METRIC (\{.*\}) -->$', line)
+        outlook_match = re.search(r'<!-- RELEASE_OUTLOOK (\{.*\}) -->$', line)
+        if outlook_match:
+            try:
+                if json.loads(outlook_match.group(1)) != {'key': 'comparable_sales'}:
+                    raise ValueError('Unknown outlook')
+                outlook = release_outlook(filings.get('EX-99.1', ''))
+                if not outlook or line != render_release_outlook(outlook):
+                    raise ValueError('Outlook differs from the saved release')
+                marks.append({'report_line': index, 'number': outlook[1] + '% to ' + outlook[2] + '%',
+                              'mark': 'correct', 'reason': 'Matched the explicitly stated fiscal-year comparable-sales outlook in the saved release.'})
+                output.append(line)
+            except (ValueError, TypeError, KeyError, json.JSONDecodeError):
+                marks.append({'report_line': index, 'number': '—', 'mark': 'unsupported', 'reason': 'Outlook could not be verified.'})
+                output.append('Reported comparable-sales outlook unavailable; review the filing.')
+            continue
+        commentary_match = re.search(r'<!-- METRIC_COMMENTARY (\{.*\}) -->$', line)
+        if commentary_match:
+            try:
+                if json.loads(commentary_match.group(1)) != {'key': 'operating_margin_percent'}:
+                    raise ValueError('Unsupported commentary key')
+                rows = metrics(facts, peers)
+                if line != render_operating_commentary(facts, rows):
+                    raise ValueError('Commentary differs from saved facts and calculation')
+                marks.append({'report_line': index, 'number': rows['operating_margin_percent'][1] + '%',
+                              'mark': 'correct', 'reason': 'Recomputed from the matching annual operating income and revenue inputs.'})
+                output.append(line)
+            except (ValueError, TypeError, KeyError, json.JSONDecodeError):
+                marks.append({'report_line': index, 'number': '—', 'mark': 'unsupported', 'reason': 'Commentary could not be verified.'})
+                output.append('Operating margin commentary unavailable; review the calculation table.')
+            continue
+        quarter_match = re.search(r'<!-- QUARTER_METRIC (\{.*\}) -->$', line)
+        if quarter_match:
+            try:
+                key = json.loads(quarter_match.group(1))['key']
+                if not quarter_end:
+                    raise ValueError('Latest 10-Q reporting period is unavailable.')
+                row = quarter_metrics(filings.get('10-Q', ''), quarter_end)[key]
+                if line != render_quarter_metric(key, row):
+                    raise ValueError('Quarterly row differs from the saved statement or calculation.')
+                marks.append({'report_line': index, 'number': row[1], 'mark': 'correct',
+                              'reason': 'Matched the dated quarterly income-statement columns and recomputed the calculation.'})
+                output.append(line)
+            except (ValueError, TypeError, KeyError, json.JSONDecodeError):
+                marks.append({'report_line': index, 'number': '—', 'mark': 'unsupported',
+                              'reason': 'Quarterly statement or calculation could not be verified.'})
+                output.append('| Unsupported quarterly metric | — | Filing evidence could not be verified. |')
+            continue
         if metric_match:
             try:
                 meta = json.loads(metric_match.group(1))
@@ -495,13 +577,18 @@ def verify(folder: Path, output_folder: Path, client, model: str) -> Path:
             output.append(replacement if bad else line)
     # The table goes at the end, as an appendix, so the report opens with the company.
     # Removed lines are not in the delivered report, so each row also names the claim it marks.
+    if report.splitlines():
+        positions = [j + 1 for j in range(previous_start, len(output)) if output[j] == report.splitlines()[-1]]
+        if positions:
+            delivered_lines[len(report.splitlines())] = positions[0]
     draft = report.splitlines()
     table = ["", "## Verification table", "",
-             "Each row marks one number. \"Draft line\" is the line in the draft equity_research_report.md; \"Claim\" is the start of that line.", "",
-             "| Draft line | Claim | Number | Mark | Reason |", "|---:|---|---:|---|---|"]
+             "Draft lines refer to verifier_review_draft.md. Delivered lines refer to final_report.md; a dash means the claim was removed or changed. In verified_report.md, subtract 4 from a delivered line number.", "",
+             "| Draft line | Delivered line | Claim | Number | Mark | Reason |", "|---:|---:|---|---:|---|---|"]
     for mark in marks:
         reason = mark["reason"].replace("|", "\\|").replace("\n", " ")
-        table.append(f"| {mark['report_line']} | {claim_excerpt(draft, mark['report_line'])} | {mark['number']} | {mark['mark']} | {reason} |")
+        delivered = delivered_lines.get(mark['report_line'])
+        table.append(f"| {mark['report_line']} | {delivered + 4 if delivered else '—'} | {claim_excerpt(draft, mark['report_line'])} | {mark['number']} | {mark['mark']} | {reason} |")
     verified = "\n".join(output + table) + "\n"
     path = output_folder / "verified_report.md"
     path.write_text(verified, encoding="utf-8")

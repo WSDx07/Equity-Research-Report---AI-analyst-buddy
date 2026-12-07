@@ -114,7 +114,9 @@ class EmptyScreenTest(unittest.TestCase):
             self.assertTrue((run_dir / "pick.json").is_file())
             self.assertFalse((run_dir / "team").exists())
             report_text = report.read_text(encoding="utf-8")
-            self.assertTrue(report_text.startswith("Filings read: none identified\n"))
+            self.assertIn('<a href="investor_brief.html" target="_blank" rel="noopener noreferrer">Open interactive investor brief</a>', report_text)
+            self.assertIn("Filings read: none identified\n", report_text)
+            self.assertTrue((run_dir / "investor_brief.html").is_file())
             self.assertIn("## Worksheet\n\nNot applicable", report_text)
             with patch.object(one_desk, "RUNS", runs):
                 replayed = one_desk.replay(run_dir)

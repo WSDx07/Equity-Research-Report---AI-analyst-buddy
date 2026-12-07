@@ -78,7 +78,7 @@ Run the deterministic calculator. It does not call a model:
 python .\.agents\skills\us-spinoff-worksheet\scripts\worksheet_math.py --inputs "<run-folder>\worksheet_inputs.json" --rules ".\docs\lab07_worksheet_rules.md" --output "<run-folder>\worksheet_calculations.json"
 ```
 
-Show the printed inputs and formulas for owner cash flow, low and mid equity value, both per-share values, margin of safety, each daily dollar volume, and the 20-day median. The course formula is after-tax earnings + depreciation - capital spending. Capitalize owner cash flow directly as equity value under the rule file. Do not add cash or subtract debt a second time. If a required amount, diluted share count, dated close, or volume is missing, print `not computed` for the affected result and name the gap.
+Show the printed inputs and formulas for owner cash flow, low and mid equity value, both per-share values, margin of safety, each daily dollar volume, and the 20-day median. The course formula is after-tax earnings + depreciation - capital spending. Capitalize owner cash flow directly as equity value under the rule file. Do not add cash or subtract debt a second time. If a current diluted count is unavailable, the user authorized the labelled historical diluted EPS share proxy described in the rules. Explain that it is not current and can exclude potentially dilutive securities; per-share results using it are estimates. If neither count or another required input is available, print `not computed` for the affected result and name the gap.
 
 ## One qualitative model call
 

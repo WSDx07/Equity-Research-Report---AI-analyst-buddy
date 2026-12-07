@@ -1,0 +1,37 @@
+{
+  "research_issues": [
+    "Claim 2: invalid or non‑verbatim document line and quote.",
+    "Claim 4: invalid or non‑verbatim document line and quote.",
+    "Claim 5: invalid or non‑verbatim document line and quote.",
+    "Claim 6: invalid or non‑verbatim document line and quote.",
+    "Claim 8: invalid or non‑verbatim document line and quote.",
+    "Claim 10: invalid or non‑verbatim document line and quote.",
+    "Claim 12: invalid or non‑verbatim document line and quote.",
+    "Missing content for the required five sections (Overview, Market Positioning and Growth Outlook, Valuation Insights, Future Developments and Strategic Recommendations, Investment Recommendation)."
+  ],
+  "financial_issues": [
+    "Observation 1: contains two numbers; should state a single number per observation and avoid using program names with digits.",
+    "Observation 2: contains two numbers; should state a single number per observation and avoid using program names with digits.",
+    "Observation 3: contains two numbers; should state a single number per observation and avoid using program names with digits.",
+    "Observation 4: contains two numbers; should state a single number per observation and avoid using program names with digits.",
+    "Observation 5: contains two numbers; should state a single number per observation and avoid using program names with digits.",
+    "Observation 6: quoted text does not match the cited filing line; claim cannot be verified.",
+    "Observation 7: contains two numbers (1.0% and 2026); should state a single number per observation and avoid using program names with digits."
+  ],
+  "advisor_issues": [],
+  "overall_issues": [
+    "Release first‑paragraph limitation: saved text has no original HTML paragraph boundaries; confirmation is required that this is indeed the first paragraph of the release."
+  ],
+  "research_insight": {
+    "status": "pass",
+    "reason": "Insight includes a specific filing reference (10‑K line 511) and does not merely repeat a figure from the release first paragraph."
+  },
+  "financial_insight": {
+    "status": "pass",
+    "reason": "Insight provides a precise filing reference (10‑K line 818) and conveys a qualitative financial driver, not a figure from the release first paragraph."
+  },
+  "advisor_insight": {
+    "status": "pass",
+    "reason": "Insight cites a specific filing line (10‑K line 818) and introduces a rationale for the recommendation that is independent of the release first paragraph."
+  }
+}

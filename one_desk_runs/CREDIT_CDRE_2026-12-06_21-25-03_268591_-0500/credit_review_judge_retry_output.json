@@ -1,0 +1,124 @@
+{
+  "takeaway": {
+    "kind": "judgment",
+    "text": "Cadre’s operating cash comfortably exceeds its capital spending, but a sharp fall in cash balances and a sizable rise in defined debt leave little buffer for future obligations.",
+    "source_file": "",
+    "quote": "",
+    "evidence_id": "",
+    "evidence_ids": []
+  },
+  "findings": [
+    {
+      "kind": "calculation",
+      "text": "Cash and cash equivalents declined from $122.90 M (2025‑12‑31) to $63.92 M (2026‑09‑30), a drop of $58.98 M.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-58982000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"63916000 - 122898000 = -58982000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E055",
+      "evidence_ids": [
+        "E005",
+        "E016"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Defined long‑term debt grew from $307.25 M (2025‑12‑31) to $369.48 M (2026‑09‑30), an increase of $62.23 M.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"62225000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"(current noncurrent + current portion) - (prior noncurrent + current portion): 369478000 - 307253000 = 62225000 USD\",\n      \"note\": \"Current plus noncurrent long-term debt only; excludes other short-term borrowings, leases, guarantees, and other obligations.\"\n    }\n",
+      "evidence_id": "E065",
+      "evidence_ids": [
+        "E003",
+        "E004",
+        "E014",
+        "E015"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Operating cash flow exceeded capital spending by $56.85 M in FY 2025 (63.71 M – 6.86 M).",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"56849000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"63705000 - 6856000 = 56849000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+      "evidence_id": "E033",
+      "evidence_ids": [
+        "E007",
+        "E008"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Operating cash flow exceeded capital spending by $58.38 M for the nine‑month period to 2026‑09‑30 (67.59 M – 9.20 M).",
+      "source_file": "calculations.json",
+      "quote": "    \"defined_debt_usd\": \"369478000\",\n    \"net_debt_usd\": \"305562000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": null,\n    \"operating_cash_flow_less_capex_usd\": \"58381000\"\n  }\n",
+      "evidence_id": "E027",
+      "evidence_ids": [
+        "E018",
+        "E019"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Investing cash flow was strongly negative (‑$96.37 M in FY 2025, ‑$174.62 M in the nine‑month 2026 period) while acquisition payments totaled $89.59 M (2025) and $164.77 M (2026‑09‑30).",
+      "source_file": "facts.json",
+      "quote": "      \"investing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInInvestingActivities\",\n        \"value\": \"-174623000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-01-01\",\n        \"end\": \"2026-09-30\",\n        \"filed\": \"2026-11-04\",\n",
+      "evidence_id": "E020",
+      "evidence_ids": [
+        "E009",
+        "E011",
+        "E022"
+      ]
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The CFO’s claim that the cash‑decline flag “does not indicate operational weakness” is overstated; the $58.98 M cash drop exceeds the net financing inflow (≈ $31.59 M in 2025 and $50.13 M in 2026) and is driven by large acquisition outflows and negative investing cash flow, leaving the company reliant on further debt issuance.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-58982000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"63916000 - 122898000 = -58982000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E055",
+      "evidence_ids": [
+        "E011",
+        "E022",
+        "E012",
+        "E023",
+        "E010",
+        "E021",
+        "E009",
+        "E020"
+      ]
+    },
+    {
+      "kind": "judgment",
+      "text": "The rival CFO’s assertion that Cadre “has little ability to meet future obligations” ignores the fact that operating cash surplus ($56‑58 M) and positive financing cash flow ($31‑50 M) provide ongoing liquidity, though they are insufficient to fully offset the cash‑drain from acquisitions.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"56849000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"63705000 - 6856000 = 56849000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+      "evidence_id": "E033",
+      "evidence_ids": [
+        "E027",
+        "E010",
+        "E021"
+      ]
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "If Cadre pursues additional acquisitions similar in size to the $120 M cash component of the Safariland deal, it will need to raise more debt or equity; higher leverage could trigger stricter covenant floors on its revolving Canadian facility.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "Rising market interest rates would increase the effective cost of the revolving loan (margin 0.5‑1.5 % over SOFR/CORRA for base‑rate borrowing, 1.5‑2.5 % for SOFR/CORRA borrowing) while net‑debt already exceeds $300 M, tightening cash‑flow‑to‑interest ratios.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What are the specific covenant thresholds (e.g., leverage ratio, minimum cash balance) that could be breached given the current net‑debt of $305.6 M? (unverifiable)",
+    "What is the interest expense for FY 2025 and the nine‑month period to 2026‑09‑30, required to compute an interest‑coverage ratio? (unverifiable)",
+    "What is the total committed amount and borrowing capacity of the Canadian revolving line of credit referenced in the 8‑K filings? (unverifiable)"
+  ]
+}

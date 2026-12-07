@@ -14,6 +14,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 from equity_desk.financial_flags import from_saved_facts, render_financial_flags
+from equity_desk.price_fallback import get_bars
 
 ROOT = Path(__file__).resolve().parent
 RUNS = ROOT / "one_desk_runs"
@@ -214,7 +215,8 @@ def empty_screen_hook(report: Path, seeker_report: Path, filings_read: list[str]
     screen_text = seeker_report.read_text(encoding="utf-8")
     if screen_text.rstrip().splitlines()[-1:] != ["screens, not recommendations"]:
         raise ValueError("Seeker output failed its report-end check")
-    report_text = report.read_text(encoding="utf-8")
+    from investor_briefs import strip_leading_brief_link
+    report_text = strip_leading_brief_link(report.read_text(encoding="utf-8"))
     if not report_text.startswith("Filings read: " + (", ".join(filings_read) if filings_read else "none identified") + "\n"):
         raise ValueError("Empty-screen report does not list the filings read")
     marker = "## Seeker report\n\n"
@@ -274,6 +276,8 @@ def finish_empty_screen_run(run_dir: Path, metadata: dict | None = None) -> Path
 
     started = time.perf_counter()
     empty_screen_hook(final_report, report, filings_read)
+    from investor_briefs import generate_investor_brief
+    brief = generate_investor_brief(final_report, kind="one-desk", data_dirs=[run_dir])
     elapsed = time.perf_counter() - started
     hook_part = next((row for row in parts if row.get("part") == "hook"), None)
     if hook_part is None:
@@ -284,6 +288,7 @@ def finish_empty_screen_run(run_dir: Path, metadata: dict | None = None) -> Path
         ticker=None,
         empty_screen=True,
         report=str(final_report.resolve()),
+        investor_brief=str(brief.resolve()),
         seeker_report=str(report.resolve()),
         filings_read=filings_read,
         run_dir=str(run_dir),
@@ -456,9 +461,16 @@ def run(ticker_arg: str, screen_start: str | None, include_credit: bool = False,
             registry.write_text("{}\n", encoding="utf-8")
         current_part = "worksheet"
         part_started = time.perf_counter()
-        worksheet_out, elapsed = run_command("worksheet", [sys.executable, "-u", str(WORKSHEET), "--run", str(team),
+        saved_facts = json.loads((team / 'facts.json').read_text(encoding='utf-8'))
+        company = saved_facts.get('company') or {}
+        price_file = (get_bars(ROOT, ticker, str(company['cik']), saved_facts['as_of'])
+                      if company.get('cik') and saved_facts.get('as_of') else None)
+        worksheet_args = [sys.executable, "-u", str(WORKSHEET), "--run", str(team),
             "--registry", str(registry), "--env", str(ROOT / ".env"),
-            "--rules", str(ROOT / "docs" / "lab07_worksheet_rules.md")])
+            "--rules", str(ROOT / "docs" / "lab07_worksheet_rules.md"), '--shares-fallback']
+        if price_file:
+            worksheet_args += ['--bars', str(price_file)]
+        worksheet_out, elapsed = run_command("worksheet", worksheet_args)
         metadata["parts"].append({"part": "worksheet", "seconds": round(elapsed, 2)})
         worksheet_matches = re.findall(r"^Worksheet:\s*(.+?)\s*$", worksheet_out, re.M)
         if len(worksheet_matches) != 1:
@@ -488,6 +500,7 @@ def run(ticker_arg: str, screen_start: str | None, include_credit: bool = False,
             macro_section = build_macro_news(run_dir, company, company_facts.get("as_of") or date.today().isoformat(), baseline, "equity")
         else:
             macro_section = "## Macro conditions, company developments, and decision impact\n\nUnavailable: company identity is incomplete; the existing decision is unchanged.\n"
+        from investor_briefs import prefix_brief_link
         credit_section = ""
         if include_credit:
             current_part = "credit desk"
@@ -502,8 +515,10 @@ def run(ticker_arg: str, screen_start: str | None, include_credit: bool = False,
             metadata["parts"].append({"part": "credit desk", "seconds": round(time.perf_counter() - part_started, 2)})
             credit_text = credit_report.read_text(encoding="utf-8")
             credit_text = re.sub(r'\]\((<?)(?!https?://)([^)>]+)(>?)\)', r'](\1credit/\2\3)', credit_text)
+            credit_text = prefix_brief_link(credit_text, "credit")
             credit_section = "\n## Credit Challenge Desk\n\n" + credit_text + "\n"
-        final_text = first_line + "\n\n# Verified agent-team report\n\n" + verified.read_text(encoding="utf-8").rstrip() + "\n\n" + render_financial_flags(financial_flags) + "\n" + macro_section + credit_section + "\n## Worksheet view\n\n" + worksheet.read_text(encoding="utf-8")
+        verified_text = prefix_brief_link(verified.read_text(encoding="utf-8"), "team")
+        final_text = first_line + "\n\n# Verified agent-team report\n\n" + verified_text.rstrip() + "\n\n" + render_financial_flags(financial_flags) + "\n" + macro_section + credit_section + "\n## Worksheet view\n\n" + worksheet.read_text(encoding="utf-8")
         report_path.write_text(final_text, encoding="utf-8")
         current_part = "hook"
         hook_started = time.perf_counter()
@@ -517,11 +532,15 @@ def run(ticker_arg: str, screen_start: str | None, include_credit: bool = False,
             raise
         elapsed = time.perf_counter() - hook_started
         metadata["parts"].append({"part": "hook", "seconds": round(elapsed, 2)})
+        from investor_briefs import generate_investor_brief
+        brief = generate_investor_brief(report_path, kind="one-desk", data_dirs=[team, run_dir / "credit"])
         print(f"Final report: {report_path.resolve()}", flush=True)
+        print(f"Investor brief: {brief.resolve()}", flush=True)
         print("Hook: passed on worksheet output and final report", flush=True)
         print(f"Part hook: {elapsed:.2f} seconds", flush=True)
         metadata.update(ticker=ticker, report=str(report_path.resolve()), verified_report=str(verified), worksheet=str(worksheet),
-                        seeker_report=str(seeker_report) if seeker_report else None, filings_read=filing_list)
+                        seeker_report=str(seeker_report) if seeker_report else None, filings_read=filing_list,
+                        investor_brief=str(brief.resolve()))
         (run_dir / "run.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
         return report_path
     except Exception as exc:

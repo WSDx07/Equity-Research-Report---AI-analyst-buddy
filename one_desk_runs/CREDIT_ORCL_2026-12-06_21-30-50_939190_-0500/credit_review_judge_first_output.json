@@ -1,0 +1,103 @@
+{
+  "takeaway": null,
+  "findings": [
+    {
+      "kind": "judgment",
+      "text": "Cash balances rose from $31.289 bn at 2026‑05‑31 to $36.369 bn at 2026‑08‑31, a $5.08 bn increase, expanding the liquidity cushion.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"31289000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E003",
+      "evidence_ids": [
+        "E013",
+        "E044"
+      ]
+    },
+    {
+      "kind": "judgment",
+      "text": "Total notes payable (current + non‑current) fell from $129.541 bn to $125.337 bn, a reduction of $4.204 bn, reflecting debt repayments of $4.202 bn in the quarter.",
+      "source_file": "facts.json",
+      "quote": "      \"notes_current\": {\n        \"tag\": \"us-gaap:NotesPayableCurrent\",\n        \"value\": \"7199000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E005",
+      "evidence_ids": [
+        "E006",
+        "E015",
+        "E016",
+        "E021"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Operating income exceeds interest expense, giving an interest‑coverage ratio of 4.48× for FY 2025‑26 and 4.71× for the most recent quarter.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"20606000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-06-01\",\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E004",
+      "evidence_ids": [
+        "E012",
+        "E014",
+        "E022"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Operating cash flow was insufficient to cover capital spending: a shortfall of $23.686 bn for FY 2025‑26 and $5.396 bn for the three‑month quarter ending 2026‑08‑31.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"31977000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-06-01\",\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E007",
+      "evidence_ids": [
+        "E008",
+        "E031"
+      ]
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The agency’s comment that Oracle’s cash flow is weakening is not reflected in the filed numbers: cash rose by $5.08 bn from 31.289 bn (2026‑05‑31) to 36.369 bn (2026‑08‑31) and financing activities generated a net inflow of $13.11 bn in the quarter, indicating ample liquidity to service near‑term debt.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"31289000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E003",
+      "evidence_ids": [
+        "E013",
+        "E020"
+      ]
+    },
+    {
+      "kind": "judgment",
+      "text": "Even with the cash increase, Oracle still faces liquidity pressure because operating cash flow is insufficient to cover capital spending (‑$5.40 bn in the latest quarter) and the company must still repay $4.20 bn of debt, so the cash gain only partially offsets the cash‑flow shortfall.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"31977000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-06-01\",\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E007",
+      "evidence_ids": [
+        "E008",
+        "E021",
+        "E031"
+      ]
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "If operating cash flow continues to lag behind capital spending, Oracle will need to rely on additional financing or draw down cash, which would increase leverage.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"31977000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-06-01\",\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E007",
+      "evidence_ids": [
+        "E008",
+        "E031"
+      ]
+    },
+    {
+      "kind": "scenario",
+      "text": "The $10 bn senior‑note issuance announced in November 2026 carries high coupons (7 %‑8.65 %).  Should market rates rise further, refinancing those notes could become costly and strain cash available for other obligations.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What is Oracle’s defined long‑term (non‑current) debt balance, needed to compute a precise net‑debt figure?",
+    "What are the maturity dates, covenant terms and floating‑rate portion of the $10 bn senior notes issued in November 2026?",
+    "Will operating cash flow improve enough to offset capital spending, or will the negative free‑cash‑flow trend persist?"
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "takeaway": {
+    "kind": "fact",
+    "text": "Oracle holds a large cash balance ($36.4 bn) but its net debt remains high (≈ $89 bn) and operating cash flow does not cover capital spending, so liquidity pressure persists.",
+    "source_file": "facts.json",
+    "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"36369000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-08-31\",\n        \"filed\": \"2026-09-11\",\n",
+    "evidence_id": "E013",
+    "evidence_ids": [
+      "E023",
+      "E025"
+    ]
+  },
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Cash rose by $5.08 bn between 31 May 2026 ($31.289 bn) and 31 Aug 2026 ($36.369 bn).",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"31289000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E003",
+      "evidence_ids": [
+        "E013",
+        "E044"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Net debt (notes payable + long‑term notes − cash) was $98.252 bn after the FY 2026 filing and $88.968 bn after the quarter ending 31 Aug 2026, indicating a sizable debt burden despite higher cash.",
+      "source_file": "facts.json",
+      "quote": "      \"notes_current\": {\n        \"tag\": \"us-gaap:NotesPayableCurrent\",\n        \"value\": \"7199000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E005",
+      "evidence_ids": [
+        "E006",
+        "E003",
+        "E015",
+        "E016",
+        "E013",
+        "E023",
+        "E025"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Operating cash flow was below capital spending by $23.686 bn for FY 2025‑26 (31.977 bn − 55.663 bn) and by $5.396 bn for the quarter (23.103 bn − 28.499 bn).",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"31977000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-06-01\",\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E007",
+      "evidence_ids": [
+        "E008",
+        "E031",
+        "E017",
+        "E018"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Interest‑coverage (operating income ÷ interest expense) was 4.48× for FY 2025‑26 and 4.71× for the most recent quarter, showing operating income exceeds interest expense.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"20606000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-06-01\",\n        \"end\": \"2026-05-31\",\n        \"filed\": \"2026-06-22\",\n",
+      "evidence_id": "E004",
+      "evidence_ids": [
+        "E012",
+        "E014",
+        "E022"
+      ]
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The $5.08 bn cash increase does not eliminate liquidity risk because net debt is still ≈ $89 bn and the company continues to generate negative cash‑flow‑after‑capex ($5.4 bn in the latest quarter), requiring ongoing external financing.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": \"129541000000\",\n    \"notes_and_loans_less_cash_usd\": \"98252000000\",\n    \"interest_coverage_x\": \"4.480539247662535333768210481\",\n",
+      "evidence_id": "E023",
+      "evidence_ids": [
+        "E025",
+        "E031"
+      ]
+    },
+    {
+      "kind": "judgment",
+      "text": "Relying on the accounting‑based interest‑coverage ratio is misleading; the filings do not disclose the full definition of debt (e.g., lease liabilities, revolving credit facilities), so the metric may overstate coverage of actual interest obligations.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing long_term_debt_noncurrent.prior; missing values are not zero.\"\n",
+      "evidence_id": "E038",
+      "evidence_ids": []
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "If Treasury yields keep rising (two‑year yield was 4.86 % on 2026‑12‑03), refinancing floating‑rate debt could become more expensive, tightening cash flow.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "Alphabet’s aggressive expansion of Google Cloud and AI services may increase competitive pressure on Oracle’s cloud and SaaS offerings, potentially reducing the revenue needed to close the cash‑flow gap.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What is the total amount of debt obligations beyond the disclosed notes payable and long‑term notes (e.g., lease liabilities, revolving credit facilities, and other borrowings)?",
+    "What are the specific maturity dates and coupon rates of the $10 bn senior notes issued in November 2026, and how much of that debt is at floating versus fixed rates?",
+    "What are Oracle’s internal cash‑flow forecasts for its cloud and AI segments that could offset the ongoing capex shortfall?"
+  ]
+}

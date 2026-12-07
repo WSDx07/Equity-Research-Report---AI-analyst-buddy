@@ -411,7 +411,7 @@ class Desk:
             source = self.downloads["EX-99.1"]
         lines = self.filing_text["EX-99.1"].splitlines()
         sentences = [(number, sentence) for number, line in enumerate(lines, 1) for sentence in re.split(r"(?<=[.!?])\s+(?=[A-Z])", line)]
-        revenue = [(number, sentence) for number, sentence in sentences if re.search(r"(?:quarterly|total company|total) revenue", sentence, re.I) and re.search(r"\d", sentence) and not REVENUE_SHARE.search(sentence)]
+        revenue = [(number, sentence) for number, sentence in sentences if re.search(r"(?:quarterly|total company|total) revenue|reported revenue for the (?:first|second|third|fourth) quarter", sentence, re.I) and re.search(r"\d", sentence) and not REVENUE_SHARE.search(sentence)]
         eps = [(number, sentence) for number, sentence in sentences if re.search(r"diluted (?:earnings|net income) per share|(?:earnings )?per diluted share|diluted EPS", sentence, re.I) and re.search(r"\$|\d", sentence)]
         say(f"  Source: {source}")
         for label, matches in (("Quarter revenue", revenue), ("Diluted EPS", eps)):

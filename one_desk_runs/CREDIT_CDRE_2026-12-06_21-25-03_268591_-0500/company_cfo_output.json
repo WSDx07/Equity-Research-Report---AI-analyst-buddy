@@ -1,0 +1,124 @@
+{
+  "takeaway": {
+    "kind": "judgment",
+    "text": "Cadre generates enough operating cash to cover its capital spending (≈ $57‑$58 M), but cash on hand fell by $59 M and net debt rose by $62 M, signalling rising liquidity pressure that investors should watch.",
+    "source_file": "financial_flags.json",
+    "quote": "        }\n      ],\n      \"value\": \"56849000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"63705000 - 6856000 = 56849000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+    "evidence_id": "E033",
+    "evidence_ids": [
+      "E055",
+      "E065"
+    ]
+  },
+  "findings": [
+    {
+      "kind": "calculation",
+      "text": "Operating cash flow exceeded capital spending by $56.85 million for FY 2025 (63.71 M – 6.86 M).",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"56849000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"63705000 - 6856000 = 56849000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+      "evidence_id": "E033",
+      "evidence_ids": [
+        "E007",
+        "E008"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Operating cash flow exceeded capital spending by $58.38 million for the nine‑month period to 2026‑09‑30 (67.59 M – 9.20 M).",
+      "source_file": "calculations.json",
+      "quote": "    \"defined_debt_usd\": \"369478000\",\n    \"net_debt_usd\": \"305562000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": null,\n    \"operating_cash_flow_less_capex_usd\": \"58381000\"\n  }\n",
+      "evidence_id": "E027",
+      "evidence_ids": [
+        "E018",
+        "E019"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Cash and cash equivalents declined from $122.90 million (2025‑12‑31) to $63.92 million (2026‑09‑30), a drop of $58.98 million.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-58982000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"63916000 - 122898000 = -58982000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E055",
+      "evidence_ids": [
+        "E005",
+        "E016"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Defined long‑term debt grew from $307.25 million (2025‑12‑31) to $369.48 million (2026‑09‑30), an increase of $62.23 million.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"62225000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"(current noncurrent + current portion) - (prior noncurrent + current portion): 369478000 - 307253000 = 62225000 USD\",\n      \"note\": \"Current plus noncurrent long-term debt only; excludes other short-term borrowings, leases, guarantees, and other obligations.\"\n    }\n",
+      "evidence_id": "E065",
+      "evidence_ids": [
+        "E003",
+        "E004",
+        "E014",
+        "E015"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Financing cash flow was positive $31.59 million in FY 2025 and $50.13 million in the nine‑month period to 2026‑09‑30, providing external liquidity.",
+      "source_file": "facts.json",
+      "quote": "      \"financing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInFinancingActivities\",\n        \"value\": \"31586000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-03-10\",\n",
+      "evidence_id": "E010",
+      "evidence_ids": [
+        "E021"
+      ]
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The cash‑decline flag does not indicate operational weakness; the $58.98 M drop aligns with large acquisition payments ($89.59 M in 2025 and $164.77 M in 2026) that were funded by debt issuance and positive financing cash flow.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "E011",
+        "E022",
+        "E012",
+        "E023",
+        "E010",
+        "E021"
+      ]
+    },
+    {
+      "kind": "judgment",
+      "text": "Rising debt is a financing choice rather than a distress signal: debt increased by $62.23 M while operating cash flow remained strong and financing cash flow was positive, reducing the immediate default risk.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "E033",
+        "E027",
+        "E010",
+        "E021"
+      ]
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "If operating cash flow slows, the higher net debt could raise interest expense and test covenant compliance, especially given the lack of disclosed interest‑coverage data.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "The Safariland acquisition (cash component $120 M, equity $25 M) must be integrated successfully; delays or lower‑than‑expected synergies would increase cash‑flow needs and may require additional external funding.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What are the contractual maturities, interest rates, and covenant terms for the defined long‑term debt as of 2026‑09‑30? (unverifiable)",
+    "What is the interest expense for the periods ending 2025‑12‑31 and 2026‑09‑30, needed to compute an interest‑coverage ratio? (unverifiable)",
+    "What is the total committed amount and borrowing capacity of the Canadian revolving line of credit referenced in the 8‑K filings? (unverifiable)"
+  ]
+}

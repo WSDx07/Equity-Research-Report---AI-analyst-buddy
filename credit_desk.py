@@ -54,7 +54,12 @@ def extract_metrics(raw, filings):
                  'notes_current': ('NotesPayableCurrent', 'instant'),
                  'notes_noncurrent': ('LongTermNotesAndLoans', 'instant'),
                  'cash_from_operations': ('NetCashProvidedByUsedInOperatingActivities', cash_period),
-                 'capex': ('PaymentsToAcquirePropertyPlantAndEquipment', cash_period)}
+                 'capex': ('PaymentsToAcquirePropertyPlantAndEquipment', cash_period),
+                 'investing_cash_flow': ('NetCashProvidedByUsedInInvestingActivities', cash_period),
+                 'financing_cash_flow': ('NetCashProvidedByUsedInFinancingActivities', cash_period),
+                 'acquisition_payments': ('PaymentsToAcquireBusinessesNetOfCashAcquired', cash_period),
+                 'debt_proceeds': ('ProceedsFromIssuanceOfDebt', cash_period),
+                 'debt_repayments': ('RepaymentsOfDebt', cash_period)}
         result[form] = {name: value for name, (tag, period) in specs.items()
                         if (value := select_filing_fact(raw, tag, filing, period)) is not None}
         # These are distinct XBRL concepts: only use an alternative when all
@@ -84,13 +89,15 @@ def extract_metrics(raw, filings):
                 fiscal_start = year_end + timedelta(days=1)
                 if not 0 < (end - fiscal_start).days < 330:
                     raise ValueError('fiscal boundary unavailable')
-                for name in ('cash_from_operations', 'capex'):
+                for name in ('cash_from_operations', 'capex', 'investing_cash_flow', 'financing_cash_flow',
+                             'acquisition_payments', 'debt_proceeds', 'debt_repayments'):
                     item = result[form].get(name)
                     if item and abs((date.fromisoformat(item['start']) - fiscal_start).days) > 7:
                         result[form].pop(name)
             except (TypeError, ValueError, KeyError):
-                result[form].pop('cash_from_operations', None)
-                result[form].pop('capex', None)
+                for name in ('cash_from_operations', 'capex', 'investing_cash_flow', 'financing_cash_flow',
+                             'acquisition_payments', 'debt_proceeds', 'debt_repayments'):
+                    result[form].pop(name, None)
     return result
 
 
@@ -152,15 +159,52 @@ def since_annual_flags(metrics, as_of):
     """Cash and debt at the latest 10-Q against the last 10-K balance sheet, with the same tags."""
     annual, quarter = metrics.get('10-K', {}), metrics.get('10-Q', {})
     concepts = {}
-    for key, target in (('cash', 'cash_and_cash_equivalents'), ('debt_current', 'long_term_debt_current'),
-                        ('debt_noncurrent', 'long_term_debt_noncurrent')):
+    debt_keys = ('debt_current', 'debt_noncurrent')
+    use_notes = not all(annual.get(k) and quarter.get(k) and annual[k].get('tag') == quarter[k].get('tag') for k in debt_keys)
+    if use_notes:
+        debt_keys = ('notes_current', 'notes_noncurrent')
+    for key, target in (('cash', 'cash_and_cash_equivalents'), (debt_keys[0], 'long_term_debt_current'),
+                        (debt_keys[1], 'long_term_debt_noncurrent')):
         prior, current = annual.get(key), quarter.get(key)
         if prior and current and prior['tag'] == current['tag'] and prior['end'] < current['end']:
             concepts[target] = {'tag': current['tag'], 'unit': 'USD', **{slot: {'val': x['value'], 'end': x['end'], 'accn': x['accession'], 'filed': x['filed']}
                                 for slot, x in (('prior', prior), ('current', current))}}
     rows = calculate_flags({'as_of': as_of, 'concepts': concepts}, 'facts.json')['flags']
     labels = {'declining_cash': 'Declining cash since the last 10-K (latest 10-Q)',
-              'rising_debt': 'Rising debt since the last 10-K (latest 10-Q, defined coverage)'}
+              'rising_debt': ('Rising notes and loans since the last 10-K (latest 10-Q, defined coverage)' if use_notes
+                              else 'Rising debt since the last 10-K (latest 10-Q, defined coverage)')}
+    if use_notes:
+        expected = {'notes_current': 'us-gaap:NotesPayableCurrent', 'notes_noncurrent': 'us-gaap:LongTermNotesAndLoans'}
+        try:
+            inputs, totals, dates = [], [], []
+            for slot, data, form in (('prior', annual, '10-K'), ('current', quarter, '10-Q')):
+                records = [data[key] for key in debt_keys]
+                if len({(x['end'], x['accession']) for x in records}) != 1:
+                    raise ValueError('Debt components do not share a filing and balance date')
+                total = Decimal(0)
+                for key, x in zip(debt_keys, records):
+                    day, filed = date.fromisoformat(x['end']), date.fromisoformat(x['filed'])
+                    value = Decimal(x['value'])
+                    if (x.get('tag') != expected[key] or x.get('unit') != 'USD' or x.get('start')
+                            or not x.get('accession') or filed < day or filed > date.fromisoformat(as_of)
+                            or day > filed or not value.is_finite() or value < 0):
+                        raise ValueError('Incompatible notes and loans evidence')
+                    total += value
+                    inputs.append({'concept': key, 'slot': slot, 'value': str(value), 'unit': 'USD',
+                                   'tag': x['tag'], 'start': None, 'end': x['end'],
+                                   'accession': x['accession'], 'filed': x['filed'], 'source_file': 'facts.json'})
+                totals.append(total)
+                dates.append(day)
+            if dates[0] >= dates[1]:
+                raise ValueError('Balance dates are not increasing')
+            change = totals[1] - totals[0]
+            debt_row = next(row for row in rows if row['key'] == 'rising_debt')
+            debt_row.update(inputs=inputs, value=str(change), status='triggered' if change > 0 else 'no_flag',
+                            formula='current notes and loans - prior notes and loans',
+                            calculation=f'{totals[1]} - {totals[0]} = {change} USD',
+                            note='Current plus noncurrent notes and loans; other obligations are excluded.')
+        except (KeyError, TypeError, ValueError, ArithmeticError):
+            pass
     return [dict(row, key=row['key'] + '_since_10k', label=labels[row['key']]) for row in rows if row['key'] in labels]
 
 
@@ -269,7 +313,10 @@ def run(ticker, as_of=None, run_dir=None, rating_file=None, competitor=None):
             (folder / 'credit_perspectives.md').write_text('# Three-perspective credit review\n\nThe perspectives could not be generated. See [review errors](perspectives_errors.json). The team verifier did not verify this review.\n', encoding='utf-8')
             print(f'Credit review: could not be generated ({type(exc).__name__}); see review errors.', flush=True)
         append_perspectives(folder, report)
+        from investor_briefs import generate_investor_brief
+        brief = generate_investor_brief(folder / 'credit_report.md', kind='credit', data_dirs=[folder])
         bond._json(folder / 'run.json', {'ticker': ticker, 'as_of': str(cutoff), 'status': 'complete_with_review_gaps', 'perspectives_status': perspective_status, 'report': 'credit_report.md'})
+        print(f'Credit brief: {brief}.', flush=True)
         print(f'Credit review: {"some source references need review" if perspective_status != "complete" else "citation text found; claims need review"}; included in {folder / "credit_report.md"}.', flush=True)
         return folder / 'credit_report.md'
     except Exception as exc:
@@ -483,6 +530,33 @@ def render(company, cutoff, filings, metrics, calculations, flags, review, ratin
             evidence = '; '.join(f'{x["concept"].replace("_", " ")} {money(x["value"])} ({x.get("start") or "as of"} to {x["end"]})' for x in flag['inputs'])
             detail = f'{evidence}. Calculated change or difference: {money(flag["value"])}.'
         lines.append(f'- **{flag["label"]}: {status.get(flag.get("status"), "Unknown")}.** {detail}')
+    quarter = metrics.get('10-Q', {})
+    driver_labels = (('cash_from_operations', 'Operating cash flow'),
+                     ('investing_cash_flow', 'Net investing cash flow'),
+                     ('acquisition_payments', 'Cash paid for business acquisitions, net of cash acquired'),
+                     ('capex', 'Payments for property and equipment'),
+                     ('financing_cash_flow', 'Net financing cash flow'),
+                     ('debt_proceeds', 'Debt issuance proceeds'),
+                     ('debt_repayments', 'Debt principal repayments'))
+    lines += ['', '### Cash and debt movements since the annual filing', '',
+              'The latest available year-to-date cash flows provide context for the balance-sheet changes above. Acquisition payments and other component flows are included in their respective net cash flows; do not add them again. Cash flow totals can include restricted cash and other movements, so they may not reconcile directly to the cash balance change.', '']
+    found_driver = False
+    for key, label in driver_labels:
+        item = quarter.get(key)
+        if not item or not item.get('start') or not item.get('end'):
+            continue
+        found_driver = True
+        source = next((f for f in filings if f.get('accession') == item.get('accession')), None)
+        link = f'[{source["form"]} filed {source["filed"]}]({source["file"]})' if source else '[SEC company facts](companyfacts.json)'
+        lines.append(f'- {label}: {money(item["value"])}; {item["start"]} to {item["end"]}, {link}; {item["tag"]} ([source facts](companyfacts.json)).')
+    if not found_driver:
+        lines.append('Year-to-date cash-flow components were not established from the selected filing.')
+    proceeds, repayments = quarter.get('debt_proceeds'), quarter.get('debt_repayments')
+    if (proceeds and repayments and proceeds.get('start') == repayments.get('start')
+            and proceeds.get('end') == repayments.get('end')
+            and proceeds.get('accession') == repayments.get('accession')):
+        net_proceeds = Decimal(proceeds['value']) - Decimal(repayments['value'])
+        lines.append(f'- Net debt issuance less debt repayments: {money(proceeds["value"])} - {money(repayments["value"])} = {money(net_proceeds)} for {proceeds["start"]} to {proceeds["end"]}. This is cash-flow context, not a complete reconciliation of the debt balance change; other debt instruments and noncash changes may apply. [Source facts](companyfacts.json).')
     lines += ['', '## Evidence and limits', '',
               'Agency evidence comes from a limited web search, a supplied action, or a locally catalogued fallback. See [search results and status](rating_search.json). This is not a comprehensive rating search. A missing rating does not mean the issuer is unrated. A bond rating is not an issuer rating. Maturities, refinancing, covenants and commitments were not assessed.', '',
               'Inputs below come from SEC company facts. Their tags, accessions, periods and exact whole-USD values are saved in [facts.json](facts.json) and [companyfacts.json](companyfacts.json). A filing statement line is not established automatically; check the linked filing.']

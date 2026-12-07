@@ -1,0 +1,250 @@
+{
+  "marks": [
+    {
+      "line": 7,
+      "value": "665",
+      "supported": false,
+      "reason": "Cited as 10‑K line 146 but that line is not present in the provided filing excerpt, so the number cannot be verified."
+    },
+    {
+      "line": 9,
+      "value": "150",
+      "supported": false,
+      "reason": "Claim “Founded over 150 years ago” cites 10‑K line 148, which is missing from the supplied filing text; period/definition cannot be confirmed."
+    },
+    {
+      "line": 18,
+      "value": "1.2%",
+      "supported": true,
+      "reason": "EX‑99.1 line 20 states the outlook is “1.2% - 1.6%”."
+    },
+    {
+      "line": 18,
+      "value": "1.6%",
+      "supported": true,
+      "reason": "EX‑99.1 line 20 states the outlook is “1.2% - 1.6%”."
+    },
+    {
+      "line": 23,
+      "value": "22621000000",
+      "supported": true,
+      "reason": "Company fact total_revenue current equals 22,621,000,000 USD and matches the claim."
+    },
+    {
+      "line": 24,
+      "value": "2432000000",
+      "supported": true,
+      "reason": "Company fact long_term_debt_noncurrent current equals 2,432,000,000 USD and matches the claim."
+    },
+    {
+      "line": 25,
+      "value": "1.0%",
+      "supported": true,
+      "reason": "EX‑99.1 line 15 reports comparable‑sales rose 1.0%."
+    },
+    {
+      "line": 26,
+      "value": "4700000000",
+      "supported": true,
+      "reason": "EX‑99.1 line 16 reports net sales of $4.7 billion (=4,700,000,000)."
+    },
+    {
+      "line": 27,
+      "value": "2100000000",
+      "supported": true,
+      "reason": "EX‑99.1 line 35 reports SG&A expense of $2.1 billion (=2,100,000,000)."
+    },
+    {
+      "line": 28,
+      "value": "16000000",
+      "supported": true,
+      "reason": "EX‑99.1 line 36 reports GAAP net income of $16 million."
+    },
+    {
+      "line": 29,
+      "value": "1200000000",
+      "supported": true,
+      "reason": "EX‑99.1 line 41 reports cash and cash equivalents of $1.2 billion."
+    },
+    {
+      "line": 30,
+      "value": "2400000000",
+      "supported": true,
+      "reason": "EX‑99.1 line 42 reports total debt of $2.4 billion."
+    },
+    {
+      "line": 32,
+      "value": "4.55%",
+      "supported": true,
+      "reason": "Operating‑margin metric (line 55) matches the calculation using operating_income current and total_revenue current facts."
+    },
+    {
+      "line": 36,
+      "value": "22621000000 USD",
+      "supported": true,
+      "reason": "Company fact total_revenue current is 22,621,000,000 USD."
+    },
+    {
+      "line": 37,
+      "value": "23006000000 USD",
+      "supported": true,
+      "reason": "Company fact total_revenue prior is 23,006,000,000 USD."
+    },
+    {
+      "line": 38,
+      "value": "1030000000 USD",
+      "supported": true,
+      "reason": "Company fact operating_income current is 1,030,000,000 USD."
+    },
+    {
+      "line": 39,
+      "value": "909000000 USD",
+      "supported": true,
+      "reason": "Company fact operating_income prior is 909,000,000 USD."
+    },
+    {
+      "line": 40,
+      "value": "642000000 USD",
+      "supported": true,
+      "reason": "Company fact net_income current is 642,000,000 USD."
+    },
+    {
+      "line": 41,
+      "value": "582000000 USD",
+      "supported": true,
+      "reason": "Company fact net_income prior is 582,000,000 USD."
+    },
+    {
+      "line": 42,
+      "value": "2.32 USD/share",
+      "supported": true,
+      "reason": "Company fact diluted_eps current is 2.32 USD per share."
+    },
+    {
+      "line": 43,
+      "value": "2.07 USD/share",
+      "supported": true,
+      "reason": "Company fact diluted_eps prior is 2.07 USD per share."
+    },
+    {
+      "line": 44,
+      "value": "4860000000 USD",
+      "supported": true,
+      "reason": "Company fact stockholders_equity current is 4,860,000,000 USD."
+    },
+    {
+      "line": 45,
+      "value": "4552000000 USD",
+      "supported": true,
+      "reason": "Company fact stockholders_equity prior is 4,552,000,000 USD."
+    },
+    {
+      "line": 46,
+      "value": "2432000000 USD",
+      "supported": true,
+      "reason": "Company fact long_term_debt_noncurrent current is 2,432,000,000 USD."
+    },
+    {
+      "line": 47,
+      "value": "2773000000 USD",
+      "supported": true,
+      "reason": "Company fact long_term_debt_noncurrent prior is 2,773,000,000 USD."
+    },
+    {
+      "line": 48,
+      "value": "0 USD",
+      "supported": true,
+      "reason": "Company fact long_term_debt_current current is 0 USD."
+    },
+    {
+      "line": 49,
+      "value": "6000000 USD",
+      "supported": true,
+      "reason": "Company fact long_term_debt_current prior is 6,000,000 USD."
+    },
+    {
+      "line": 50,
+      "value": "1430000000 USD",
+      "supported": true,
+      "reason": "Company fact cash_from_operations current is 1,430,000,000 USD."
+    },
+    {
+      "line": 51,
+      "value": "1278000000 USD",
+      "supported": true,
+      "reason": "Company fact cash_from_operations prior is 1,278,000,000 USD."
+    },
+    {
+      "line": 52,
+      "value": "373000000 USD",
+      "supported": true,
+      "reason": "Company fact additions_to_property_and_equipment current is 373,000,000 USD."
+    },
+    {
+      "line": 53,
+      "value": "518000000 USD",
+      "supported": true,
+      "reason": "Company fact additions_to_property_and_equipment prior is 518,000,000 USD."
+    },
+    {
+      "line": 54,
+      "value": "-1.67 %",
+      "supported": true,
+      "reason": "Revenue‑growth metric uses total_revenue current and prior facts; calculation matches –1.67% (rounded)."
+    },
+    {
+      "line": 55,
+      "value": "4.55 %",
+      "supported": true,
+      "reason": "Operating‑margin metric uses operating_income current and total_revenue current facts; calculation matches 4.55% (rounded)."
+    },
+    {
+      "line": 56,
+      "value": "13.64 %",
+      "supported": true,
+      "reason": "Return‑on‑average‑equity metric uses net_income current and stockholders_equity current/prior facts; calculation matches 13.64% (rounded)."
+    },
+    {
+      "line": 57,
+      "value": "0.5004 ratio",
+      "supported": false,
+      "reason": "Debt‑to‑equity metric should be 2,432,000,000 / 4,860,000,000 = 0.5000; reported 0.5004 does not match the calculation."
+    },
+    {
+      "line": 58,
+      "value": "1057000000 USD",
+      "supported": true,
+      "reason": "Free‑cash‑flow metric equals cash_from_operations current (1,430,000,000) minus additions_to_property_and_equipment current (373,000,000), matching 1,057,000,000 USD."
+    },
+    {
+      "line": 59,
+      "value": "4927 USD million",
+      "supported": true,
+      "reason": "10‑Q line 103 reports Total revenue = 4,927 (USD million) for the quarter."
+    },
+    {
+      "line": 60,
+      "value": "0.28%",
+      "supported": true,
+      "reason": "Quarter‑revenue‑growth metric uses 4,927 and 4,913 (from 10‑Q line 103); calculation yields ~0.285% → 0.28% rounded."
+    },
+    {
+      "line": 61,
+      "value": "0.06 USD/share",
+      "supported": true,
+      "reason": "10‑Q line 116 shows Diluted earnings per share = $0.06."
+    },
+    {
+      "line": 85,
+      "value": "1057000000 USD",
+      "supported": true,
+      "reason": "Advisor‑selected free cash flow repeats the same metric as line 58; calculation matches."
+    },
+    {
+      "line": 88,
+      "value": "2432000000 USD",
+      "supported": true,
+      "reason": "10‑K line 874 lists Long‑Term Debt = 2,432 (billion) which matches the company fact long_term_debt_noncurrent current."
+    }
+  ]
+}

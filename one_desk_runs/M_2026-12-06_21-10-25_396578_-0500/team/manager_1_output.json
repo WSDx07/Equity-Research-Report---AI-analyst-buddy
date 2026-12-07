@@ -1,0 +1,36 @@
+{
+  "research_issues": [
+    "Claim 2 has an invalid or non‑verbatim document line and quote.",
+    "Claim 5 includes a number that is not present in its quoted line.",
+    "Claim 6 has an invalid or non‑verbatim document line and quote.",
+    "Claim 8 has an invalid or non‑verbatim document line and quote.",
+    "Claim 10 has an invalid or non‑verbatim document line and quote."
+  ],
+  "financial_issues": [
+    "Insight needs a filing, line number, and exact quote from that line.",
+    "Observation 1 lists five numbers; should present a single number per observation and avoid program names with digits.",
+    "Observation 2 lists three numbers; should present a single number per observation and avoid program names with digits.",
+    "Observation 3 lists four numbers; should present a single number per observation and avoid program names with digits.",
+    "Observation 4 lists two numbers; should present a single number per observation and avoid program names with digits.",
+    "Observation 6 lists two numbers; should present a single number per observation and avoid program names with digits."
+  ],
+  "advisor_issues": [
+    "The thesis contains digits; the Verifier does not evaluate the thesis, so evidence should be described in words."
+  ],
+  "overall_issues": [
+    "Valuation Insights section is missing or empty, leaving the report incomplete.",
+    "Release first paragraph status is “candidate”; paragraph boundaries have not been confirmed, which may affect verification of insights against the release."
+  ],
+  "research_insight": {
+    "status": "pass",
+    "reason": "Insight on Reimagine 125 locations includes a filing reference, line number and quotation and does not merely repeat a figure from the release's first paragraph."
+  },
+  "financial_insight": {
+    "status": "fail",
+    "reason": "Insight lacks an exact verbatim quotation tied to the filing line as required; additionally the observations violate formatting rules (multiple numbers per observation, inclusion of program identifiers)."
+  },
+  "advisor_insight": {
+    "status": "pass",
+    "reason": "Insight on Reimagine 125 locations is present with proper citation and does not duplicate the release paragraph."
+  }
+}

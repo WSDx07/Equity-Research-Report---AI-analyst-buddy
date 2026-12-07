@@ -1,0 +1,43 @@
+{
+  "research_issues": [
+    "Claim 2 – document line/quote not verbatim to source (10‑Q line 1560).",
+    "Claim 5 – document line/quote not verbatim to source (EX‑99.1 line 8).",
+    "Claim 6 – document line/quote not verbatim to source (10‑Q line 513).",
+    "Claim 7 – document line/quote not verbatim to source (10‑Q line 161).",
+    "Claim 9 – document line/quote not verbatim to source (10‑Q line 1559).",
+    "Claim 10 – document line/quote not verbatim to source (10‑Q line 1559).",
+    "Research Insight – although a filing, line number and quote are supplied, the automatic check still flags the need for a precise citation format; treat as a minor formatting issue."
+  ],
+  "financial_issues": [
+    "Observation 1 – lists two numbers (2,618 M and 2,458 M). Should be split into two separate observations, each with a single figure and without digit‑based program names.",
+    "Observation 2 – lists two numbers (568 M loss and 318 M loss). Same formatting correction required.",
+    "Observation 3 – lists two numbers (158 M and 131 M). Same formatting correction required.",
+    "Observation 4 – lists two numbers (3,878 M and 941 M). Same formatting correction required.",
+    "Observation 6 – quoted “price/mix was up 6 %” does not appear verbatim on EX‑99.1 line 13; cannot verify against citation.",
+    "Observation 7 – lists two numbers (613 M and 3 %). Must be split, each with single metric.",
+    "Observation 8 – lists two numbers (325 M and 7 %). Must be split, each with single metric."
+  ],
+  "advisor_issues": [
+    "No Insight line supplied for the Advisor role – fails the “Insight present” requirement.",
+    "Advisor Insight missing filing reference, line number and exact quote.",
+    "Deciding metric not selected – advisor must choose one calculator result (e.g., price‑to‑earnings) and justify why it drives the recommendation."
+  ],
+  "overall_issues": [
+    "Sections 1‑5 (Overview, Market Positioning and Growth Outlook, Valuation Insights, Future Developments and Strategic Recommendations, Investment Recommendation) are referenced but no substantive text/content for any of the five sections is supplied; completeness cannot be verified.",
+    "Annual Form 10‑K data unavailable – limits ability to validate year‑over‑year claims and compute annual metrics.",
+    "Standalone Seed Business balance‑sheet and cash‑flow details are missing; segment‑level GAAP operating‑income, EPS and free‑cash‑flow cannot be derived.",
+    "Long‑term guidance beyond FY 2026 (e.g., 2029 framework) appears only in the press release and is not reflected in the 10‑Q, creating a consistency gap."
+  ],
+  "research_insight": {
+    "status": "pass",
+    "reason": "Insight is present, cites a specific filing (10‑Q line 1559) and does not merely repeat a figure from the release’s first paragraph."
+  },
+  "financial_insight": {
+    "status": "pass",
+    "reason": "Insight is present, cites a specific filing (10‑Q line 173) and is unrelated to the release’s first paragraph."
+  },
+  "advisor_insight": {
+    "status": "fail",
+    "reason": "No Insight text or citation was provided; also missing deciding metric selection."
+  }
+}

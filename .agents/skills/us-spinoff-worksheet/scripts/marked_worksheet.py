@@ -116,8 +116,14 @@ def _input_section(prefix, bundle, calculated, source_run):
                        ('depreciation', 'Depreciation'), ('capital_spending', 'Capital spending'),
                        ('diluted_shares', 'Diluted shares')):
         rows.append(_filing(prefix + label, inputs.get(key), bundle['run'], source_run))
+    if 'fallback proxy:' in (inputs.get('diluted_shares') or {}).get('description', ''):
+        rows.append('- Per-share values and the price comparison are estimates because they use the historical diluted EPS share fallback; the count is not current and can exclude potentially dilutive securities.')
     if not prefix and inputs.get('common_shares'):
         rows.append(_filing('Common shares outstanding', inputs['common_shares'], bundle['run'], source_run))
+    if not prefix and inputs.get('common_shares_fallback'):
+        item = inputs['common_shares_fallback']
+        rows.append(f'- Common shares outstanding (Yahoo Finance fallback; unverified; not diluted): {item["shares"]} shares as of {item["date"]} '
+                    f'[provider file={_q(item["file"])} ticker={_q(item["ticker"])} date={item["date"]} source_run={source_run}]')
     value = calculated['owner_cash_flow']['value_usd']
     if value is None:
         rows.append(f'- {prefix}Owner cash flow: not computed.')
@@ -181,7 +187,7 @@ def render(bundle, calculations, manifest, purchases, judgment, live, live_calc,
              '', f"# Worksheet: {bundle['ticker']} | analysis date {bundle['as_of']}", '',
              '## Spinoff facts', *registry_lines,
              _price('Dated market price', calculations, bundle['ticker'], 'target'),
-             '- Reader interpretation: see reader metadata; user-asserted fields do not have an independent exchange comparison.',
+             ('- Price and volume source: Yahoo Finance via yfinance, failsafe alternative; not exchange-verified; historical prices may reflect splits.' if bundle['inputs']['inputs'].get('market_price', {}).get('basis') == 'yahoo_close_fallback' else '- Reader interpretation: see reader metadata; user-asserted fields do not have an independent exchange comparison.'),
              '', '## Judgment', judgment['story'],
              'Evidence in the next filing that would change the view: ' + judgment['change'],
              '', '## Owner cash flow and value range',
@@ -248,6 +254,7 @@ def render(bundle, calculations, manifest, purchases, judgment, live, live_calc,
     lines += ['', '## Live release view', f"- Company: {live['ticker']} | release accession {release.get('accession') or 'not known'} | acceptance {((release.get('filing_time') or {}).get('value') or 'not known')}.",
               _filing('Release revenue', live.get('release_facts', {}).get('revenue'), run),
               _price('Live dated market price', live_calc, live['ticker'], 'live'),
+              *(['- Live price and volume source: Yahoo Finance via yfinance, failsafe alternative; not exchange-verified; historical prices may reflect splits.'] if live['inputs']['inputs'].get('market_price', {}).get('basis') == 'yahoo_close_fallback' else []),
               *_input_section('Live ', live, live_calc, 'live'), *_cases('Live ', live_calc)]
     comparison = live_calc['low_case_comparison']
     if comparison['margin_of_safety_percent'] is not None:

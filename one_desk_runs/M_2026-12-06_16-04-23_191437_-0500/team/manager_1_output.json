@@ -1,0 +1,35 @@
+{
+  "research_issues": [
+    "Claim 3–15 flagged by automatic checks as having an invalid or non‑verbatim document line and quote; the quoted text does not match the cited line exactly.",
+    "The filing provides no disclosed quantitative market‑share data or competitor‑specific performance metrics, so the Overview claim about “broad competition” and Market Positioning claim about relative strength cannot be substantiated.",
+    "No explicit forward‑looking comparable‑sales growth forecasts are present; any growth‑percentage claims are unsupported beyond historical data.",
+    "The 10‑K contains only qualitative statements about modernization; there are no specific cost‑saving targets or timelines for the simplification pillar.",
+    "The first paragraph of the earnings release (EX‑99.1) cannot be confirmed as the original paragraph because the saved text lacks HTML boundaries.",
+    "Research Insight is missing entirely; the required Insight field is empty."
+  ],
+  "financial_issues": [
+    "Observations 1‑13 violate the one‑number‑per‑observation rule by listing multiple numeric values on a single line (e.g., Observation 9 lists revenue decline, dollar amount, percentage and prior year).",
+    "Observations contain program names with digits (e.g., “$800 million”), which is prohibited by formatting guidelines.",
+    "Cash‑and‑cash‑equivalents mapping is flagged as “not comparable” – no safe SEC‑to‑provider mapping, so the figure cannot be independently verified.",
+    "Long‑term debt (both non‑current and current) mappings are flagged as “not comparable” – unsafe mapping prevents validation.",
+    "Additions to property and equipment mappings are also flagged as “not comparable”, indicating missing safe mapping.",
+    "Overall, the financial observations lack the required single‑value format and contain naming inconsistencies, resulting in a failure of the financial insight quality check."
+  ],
+  "advisor_issues": [],
+  "overall_issues": [
+    "Research: missing Insight, numerous claim citation errors, lack of quantitative competitive data, no forward guidance, missing cost‑saving targets, unreliable release paragraph.",
+    "Financial: formatting violations (multiple numbers per observation, digits in program names), unsafe mappings for cash, debt, and capital expenditures."
+  ],
+  "research_insight": {
+    "status": "fail",
+    "reason": "No Insight line supplied in the research section."
+  },
+  "financial_insight": {
+    "status": "fail",
+    "reason": "Observations contain multiple numeric values per entry and unsafe tag‑to‑provider mappings, violating the required format."
+  },
+  "advisor_insight": {
+    "status": "pass",
+    "reason": "Advisor recommendation and Insight are complete and contain no detectable issues."
+  }
+}

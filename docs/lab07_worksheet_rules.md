@@ -50,7 +50,7 @@ Use the course formula:
   - Do not add cash or subtract debt from this equity value. Report cash and debt as separate sourced facts in the worksheet. This avoids a second capital-structure adjustment to a value based on after-tax earnings.
   - Per-Share Value: Divide Equity Value by Diluted Common Shares Outstanding from the latest filing statement or cover page to calculate Intrinsic Value Per Share in USD:
     `Value Per Share = Equity Value / Diluted Shares Outstanding`
-  - Do not count shares twice. If diluted shares are unavailable, the per-share value is `not computed`.
+  - Do not count shares twice. If current diluted shares outstanding are unavailable, the latest unambiguous quarterly weighted-average diluted EPS denominator may be used as a clearly labelled fallback proxy. Identify its filing and period, and explain that it is historical, may omit antidilutive securities, and may not reflect subsequent changes in shares. Values per share using it are estimates. If neither count is available, the per-share value is `not computed`.
 
 ## 3. Low and mid cases
 
@@ -67,7 +67,7 @@ Use the course formula:
   - Mid-Case Value Per Share: `Equity Value / Diluted Shares Outstanding`
   - Result units: USD per share.
 - Case comparison: The low case is more cautious because it uses a 100-basis-point higher discount rate (10.0% vs. 9.0%) and assumes zero growth (0.0% vs. 2.0%), which yields a lower equity-value capitalization multiple (10.0x vs. 14.57x).
-- Computation rule: Print rates, inputs, and arithmetic for both cases. Do not fill missing inputs with estimates. If an input is absent, print `not computed` and report the missing item.
+- Computation rule: Print rates, inputs, and arithmetic for both cases. The labelled diluted EPS share fallback above is the only permitted estimated input. If another required input is absent, print `not computed` and report the missing item.
 - Comparison: Compare the dated market price with the low-case value per share.
 
 ## 4. Purchase size and liquidity period

@@ -1,0 +1,256 @@
+{
+  "marks": [
+    {
+      "line": 9,
+      "value": "$76.7 billion",
+      "supported": false,
+      "reason": "The report cites a cumulative R&D investment figure, but no XBRL fact or filing excerpt provides this $76.7 bn total; only FY2026 R&D expense ($18.5 bn) is available."
+    },
+    {
+      "line": 14,
+      "value": "$107.6 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 10 explicitly states Data Center revenue of $107.6 bn for Q3 FY27, matching the claim."
+    },
+    {
+      "line": 23,
+      "value": "$215,938 million",
+      "supported": true,
+      "reason": "us‑gaap:Revenues fact for FY2026 reports 215,938,000,000 USD, matching the $215,938 million claim."
+    },
+    {
+      "line": 24,
+      "value": "$130,497 million",
+      "supported": true,
+      "reason": "us‑gaap:Revenues fact for FY2025 reports 130,497,000,000 USD, matching the $130,497 million claim."
+    },
+    {
+      "line": 25,
+      "value": "$130,387 million",
+      "supported": true,
+      "reason": "us‑gaap:OperatingIncomeLoss fact for FY2026 reports 130,387,000,000 USD, matching the claim."
+    },
+    {
+      "line": 26,
+      "value": "$120,067 million",
+      "supported": true,
+      "reason": "us‑gaap:NetIncomeLoss fact for FY2026 reports 120,067,000,000 USD, matching the claim."
+    },
+    {
+      "line": 27,
+      "value": "$4.90",
+      "supported": true,
+      "reason": "us‑gaap:EarningsPerShareDiluted fact for FY2026 reports 4.9 USD/share, matching the claim."
+    },
+    {
+      "line": 28,
+      "value": "$102,718 million",
+      "supported": true,
+      "reason": "us‑gaap:NetCashProvidedByUsedInOperatingActivities fact for FY2026 reports 102,718,000,000 USD, matching the claim."
+    },
+    {
+      "line": 29,
+      "value": "$7,469 million",
+      "supported": true,
+      "reason": "us‑gaap:LongTermDebtNoncurrent fact for FY2026 reports 7,469,000,000 USD, matching the claim."
+    },
+    {
+      "line": 30,
+      "value": "$115.8 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 9 reports Q3 FY27 revenue of $115.8 bn, matching the claim."
+    },
+    {
+      "line": 31,
+      "value": "$77.5 billion",
+      "supported": false,
+      "reason": "EX‑99.1 table lists operating income as $77.9 bn, not $77.5 bn; the cited figure is not present in any filing."
+    },
+    {
+      "line": 32,
+      "value": "$65.3 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 23 reports net income of $65.3 bn for Q3 FY27, matching the claim."
+    },
+    {
+      "line": 33,
+      "value": "$2.70",
+      "supported": true,
+      "reason": "EX‑99.1 line 12 reports GAAP diluted EPS of $2.70 for Q3 FY27, matching the claim."
+    },
+    {
+      "line": 34,
+      "value": "$4.5 billion",
+      "supported": false,
+      "reason": "The 10‑K excerpt mentions a $4.5 bn charge but no XBRL fact or exact filing line confirming the amount for FY2026 is provided."
+    },
+    {
+      "line": 35,
+      "value": "22 %",
+      "supported": false,
+      "reason": "The 10‑K excerpt cites a 22% concentration but no XBRL fact or specific filing line with the same figure and period is present."
+    },
+    {
+      "line": 36,
+      "value": "31 %",
+      "supported": false,
+      "reason": "The 10‑K excerpt mentions 31% foreign‑headquartered revenue, but no supporting fact or exact filing excerpt confirms this number for FY2026."
+    },
+    {
+      "line": 38,
+      "value": "$10,605 million",
+      "supported": true,
+      "reason": "us‑gaap:CashAndCashEquivalentsAtCarryingValue fact for FY2026 reports 10,605,000,000 USD, matching the claim."
+    },
+    {
+      "line": 39,
+      "value": "$48,474 million",
+      "supported": false,
+      "reason": "No XBRL fact or filing excerpt provides net cash used in financing activities for FY2026."
+    },
+    {
+      "line": 40,
+      "value": "$23,076 million",
+      "supported": false,
+      "reason": "No XBRL fact or filing excerpt provides total operating expenses for FY2026."
+    },
+    {
+      "line": 41,
+      "value": "$18,497 million",
+      "supported": false,
+      "reason": "No XBRL fact or filing excerpt provides FY2026 R&D expense of $18,497 million."
+    },
+    {
+      "line": 42,
+      "value": "$4,579 million",
+      "supported": false,
+      "reason": "No XBRL fact or filing excerpt provides FY2026 SG&A expense of $4,579 million."
+    },
+    {
+      "line": 46,
+      "value": "215938000000 USD",
+      "supported": true,
+      "reason": "DESK_METRIC total_revenue_current matches us‑gaap:Revenues fact for FY2026."
+    },
+    {
+      "line": 47,
+      "value": "130497000000 USD",
+      "supported": true,
+      "reason": "DESK_METRIC total_revenue_prior matches us‑gaap:Revenues fact for FY2025."
+    },
+    {
+      "line": 48,
+      "value": "130387000000 USD",
+      "supported": true,
+      "reason": "DESK_METRIC operating_income_current matches us‑gaap:OperatingIncomeLoss fact for FY2026."
+    },
+    {
+      "line": 49,
+      "value": "81453000000 USD",
+      "supported": true,
+      "reason": "DESK_METRIC operating_income_prior matches us‑gaap:OperatingIncomeLoss fact for FY2025."
+    },
+    {
+      "line": 50,
+      "value": "120067000000 USD",
+      "supported": true,
+      "reason": "DESK_METRIC net_income_current matches us‑gaap:NetIncomeLoss fact for FY2026."
+    },
+    {
+      "line": 51,
+      "value": "72880000000 USD",
+      "supported": true,
+      "reason": "DESK_METRIC net_income_prior matches us‑gaap:NetIncomeLoss fact for FY2025."
+    },
+    {
+      "line": 52,
+      "value": "4.90 USD/share",
+      "supported": true,
+      "reason": "DESK_METRIC diluted_eps_current matches us‑gaap:EarningsPerShareDiluted fact for FY2026."
+    },
+    {
+      "line": 53,
+      "value": "2.94 USD/share",
+      "supported": true,
+      "reason": "DESK_METRIC diluted_eps_prior matches us‑gaap:EarningsPerShareDiluted fact for FY2025."
+    },
+    {
+      "line": 54,
+      "value": "157293000000 USD",
+      "supported": true,
+      "reason": "DESK_METRIC stockholders_equity_current matches us‑gaap:StockholdersEquity fact for FY2026."
+    },
+    {
+      "line": 55,
+      "value": "79327000000 USD",
+      "supported": true,
+      "reason": "DESK_METRIC stockholders_equity_prior matches us‑gaap:StockholdersEquity fact for FY2025."
+    },
+    {
+      "line": 56,
+      "value": "7469000000 USD",
+      "supported": true,
+      "reason": "DESK_METRIC long_term_debt_noncurrent_current matches us‑gaap:LongTermDebtNoncurrent fact for FY2026."
+    },
+    {
+      "line": 57,
+      "value": "8463000000 USD",
+      "supported": true,
+      "reason": "DESK_METRIC long_term_debt_noncurrent_prior matches us‑gaap:LongTermDebtNoncurrent fact for FY2025."
+    },
+    {
+      "line": 58,
+      "value": "999000000 USD",
+      "supported": true,
+      "reason": "DESK_METRIC long_term_debt_current_current matches us‑gaap:LongTermDebtCurrent fact for FY2026."
+    },
+    {
+      "line": 59,
+      "value": "0 USD",
+      "supported": true,
+      "reason": "DESK_METRIC long_term_debt_current_prior matches us‑gaap:LongTermDebtCurrent fact for FY2025."
+    },
+    {
+      "line": 60,
+      "value": "102718000000 USD",
+      "supported": true,
+      "reason": "DESK_METRIC cash_from_operations_current matches us‑gaap:NetCashProvidedByUsedInOperatingActivities fact for FY2026."
+    },
+    {
+      "line": 61,
+      "value": "64089000000 USD",
+      "supported": true,
+      "reason": "DESK_METRIC cash_from_operations_prior matches us‑gaap:NetCashProvidedByUsedInOperatingActivities fact for FY2025."
+    },
+    {
+      "line": 62,
+      "value": "65.47 %",
+      "supported": true,
+      "reason": "Calculated as (215938‑130497)/130497 × 100 = 65.47 %; inputs match the revenue facts."
+    },
+    {
+      "line": 63,
+      "value": "60.38 %",
+      "supported": true,
+      "reason": "Calculated as 130387/215938 × 100 = 60.38 %; inputs match the operating‑income and revenue facts."
+    },
+    {
+      "line": 64,
+      "value": "101.49 %",
+      "supported": true,
+      "reason": "Return on average equity = 120067 / ((157293+79327)/2) × 100 = 101.49 %; inputs match net‑income and equity facts."
+    },
+    {
+      "line": 65,
+      "value": "0.0538 ratio",
+      "supported": true,
+      "reason": "Debt‑to‑equity = (7,469,000,000 + 999,000,000) / 157,293,000,000 = 0.0538; inputs match debt and equity facts."
+    },
+    {
+      "line": 92,
+      "value": "60.38 %",
+      "supported": true,
+      "reason": "FINANCIAL_CLAIM uses the same inputs as DESK_METRIC operating_margin_percent; calculation matches 60.38 %."
+    }
+  ]
+}

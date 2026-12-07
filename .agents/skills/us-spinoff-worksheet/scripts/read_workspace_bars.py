@@ -76,7 +76,7 @@ def main():
     evidence = select_evidence(args.evidence)
     import lseg.data as ld
     try:
-        seeker.open_workspace_session(ld, app_key)
+        closes_reader.open_workspace_session(ld, app_key)
         reader = closes_reader.WorkspaceOfficialReader(
             ld, evidence, lambda item: seeker.verify_regular_listing(item, sec_client))
         bars = reader.daily_bars(first.isoformat(), last.isoformat())

@@ -1,0 +1,34 @@
+{
+  "research_issues": [
+    "Claim 5 has an invalid or non‑verbatim document line and quote.",
+    "Claim 7 has an invalid or non‑verbatim document line and quote.",
+    "Claim 8 has an invalid or non‑verbatim document line and quote.",
+    "Claim 9 has an invalid or non‑verbatim document line and quote.",
+    "Claim 10 has an invalid or non‑verbatim document line and quote.",
+    "Claim 11 has an invalid or non‑verbatim document line and quote.",
+    "Claim 12 has an invalid or non‑verbatim document line and quote.",
+    "Claim 13 has an invalid or non‑verbatim document line and quote.",
+    "Claim 15 has an invalid or non‑verbatim document line and quote.",
+    "Research insight missing exact quote and line reference."
+  ],
+  "financial_issues": [
+    "Observation 7 lists four numbers ($90 million, 1 %, 2024, 2025) and a program name containing digits; rewrite to a single numeric statement and omit digit‑laden identifiers."
+  ],
+  "advisor_issues": [],
+  "overall_issues": [
+    "Research claims 5, 7‑13, and 15 reference invalid or non‑verbatim document lines/quotes; these must be corrected with accurate citations.",
+    "Financial Observation 7 combines several numbers and includes a digit‑heavy program name; it should be rewritten to present a single numeric figure per observation without digit‑laden identifiers."
+  ],
+  "research_insight": {
+    "status": "fail",
+    "reason": "Insight does not include the exact quoted text and line number required by the guidelines."
+  },
+  "financial_insight": {
+    "status": "pass",
+    "reason": "Insight correctly links the $90 million SG&A reduction to the $1.030 billion operating‑income increase and provides filing and line reference."
+  },
+  "advisor_insight": {
+    "status": "pass",
+    "reason": "Insight supplies filing, line reference, and a substantive connection between the NPS record and comparable‑sales growth."
+  }
+}

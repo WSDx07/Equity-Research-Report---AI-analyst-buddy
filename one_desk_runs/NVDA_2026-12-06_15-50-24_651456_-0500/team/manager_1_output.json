@@ -1,0 +1,37 @@
+{
+  "research_issues": [
+    "Claim 4 (Market Positioning) has an invalid or non‑verbatim document line and quote (document line 171, quote does not match the source).",
+    "Claim 5 (Market Positioning) has an invalid or non‑verbatim document line and quote (document line 155, quote does not match the source).",
+    "Claim 10 (Future Developments) has an invalid or non‑verbatim document line and quote (document line 224, quote does not match the source).",
+    "Research Insight is missing a precise filing reference, line number, and exact quoted text; only a generic reference to EX‑99.1 line 44 is provided.",
+    "Research Insight does not include the required quote from the cited line, failing the automatic check."
+  ],
+  "financial_issues": [
+    "No Insight was supplied for the financial section (insight field is empty).",
+    "Observation 9: quoted text “31 % of FY2026 total revenue” does not exactly match the cited filing line; the number appears on a different line than indicated.",
+    "Valuation cannot be assessed because market price, price date, and price source are missing; consequently price‑to‑earnings and other multiples are unavailable.",
+    "The filing does not explain the driver behind the 65 % revenue increase for FY2026, leaving a material gap in the financial narrative."
+  ],
+  "advisor_issues": [
+    "Advisor Insight is missing a precise filing reference, line number, and exact quoted text; only a generic reference to EX‑99.1 line 44 is provided.",
+    "Advisor Insight does not include the required quote from the cited line, failing the automatic check."
+  ],
+  "overall_issues": [
+    "Missing quantitative market‑share data relative to competitors (research gap).",
+    "No disclosed pricing strategy or future margin targets beyond reported quarterly gross margins (research gap).",
+    "Valuation analysis incomplete due to absent market price information (financial gap).",
+    "Lack of attribution for FY2026 net‑income growth beyond operating income and cash flow (financial gap)."
+  ],
+  "research_insight": {
+    "status": "fail",
+    "reason": "Insight lacks a precise filing reference, line number, and exact quoted text; therefore it does not meet verification requirements."
+  },
+  "financial_insight": {
+    "status": "fail",
+    "reason": "No financial insight was provided."
+  },
+  "advisor_insight": {
+    "status": "fail",
+    "reason": "Insight lacks a precise filing reference, line number, and exact quoted text; therefore it does not meet verification requirements."
+  }
+}

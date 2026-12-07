@@ -1,0 +1,103 @@
+{
+  "takeaway": {
+    "kind": "judgment",
+    "text": "Operating cash flow comfortably covers capital spending, giving Cadre a cash‑generation cushion, but cash balances have fallen sharply and net debt has risen, signalling rising liquidity pressure that investors should monitor.",
+    "source_file": "",
+    "quote": "",
+    "evidence_id": "",
+    "evidence_ids": []
+  },
+  "findings": [
+    {
+      "kind": "calculation",
+      "text": "Operating cash flow exceeded capital spending by $56.85 million in FY 2025 and by $58.38 million in the nine‑month period to 2026‑09‑30, showing strong cash‑generation capacity.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"56849000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"63705000 - 6856000 = 56849000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+      "evidence_id": "E033",
+      "evidence_ids": [
+        "E007",
+        "E008",
+        "E018",
+        "E019"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Cash on hand fell from $122.90 million on 2025‑12‑31 to $63.92 million on 2026‑09‑30, a decline of $58.98 million, but financing cash flow was positive $50.13 million in the same period, partially offsetting the drop.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-58982000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"63916000 - 122898000 = -58982000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E055",
+      "evidence_ids": [
+        "E005",
+        "E016",
+        "E021"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Defined long‑term debt rose from $307.25 million to $369.48 million, a net increase of $62.23 million, mainly driven by $75.0 million debt proceeds versus $13.1 million repayments in FY 2026.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"62225000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"(current noncurrent + current portion) - (prior noncurrent + current portion): 369478000 - 307253000 = 62225000 USD\",\n      \"note\": \"Current plus noncurrent long-term debt only; excludes other short-term borrowings, leases, guarantees, and other obligations.\"\n    }\n",
+      "evidence_id": "E065",
+      "evidence_ids": [
+        "E003",
+        "E004",
+        "E014",
+        "E015",
+        "E012",
+        "E023",
+        "E013",
+        "E024"
+      ]
+    },
+    {
+      "kind": "judgment",
+      "text": "The company’s ability to fund acquisitions (e.g., the $120 million cash component of the Safariland purchase) was supported by debt issuance and a revolving loan facility, indicating access to external liquidity.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "While the cash‑decline flag suggests liquidity stress, the robust operating cash flow and positive financing cash flow demonstrate that the cash drop is largely attributable to strategic acquisitions rather than operational weakness.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "judgment",
+      "text": "Rising debt is highlighted as a risk, yet the debt increase aligns with financing of growth investments and is offset by strong cash‑flow generation, mitigating the immediate threat of default.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "Higher net debt will increase interest expense and may tighten covenant compliance, especially if operating cash flow slows or integration costs rise.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "Successful integration of the Safariland acquisition is required to realize expected revenue synergies; any delay could strain cash resources and increase the need for additional external funding.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What are the contractual maturities and interest rates for the defined long‑term debt as of 2026‑09‑30? (no evidence on debt schedule) (unverifiable)",
+    "What is the interest expense for the periods ending 2025‑12‑31 and 2026‑09‑30, needed to compute an interest‑coverage ratio? (unverifiable)",
+    "What are the exact committed amount and borrowing capacity of the Canadian revolving line of credit referenced in the 8‑K filings? (unverifiable)"
+  ]
+}

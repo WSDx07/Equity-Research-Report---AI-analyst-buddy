@@ -1,9 +1,30 @@
 import unittest
 
-from equity_desk.filing_excerpts import cited_excerpts, numbered_excerpt, statement_excerpt
+from equity_desk.filing_excerpts import annual_sections, cited_excerpts, numbered_excerpt, statement_excerpt
 
 
 class FilingExcerptsTest(unittest.TestCase):
+    def test_items_skip_contents_and_preserve_source_lines(self):
+        text = '\n'.join(['Item 1. Business', 'Item 1A. Risk Factors', 'Item 7. Management', 'Item 8. Financial',
+                          'Item 1. Business', 'Business fact', 'More business', 'Item 1A. Risk Factors',
+                          'Risk fact', 'Item 1B. Comments', 'Item 7. Management', 'Discussion fact',
+                          'Item 7A. Market Risk', 'Item 8. Financial', 'Cash fact', 'Item 9. Changes'])
+        sections = annual_sections(text)
+        self.assertIn('6: Business fact', sections['1']['text'])
+        self.assertIn('9: Risk fact', sections['1A']['text'])
+        self.assertIn('12: Discussion fact', sections['7']['text'])
+        self.assertIn('15: Cash fact', sections['8']['text'])
+        self.assertNotIn('Cash fact', sections['7']['text'])
+
+    def test_cited_only_does_not_fall_back_to_whole_filing(self):
+        self.assertEqual(cited_excerpts('No citation', {'10-K': 'Private filing text'}, only_cited=True), {})
+
+    def test_cited_only_prioritizes_claim_lines_over_neighbors(self):
+        text = '\n'.join(['a' * 80, 'first cited', 'b' * 80, 'second cited', 'c' * 80])
+        result = cited_excerpts('10-K line 2; 10-K line 4', {'10-K': text}, 40, only_cited=True)['10-K']
+        self.assertIn('2: first cited', result)
+        self.assertIn('4: second cited', result)
+        self.assertNotIn('a' * 80, result)
     def test_bounded_excerpt_preserves_line_numbers_and_discloses_omissions(self):
         text = "\n".join(["ordinary sentence"] * 100 + ["Revenue grew"] + ["other sentence"] * 100)
         excerpt = numbered_excerpt(text, 500)

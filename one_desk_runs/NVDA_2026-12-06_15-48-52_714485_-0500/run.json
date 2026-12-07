@@ -1,0 +1,16 @@
+{
+  "started_at": "2026-12-06T15:48:52.714485-05:00",
+  "input": "NVDA",
+  "parts": [
+    {
+      "part": "pick",
+      "seconds": 0.0,
+      "ticker": "NVDA"
+    }
+  ],
+  "run_dir": "C:\\Users\\Shlok Bairagi\\Desktop\\Fin Master AI\\FIN 671\\one_desk_runs\\NVDA_2026-12-06_15-48-52_714485_-0500",
+  "error": "PartFailure: agent team: RuntimeError: exit code 1; ValueError: Purdue API returned an invalid structured response for ResearchWithInsight (finish reason: stop): response: Invalid JSON: trailing characters at line 160 column 4",
+  "failed_part": "agent team",
+  "failed_part_seconds": 79.99,
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Shlok Bairagi\\Desktop\\Fin Master AI\\FIN 671\\one_desk.py\", line 325, in run_command\n    raise RuntimeError(f\"exit code {proc.returncode}; {output.strip().splitlines()[-1] if output.strip() else 'no error output'}\")\nRuntimeError: exit code 1; ValueError: Purdue API returned an invalid structured response for ResearchWithInsight (finish reason: stop): response: Invalid JSON: trailing characters at line 160 column 4\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\Shlok Bairagi\\Desktop\\Fin Master AI\\FIN 671\\one_desk.py\", line 446, in run\n    team_output, elapsed = run_command(\"agent team\", team_args, env=env)\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Shlok Bairagi\\Desktop\\Fin Master AI\\FIN 671\\one_desk.py\", line 334, in run_command\n    raise PartFailure(f\"{label}: {type(exc).__name__}: {exc}\") from exc\nPartFailure: agent team: RuntimeError: exit code 1; ValueError: Purdue API returned an invalid structured response for ResearchWithInsight (finish reason: stop): response: Invalid JSON: trailing characters at line 160 column 4\n"
+}
