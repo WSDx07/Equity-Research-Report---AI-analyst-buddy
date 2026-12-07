@@ -1,0 +1,61 @@
+{
+  "status": "complete",
+  "start": "2001-01-01",
+  "end": "2026-12-07",
+  "total_hits": 2,
+  "scanned": [
+    {
+      "file": "distress_history/0000021344-04-000183_ko8k1111x99-2a.txt.txt",
+      "filed": "2004-11-12",
+      "form": "8-K",
+      "document_type": "EX-99.2",
+      "accession": "0000021344-04-000183",
+      "url": "https://www.sec.gov/Archives/edgar/data/21344/000002134404000183/ko8k1111x99-2a.txt"
+    },
+    {
+      "file": "distress_history/0000021344-03-000031_x10-10.txt.txt",
+      "filed": "2003-03-26",
+      "form": "10-K",
+      "document_type": "EX-10.10",
+      "accession": "0000021344-03-000031",
+      "url": "https://www.sec.gov/Archives/edgar/data/21344/000002134403000031/x10-10.txt"
+    }
+  ],
+  "mentions": [
+    {
+      "file": "distress_history/0000021344-04-000183_ko8k1111x99-2a.txt.txt",
+      "line": 321,
+      "text": "Sum of acquisitions, debt restructuring and other $ 5.1 Sum of (A)",
+      "filed": "2004-11-12",
+      "form": "8-K",
+      "document_type": "EX-99.2",
+      "accession": "0000021344-04-000183",
+      "url": "https://www.sec.gov/Archives/edgar/data/21344/000002134404000183/ko8k1111x99-2a.txt"
+    },
+    {
+      "file": "distress_history/0000021344-03-000031_x10-10.txt.txt",
+      "line": 1059,
+      "text": "Group filed for bankruptcy, in accordance with qualifying event (F)",
+      "filed": "2003-03-26",
+      "form": "10-K",
+      "document_type": "EX-10.10",
+      "accession": "0000021344-03-000031",
+      "url": "https://www.sec.gov/Archives/edgar/data/21344/000002134403000031/x10-10.txt"
+    },
+    {
+      "file": "distress_history/0000021344-03-000031_x10-10.txt.txt",
+      "line": 1068,
+      "text": "continuation because the Enrolling Group filed for bankruptcy, in accordance",
+      "filed": "2003-03-26",
+      "form": "10-K",
+      "document_type": "EX-10.10",
+      "accession": "0000021344-03-000031",
+      "url": "https://www.sec.gov/Archives/edgar/data/21344/000002134403000031/x10-10.txt"
+    }
+  ],
+  "errors": [],
+  "max_hits_fetched": 15,
+  "query": "\"filed for bankruptcy\" OR \"filed for chapter 11\" OR \"defaulted on\" OR \"substantial doubt\" OR \"unable to continue as a going concern\" OR \"debt restructuring\"",
+  "search_url": "https://efts.sec.gov/LATEST/search-index?q=%22filed+for+bankruptcy%22+OR+%22filed+for+chapter+11%22+OR+%22defaulted+on%22+OR+%22substantial+doubt%22+OR+%22unable+to+continue+as+a+going+concern%22+OR+%22debt+restructuring%22&ciks=0000021344&dateRange=custom&startdt=2001-01-01&enddt=2026-12-07&forms=10-K%2C10-Q%2C8-K&size=100",
+  "total_relation": "eq"
+}

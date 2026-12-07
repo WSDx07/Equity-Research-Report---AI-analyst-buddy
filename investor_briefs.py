@@ -560,7 +560,8 @@ def _price_section(data: 'dict | None', recommendation: 'str', issues: 'list[str
         locked = '<div class="locked-rec"><strong>Saved analyst recommendation:</strong> <span data-recommendation-locked="true">' + html.escape(recommendation) + '</span> <span>(unchanged)</span></div>'
     return (
         '<section class="panel" aria-labelledby="price-title"><h2 id="price-title">Share price scenario</h2>'
-        '<p>Scenario only. This changes the worksheet comparison and conviction calculation. It does not change the saved analyst recommendation.</p>'
+        '<p><strong>Try a different share price:</strong> Move the slider to see how the worksheet’s low-case value compares with the price you choose. The low-case value stays fixed. The saved analyst recommendation does not change.</p>'
+        '<p><strong>How to read the results:</strong> Margin of safety is the percentage difference between the low-case value and your chosen price, divided by your chosen price. A positive number means the low-case value is above that price; a negative number means it is below. Worksheet conviction applies the saved price, liquidity and uncertainty rules; it is not a prediction of returns.</p>'
         + locked
         + '<label for="share-price">Assumed share price (USD per share)</label>'
         + '<div class="slider-row"><input id="share-price" type="range" min="' + f'{low:.2f}' + '" max="' + f'{high:.2f}' + '" step="0.01" value="' + f'{baseline:.2f}' + '" aria-describedby="price-help">'
@@ -645,7 +646,8 @@ def _credit_section(data: 'dict | None', issues: 'list[str]') -> 'str':
     details_html = '<details><summary>Reported balances and scenario formulas</summary><ul>' + ''.join(detail_items) + '</ul></details>' if detail_items else ''
     return (
         '<section class="panel" aria-labelledby="credit-title"><h2 id="credit-title">Credit stress scenarios</h2>'
-        '<p id="stress-note">Scenarios apply percentage changes to reported balances. They are not forecasts, ratings, or distress thresholds. The page does not assign a “serious credit issues” threshold.</p>'
+        '<p id="stress-note"><strong>Explore a what-if:</strong> Move a slider to see what the reported balances would look like if cash fell or defined debt rose by the percentage you choose. Start at 0% for the saved balance. For example, a 20% cash decline leaves 80% of reported cash. These are illustrations, not forecasts or credit ratings.</p>'
+        '<p><strong>How to read the results:</strong> Defined debt is the limited debt measure used in the report; it may exclude other obligations. Defined net debt is defined debt minus cash. A negative number means cash exceeds this limited debt measure, not that the company has no debt. Directional flags compare the scenario with the prior reported balance; they do not measure how severe a change is.</p>'
         + baseline_line + source_line + previous_line
         + '<div class="scenario-controls">' + ''.join(controls) + '</div><div class="metrics-grid">'
         + ''.join(metrics) + '</div>' + flags_html + details_html + '</section>'
@@ -870,7 +872,7 @@ const renderCredit=()=>{const s=data.creditScenario;if(!s)return;const cashSlide
         + '" target="_blank" rel="noopener noreferrer">Open the full Markdown appendix in a new tab</a></p></header>'
     )
     cards = []
-    for label, content in (('Situation', situation), ('Complication', complication), ('Question', question), ('Resolution', resolution)):
+    for label, content in (('Company and report', situation), ('Main concern', complication), ('Question', question), ('What the report concludes', resolution)):
         if content:
             cards.append('<article><h2>' + label + '</h2><p>' + html.escape(content) + '</p></article>')
     scqr_html = '<section class="scqr" aria-label="Situation, Complication, Question, Resolution">' + ''.join(cards) + '</section>' if cards else ''
@@ -885,7 +887,7 @@ const renderCredit=()=>{const s=data.creditScenario;if(!s)return;const cashSlide
     footer = '<p class="footer">This brief summarizes the saved report. Read the Markdown appendix for verification tables, source logs, and unresolved evidence.</p>'
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-        '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; img-src \'none\'; connect-src \'none\'; object-src \'none\'; base-uri \'none\'>'
+        '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; img-src \'none\'; connect-src \'none\'; object-src \'none\'; base-uri \'none\'">'
         '<title>' + html.escape(h1 + ' investor brief') + '</title><style>' + css + '</style></head><body>'
         + header + '<main class="wrap">' + scqr_html + summary_html + scenario_html + charts_html
         + evidence_section + risk_html + calc_html + source_html

@@ -1,0 +1,963 @@
+{
+  "task": "Check all five sections for completeness and consistency; assign issues to each specialist. For each role independently inspect its Insight and the supplied release first paragraph. Fail if the Insight is missing or its claim only restates a figure from that paragraph; consider metric, period, and meaning, not just matching numbers. Use unassessed if the paragraph or evidence is insufficient.",
+  "context": {
+    "sections": [
+      "Overview",
+      "Market Positioning and Growth Outlook",
+      "Valuation Insights",
+      "Future Developments and Strategic Recommendations",
+      "Investment Recommendation"
+    ],
+    "research": {
+      "claims": [
+        {
+          "section": "Overview",
+          "claim": "Mastercard operates as a technology company that connects a global ecosystem of consumers, financial institutions, merchants, governments, digital partners and businesses to enable secure, simple and smart electronic payments.",
+          "document": "10-K",
+          "line": 200,
+          "quote": "Mastercard is a technology company in the global payments industry. We connect consumers, financial institutions, merchants, governments, digital partners, businesses and other organizations worldwide by enabling electronic payments and making those payment transactions secure, simple, smart and accessible."
+        },
+        {
+          "section": "Overview",
+          "claim": "Its payment network supports transactions in over 150 currencies across more than 220 countries and territories.",
+          "document": "10-K",
+          "line": 300,
+          "quote": "We enable transactions for our customers through our payment network in more than 150 currencies and in more than 220 countries and territories."
+        },
+        {
+          "section": "Overview",
+          "claim": "The network authorizes, clears and settles transactions by routing them to issuers, exchanging information with acquirers, and moving funds through settlement banks.",
+          "document": "10-K",
+          "line": 311,
+          "quote": "Through our payment network, we enable the routing of a transaction to the issuer for its approval, facilitate the exchange of financial transaction information between issuer and acquirer after a successfully conducted transaction, and settle the transaction by facilitating the exchange of funds between parties via settlement banks chosen by us and our customers."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Mastercard’s franchise model generates multiple value exchanges among participants in its ecosystem.",
+          "document": "10-K",
+          "line": 291,
+          "quote": "Our franchise model creates and sustains a comprehensive series of value exchanges across our ecosystem."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Q3 2026 net revenue grew 14% year‑over‑year, driven by expansion in both the payment network and value‑added services.",
+          "document": "EX-99.1",
+          "line": 46,
+          "quote": "Net revenue increased 14%, as reported and on a currency-neutral basis versus the comparable period in 2025. The increase was attributable to growth in our payment network and value-added services and solutions."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Payment‑network volume rose 7% in local‑currency terms, reaching $3.0 trillion.",
+          "document": "EX-99.1",
+          "line": 48,
+          "quote": "Gross dollar volume growth of 7% on a local currency basis to $3.0 trillion."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Cross‑border transaction volume climbed 11% in local‑currency terms.",
+          "document": "EX-99.1",
+          "line": 49,
+          "quote": "Cross‑border volume growth of 11% on a local currency basis."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Switched transactions increased 9% year‑over‑year.",
+          "document": "EX-99.1",
+          "line": 50,
+          "quote": "Switched transactions growth of 9%."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Rebates and incentives to customers rose 18%, contributing to higher network revenue.",
+          "document": "EX-99.1",
+          "line": 52,
+          "quote": "This increase in payment network net revenue includes growth in payment network rebates and incentives provided to customers. Payment network rebates and incentives increased 18%, as reported and on a currency-neutral basis, primarily due to an increase in our key drivers, as well as new and renewed deals."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Value‑added services revenue grew 19% year‑over‑year, underpinned by strong demand and pricing.",
+          "document": "EX-99.1",
+          "line": 53,
+          "quote": "Value‑added services and solutions net revenue increased 19%, as reported and on a currency‑neutral basis. The growth was driven primarily by our underlying key drivers, strong demand across several of our services, and pricing."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "The card‑issuing base reached 3.8 billion Mastercard and Maestro cards by end‑Q3 2026.",
+          "document": "EX-99.1",
+          "line": 57,
+          "quote": "As of September 30, 2026, the company’s customers had issued 3.8 billion Mastercard and Maestro‑branded cards."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Regulatory scrutiny of privacy, data, AI and information‑security matters is identified as a material risk.",
+          "document": "EX-99.1",
+          "line": 115,
+          "quote": "regulation of privacy, data, AI, information security and the digital economy"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Intensifying competition and pricing pressure constitute a forward‑looking risk.",
+          "document": "EX-99.1",
+          "line": 118,
+          "quote": "the impact of competition in the global payments industry (including disintermediation and pricing pressure)"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Potential information‑security incidents are highlighted as a risk factor.",
+          "document": "EX-99.1",
+          "line": 121,
+          "quote": "the impact of information security incidents, account data breaches or service disruptions"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Management states that new initiatives such as Agentic Commerce and the Global Money Platform are intended to expand the company’s reach across currencies.",
+          "document": "EX-99.1",
+          "line": 15,
+          "quote": "“Another strong quarter for Mastercard, delivering net revenue growth of 14%. More Mastercard credentials in more hands give us a powerful foundation, backed by our global reach and innovation. From advancing Agentic Commerce to our new Global Money Platform through BVNK, we’re shaping how people pay, manage and exchange across currencies. We’re not waiting for the future of commerce. We’re building it.”"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Tokenization now covers roughly 40% of Mastercard transactions.",
+          "document": "10-K",
+          "line": 372,
+          "quote": "approximately 40% of all Mastercard transactions are now tokenized"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Regulatory and legislative changes could materially affect results.",
+          "document": "10-K",
+          "line": 605,
+          "quote": "Global regulatory and legislative activity related to the payments industry may have a material adverse impact on our overall business and results of operations."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "The majority (71%) of 2025 revenue was derived from non‑U.S. markets.",
+          "document": "10-K",
+          "line": 800,
+          "quote": "During 2025, approximately 71% of our revenue was generated from activities outside the U.S."
+        },
+        {
+          "section": "Overview",
+          "claim": "Q3 2026 net revenue was $9.8 billion, up 14% year‑over‑year.",
+          "document": "EX-99.1",
+          "line": 11,
+          "quote": "•Third quarter net revenue of $9.8 billion, an increase of 14%, as reported and on a currency-neutral basis"
+        },
+        {
+          "section": "Overview",
+          "claim": "Gross dollar volume grew 7% and purchase volume grew 9% in local‑currency terms.",
+          "document": "EX-99.1",
+          "line": 12,
+          "quote": "•Third quarter gross dollar volume up 7% and purchase volume up 9%, on a local currency basis"
+        },
+        {
+          "section": "Overview",
+          "claim": "GAAP net revenue for Q3 2026 was $9.807 billion versus $8.602 billion in Q3 2025.",
+          "document": "EX-99.1",
+          "line": 146,
+          "quote": "Net Revenue | | $ | 9,807 | | | $ | 8,602"
+        },
+        {
+          "section": "Overview",
+          "claim": "Diluted EPS for Q3 2026 was $5.28 compared with $4.34 in Q3 2025.",
+          "document": "EX-99.1",
+          "line": 1567,
+          "quote": "Diluted Earnings per Share | | $ | 5.28 | | | $ | 4.34"
+        }
+      ],
+      "gaps": [
+        "Strategic priorities (e.g., detailed product road‑map, M&A pipeline) are referenced only in management language without independent corroboration – no specific line provides concrete evidence.",
+        "Quantitative impact of regulatory risks (e.g., expected cost increase from new licensing requirements) is not disclosed in the excerpt.",
+        "Competitive pricing dynamics and market‑share metrics beyond volume growth are absent – no line offers explicit market‑share figures.",
+        "Long‑term financial forecasts or guidance for 2027‑2028 are not present in the supplied documents.",
+        "10-K Item 1: The filing includes forward‑looking language (e.g., “We will continue to…”, “Our strategy centers on…”) that is management’s view of future actions; no independent verification is provided.",
+        "10-K Item 1: Lines describing strategic priorities (e.g., 242‑254) are management statements without external evidence in this excerpt.",
+        "10-K Item 1: The claim that “approximately 40% of all Mastercard transactions are now tokenized” (line 373) is presented without a source citation; external confirmation is absent.",
+        "10-K Item 1: Numbers for gross dollar volume (GDV) by program (lines 236‑238) are presented but the underlying data source is not disclosed in this excerpt.",
+        "10-K Item 1: 2 source line numbers corrected using unique exact quotations in this item; claim meaning still requires review.",
+        "10-K Item 1: 16 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 1A: While the filing references “significant compliance and governance burdens” (line 608) and “potentially increase our costs,” it does not provide quantitative data on the magnitude of these burdens or cost impacts.",
+        "10-K Item 1A: References to possible future regulation of network fees (line 608) and surcharge rules (line 618‑619) lack specific details on any enacted regulations, making the exact impact uncertain.",
+        "10-K Item 1A: The statement that “interchange rates could have an adverse impact on our business” (lines 613‑617) does not disclose actual historical interchange‑rate levels or measured effects on transaction volumes.",
+        "10-K Item 1A: Risk statements about AI‑related regulations and potential algorithmic bias (lines 637‑638) do not specify any current regulatory actions or actual incidents, leaving the factual basis uncertain.",
+        "10-K Item 1A: The filing notes that “we have not experienced any material impact relating to cyber‑attacks” (line 708) but does not quantify minor or non‑material incidents that may have occurred.",
+        "10-K Item 1A: 8 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 7: The statement on line 1392 that the One Big Beautiful Bill Act (OBBBA) “is not expected to have a material impact on our financial statements” lacks quantitative supporting evidence in this section.",
+        "10-K Item 7: Management’s belief on line 1400 that existing liquidity is sufficient (\"We believe that our existing liquidity, our cash flow generating capabilities, and our access to capital resources are sufficient…\") is a forward‑looking assessment without disclosed sensitivity analysis or third‑party verification.",
+        "10-K Item 7: Forward‑looking risk language on lines 1401‑1402 (potential impact of global credit market conditions, legal proceedings, etc.) is qualitative and does not provide probability estimates or expected loss ranges.",
+        "10-K Item 7: 38 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 8: 3 source line numbers corrected using unique exact quotations in this item; claim meaning still requires review.",
+        "10-K Item 8: 13 claims omitted because their source line or quotation did not match this item."
+      ],
+      "insight": "Insight: Payment network net revenue grew 11% driven by 7% gross dollar volume growth and 11% cross‑border volume growth — EX-99.1 line 48"
+    },
+    "financial": {
+      "observations": [
+        "Total revenue for FY 2025 was $32,791 million — 10-K line 1548: Net Revenue | | $ | 32,791",
+        "Operating income for FY 2025 was $18,897 million — 10-K line 1555: Operating income | | 18,897",
+        "Net income for FY 2025 was $14,968 million — 10-K line 1564: Net Income | | $ | 14,968",
+        "Diluted earnings per share for FY 2025 were $16.52 — 10-K line 1567: Diluted Earnings per Share | | $ | 16.52",
+        "Cash and cash equivalents at 31 Dec 2025 were $10,566 million — 10-K line 1610: Cash and cash equivalents | | $ | 10,566",
+        "Net cash provided by operating activities in FY 2025 was $17.6 billion — 10-K line 1105: •We generated net cash flows from operations of $17.6 billion.",
+        "Share repurchases in FY 2025 totaled $11.7 billion — 10-K line 1106: •We repurchased 21.1 million shares of our common stock for $11.7 billion",
+        "Dividends paid in FY 2025 were $2.8 billion — 10-K line 1106: …and paid dividends of $2.8 billion in 2025.",
+        "Debt offering completed in February 2025 was $1.25 billion — 10-K line 1107: •We completed a debt offering in February 2025 for an aggregate principal amount of $1.25 billion.",
+        "Total debt outstanding at 31 Dec 2025 was $19,000 million — 10-K line 2250: Total debt outstanding | | 19,000",
+        "Long‑term debt (excluding short‑term) at 31 Dec 2025 was $18,251 million — 10-K line 1634: Long-term debt | | 18,251",
+        "Quarterly dividend declared per share in 2025 was $3.15 — 10-K line 2302: Dividends declared per share | | $ | 3.15",
+        "Quarterly net revenue for Q3 2026 was $9.8 billion — EX-99.1 line 12: •Third quarter net revenue of $9.8 billion, an increase of 14%, as reported and on a currency-neutral basis",
+        "Quarterly net income for Q3 2026 was $4.6 billion — EX-99.1 line 25: •Third quarter net income of $4.6 billion, and diluted earnings per share (EPS) of $5.28",
+        "Diluted EPS for Q3 2026 was $5.28 — EX-99.1 line 26: •Third quarter net income of $4.6 billion, and diluted earnings per share (EPS) of $5.28"
+      ],
+      "gaps": [
+        "The filing states “approximately 40 % of all Mastercard transactions are now tokenized” (Item 1 line 373) but provides no source or verification for that percentage.",
+        "Gross dollar volume (GDV) figures are presented in the release tables (e.g., $3.0 trillion in Q3 2026) without a disclosed data source or methodology.",
+        "The release mentions a “restructuring charge in the first quarter of 2026” (Item 7 line 98) but the 10‑K does not disclose the amount of that charge for FY 2025.",
+        "Effective income‑tax rate commentary (e.g., “lower versus the comparable period in 2025 due to higher net discrete tax benefits”) is not supported by a line that quantifies the tax benefit amount.",
+        "The claim that “Payment network rebates and incentives increased 18%” (Item 7 line 52) lacks a specific dollar amount or reconciliation in the 10‑K.",
+        "Details of “special items” excluded from non‑GAAP measures are referenced but the specific dollar impact is not disclosed in the excerpt."
+      ],
+      "insight": "Insight: Net revenue reached $9.8 billion in the third quarter of 2026, reflecting year‑over‑year growth driven by both payment‑network and value‑added services expansion — EX-99.1 line 12: •Third quarter net revenue of $9.8 billion, an increase of 14%, as reported and on a currency-neutral basis"
+    },
+    "advisor": {
+      "recommendation": "Buy",
+      "thesis": "Mastercard’s technology‑centric franchise is delivering strong top‑line expansion and robust profitability while generating ample cash flow, yet the company faces heightened regulatory scrutiny and a leverage profile that merits careful monitoring; the balance of growth momentum and cash generation outweighs the downside risks, supporting an investment tilt toward the stock.",
+      "deciding_metric": "operating_margin_percent",
+      "risks": [
+        "Regulatory changes could erode margins or restrict product offerings — 10-K line 605: Global regulatory and legislative activity related to the payments industry may have a material adverse impact on our overall business and results of operations."
+      ],
+      "insight": "Insight: Tokenization now covers roughly forty percent of all Mastercard transactions — 10-K line 372: approximately 40% of all Mastercard transactions are now tokenized"
+    },
+    "release_first_paragraph": {
+      "status": "candidate",
+      "document": "EX-99.1",
+      "line": 14,
+      "text": "Purchase, NY - October 29, 2026 - Mastercard Incorporated (NYSE: MA) today announced financial results for the third quarter 2026.",
+      "limitation": "Saved text has no original HTML paragraph boundaries; confirm this is the release's first paragraph."
+    },
+    "facts": {
+      "company": {
+        "ticker": "MA",
+        "name": "Mastercard Inc",
+        "cik": 1141391,
+        "source": "https://www.sec.gov/files/company_tickers.json"
+      },
+      "as_of": "2026-12-07",
+      "retrieved_at": "2026-12-07T10:23:21.754521-05:00",
+      "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001141391.json",
+      "fiscal_year_end": "2025-12-31",
+      "prior_fiscal_year_end": "2024-12-31",
+      "preferred_10k_accession": "0001141391-26-000013",
+      "concepts": {
+        "total_revenue": {
+          "tag": "us-gaap:Revenues",
+          "unit": "USD",
+          "current": {
+            "val": 32791000000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 28167000000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "operating_income": {
+          "tag": "us-gaap:OperatingIncomeLoss",
+          "unit": "USD",
+          "current": {
+            "val": 18897000000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 15582000000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "net_income": {
+          "tag": "us-gaap:ProfitLoss",
+          "unit": "USD",
+          "current": {
+            "val": 14968000000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 12874000000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "diluted_eps": {
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "unit": "USD/shares",
+          "current": {
+            "val": 16.52,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 13.89,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "stockholders_equity": {
+          "tag": "us-gaap:StockholdersEquity",
+          "unit": "USD",
+          "current": {
+            "val": 7737000000,
+            "end": "2025-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 6485000000,
+            "end": "2024-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "cash_and_cash_equivalents": {
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "unit": "USD",
+          "current": {
+            "val": 10566000000,
+            "end": "2025-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 8442000000,
+            "end": "2024-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "long_term_debt_noncurrent": {
+          "tag": "us-gaap:LongTermDebtNoncurrent",
+          "unit": "USD",
+          "current": {
+            "val": 18251000000,
+            "end": "2025-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 17476000000,
+            "end": "2024-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "long_term_debt_current": {
+          "tag": "us-gaap:LongTermDebtCurrent",
+          "unit": "USD",
+          "current": {
+            "val": 749000000,
+            "end": "2025-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 750000000,
+            "end": "2024-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "cash_from_operations": {
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "unit": "USD",
+          "current": {
+            "val": 17648000000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 14780000000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "additions_to_property_and_equipment": {
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "unit": "USD",
+          "current": {
+            "val": 489000000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 474000000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        }
+      }
+    },
+    "calculator_results": {
+      "revenue_growth_percent": "16.41637377072460680938687116",
+      "operating_margin_percent": "57.62861760849013448812174072",
+      "return_on_average_equity_percent": "210.4907889185768527633244269",
+      "debt_to_equity": "2.455732195941579423549179268",
+      "free_cash_flow_usd": "17159000000",
+      "price_to_earnings": null,
+      "inputs": {
+        "price_usd_per_share": null,
+        "price_date": null,
+        "price_source": null,
+        "debt_tag": "us-gaap:LongTermDebtNoncurrent"
+      }
+    },
+    "financialdatasets_crosscheck": {
+      "source": "https://api.financialdatasets.ai/financials/",
+      "retrieved_at": "2026-12-07T10:23:22.601397-05:00",
+      "analysis_date": "2026-12-07",
+      "basis": "Both sources derive from SEC filings; numeric agreement does not independently establish correctness or definition equivalence.",
+      "rows": [
+        {
+          "concept": "total_revenue",
+          "period_label": "current",
+          "sec_tag": "us-gaap:Revenues",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 32791000000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "revenue",
+          "provider_fact": {
+            "ticker": "MA",
+            "report_period": "2025-12-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-02-11",
+            "accession_number": "0001141391-26-000013",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/0001141391-26-000013-index.htm",
+            "value": "32791000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "total_revenue",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:Revenues",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 28167000000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "revenue"
+        },
+        {
+          "concept": "operating_income",
+          "period_label": "current",
+          "sec_tag": "us-gaap:OperatingIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 18897000000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "operating_income",
+          "provider_fact": {
+            "ticker": "MA",
+            "report_period": "2025-12-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-02-11",
+            "accession_number": "0001141391-26-000013",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/0001141391-26-000013-index.htm",
+            "value": "18897000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "operating_income",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:OperatingIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 15582000000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "operating_income"
+        },
+        {
+          "concept": "net_income",
+          "period_label": "current",
+          "sec_tag": "us-gaap:ProfitLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 14968000000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "net_income",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:ProfitLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 12874000000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "diluted_eps",
+          "period_label": "current",
+          "sec_tag": "us-gaap:EarningsPerShareDiluted",
+          "sec_unit": "USD/shares",
+          "sec_fact": {
+            "val": 16.52,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "earnings_per_share_diluted",
+          "provider_fact": {
+            "ticker": "MA",
+            "report_period": "2025-12-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-02-11",
+            "accession_number": "0001141391-26-000013",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/0001141391-26-000013-index.htm",
+            "value": "16.52"
+          },
+          "difference_provider_minus_sec": "0.00"
+        },
+        {
+          "concept": "diluted_eps",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:EarningsPerShareDiluted",
+          "sec_unit": "USD/shares",
+          "sec_fact": {
+            "val": 13.89,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "earnings_per_share_diluted"
+        },
+        {
+          "concept": "stockholders_equity",
+          "period_label": "current",
+          "sec_tag": "us-gaap:StockholdersEquity",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 7737000000,
+            "end": "2025-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "balance_sheets",
+          "provider_field": "shareholders_equity",
+          "provider_fact": {
+            "ticker": "MA",
+            "report_period": "2025-12-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-02-11",
+            "accession_number": "0001141391-26-000013",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/0001141391-26-000013-index.htm",
+            "value": "7737000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "stockholders_equity",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:StockholdersEquity",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 6485000000,
+            "end": "2024-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "balance_sheets",
+          "provider_field": "shareholders_equity"
+        },
+        {
+          "concept": "cash_and_cash_equivalents",
+          "period_label": "current",
+          "sec_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 10566000000,
+            "end": "2025-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "cash_and_cash_equivalents",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 8442000000,
+            "end": "2024-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_noncurrent",
+          "period_label": "current",
+          "sec_tag": "us-gaap:LongTermDebtNoncurrent",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 18251000000,
+            "end": "2025-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_noncurrent",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:LongTermDebtNoncurrent",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 17476000000,
+            "end": "2024-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_current",
+          "period_label": "current",
+          "sec_tag": "us-gaap:LongTermDebtCurrent",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 749000000,
+            "end": "2025-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_current",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:LongTermDebtCurrent",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 750000000,
+            "end": "2024-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "cash_from_operations",
+          "period_label": "current",
+          "sec_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 17648000000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "cash_flow_statements",
+          "provider_field": "net_cash_flow_from_operations",
+          "provider_fact": {
+            "ticker": "MA",
+            "report_period": "2025-12-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-02-11",
+            "accession_number": "0001141391-26-000013",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/0001141391-26-000013-index.htm",
+            "value": "17648000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "cash_from_operations",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 14780000000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "cash_flow_statements",
+          "provider_field": "net_cash_flow_from_operations"
+        },
+        {
+          "concept": "additions_to_property_and_equipment",
+          "period_label": "current",
+          "sec_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 489000000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "additions_to_property_and_equipment",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 474000000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001141391-26-000013",
+            "filed": "2026-02-11",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        }
+      ],
+      "status": "completed"
+    },
+    "automatic_checks": {
+      "research_issues": [
+        "Claim 5 includes a number that is not present in its quoted line.",
+        "Claim 7 has an invalid or non-verbatim document line and quote.",
+        "Claim 10 has an invalid or non-verbatim document line and quote.",
+        "Claim 11 has an invalid or non-verbatim document line and quote.",
+        "Claim 12 has an invalid or non-verbatim document line and quote.",
+        "Claim 18 has an invalid or non-verbatim document line and quote.",
+        "Claim 19 has an invalid or non-verbatim document line and quote.",
+        "Claim 20 has an invalid or non-verbatim document line and quote.",
+        "Claim 21 has an invalid or non-verbatim document line and quote.",
+        "Claim 22 has an invalid or non-verbatim document line and quote.",
+        "Insight needs a filing, line number, and exact quote from that line."
+      ],
+      "financial_issues": [
+        "Observation 5: states 2 numbers (31, 10,566); state one number per observation and name programs without digits.",
+        "Observation 8: 2.8: Quoted text does not match the cited filing line; the number is on that line.",
+        "Observation 10: states 2 numbers (31, 19,000); state one number per observation and name programs without digits.",
+        "Observation 11: states 2 numbers (31, 18,251); state one number per observation and name programs without digits.",
+        "Observation 12: states 2 numbers (2025, 3.15); state one number per observation and name programs without digits.",
+        "Observation 14: 4.6: Quoted text does not match the cited filing line; the number is on that line.",
+        "Observation 15: 5.28: Quoted text does not match the cited filing line; the number is on that line."
+      ],
+      "advisor_issues": []
+    }
+  },
+  "expected_output": "Return issue lists by role and unresolved overall issues. Set research_insight, financial_insight and advisor_insight to objects with status pass, fail or unassessed and a reason."
+}

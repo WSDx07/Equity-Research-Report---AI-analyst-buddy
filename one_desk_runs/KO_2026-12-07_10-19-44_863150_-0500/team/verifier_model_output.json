@@ -1,0 +1,238 @@
+{
+  "marks": [
+    {
+      "line": 8,
+      "value": "200",
+      "supported": true,
+      "reason": "10‑K line 153 states the company sells its products in “more than 200 countries and territories”, directly supporting the claim of “more than two hundred countries”."
+    },
+    {
+      "line": 15,
+      "value": "7 %",
+      "supported": true,
+      "reason": "EX‑99.1 line 21 reports “Net revenues grew 7 %”, exactly matching the claim on line 15."
+    },
+    {
+      "line": 16,
+      "value": "33.4 %",
+      "supported": true,
+      "reason": "EX‑99.1 line 22 records “Operating margin 33.4 %”, confirming the claim on line 16."
+    },
+    {
+      "line": 16,
+      "value": "32.0 %",
+      "supported": true,
+      "reason": "EX‑99.1 line 22 records “versus 32.0 % in the prior year”, confirming the prior‑year figure on line 16."
+    },
+    {
+      "line": 18,
+      "value": "5 %",
+      "supported": true,
+      "reason": "EX‑99.1 line 61 says “Unit case volume grew 5 %”, matching the claim on line 18."
+    },
+    {
+      "line": 19,
+      "value": "5 %",
+      "supported": true,
+      "reason": "EX‑99.1 line 62 states “Trademark Coca‑Cola grew 5 %”, matching the first percentage on line 19."
+    },
+    {
+      "line": 19,
+      "value": "16 %",
+      "supported": true,
+      "reason": "EX‑99.1 line 62 states “Coca‑Cola Zero Sugar grew 16 %”, matching the second percentage on line 19."
+    },
+    {
+      "line": 24,
+      "value": "47,941 million",
+      "supported": true,
+      "reason": "10‑K line 1022 lists Net Operating Revenues of $47,941 million; the XBRL fact for total_revenue (current) is 47,941,000,000, exactly the same."
+    },
+    {
+      "line": 25,
+      "value": "13,762 million",
+      "supported": true,
+      "reason": "10‑K line 1027 shows Operating Income of $13,762 million; the XBRL fact operating_income (current) is 13,762,000,000, matching."
+    },
+    {
+      "line": 26,
+      "value": "13,137 million",
+      "supported": false,
+      "reason": "The XBRL fact for net_income (current) is $13,107 million, not $13,137 million; the filing line 1049 also lists $13,137 million, but the saved fact disagrees, so the claim cannot be supported with the provided fact set."
+    },
+    {
+      "line": 27,
+      "value": "3.04",
+      "supported": true,
+      "reason": "10‑K line 1038 reports Diluted Net Income Per Share of $3.04; the XBRL fact diluted_eps (current) equals 3.04."
+    },
+    {
+      "line": 28,
+      "value": "12.5 billion",
+      "supported": false,
+      "reason": "No XBRL fact or filing excerpt explicitly reports a nine‑month YTD cash‑flow‑from‑operations of $12.5 billion; the claim is only referenced in EX‑99.1, but no matching fact is supplied, so it cannot be verified."
+    },
+    {
+      "line": 29,
+      "value": "11,408 million",
+      "supported": false,
+      "reason": "No saved fact covers free‑cash‑flow (non‑GAAP) for the nine‑month period; the claim is only cited from EX‑99.1 line 728, which is not backed by a fact, so it is unsupported."
+    },
+    {
+      "line": 31,
+      "value": "28.71 %",
+      "supported": true,
+      "reason": "Operating margin = Operating Income 13,762 million ÷ Total Revenue 47,941 million = 0.2871 → 28.71 %. The calculation matches the claim on line 31 and the DESK‑METRIC row."
+    },
+    {
+      "line": 35,
+      "value": "47,941,000,000",
+      "supported": true,
+      "reason": "XBRL fact total_revenue (current) equals 47,941,000,000 USD, exactly the value shown in the DESK‑METRIC row (line 35)."
+    },
+    {
+      "line": 36,
+      "value": "47,061,000,000",
+      "supported": true,
+      "reason": "XBRL fact total_revenue (prior) equals 47,061,000,000 USD, matching the DESK‑METRIC row (line 36)."
+    },
+    {
+      "line": 37,
+      "value": "13,762,000,000",
+      "supported": true,
+      "reason": "XBRL fact operating_income (current) equals 13,762,000,000 USD, matching the DESK‑METRIC row (line 37)."
+    },
+    {
+      "line": 38,
+      "value": "9,992,000,000",
+      "supported": true,
+      "reason": "XBRL fact operating_income (prior) equals 9,992,000,000 USD, matching the DESK‑METRIC row (line 38)."
+    },
+    {
+      "line": 39,
+      "value": "13,107,000,000",
+      "supported": true,
+      "reason": "XBRL fact net_income (current) equals 13,107,000,000 USD, matching the DESK‑METRIC row (line 39)."
+    },
+    {
+      "line": 40,
+      "value": "10,631,000,000",
+      "supported": true,
+      "reason": "XBRL fact net_income (prior) equals 10,631,000,000 USD, matching the DESK‑METRIC row (line 40)."
+    },
+    {
+      "line": 41,
+      "value": "3.04",
+      "supported": true,
+      "reason": "XBRL fact diluted_eps (current) equals 3.04 USD/share, matching the DESK‑METRIC row (line 41)."
+    },
+    {
+      "line": 42,
+      "value": "2.46",
+      "supported": true,
+      "reason": "XBRL fact diluted_eps (prior) equals 2.46 USD/share, matching the DESK‑METRIC row (line 42)."
+    },
+    {
+      "line": 43,
+      "value": "32,169,000,000",
+      "supported": true,
+      "reason": "XBRL fact stockholders_equity (current) equals 32,169,000,000 USD, matching the DESK‑METRIC row (line 43)."
+    },
+    {
+      "line": 44,
+      "value": "24,856,000,000",
+      "supported": true,
+      "reason": "XBRL fact stockholders_equity (prior) equals 24,856,000,000 USD, matching the DESK‑METRIC row (line 44)."
+    },
+    {
+      "line": 45,
+      "value": "42,119,000,000",
+      "supported": true,
+      "reason": "XBRL fact long_term_debt_noncurrent (current) equals 42,119,000,000 USD, matching the DESK‑METRIC row (line 45)."
+    },
+    {
+      "line": 46,
+      "value": "42,375,000,000",
+      "supported": true,
+      "reason": "XBRL fact long_term_debt_noncurrent (prior) equals 42,375,000,000 USD, matching the DESK‑METRIC row (line 46)."
+    },
+    {
+      "line": 47,
+      "value": "7,408,000,000",
+      "supported": true,
+      "reason": "XBRL fact cash_from_operations (current) equals 7,408,000,000 USD, matching the DESK‑METRIC row (line 47)."
+    },
+    {
+      "line": 48,
+      "value": "6,805,000,000",
+      "supported": true,
+      "reason": "XBRL fact cash_from_operations (prior) equals 6,805,000,000 USD, matching the DESK‑METRIC row (line 48)."
+    },
+    {
+      "line": 49,
+      "value": "2,112,000,000",
+      "supported": true,
+      "reason": "XBRL fact additions_to_property_and_equipment (current) equals 2,112,000,000 USD, matching the DESK‑METRIC row (line 49)."
+    },
+    {
+      "line": 50,
+      "value": "2,064,000,000",
+      "supported": true,
+      "reason": "XBRL fact additions_to_property_and_equipment (prior) equals 2,064,000,000 USD, matching the DESK‑METRIC row (line 50)."
+    },
+    {
+      "line": 51,
+      "value": "1.87 %",
+      "supported": true,
+      "reason": "Revenue growth computed as (47,941 − 47,061) / 47,061 = 1.87 %, matching the DESK‑METRIC row (line 51)."
+    },
+    {
+      "line": 52,
+      "value": "28.71 %",
+      "supported": true,
+      "reason": "Operating margin computed as 13,762 / 47,941 = 28.71 %, matching the DESK‑METRIC row (line 52)."
+    },
+    {
+      "line": 53,
+      "value": "45.97 %",
+      "supported": true,
+      "reason": "Return on average equity = 13,107 / ((32,169 + 24,856)/2) ≈ 45.97 %, matching the DESK‑METRIC row (line 53)."
+    },
+    {
+      "line": 54,
+      "value": "5,296,000,000",
+      "supported": true,
+      "reason": "Free cash flow = cash from operations 7,408,000,000 − additions to PPE 2,112,000,000 = 5,296,000,000, exactly as shown in the DESK‑METRIC row (line 54)."
+    },
+    {
+      "line": 58,
+      "value": "0.93",
+      "supported": true,
+      "reason": "EX‑99.1 line 208 provides Diluted Net Income Per Share of $0.93 for the current period, matching the first number on line 58."
+    },
+    {
+      "line": 58,
+      "value": "0.86",
+      "supported": true,
+      "reason": "EX‑99.1 line 208 provides Diluted Net Income Per Share of $0.86 for the prior period, matching the second number on line 58."
+    },
+    {
+      "line": 62,
+      "value": "3,770 million",
+      "supported": true,
+      "reason": "Operating income increased from $9,992 million (10‑K line 1027) to $13,762 million (10‑K line 1027), a rise of $3,770 million, exactly as claimed on line 62."
+    },
+    {
+      "line": 66,
+      "value": "5 %",
+      "supported": true,
+      "reason": "EX‑99.1 line 127 states an “At least 5 % growth” for organic revenues, supporting the claim on line 66."
+    },
+    {
+      "line": 67,
+      "value": "9 %",
+      "supported": true,
+      "reason": "EX‑99.1 line 137 records “At least 9 % growth” for comparable currency‑neutral EPS, confirming the claim on line 67."
+    }
+  ]
+}

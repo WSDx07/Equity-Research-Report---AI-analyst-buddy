@@ -1,0 +1,39 @@
+{
+  "research_issues": [
+    "Section completeness – No claims supplied for the required “Valuation Insights” section.",
+    "Section completeness – No claims supplied for the required “Investment Recommendation” section.",
+    "Automatic check – Claim 19 has an invalid or non‑verbatim document line and quote.",
+    "Automatic check – Claim 20 has an invalid or non‑verbatim document line and quote.",
+    "Automatic check – Claim 22 has an invalid or non‑verbatim document line and quote.",
+    "Automatic check – Claim 23 has an invalid or non‑verbatim document line and quote.",
+    "Automatic check – Claim 24 has an invalid or non‑verbatim document line and quote.",
+    "Automatic check – Claim 28 has an invalid or non‑verbatim document line and quote.",
+    "Automatic check – Claim 35 has an invalid or non‑verbatim document line and quote.",
+    "Automatic check – Claim 36 has an invalid or non‑verbatim document line and quote."
+  ],
+  "financial_issues": [
+    "Observation 12 – a ratio/margin/return is reported without explicitly naming the metric (e.g., “operating margin” vs. “margin”).",
+    "Data gap – Long‑term debt is present but debt‑to‑equity ratio could not be calculated because equity‑to‑debt mapping is missing.",
+    "Data gap – No price‑to‑earnings multiple or share price supplied, preventing valuation multiples.",
+    "Data gap – Free cash flow is derived but the source line is not cited in the excerpt."
+  ],
+  "advisor_issues": [
+    "No Insight line was supplied for the Advisor role; the field is empty.",
+    "Recommendation thesis references “return_on_average_equity_percent” but the metric is not presented in the observed tables."
+  ],
+  "overall_issues": [
+    "The release first paragraph has no original HTML boundaries; cannot confirm it is truly the first paragraph (unassessed)."
+  ],
+  "research_insight": {
+    "status": "pass",
+    "reason": "The insight (unit case volume grew 5% led by India, China, Mexico and Brazil) is a distinct quantitative claim not duplicated in the forward‑looking first paragraph of the press release."
+  },
+  "financial_insight": {
+    "status": "pass",
+    "reason": "The insight (operating income increased by $3,770 million in FY 2025) provides a specific financial change and does not merely restate the forward‑looking paragraph."
+  },
+  "advisor_insight": {
+    "status": "fail",
+    "reason": "Advisor insight is missing; the advisor section contains no explicit insight statement."
+  }
+}

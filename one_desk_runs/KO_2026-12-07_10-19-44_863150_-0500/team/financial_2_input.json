@@ -1,0 +1,1342 @@
+{
+  "task": "Evaluate financial evidence and valuation limits.",
+  "context": {
+    "facts": {
+      "company": {
+        "ticker": "KO",
+        "name": "COCA COLA CO",
+        "cik": 21344,
+        "source": "https://www.sec.gov/files/company_tickers.json"
+      },
+      "as_of": "2026-12-07",
+      "retrieved_at": "2026-12-07T10:20:48.708743-05:00",
+      "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000021344.json",
+      "fiscal_year_end": "2025-12-31",
+      "prior_fiscal_year_end": "2024-12-31",
+      "preferred_10k_accession": "0001628280-26-010047",
+      "concepts": {
+        "total_revenue": {
+          "tag": "us-gaap:Revenues",
+          "unit": "USD",
+          "current": {
+            "val": 47941000000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 47061000000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "operating_income": {
+          "tag": "us-gaap:OperatingIncomeLoss",
+          "unit": "USD",
+          "current": {
+            "val": 13762000000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 9992000000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "net_income": {
+          "tag": "us-gaap:NetIncomeLoss",
+          "unit": "USD",
+          "current": {
+            "val": 13107000000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 10631000000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "diluted_eps": {
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "unit": "USD/shares",
+          "current": {
+            "val": 3.04,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 2.46,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "stockholders_equity": {
+          "tag": "us-gaap:StockholdersEquity",
+          "unit": "USD",
+          "current": {
+            "val": 32169000000,
+            "end": "2025-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 24856000000,
+            "end": "2024-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "cash_and_cash_equivalents": {
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "unit": "USD",
+          "current": {
+            "val": 10270000000,
+            "end": "2025-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 10828000000,
+            "end": "2024-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "long_term_debt_noncurrent": {
+          "tag": "us-gaap:LongTermDebtAndCapitalLeaseObligations",
+          "unit": "USD",
+          "current": {
+            "val": 42119000000,
+            "end": "2025-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 42375000000,
+            "end": "2024-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "long_term_debt_current": {
+          "tag": "us-gaap:LongTermDebtCurrent",
+          "unit": "USD",
+          "current": null,
+          "prior": null
+        },
+        "cash_from_operations": {
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "unit": "USD",
+          "current": {
+            "val": 7408000000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 6805000000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "additions_to_property_and_equipment": {
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "unit": "USD",
+          "current": {
+            "val": 2112000000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 2064000000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        }
+      }
+    },
+    "latest_quarter": {
+      "form": "10-Q",
+      "period_end": "2026-10-02",
+      "filed": "2026-10-28",
+      "release_filed": "2026-10-27",
+      "note": "The latest quarter ended on period_end. The release and 10-Q filing dates are later; do not use them as the quarter end."
+    },
+    "calculator_results": {
+      "revenue_growth_percent": "1.869913516499861881387985806",
+      "operating_margin_percent": "28.70611793663044158444755011",
+      "return_on_average_equity_percent": "45.96931170539237176676896098",
+      "debt_to_equity": null,
+      "free_cash_flow_usd": "5296000000",
+      "price_to_earnings": null,
+      "inputs": {
+        "price_usd_per_share": null,
+        "price_date": null,
+        "price_source": null,
+        "debt_tag": "us-gaap:LongTermDebtAndCapitalLeaseObligations"
+      }
+    },
+    "quarter_release": {
+      "source": "https://www.sec.gov/Archives/edgar/data/21344/000162828026067403/a2026q3earningsreleaseex-9.htm",
+      "text_with_line_numbers": "[Excerpt selected from filing; omitted lines are not evidence of absence.]\n2: 2\n8: Exhibit 99.1\n9: Coca-Cola Reports Third Quarter 2026 Results and Raises Full Year Guidance\n10: Global Unit Case Volume Grew 5%\n17: EPS Grew 8% to $0.93; Comparable EPS (Non-GAAP) Grew 11% to $0.91\n18: ATLANTA, Oct. 27, 2026 – The Coca-Cola Company today reported third quarter 2026 results. “Our results this quarter demonstrate our system’s sustained momentum, giving us confidence in our updated full year guidance,” said Henrique Braun, CEO of The Coca-Cola Company. “By staying close to consumers and executing with agility across our global system, we are delivering quality growth while continuing to invest in the capabilities, brands and people that will fuel our future.”\n19: Highlights\n20: Quarterly Performance\n21: •Revenues: Net revenues grew 7% to $13.4 billion, and organic revenues (non-GAAP) grew 7%, driven by a 7% increase in concentrate sales and 1% growth in price/mix. Concentrate sales were 2 points ahead of unit case volume due to the timing of concentrate shipments.\n22: •Operating margin: Operating margin was 33.4% versus 32.0% in the prior year, and comparable operating margin (non-GAAP) was 32.9% versus 31.9% in the prior year. Operating margin performance included items impacting comparability, as well as currency tailwinds. Comparable operating margin (non-GAAP) expansion was driven by organic revenue (non-GAAP) growth and currency tailwinds, partially offset by an increase in marketing investments and higher operating expenses.\n23: •Earnings per share: EPS grew 8% to $0.93, and comparable EPS (non-GAAP) grew 11% to $0.91. Both EPS and comparable EPS (non-GAAP) performance included the impact of a 2-point currency tailwind.\n24: •Market share: The company gained value share in total nonalcoholic ready-to-drink (“NARTD”) beverages.\n25: •Cash flow: Year-to-date cash flow from operations and free cash flow (non-GAAP) were $12.5 billion and $11.4 billion, respectively.\n26: 1\n27: Company Updates\n28: •Celebrating local heritage and strengthening communities through its brands: Recently, the company reached milestone anniversaries in three important markets: the United States, Mexico and Nigeria. In the United States, the Coca-Cola system marked 140 years of serving consumers and strengthening communities. According to a recent study from Steward Redqueen, the system today supports nearly 1 million jobs throughout the value chain and contributes approximately $85 billion in annual economic activity in the United States. From Trademark Coca-Cola to fairlife, the company’s brands continue to provide consumers with beverages across many drinking occasions. The system celebrated 100 years of growing together with Mexico through a campaign rooted in consumers’ deep, multigenerational connections with Coca-Cola. The campaign came to life through limited-edition packaging, local cultural icons and integrated experiences, generating strong consumer engagement that contributed to volume growth during the quarter. In Nigeria, a 75-year anniversary celebration of Coca-Cola’s connection with generations of Nigerians brought together national pride, music, authentic connection and self-expression through distinctive packaging, creator content and experiential activations. The campaign reached more than 100 million consumers, contributing to volume growth and value and volume share gains for the quarter. Together, these milestones demonstrate how the company combines global scale with deep local roots to create meaningful consumer experiences and drive growth.\n29: •Globally connecting brands to consumers through locally relevant music experiences: The company continues to connect its brands to passion points, with music serving as a powerful global platform to drive relevance and consumer engagement. As an example, across Europe, Coca-Cola and Sprite were highlighted at 60 festivals in more than 20 markets, reaching over 12 million attendees and over 500 million livestream viewers while building direct consumer connections through first-party data. Highlights include uplifting activations at Tomorrowland in Belgium, Rock in Rio Lisboa in Portugal and Coca-Cola Music Experience in Spain. The company drove strong local momentum in Greece by offering Trademark Coca-Cola products in the newly launched 500ml “Supercan” across nearly 20 live music events. In Great Britain, the company bridged music and soccer by partnering with British rapper Central Cee to create an original song for its English Premier League campaign. Together, these activations strengthened brand relevance and contributed to volume growth for the quarter in Europe.\n30: 2\n58: 3 Unit case volume is computed based on average daily sales.\n59: In addition to the data in the preceding tables, operating results included the following:\n60: Consolidated\n61: •Unit case volume grew 5%, led by India, China, Mexico and Brazil. Performance included the following:\n62: ◦Sparkling soft drinks grew 5%. Trademark Coca-Cola grew 5% and Coca-Cola Zero Sugar grew 16%, both driven by growth across all geographic operating segments. Diet Coke/Coca-Cola Light grew 6%, driven by growth in North America and Asia Pacific. Sparkling flavors grew 3%, driven by growth in Asia Pacific, Latin America and Europe, Middle East & Africa (“EMEA”).\n63: ◦Juice, value-added dairy and plant-based beverages was even, as growth in Asia Pacific, Latin America and North America was offset by a decline in EMEA. Growth in fairlife, Maaza and Minute Maid was offset by the impact of the sale of the company’s finished product operations in Nigeria in the fourth quarter of 2025.\n64: ◦Water, sports, coffee and tea grew 5%. Water grew 8%, driven by growth in Asia Pacific, Latin America and EMEA. Sports drinks declined 3%, as growth in EMEA and Latin America was more than offset by a decline\n65: 3\n66: in Asia Pacific. Coffee was even, as growth in EMEA was offset by a decline in Asia Pacific. Tea was even, as growth in Latin America was offset by a decline in North America.\n67: •Price/mix grew 1%, primarily driven by pricing actions in the marketplace, partially offset by unfavorable mix. Concentrate sales were 2 points ahead of unit case volume due to the timing of concentrate shipments.\n68: •Operating income grew 12%, which included items impacting comparability and currency tailwinds. Comparable currency neutral operating income (non-GAAP) grew 8%, primarily driven by organic revenue (non-GAAP) growth, partially offset by an increase in marketing investments and higher operating expenses.\n69: Europe, Middle East & Africa\n70: •Unit case volume grew 5%, primarily driven by growth in Trademark Coca-Cola, water, sports, coffee and tea, and sparkling flavors.\n71: •Price/mix grew 1%, primarily driven by pricing actions in the marketplace, partially offset by unfavorable mix. Concentrate sales were 1 point ahead of unit case volume due to the timing of concentrate shipments.\n72: •Operating income and comparable currency neutral operating income (non-GAAP) both grew 7%, primarily driven by organic revenue (non-GAAP) growth and lower input costs, partially offset by an increase in marketing investments and higher operating expenses.\n73: •The company lost value share in total NARTD beverages, as gains in Nigeria and Morocco were more than offset by losses in France and the United Kingdom.\n74: Latin America\n75: •Unit case volume grew 6%, driven by growth across all global beverage categories.\n76: •Price/mix grew 7%, primarily driven by pricing actions in the marketplace and favorable mix. Concentrate sales were 2 points ahead of unit case volume due to the timing of concentrate shipments.\n77: •Operating income grew 29%, which included items impacting comparability and a currency tailwind. Comparable currency neutral operating income (non-GAAP) grew 14%, primarily driven by organic revenue (non-GAAP) growth and lower operating expenses, partially offset by an increase in marketing investments.\n78: •The company gained value share in total NARTD beverages, led by share gains in Brazil and Mexico.\n79: North America\n80: •Unit case volume was even, as growth in Trademark Coca-Cola was offset by a decline in water, sports, coffee and tea.\n81: •Price/mix grew 1%, primarily driven by pricing actions in the marketplace, partially offset by unfavorable mix. Concentrate sales were 2 points ahead of unit case volume due to the timing of concentrate shipments.\n82: •Operating income and comparable currency neutral operating income (non-GAAP) both grew 5%, primarily driven by organic revenue (non-GAAP) growth and the timing of marketing investments, partially offset by higher input costs and operating expenses.\n85: Asia Pacific\n86: •Unit case volume grew 6%, driven by growth across all global beverage categories.\n88: •Operating income grew 8%, which included items impacting comparability and a currency headwind. Comparable currency neutral operating income (non-GAAP) grew 14%, primarily driven by organic revenue (non-GAAP) growth.\n90: Bottling Investments\n91: •Unit case volume grew 8%, primarily driven by growth in India and South Africa.\n93: •Operating income grew 261%, which included items impacting comparability and a currency headwind. Comparable currency neutral operating income (non-GAAP) grew 252%, primarily driven by organic revenue (non-GAAP) growth and lower operating expenses.\n94: 5\n123: Outlook\n124: The 2026 and 2027 outlook information provided below includes forward-looking non-GAAP financial measures, which management uses in measuring performance. The company is not able to reconcile full year 2026 projected organic revenues (non-GAAP) to full year 2026 projected reported net revenues, full year 2026 projected comparable net revenues (non-GAAP) to full year 2026 projected reported net revenues, full year 2026 projected underlying effective tax rate (non-GAAP) to full year 2026 projected reported effective tax rate, full year 2026 projected comparable currency neutral EPS excluding acquisitions and divestitures (non-GAAP) to full year 2026 projected reported EPS, full year 2026 projected comparable EPS (non-GAAP) to full year 2026 projected reported EPS, full year 2027 projected comparable net revenues (non-GAAP) to full year 2027 projected reported net revenues, or full year 2027 projected comparable EPS (non-GAAP) to full year 2027 projected reported EPS without unreasonable efforts because it is not possible to predict with a reasonable degree of certainty the exact timing and exact impact of acquisitions and divestitures throughout 2026 and 2027; the exact timing and exact amount of items impacting comparability throughout 2026 and 2027; and the exact impact of fluctuations in foreign currency exchange rates throughout 2026 and 2027. The unavailable information could have a significant impact on the company’s full year 2026 and full year 2027 reported financial results.\n125: 6\n126: Full Year 2026 Guidance\n127: Current | Prior\n128: Organic revenues (non-GAAP) | At least 5% growth | Approx. 5% growth\n137: Comparable currency neutral EPS excluding acquisitions and divestitures (non-GAAP) | At least 9% growth | 7% to 8% growth\n139: At least 11% growth, which includes:\n142: 9% to 10% growth, which includes:\n145: Free cash flow (non-GAAP)\n167: The company will provide full year 2027 guidance when it reports fourth quarter earnings.\n170: 3 This does not include the impact of ongoing tax litigation with the U.S. Internal Revenue Service, if the company were not to prevail.\n171: Notes\n172: •All references to growth rate percentages and share compare the results of the period to those of the prior year comparable period, unless otherwise noted.\n173: •All references to volume and volume percentage changes indicate unit case volume, unless otherwise noted. All volume percentage changes are computed based on average daily sales, unless otherwise noted. “Unit case” means a unit of measurement equal to 192 U.S. fluid ounces of finished beverage (24 eight-ounce servings), with the exception of unit case equivalents for Costa non-ready-to-drink beverage products, which are primarily measured in number of transactions. “Unit case volume” means the number of unit cases (or unit case\n174: 7\n175: equivalents) of company beverages directly or indirectly sold by the company and its bottling partners to customers or consumers.\n176: •“Concentrate sales” represents the amount of concentrates, syrups, beverage bases, source waters and powders/minerals (in all instances expressed in unit case equivalents) sold by, or used in finished beverages sold by, the company to its bottling partners or other customers. For Costa non-ready-to-drink beverage products, “concentrate sales” represents the amount of beverages, primarily measured in number of transactions (in all instances expressed in unit case equivalents), sold by the company to customers or consumers. In the reconciliation of reported net revenues, “concentrate sales” represents the percent change in net revenues attributable to the increase (decrease) in concentrate sales volume for the geographic operating segments after considering the impact of acquisitions and divestitures, if any. For the Bottling Investments operating segment, this represents the percent change in net revenues attributable to the increase (decrease) in unit case volume computed based on total sales (rather than average daily sales) in each of the corresponding periods after considering the impact of structural changes, if any. The Bottling Investments operating segment reflects unit case volume growth for consolidated bottlers only.\n177: •“Price/mix” represents the change in net operating revenues caused by factors such as price changes, the mix of products and packages sold, and the mix of channels and geographic territories where the sales occurred.\n178: •First quarter 2026 financial results were impacted by six additional days as compared to first quarter 2025, and fourth quarter 2026 financial results will be impacted by six fewer days as compared to fourth quarter 2025. Unit case volume results for the quarters are not impacted by the variances in days due to the average daily sales computation referenced above.\n180: The company is hosting a conference call with investors and analysts to discuss third quarter 2026 operating results today, Oct. 27, 2026, at 8:30 a.m. ET. The company invites participants to listen to a live webcast of the conference call on the company’s website, http://www.coca-colacompany.com, in the “Investors” section. An audio replay in downloadable digital format and a transcript of the call will be available on the website within 24 hours following the call. Further, the “Investors” section of the website includes certain supplemental information and a reconciliation of non-GAAP financial measures to the company’s results as reported under GAAP, which may be used during the call when discussing financial results.\n212: Note: Certain growth rates may not recalculate using the rounded dollar amounts provided.\n242: Note: Certain growth rates may not recalculate using the rounded dollar amounts provided.\n283: Reinvested earnings | 85,898 | | | 80,382\n352: Note: Certain growth rates may not recalculate using the rounded dollar amounts provided.\n365: Note: Certain growth rates may not recalculate using the rounded dollar amounts provided.\n370: The company reports its financial results in accordance with accounting principles generally accepted in the United States (“GAAP” or referred to herein as “reported”). To supplement our consolidated financial statements reported on a GAAP basis, we provide the following non-GAAP financial measures: “comparable net revenues,” “comparable currency neutral net revenues,” “organic revenues,” “comparable operating margin,” “underlying operating margin,” “comparable operating income,” “comparable currency neutral operating income,” “comparable EPS,” “comparable currency neutral EPS,” “comparable currency neutral EPS excluding acquisitions and divestitures,” “underlying effective tax rate” and “free cash flow,” each of which is defined below. Management believes these non-GAAP financial measures provide investors with additional meaningful financial information that should be considered when assessing our underlying business performance and trends. Further, management believes these non-GAAP financial measures also enhance investors’ ability to compare period-to-period financial results. Non-GAAP financial measures should be viewed in addition to, and not as an alternative for, the company’s reported results prepared in accordance with GAAP. Our non-GAAP financial measures do not represent a comprehensive basis of accounting. Therefore, our non-GAAP financial measures may not be comparable to similarly titled measures reported by other companies. Reconciliations of each of these non-GAAP financial measures to GAAP information are also included below. Management uses these non-GAAP financial measures in making financial, operating, compensation and planning decisions and in evaluating the company’s performance. Disclosing these non-GAAP financial measures allows investors and management to view our operating results excluding the impact of items that are not reflective of the underlying operating performance.\n372: •“Currency neutral operating results” are determined by dividing or multiplying, as appropriate, our current period actual U.S. dollar operating results by the current period actual exchange rates (that include the impact of current period currency hedging activities) to derive our current period local currency operating results. We then multiply or divide, as appropriate, the derived current period local currency operating results by the foreign currency exchange rates (that also include the impact of the comparable prior period currency hedging activities) used to translate the company’s financial statements in the comparable prior year period to determine what the current period U.S. dollar operating results would have been if the foreign currency exchange rates had not changed from the comparable prior year period.\n373: •“Acquisitions and divestitures” generally refers to acquisitions and divestitures of brands or businesses, some of which the company considers to be structural changes. The impact of acquisitions and divestitures is the difference between the change in the relevant metric and the change in what that metric would have been if we removed the amount associated with an acquisition or a divestiture from either the current year or the prior year, as applicable. We generally refer to acquisitions and divestitures of bottling operations as “structural changes,” which are a component of acquisitions and divestitures and also include the impact of intercompany transactions between our operating segments, as applicable. Typically, structural changes do not impact the company’s unit case volume on a consolidated basis or at the geographic operating segment level. In May 2025, the company refranchised our bottling operations in certain territories in India. The impact of this refranchising has been included as a structural change in our analysis of net revenues on a consolidated basis as well as for the Bottling Investments and Asia Pacific operating segments for the nine months ended October 2, 2026. Additionally, in October 2025, the company sold our finished product operations in Nigeria. The impact of this sale has been included as a divestiture in our analysis of net revenues on a consolidated basis as well as for the EMEA operating segment for the three and nine months ended October 2, 2026.\n374: •“Comparable net revenues” is a non-GAAP financial measure that excludes or has otherwise been adjusted for items impacting comparability (discussed further below). “Comparable currency neutral net revenues” is a non-GAAP financial measure that excludes or has otherwise been adjusted for items impacting comparability (discussed further below) as well as the impact of fluctuations in foreign currency exchange rates. Management believes the comparable net revenues (non-GAAP) growth measure and the comparable currency neutral net revenues (non-GAAP) growth measure provide investors with useful supplemental information to enhance their understanding of the company’s revenue performance and trends by improving their ability to compare our period-to-period results. “Organic revenues” is a non-GAAP financial measure that excludes or has otherwise been adjusted for the impact of acquisitions and divestitures, as applicable, and the impact of fluctuations in foreign currency exchange rates. Management believes the organic revenue (non-GAAP) growth measure provides users with useful supplemental information regarding the company’s\n378: ongoing revenue performance and trends by presenting revenue growth excluding the impact of foreign exchange as well as the impact of acquisitions and divestitures.\n379: •“Comparable operating income” is a non-GAAP financial measure that excludes or has otherwise been adjusted for items impacting comparability (discussed further below). “Comparable currency neutral operating income” is a non-GAAP financial measure that excludes or has otherwise been adjusted for items impacting comparability (discussed further below) and the impact of fluctuations in foreign currency exchange rates. “Comparable operating margin” is a non-GAAP financial measure that excludes or has otherwise been adjusted for items impacting comparability (discussed further below). “Underlying operating margin” is a non-GAAP financial measure that excludes or has otherwise been adjusted for items impacting comparability (discussed further below), the impact of fluctuations in foreign currency exchange rates, and the impact of acquisitions and divestitures, as applicable. Management uses these non-GAAP financial measures to evaluate the company’s performance and make resource allocation decisions. Further, management believes the comparable operating income (non-GAAP) growth measure, comparable currency neutral operating income (non-GAAP) growth measure, comparable operating margin (non-GAAP) measure and underlying operating margin (non-GAAP) measure enhance its ability to communicate the underlying operating results and provide investors with useful supplemental information to enhance their understanding of the company’s underlying business performance and trends by improving their ability to compare our period-to-period financial results.\n380: •“Comparable EPS,” “comparable currency neutral EPS” and “comparable currency neutral EPS excluding acquisitions and divestitures” are non-GAAP financial measures that exclude or have otherwise been adjusted for items impacting comparability (discussed further below). Comparable currency neutral EPS (non-GAAP) has been adjusted for the impact of fluctuations in foreign currency exchange rates, and comparable currency neutral EPS excluding acquisitions and divestitures (non-GAAP) has been adjusted for the impact of fluctuations in foreign currency exchange rates and the impact of acquisitions and divestitures, as applicable. Management uses these non-GAAP financial measures to evaluate the company’s performance and make resource allocation decisions. Further, management believes the comparable EPS (non-GAAP), comparable currency neutral EPS (non-GAAP) and comparable currency neutral EPS excluding acquisitions and divestitures (non-GAAP) growth measures enhance its ability to communicate the underlying operating results and provide investors with useful supplemental information to enhance their understanding of the company’s underlying business performance and trends by improving their ability to compare our period-to-period financial results.\n382: •“Free cash flow” is a non-GAAP financial measure that represents net cash provided by operating activities less purchases of property, plant and equipment. Management uses this non-GAAP financial measure to evaluate the company’s performance and make resource allocation decisions.\n384: The following information is provided to give qualitative and quantitative information related to items impacting comparability. Items impacting comparability are not defined terms within GAAP. Therefore, our non-GAAP financial information may not be comparable to similarly titled measures reported by other companies. We determine which items to consider as “items impacting comparability” based on how management views our business; makes financial, operating, compensation and planning decisions; and evaluates the company’s ongoing performance. Items such as charges, gains and accounting changes which are viewed by management as impacting only the current period or the comparable period, but not both, or as pertaining to different and unrelated underlying activities or events across comparable periods, are generally considered “items impacting comparability.” Items impacting comparability include, but are not limited to, asset impairments, transaction gains/losses including associated costs, and charges related to restructuring initiatives, in each case when exceeding a U.S. dollar threshold. Also included are our proportionate share of similar items incurred by our equity method investees, timing differences related to our economic (non-designated) hedging activities, and timing differences related to unrealized mark-to-market adjustments of equity securities and trading debt securities, regardless of size. In addition, we provide the impact that fluctuations in foreign currency exchange rates had on our financial results (“currency neutral operating results” defined above).\n389: During the nine months ended September 26, 2025, the company recorded an other-than-temporary impairment charge of $40 million related to an equity method investee in Latin America, which was primarily driven by revised projections of future operating results. The company also recorded a charge of $31 million related to the impairment of a trademark in Latin America, which was primarily driven by revised projections of future operating results and changes in macroeconomic conditions. Additionally, the company recorded an other-than-temporary impairment charge of $25 million in Latin America, primarily driven by the restructuring of a joint venture.\n400: The company uses derivatives as economic hedges primarily to mitigate the foreign exchange risk for certain currencies, certain interest rate risk, and the price risk associated with the purchase of materials used in our manufacturing processes as well as the purchase of vehicle fuel. Although these derivatives were not designated and/or did not qualify for hedge accounting, they are effective economic hedges. The changes in fair values of these economic hedges are immediately recognized in earnings.\n450: Note: Certain columns may not add due to rounding. Certain growth rates may not recalculate using the rounded dollar amounts provided.\n487: Note: Certain columns may not add due to rounding. Certain growth rates may not recalculate using the rounded dollar amounts provided.\n489: 2 This does not include the impact of the ongoing tax litigation with the U.S. Internal Revenue Service, if the company were not to prevail.\n524: Note: Certain columns may not add due to rounding. Certain growth rates may not recalculate using the rounded dollar amounts provided.\n561: Note: Certain columns may not add due to rounding. Certain growth rates may not recalculate using the rounded dollar amounts provided.\n563: 2 This does not include the impact of the ongoing tax litigation with the U.S. Internal Revenue Service, if the company were not to prevail.\n612: Note: Certain columns may not add due to rounding. Certain growth rates may not recalculate using the rounded dollar amounts provided.\n639: Note: Certain columns may not add due to rounding. Certain growth rates may not recalculate using the rounded dollar amounts provided.\n671: Note: Certain columns may not add due to rounding. Certain growth rates may not recalculate using the rounded dollar amounts provided.\n703: Note: Certain columns may not add due to rounding. Certain growth rates may not recalculate using the rounded dollar amounts provided.\n708: Three Months Ended October 2, 2026 | Three Months Ended September 26, 2025 | Basis Point Growth (Decline)\n716: Nine Months Ended October 2, 2026 | Nine Months Ended September 26, 2025 | Basis Point Growth (Decline)\n724: Free Cash Flow (In millions):\n728: Free Cash Flow (Non-GAAP) | $ | 11,408\n729: Projected 2026 Free Cash Flow (In billions):\n733: Projected Free Cash Flow (Non-GAAP) | $ | 13.0\n736: The Coca-Cola Company (NYSE: KO) is a total beverage company with products sold in more than 200 countries and territories. Our company’s purpose is to refresh the world and make a difference. We sell multiple billion-dollar brands across several beverage categories worldwide. Our portfolio of sparkling soft drink brands includes\n737: Coca-Cola, Sprite and Fanta. Our water, sports, coffee and tea brands include Dasani, smartwater, vitaminwater, Topo Chico, BODYARMOR, Powerade, Costa, Georgia, Fuze Tea, Gold Peak and Ayataka. Our juice, value-added dairy and plant-based beverage brands include Minute Maid, Simply, innocent, Del Valle, fairlife and Santa Clara. We’re constantly transforming our portfolio, from reducing sugar in our drinks to bringing innovative new products to market. We seek to positively impact people’s lives, communities and the planet through water replenishment, packaging recycling, sustainable sourcing practices and carbon emissions reductions across our value chain. Together with our bottling partners, we employ more than 700,000 people, helping bring economic opportunity to local communities worldwide. Learn more at www.coca-colacompany.com and follow us on Instagram, Facebook and LinkedIn."
+    },
+    "peer_facts": {},
+    "financialdatasets_crosscheck": {
+      "source": "https://api.financialdatasets.ai/financials/",
+      "retrieved_at": "2026-12-07T10:20:50.119445-05:00",
+      "analysis_date": "2026-12-07",
+      "basis": "Both sources derive from SEC filings; numeric agreement does not independently establish correctness or definition equivalence.",
+      "rows": [
+        {
+          "concept": "total_revenue",
+          "period_label": "current",
+          "sec_tag": "us-gaap:Revenues",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 47941000000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "revenue",
+          "provider_fact": {
+            "ticker": "KO",
+            "report_period": "2025-12-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-02-20",
+            "accession_number": "0001628280-26-010047",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/0001628280-26-010047-index.htm",
+            "value": "47941000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "total_revenue",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:Revenues",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 47061000000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "revenue"
+        },
+        {
+          "concept": "operating_income",
+          "period_label": "current",
+          "sec_tag": "us-gaap:OperatingIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 13762000000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "operating_income",
+          "provider_fact": {
+            "ticker": "KO",
+            "report_period": "2025-12-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-02-20",
+            "accession_number": "0001628280-26-010047",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/0001628280-26-010047-index.htm",
+            "value": "13762000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "operating_income",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:OperatingIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 9992000000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "operating_income"
+        },
+        {
+          "concept": "net_income",
+          "period_label": "current",
+          "sec_tag": "us-gaap:NetIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 13107000000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "net_income",
+          "provider_fact": {
+            "ticker": "KO",
+            "report_period": "2025-12-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-02-20",
+            "accession_number": "0001628280-26-010047",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/0001628280-26-010047-index.htm",
+            "value": "13107000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "net_income",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:NetIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 10631000000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "net_income"
+        },
+        {
+          "concept": "diluted_eps",
+          "period_label": "current",
+          "sec_tag": "us-gaap:EarningsPerShareDiluted",
+          "sec_unit": "USD/shares",
+          "sec_fact": {
+            "val": 3.04,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "earnings_per_share_diluted",
+          "provider_fact": {
+            "ticker": "KO",
+            "report_period": "2025-12-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-02-20",
+            "accession_number": "0001628280-26-010047",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/0001628280-26-010047-index.htm",
+            "value": "3.04"
+          },
+          "difference_provider_minus_sec": "0.00"
+        },
+        {
+          "concept": "diluted_eps",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:EarningsPerShareDiluted",
+          "sec_unit": "USD/shares",
+          "sec_fact": {
+            "val": 2.46,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "earnings_per_share_diluted"
+        },
+        {
+          "concept": "stockholders_equity",
+          "period_label": "current",
+          "sec_tag": "us-gaap:StockholdersEquity",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 32169000000,
+            "end": "2025-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "balance_sheets",
+          "provider_field": "shareholders_equity",
+          "provider_fact": {
+            "ticker": "KO",
+            "report_period": "2025-12-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-02-20",
+            "accession_number": "0001628280-26-010047",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/0001628280-26-010047-index.htm",
+            "value": "32169000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "stockholders_equity",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:StockholdersEquity",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 24856000000,
+            "end": "2024-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "balance_sheets",
+          "provider_field": "shareholders_equity"
+        },
+        {
+          "concept": "cash_and_cash_equivalents",
+          "period_label": "current",
+          "sec_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 10270000000,
+            "end": "2025-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "cash_and_cash_equivalents",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 10828000000,
+            "end": "2024-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_noncurrent",
+          "period_label": "current",
+          "sec_tag": "us-gaap:LongTermDebtAndCapitalLeaseObligations",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 42119000000,
+            "end": "2025-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_noncurrent",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:LongTermDebtAndCapitalLeaseObligations",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 42375000000,
+            "end": "2024-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_current",
+          "period_label": "current",
+          "sec_tag": "us-gaap:LongTermDebtCurrent",
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "long_term_debt_current",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:LongTermDebtCurrent",
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "cash_from_operations",
+          "period_label": "current",
+          "sec_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 7408000000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "cash_flow_statements",
+          "provider_field": "net_cash_flow_from_operations",
+          "provider_fact": {
+            "ticker": "KO",
+            "report_period": "2025-12-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-02-20",
+            "accession_number": "0001628280-26-010047",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/0001628280-26-010047-index.htm",
+            "value": "7408000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "cash_from_operations",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 6805000000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "cash_flow_statements",
+          "provider_field": "net_cash_flow_from_operations"
+        },
+        {
+          "concept": "additions_to_property_and_equipment",
+          "period_label": "current",
+          "sec_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 2112000000,
+            "start": "2025-01-01",
+            "end": "2025-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "additions_to_property_and_equipment",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 2064000000,
+            "start": "2024-01-01",
+            "end": "2024-12-31",
+            "accn": "0001628280-26-010047",
+            "filed": "2026-02-20",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        }
+      ],
+      "status": "completed"
+    },
+    "section_evidence": {
+      "1": {
+        "item": "1",
+        "name": "Business",
+        "coverage": {
+          "status": "complete",
+          "start_line": 150,
+          "end_line": 282,
+          "shown_end_line": 282
+        },
+        "claims": [
+          {
+            "claim": "The terms “The Coca‑Cola Company,” “Company,” “we,” “us” and “our” mean The Coca‑Cola Company and all entities included in our consolidated financial statements.",
+            "line": 151,
+            "quote": "In this report, the terms “The Coca-Cola Company,” “Company,” “we,” “us” and “our” mean The Coca-Cola Company and all entities included in our consolidated financial statements."
+          },
+          {
+            "claim": "The Coca‑Cola Company is a total beverage company; its beverage products have been sold in the United States since 1886 and are now sold in more than 200 countries and territories.",
+            "line": 153,
+            "quote": "The Coca-Cola Company is a total beverage company, and beverage products bearing our trademarks, sold in the United States since 1886, are now sold in more than 200 countries and territories."
+          },
+          {
+            "claim": "Beverages bearing trademarks owned by or licensed to the Company account for 2.2 billion of the estimated 65 billion servings of all beverages consumed worldwide every day.",
+            "line": 154,
+            "quote": "Beverages bearing trademarks owned by or licensed to the Company account for 2.2 billion of the estimated 65 billion servings of all beverages consumed worldwide every day."
+          },
+          {
+            "claim": "Management believes the Company’s success depends on its ability to connect with consumers and on its people’s execution.",
+            "line": 155,
+            "quote": "We believe our success depends on our ability to connect with consumers by providing them with a wide variety of beverage options to meet their desires, needs and lifestyles. Our success further depends on the ability of our people to execute effectively, every day."
+          },
+          {
+            "claim": "The Company’s purpose is “to refresh the world and make a difference.”",
+            "line": 156,
+            "quote": "We are guided by our purpose, which is to refresh the world and make a difference."
+          },
+          {
+            "claim": "The Company was incorporated in September 1919 under Delaware law and succeeded a Georgia corporation organized in 1892.",
+            "line": 160,
+            "quote": "The Coca-Cola Company was incorporated in September 1919 under the laws of the State of Delaware and succeeded to the business of a Georgia corporation with the same name that had been organized in 1892."
+          },
+          {
+            "claim": "Effective January 1 2025 the Company will sunset its Global Ventures operating segment.",
+            "line": 161,
+            "quote": "Effective January 1, 2025, we sunset our Global Ventures operating segment to streamline and simplify our operating structure."
+          },
+          {
+            "claim": "The Company operates two lines of business: concentrate operations and finished‑product operations.",
+            "line": 181,
+            "quote": "Our Company operates in two lines of business: concentrate operations and finished product operations."
+          },
+          {
+            "claim": "Concentrate operations generate net operating revenues by selling beverage concentrates, syrups and certain finished beverages to authorized bottling partners.",
+            "line": 182,
+            "quote": "Our concentrate operations typically generate net operating revenues by selling beverage concentrates, sometimes referred to as “beverage bases,” syrups, including fountain syrups, and certain finished beverages to authorized bottling operations (to which we typically refer as our “bottlers” or our “bottling partners”)."
+          },
+          {
+            "claim": "Finished‑product operations generate net operating revenues by selling sparkling soft drinks and other finished beverages, primarily through consolidated bottling and distribution operations.",
+            "line": 185,
+            "quote": "Our finished product operations generate net operating revenues by selling sparkling soft drinks and a variety of other finished beverages to retailers, or to distributors and wholesalers who in turn sell the beverages to retailers."
+          },
+          {
+            "claim": "Schweppes is owned by the Company in countries other than the United States.",
+            "line": 192,
+            "quote": "1 Schweppes is owned by the Company in certain countries other than the United States."
+          },
+          {
+            "claim": "The Coca‑Cola system sold 33.8 billion unit cases in 2025 and 33.7 billion unit cases in 2024.",
+            "line": 200,
+            "quote": "The Coca-Cola system sold 33.8 billion and 33.7 billion unit cases of our products in 2025 and 2024, respectively."
+          },
+          {
+            "claim": "Sparkling soft drinks represented 69 % of worldwide unit case volume in 2025 and 2024; Trademark Coca‑Cola accounted for 47 % of worldwide unit case volume in both years.",
+            "line": 200,
+            "quote": "Sparkling soft drinks represented 69% of our worldwide unit case volume in both 2025 and 2024. Trademark Coca-Cola accounted for 47% of our worldwide unit case volume in both 2025 and 2024."
+          },
+          {
+            "claim": "Those five partners together represented 44 % of total worldwide unit case volume in 2025.",
+            "line": 207,
+            "quote": "In 2025, these five bottling partners combined represented 44% of our total worldwide unit case volume."
+          },
+          {
+            "claim": "Bottlers are independent contractors and not agents of the Company.",
+            "line": 208,
+            "quote": "Being a bottler does not create a legal partnership or joint venture between us and our bottlers. Our bottlers are independent contractors and are not our agents."
+          },
+          {
+            "claim": "Seasonally, the second and third calendar quarters historically account for the highest sales volumes.",
+            "line": 230,
+            "quote": "Sales of our ready-to-drink beverages are somewhat seasonal, with the second and third calendar quarters historically accounting for the highest sales volumes."
+          },
+          {
+            "claim": "Under California Proposition 65, certain substances detected in Company products may trigger a warning label unless an exemption applies; the Company maintains that its products meet such exemptions.",
+            "line": 258,
+            "quote": "The Company maintains that the presence of each such substance in Company products is subject to an applicable exemption from the warning requirement or that the product is otherwise in compliance with Proposition 65."
+          },
+          {
+            "claim": "As of December 31 2025 the Company had approximately 65,900 employees worldwide (down from 69,700 in 2024).",
+            "line": 267,
+            "quote": "As of December 31, 2025 and 2024, our Company had approximately 65,900 and 69,700 employees, respectively, of which approximately 8,900 were located in the United States."
+          }
+        ],
+        "gaps": [
+          "Lines 186‑187 refer to detailed volume and revenue data in Item 7, but those numbers are not reproduced in this excerpt; the claim’s supporting evidence is therefore not directly visible here.",
+          "Lines 172 and 281‑282 reference Note 20 and the SEC website for additional information; the referenced documents are outside the provided text, so verification of those details requires external sources.",
+          "11 claims omitted because their source line or quotation did not match this item."
+        ]
+      },
+      "1A": {
+        "item": "1A",
+        "name": "Risk Factors",
+        "coverage": {
+          "status": "complete",
+          "start_line": 283,
+          "end_line": 410,
+          "shown_end_line": 410
+        },
+        "claims": [
+          {
+            "claim": "Unfavorable general economic and geopolitical conditions could negatively impact our financial results.",
+            "line": 286,
+            "quote": "Unfavorable general economic and geopolitical conditions could negatively impact our financial results."
+          },
+          {
+            "claim": "Many of the jurisdictions in which our products are sold have experienced, and could continue to experience, unfavorable changes in economic conditions.",
+            "line": 287,
+            "quote": "Many of the jurisdictions in which our products are sold have experienced, and could continue to experience, unfavorable changes in economic conditions, which could negatively affect the affordability of, and consumer demand for, our beverages"
+          },
+          {
+            "claim": "Certain markets in which our products are sold experienced high rates of inflation throughout 2025, which may continue in 2026.",
+            "line": 287,
+            "quote": "certain markets in which our products are sold experienced high rates of inflation throughout 2025, which may continue in 2026."
+          },
+          {
+            "claim": "Throughout 2025, the Company faced disruption to our operations due to international conflicts.",
+            "line": 288,
+            "quote": "Throughout 2025, the Company faced disruption to our operations due to international conflicts."
+          },
+          {
+            "claim": "Increased competition could hurt our business.",
+            "line": 290,
+            "quote": "Increased competition could hurt our business."
+          },
+          {
+            "claim": "If we are not successful in our innovation activities, our financial results may be negatively affected.",
+            "line": 292,
+            "quote": "If we are not successful in our innovation activities, our financial results may be negatively affected."
+          },
+          {
+            "claim": "If we are unable to expand our business in emerging and developing markets, our growth could be negatively affected.",
+            "line": 296,
+            "quote": "If we are unable to expand our business in emerging and developing markets, our growth could be negatively affected."
+          },
+          {
+            "claim": "If we are unable to attract, retain and inspire outstanding talent, our business could be negatively affected.",
+            "line": 301,
+            "quote": "If we are unable to attract, retain and inspire outstanding talent, our business could be negatively affected."
+          },
+          {
+            "claim": "At times, we have experienced, and could continue to experience, disruptions in our manufacturing operations and supply chain.",
+            "line": 304,
+            "quote": "At times, we have experienced, and could continue to experience, disruptions in our manufacturing operations and supply chain."
+          },
+          {
+            "claim": "We and our independent bottlers operate a large fleet of trucks and other motor vehicles to distribute beverage products to customers.",
+            "line": 305,
+            "quote": "We and our independent bottlers operate a large fleet of trucks and other motor vehicles to distribute beverage products to customers."
+          },
+          {
+            "claim": "Increases in energy demand have in the past resulted, and could in the future result, in higher energy prices, impacting us and our independent bottlers.",
+            "line": 305,
+            "quote": "Increases in energy demand have in the past resulted, and could in the future result, in higher energy prices, impacting us and our independent bottlers."
+          },
+          {
+            "claim": "The raw materials and other supplies ... are subject to price volatility and fluctuations in availability caused by many factors.",
+            "line": 306,
+            "quote": "The raw materials and other supplies, including ingredients, agricultural commodities, energy, fuel, packaging materials, transportation, labor and other supply chain inputs used for the production and distribution of our products, are subject to price volatility and fluctuations in availability caused by many factors."
+          },
+          {
+            "claim": "We expect the inflationary pressures on certain input and other costs to continue to impact our business in 2026.",
+            "line": 306,
+            "quote": "We expect the inflationary pressures on certain input and other costs to continue to impact our business in 2026."
+          },
+          {
+            "claim": "Our attempts to offset cost pressures, such as through price increases of some of our products, may not be successful.",
+            "line": 307,
+            "quote": "Our attempts to offset cost pressures, such as through price increases of some of our products, may not be successful."
+          },
+          {
+            "claim": "For the year ended December 31, 2025, one bottler accounted for 10% of our net operating revenues, which are reflected in our EMEA and Asia Pacific operating segments.",
+            "line": 339,
+            "quote": "For the year ended December 31, 2025, one bottler accounted for 10% of our net operating revenues, which are reflected in our EMEA and Asia Pacific operating segments."
+          },
+          {
+            "claim": "In 2025, we derived $28.8 billion of net operating revenues from operations outside the United States.",
+            "line": 374,
+            "quote": "In 2025, we derived $28.8 billion of net operating revenues from operations outside the United States."
+          },
+          {
+            "claim": "Obesity and other health‑related concerns may reduce demand for some of our products.",
+            "line": 319,
+            "quote": "Obesity and other health-related concerns may reduce demand for some of our products."
+          },
+          {
+            "claim": "If we do not address evolving consumer product and shopping preferences, our business could suffer.",
+            "line": 321,
+            "quote": "If we do not address evolving consumer product and shopping preferences, our business could suffer."
+          },
+          {
+            "claim": "We, our bottling partners or contract manufacturers have recalled, and could in the future recall, products due to product quality or safety issues.",
+            "line": 324,
+            "quote": "We, our bottling partners or contract manufacturers have recalled, and could in the future recall, products due to product quality or safety issues, including actual or alleged mislabeling, misbranding, spoilage, undeclared allergens, contamination or adulteration by any means, or failure to meet applicable regulatory requirements."
+          },
+          {
+            "claim": "If negative publicity concerning product safety or quality, obesity or other issues damages our brand image, corporate reputation and social license to operate, our business may suffer.",
+            "line": 331,
+            "quote": "If negative publicity, whether or not warranted, concerning product safety or quality, workplace and human rights, obesity or other issues damages our brand image, corporate reputation and social license to operate, our business may suffer."
+          },
+          {
+            "claim": "If we are unable to successfully manage new product launches, our business and financial results could be adversely affected.",
+            "line": 335,
+            "quote": "If we are unable to successfully manage new product launches, our business and financial results could be adversely affected."
+          },
+          {
+            "claim": "Water is a main ingredient in substantially all of our products, is vital to the production of the agricultural ingredients on which our business relies and is needed in our manufacturing process.",
+            "line": 403,
+            "quote": "Water is a main ingredient in substantially all of our products, is vital to the production of the agricultural ingredients on which our business relies and is needed in our manufacturing process."
+          }
+        ],
+        "gaps": [
+          "Lines 287 & 287 mention “high rates of inflation throughout 2025” but no quantitative data is provided to verify the rate or its impact – evidence gap.",
+          "Lines 291–295 discuss potential retailer demands for lower prices and increased marketing fees; no specific instances or amounts are cited – evidence gap.",
+          "Lines 295–298 forecast impacts of e‑commerce growth and productivity initiatives without concrete historical data – evidence gap.",
+          "Lines 303–308 describe past supply‑chain disruptions and energy price impacts but do not quantify the frequency or financial magnitude – evidence gap.",
+          "Lines 311–314 discuss integration challenges and third‑party service risks without specific past incidents – evidence gap.",
+          "Lines 316–318 note labor relations and collective‑bargaining outcomes but provide no recorded strikes or cost figures – evidence gap.",
+          "Lines 322–328 list numerous consumer‑preference and ingredient‑concern issues; no specific survey results or regulatory actions are cited – evidence gap.",
+          "Lines 335–336 reference the company’s entry into the alcohol beverage category; no quantitative sales or profit data is presented – evidence gap.",
+          "Lines 389–390 mention cybersecurity insurance coverage uncertainty; no policy limits or claim history are disclosed – evidence gap.",
+          "Lines 393–398 cite sustainability goals and potential ESG‑related litigation but give no specific targets or past legal outcomes – evidence gap.",
+          "Lines 401–403 refer to potential tariffs affecting alternative packaging materials; no particular tariff rates or cost impact estimates are provided – evidence gap.",
+          "4 source line numbers corrected using unique exact quotations in this item; claim meaning still requires review.",
+          "4 claims omitted because their source line or quotation did not match this item."
+        ]
+      },
+      "7": {
+        "item": "7",
+        "name": "Management discussion and analysis",
+        "coverage": {
+          "status": "complete",
+          "start_line": 540,
+          "end_line": 915,
+          "shown_end_line": 915
+        },
+        "claims": [
+          {
+            "claim": "Established Fact",
+            "line": 549,
+            "quote": "The Coca-Cola Company is a total beverage company, and beverage products bearing our trademarks, sold in the United States since 1886, are now sold in more than 200 countries and territories."
+          },
+          {
+            "claim": "Established Fact",
+            "line": 549,
+            "quote": "We own or license and market numerous beverage brands, which we group into the following categories: Trademark Coca-Cola; sparkling flavors; water, sports, coffee and tea; juice, value-added dairy and plant-based beverages; and emerging beverages."
+          },
+          {
+            "claim": "Established Fact",
+            "line": 549,
+            "quote": "We own and market several of the world’s largest nonalcoholic sparkling soft drink brands, including Coca-Cola, Sprite, Coca-Cola Zero Sugar, Fanta and Diet Coke/Coca-Cola Light."
+          },
+          {
+            "claim": "Established Fact",
+            "line": 550,
+            "quote": "Beverages bearing trademarks owned by or licensed to us account for 2.2 billion of the estimated 65 billion servings of all beverages consumed worldwide every day."
+          },
+          {
+            "claim": "Established Fact",
+            "line": 552,
+            "quote": "Our Company operates in two lines of business: concentrate operations and finished product operations."
+          },
+          {
+            "claim": "Established Fact",
+            "line": 553,
+            "quote": "Our concentrate operations typically generate net operating revenues by selling beverage concentrates, sometimes referred to as “beverage bases,” syrups, including fountain syrups, and certain finished beverages to authorized bottling operations (to which we typically refer as our “bottlers” or our “bottling partners”)."
+          },
+          {
+            "claim": "Established Fact",
+            "line": 554,
+            "quote": "Our finished product operations generate net operating revenues by selling sparkling soft drinks and a variety of other finished beverages to retailers, or to distributors and wholesalers who in turn sell the beverages to retailers."
+          },
+          {
+            "claim": "Established Fact",
+            "line": 556,
+            "quote": "The following table sets forth the percentage of total net operating revenues attributable to concentrate operations and finished product operations:"
+          },
+          {
+            "claim": "Established Fact",
+            "line": 558,
+            "quote": "Concentrate operations | 59 | % | 59 | %"
+          },
+          {
+            "claim": "Established Fact",
+            "line": 559,
+            "quote": "Finished product operations | 41 | | 41"
+          },
+          {
+            "claim": "Established Fact",
+            "line": 561,
+            "quote": "The following table sets forth the percentage of total worldwide unit case volume attributable to concentrate operations and finished product operations:"
+          },
+          {
+            "claim": "Established Fact",
+            "line": 563,
+            "quote": "Concentrate operations | 85 | % | 85 | %"
+          },
+          {
+            "claim": "Established Fact",
+            "line": 564,
+            "quote": "Finished product operations | 15 | | 15"
+          },
+          {
+            "claim": "Established Fact",
+            "line": 687,
+            "quote": "Net operating revenues were $47,941 million in 2025, compared to $47,061 million in 2024, an increase of $880 million, or 2%."
+          },
+          {
+            "claim": "Established Fact",
+            "line": 704,
+            "quote": "Price/mix had a 4% favorable impact on our consolidated net operating revenues."
+          },
+          {
+            "claim": "Established Fact",
+            "line": 711,
+            "quote": "Fluctuations in foreign currency exchange rates, including the effects of our hedging activities, unfavorably impacted our consolidated net operating revenues by 2%."
+          },
+          {
+            "claim": "Established Fact",
+            "line": 727,
+            "quote": "Our gross profit margin increased to 61.6% in 2025 from 61.1% in 2024."
+          },
+          {
+            "claim": "Established Fact",
+            "line": 729,
+            "quote": "Selling, general and administrative expenses were $14,521 million in 2025, compared to $14,582 million in 2024, a decrease of $61 million."
+          },
+          {
+            "claim": "Established Fact",
+            "line": 729,
+            "quote": "Advertising expenses for 2025 and 2024 were $5.4 billion and $5.1 billion, respectively."
+          },
+          {
+            "claim": "Established Fact",
+            "line": 766,
+            "quote": "Operating income was $13,762 million in 2025, compared to $9,992 million in 2024, an increase of $3,770 million, or 38%."
+          },
+          {
+            "claim": "Established Fact",
+            "line": 771,
+            "quote": "Operating income for North America for the years ended December 31, 2025 and 2024 was $5,070 million and $4,556 million, respectively."
+          },
+          {
+            "claim": "Established Fact",
+            "line": 776,
+            "quote": "Interest income was $786 million in 2025, compared to $988 million in 2024, a decrease of $202 million, or 20%."
+          },
+          {
+            "claim": "Established Fact",
+            "line": 778,
+            "quote": "Interest expense was $1,654 million in 2025, compared to $1,656 million in 2024, a decrease of $2 million."
+          },
+          {
+            "claim": "Established Fact",
+            "line": 787,
+            "quote": "The Company recorded income taxes of $2,861 million (17.9% effective tax rate) and $2,437 million (18.6% effective tax rate) for the years ended December 31, 2025 and 2024, respectively."
+          },
+          {
+            "claim": "Established Fact",
+            "line": 790,
+            "quote": "As of December 31, 2025, the gross amount of unrecognized tax benefits was $857 million."
+          },
+          {
+            "claim": "Established Fact",
+            "line": 856,
+            "quote": "The Company paid dividends of $8,779 million and $8,359 million during the years ended December 31, 2025 and 2024, respectively."
+          },
+          {
+            "claim": "Established Fact",
+            "line": 857,
+            "quote": "At its February 2026 meeting, our Board of Directors increased our regular quarterly dividend to $0.53 per share, equivalent to a full year dividend of $2.12 per share in 2026."
+          },
+          {
+            "claim": "Established Fact",
+            "line": 889,
+            "quote": "As of December 31, 2025, the projected benefit obligation of the U.S. qualified pension plan was $3,907 million, and the fair value of the plan assets was $3,896 million."
+          },
+          {
+            "claim": "Management Statement",
+            "line": 888,
+            "quote": "The Company expects to contribute approximately $27 million in 2026 to our pension trusts, all of which will be allocated to our international plans."
+          },
+          {
+            "claim": "Established Fact",
+            "line": 789,
+            "quote": "We are currently in litigation with the IRS for tax years 2007 through 2009."
+          },
+          {
+            "claim": "Management Statement",
+            "line": 795,
+            "quote": "The OBBBA did not materially impact the Company’s effective tax rate for 2025, and we do not expect it to have a material impact in 2026."
+          }
+        ],
+        "gaps": [
+          "The filing does not provide independent third‑party verification of the 2.2 billion servings figure (line 550); the source is internal company information.",
+          "Statements about “being well positioned” (line 567) and “confidence” (line 804) reflect management opinion and are not independently substantiated within the filing.",
+          "Future capital‑expenditure expectations (line 802) are forward‑looking and lack supporting detailed budget breakdown in the excerpt.",
+          "The anticipated effective tax rate for 2026 (line 792) is a projection; actual rate may differ due to uncertainties noted.",
+          "26 claims omitted because their source line or quotation did not match this item."
+        ]
+      },
+      "8": {
+        "item": "8",
+        "name": "Financial statements",
+        "coverage": {
+          "status": "truncated",
+          "start_line": 933,
+          "end_line": 2620,
+          "shown_end_line": 2317
+        },
+        "claims": [
+          {
+            "claim": "Consolidated net operating revenues for 2025, 2024 and 2023 were $47,941 million, $47,061 million and $45,754 million respectively.",
+            "line": 1022,
+            "quote": "Net Operating Revenues | $ | 47,941 | | $ | 47,061 | | $ | 45,754"
+          },
+          {
+            "claim": "Cost of goods sold for 2025, 2024 and 2023 were $18,397 million, $18,324 million and $18,520 million respectively.",
+            "line": 1023,
+            "quote": "Cost of goods sold | 18,397 | | 18,324 | | 18,520"
+          },
+          {
+            "claim": "Operating income for 2025, 2024 and 2023 were $13,762 million, $9,992 million and $11,311 million respectively.",
+            "line": 1027,
+            "quote": "Operating Income | 13,762 | | 9,992 | | 11,311"
+          },
+          {
+            "claim": "Consolidated net income for 2025, 2024 and 2023 were $13,137 million, $10,649 million and $10,703 million respectively.",
+            "line": 1049,
+            "quote": "Consolidated Net Income | $ | 13,137 | | $ | 10,649 | | $ | 10,703"
+          },
+          {
+            "claim": "Net income attributable to Coca‑Cola shareowners for 2025, 2024 and 2023 were $13,107 million, $10,631 million and $10,714 million respectively.",
+            "line": 1036,
+            "quote": "Net Income Attributable to Shareowners of The Coca-Cola Company | $ | 13,107 | | $ | 10,631 | | $ | 10,714"
+          },
+          {
+            "claim": "Basic net income per share for 2025, 2024 and 2023 were $3.05, $2.47 and $2.48 respectively.",
+            "line": 1037,
+            "quote": "Basic Net Income Per Share1 | $ | 3.05 | | $ | 2.47 | | $ | 2.48"
+          },
+          {
+            "claim": "Diluted net income per share for 2025, 2024 and 2023 were $3.04, $2.46 and $2.47 respectively.",
+            "line": 1038,
+            "quote": "Diluted Net Income Per Share1 | $ | 3.04 | | $ | 2.46 | | $ | 2.47"
+          },
+          {
+            "claim": "Cash and cash equivalents at year‑end were $10,270 million (2025), $10,828 million (2024) and $9,366 million (2023).",
+            "line": 1236,
+            "quote": "Cash and cash equivalents | $ | 10,270 | | $ | 10,828 | | $ | 9,366"
+          },
+          {
+            "claim": "Total consolidated assets were $104,816 million at 12/31/2025 and $100,549 million at 12/31/2024.",
+            "line": 1082,
+            "quote": "Total Assets | $ | 104,816 | | $ | 100,549"
+          },
+          {
+            "claim": "Total consolidated liabilities and equity matched total assets at $104,816 million (2025) and $100,549 million (2024).",
+            "line": 1103,
+            "quote": "Total Liabilities and Equity | $ | 104,816 | | $ | 100,549"
+          },
+          {
+            "claim": "Equity attributable to Coca‑Cola shareowners was $32,169 million (2025) and $24,856 million (2024).",
+            "line": 1100,
+            "quote": "Equity Attributable to Shareowners of The Coca-Cola Company | 32,169 | | 24,856"
+          },
+          {
+            "claim": "Equity attributable to noncontrolling interests was $2,106 million (2025) and $1,516 million (2024).",
+            "line": 1101,
+            "quote": "Equity attributable to noncontrolling interests | 2,106 | | 1,516"
+          },
+          {
+            "claim": "The Company’s maximum exposure to loss from VIEs for which it is not the primary beneficiary was $1,676 million (2025) and $1,680 million (2024).",
+            "line": 1214,
+            "quote": "Our Company holds interests in certain VIEs, primarily bottling operations, for which we were not determined to be the primary beneficiary. Our variable interests in these VIEs primarily relate to equity investments, profit guarantees or subordinated financial support. Refer to Note 12. Although these financial arrangements resulted in our holding variable interests in these entities, they did not empower us to direct the activities of the VIEs that most significantly impact the VIEs’ economic performance. Our Company’s investments, plus any loans and guarantees, and other subordinated financial support related to these VIEs totaled $1,676 million and $1,680 million as of December 31, 2025 and 2024, respectively, representing our maximum exposures to loss."
+          },
+          {
+            "claim": "The Company’s maximum exposure to loss from VIEs for which it is the primary beneficiary was $89 million (2025) and $87 million (2024).",
+            "line": 1215,
+            "quote": "In addition, our Company holds interests in certain VIEs, primarily bottling operations, for which we were determined to be the primary beneficiary. As a result, we have consolidated these entities. Our Company’s investments, plus any loans and guarantees, related to these VIEs totaled $89 million and $87 million as of December 31, 2025 and 2024, respectively, representing our maximum exposures to loss."
+          },
+          {
+            "claim": "Management policy: the Company applies the equity method to investments that confer significant influence.",
+            "line": 1218,
+            "quote": "We use the equity method to account for investments in companies if our investment provides us with the ability to exercise significant influence over the operating and financial policies of the investee."
+          },
+          {
+            "claim": "Management statement of revenue recognition policy.",
+            "line": 1221,
+            "quote": "Our Company recognizes revenue when performance obligations under the terms of the contracts with our customers are satisfied."
+          },
+          {
+            "claim": "Advertising expense amounts for 2025‑2023 were $5.4 billion, $5.1 billion and $5.0 billion.",
+            "line": 1223,
+            "quote": "Advertising costs included in the line item selling, general and administrative expenses in our consolidated statements of income were $5.4 billion, $5.1 billion and $5.0 billion in 2025, 2024 and 2023, respectively."
+          },
+          {
+            "claim": "Management accounting policy for trade receivables.",
+            "line": 1246,
+            "quote": "We record trade accounts receivable at net realizable value. This value includes an appropriate allowance for estimated uncollectible accounts, which is charged to the provision for doubtful accounts, to reflect any expected loss on the trade accounts receivable balances."
+          },
+          {
+            "claim": "Management belief about credit‑risk concentration.",
+            "line": 1246,
+            "quote": "We believe our exposure to concentrations of credit risk is limited due to the diverse geographic areas covered by our operations."
+          },
+          {
+            "claim": "Fact: Trade‑receivable factoring volumes and costs for 2025 and 2024.",
+            "line": 1247,
+            "quote": "The Company sold $14,710 million and $21,873 million of trade accounts receivables under this program during the years ended December 31, 2025 and 2024, respectively. The costs of factoring such receivables were $60 million and $114 million for the years ended December 31, 2025 and 2024, respectively."
+          },
+          {
+            "claim": "Fact: Sale of 40% Indian bottling interest generated $1.1 billion equity increase.",
+            "line": 1286,
+            "quote": "In July 2025, we sold a 40% noncontrolling interest in our bottling operations in India to a local partner for approximately $1.3 billion, which, net of direct costs, resulted in an increase to total equity of $1.1 billion."
+          },
+          {
+            "claim": "Fact: Impairment charge of $393 million related to Nigeria assets held for sale recorded in 2025.",
+            "line": 1314,
+            "quote": "In August 2025, the Company’s finished product operations in Nigeria, which were included in the EMEA operating segment, met the criteria to be classified as held for sale. As a result, we were required to record the related assets and liabilities at the lower of carrying value or fair value less any costs to sell based on the estimated proceeds. As there were significant negative net foreign currency translation adjustments that would be reclassified to income upon sale, the carrying amount of the assets held for sale (including the net foreign currency translation adjustments) exceeded the estimated proceeds, which required us to record an impairment loss in excess of the carrying amount of the assets held for sale (excluding the net foreign currency translation adjustments). As a result, the Company recorded a charge of $393 million, which consisted of a $235 million charge to write off the carrying amount of the assets held for sale (excluding the net foreign currency translation adjustments) and a $158 million charge to accrue the remaining difference between the carrying amount (including the net foreign currency translation adjustments) and the estimated proceeds."
+          },
+          {
+            "claim": "Fact: Completion date of Nigeria asset sale.",
+            "line": 1314,
+            "quote": "The sale of these operations was completed in October 2025."
+          },
+          {
+            "claim": "Fact: Disposition proceeds in 2025.",
+            "line": 1308,
+            "quote": "During 2025, proceeds from disposals of businesses, equity method investments and nonmarketable securities totaled $3,567 million."
+          },
+          {
+            "claim": "Fact: Disposition proceeds in 2024.",
+            "line": 1309,
+            "quote": "During 2024, proceeds from disposals of businesses, equity method investments and nonmarketable securities totaled $3,485 million."
+          },
+          {
+            "claim": "Management statement about accounting treatment of gains/losses.",
+            "line": 1312,
+            "quote": "All of the gains and losses discussed above were recorded in the line item other income (loss) — net in our consolidated statements of income."
+          },
+          {
+            "claim": "Interest expense for 2025, 2024 and 2023.",
+            "line": 1029,
+            "quote": "Interest expense | 1,654 | | 1,656 | | 1,527"
+          },
+          {
+            "claim": "Guarantee liability amount and VIE‑related portion.",
+            "line": 1726,
+            "quote": "As of December 31, 2025, we were contingently liable for guarantees of indebtedness owed by third parties of $786 million, of which $61 million was related to VIEs."
+          },
+          {
+            "claim": "Management statement about legal contingency reserve policy.",
+            "line": 1731,
+            "quote": "The Company is involved in various legal proceedings. We establish reserves for specific legal proceedings when we determine that the likelihood of an unfavorable outcome is probable and the amount of loss can be reasonably estimated."
+          },
+          {
+            "claim": "Management statement on credit‑risk guidelines.",
+            "line": 1480,
+            "quote": "We have established strict counterparty credit guidelines and enter into transactions only with financial institutions of investment grade or better."
+          },
+          {
+            "claim": "Equity‑method income contribution to company earnings.",
+            "line": 1593,
+            "quote": "Company equity income (loss) — net | $ | 2,031 | | $ | 1,770 | | $ | 1,691"
+          },
+          {
+            "claim": "Goodwill balances at year‑end 2025 ($15,491 million) and 2024 ($18,139 million).",
+            "line": 1080,
+            "quote": "Goodwill | 15,491 | | 18,139"
+          },
+          {
+            "claim": "Indefinite‑life trademark balances at year‑end 2025 and 2024.",
+            "line": 1079,
+            "quote": "Trademarks with indefinite lives | 12,531 | | 13,301"
+          },
+          {
+            "claim": "Equity attributable to noncontrolling interests (2025 vs 2024).",
+            "line": 1198,
+            "quote": "Equity Attributable to Noncontrolling Interests | $ | 2,106 | | $ | 1,516"
+          },
+          {
+            "claim": "Operating lease right‑of‑use assets at year‑end 2025 and 2024.",
+            "line": 1664,
+            "quote": "Operating lease ROU assets1 | $ | 1,697 | | $ | 1,182"
+          },
+          {
+            "claim": "Current operating lease liabilities at year‑end 2025 and 2024.",
+            "line": 1665,
+            "quote": "Current portion of operating lease liabilities2 | $ | 321 | | $ | 290"
+          },
+          {
+            "claim": "Management statement about lessor fountain‑equipment leases.",
+            "line": 1261,
+            "quote": "We have various contracts for certain fountain equipment under which we are the lessor. These leases meet the criteria for operating lease classification. Lease income associated with these leases is not material."
+          },
+          {
+            "claim": "Management expectation regarding future renewal of tax incentive grants.",
+            "line": 2048,
+            "quote": "We anticipate that we will be able to extend or renew the grants in these locations."
+          }
+        ],
+        "gaps": [
+          "Management statements about future cash flows, earnings guidance, or strategic initiatives beyond the disclosed facts are not present in the provided excerpt and therefore cannot be extracted.",
+          "Any quantitative forecast of future tax liabilities, capital expenditures, or operating performance beyond 2025 is absent; such forward‑looking information would be a gap.",
+          "3 source line numbers corrected using unique exact quotations in this item; claim meaning still requires review.",
+          "43 claims omitted because their source line or quotation did not match this item.",
+          "The item exceeded the input limit; later lines were not analyzed."
+        ]
+      }
+    },
+    "release_first_paragraph": {
+      "status": "candidate",
+      "document": "EX-99.1",
+      "line": 741,
+      "text": "This press release may contain statements, estimates or projections that constitute “forward-looking statements” as defined under U.S. federal securities laws. Generally, the words “believe,” “opportunity,” “ahead,” “expect,” “intend,” “estimate,” “anticipate,” “project,” “will” and similar expressions identify forward-looking statements, which generally are not historical in nature. Forward-looking statements are subject to certain risks and uncertainties that could cause The Coca-Cola Company’s actual results to differ materially from its historical experience and our present expectations or projections. These risks include, but are not limited to, unfavorable economic and geopolitical conditions, including the direct or indirect negative impacts of geopolitical conflicts; increased competition; an inability to be successful in our innovation activities; changes in the retail landscape or the loss of key customers; an inability to expand our business in emerging and developing markets; an inability to successfully manage the potential negative consequences of our productivity initiatives; an inability to attract, retain and inspire outstanding talent; disruption of our supply chain, including increased commodity, raw material, packaging, energy, transportation and other input costs; an inability to successfully integrate and manage our acquired businesses, brands or bottling operations or an inability to realize a significant portion of the anticipated benefits of our joint ventures or strategic relationships; failure by our third-party service providers and business partners to satisfactorily fulfill their commitments and responsibilities, or such third parties experience adverse events; an inability to renew collective bargaining agreements on satisfactory terms, or we or our bottling partners experience strikes, work stoppages, labor shortages or labor unrest; obesity and other health-related concerns; evolving consumer product and shopping preferences; product safety and quality concerns; perceived negative health consequences of processing and of certain ingredients, such as nutritive and non-nutritive sweeteners, color additives and biotechnology-derived substances, and of other substances present in our beverage products or packaging materials; failure to digitalize the Coca-Cola system; damage to our brand image, corporate reputation and social license to operate from negative publicity, whether or not warranted, concerning product safety or quality, workplace and human rights, obesity or other issues; an inability to successfully manage new product launches; an inability to maintain good relationships with our bottling partners; deterioration in our bottling partners’ financial condition; an inability to successfully manage our refranchising activities or divestitures of certain brands or businesses; increases in income tax rates, changes in income tax laws or the unfavorable resolution of tax matters, including the outcome of our ongoing tax dispute or any related disputes with the U.S. Internal Revenue Service (“IRS”); the possibility that the assumptions used to calculate our estimated aggregate incremental tax and interest liability related to the potential unfavorable outcome of the ongoing tax dispute with the IRS could significantly change; increased or new indirect taxes; changes in laws and regulations relating to beverage containers and packaging; significant additional labeling or warning requirements or limitations on the marketing or sale of our products; litigation claims or legal proceedings; conducting business in markets with high-risk legal compliance environments; failure to adequately protect, or disputes relating to, trademarks, formulas and other intellectual property rights; changes in, or failure to comply with, the laws and regulations applicable to our products or our business operations; fluctuations in foreign currency exchange rates; interest rate increases; an inability to achieve our overall long-term growth objectives; default by or failure of one or more of our counterparty financial institutions; impairment charges; an inability to protect our information systems against service interruption, misappropriation of data or cybersecurity incidents; failure to comply with privacy and data protection laws; evolving sustainability regulatory requirements and expectations; increasing concerns about the environmental impact of plastic bottles and other packaging materials; water scarcity and poor quality; increased demand for food products, decreased agricultural productivity and increased regulation of ingredient sourcing due diligence; climate change and legal or regulatory responses thereto; adverse weather conditions; and other risks discussed in our filings with the Securities and Exchange Commission (“SEC”), including our Annual Report on Form 10-K for the year ended December 31, 2025 and subsequently filed Quarterly Reports on Form 10-Q, which are available from the SEC. You should not place undue reliance on forward-looking statements, which speak only as of the date they are made. We undertake no obligation to publicly update or revise any forward-looking statements.",
+      "limitation": "Saved text has no original HTML paragraph boundaries; confirm this is the release's first paragraph."
+    },
+    "revision_feedback": [
+      "Observation 12 – a ratio/margin/return is reported without explicitly naming the metric (e.g., “operating margin” vs. “margin”).",
+      "Data gap – Long‑term debt is present but debt‑to‑equity ratio could not be calculated because equity‑to‑debt mapping is missing.",
+      "Data gap – No price‑to‑earnings multiple or share price supplied, preventing valuation multiples.",
+      "Data gap – Free cash flow is derived but the source line is not cited in the excerpt.",
+      "Observation 12: states a ratio, margin, return or P/E as a number; name the metrics-table row instead."
+    ]
+  },
+  "expected_output": "Return observations and gaps. An observation that states a number must end with \" — 10-K line 913: <exact text of that line>\" (document 10-K, 10-Q or EX-99.1, no brackets), state at most one number per observation, and the quote must print it; do not perform arithmetic or state ratios, margins, returns or P/E as numbers. The Insight may contain a sourced number. End with an insight field containing exactly one line: \"Insight: <one supported claim> — <10-K, 10-Q, 8-K or EX-99.1> line <number>: <exact quote>\". The claim must add more than a figure repeated from the release first paragraph. If no evidence supports such a claim, use an empty insight field and explain the gap."
+}

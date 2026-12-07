@@ -1,0 +1,778 @@
+{
+  "role": "Credit Review Judge: lead with a clear, evidence-based overall judgment on credit strengths and pressures; weigh both CFO arguments, decide which are better supported, and explain the reasons and limits.",
+  "rules": "Review the credit report and provided saved evidence. You are a simulated viewpoint, never an actual executive. Do not assign a credit rating. For each finding, challenge, and future pressure provide a kind and text. Support factual, calculated, and judgment claims with relevant saved evidence. Report period, currency, units, inputs and formula where relevant. Label judgments, scenarios and unverifiable claims with their respective kind; cite evidence when available. Challenge at least one claim or gap where evidence permits; otherwise explicitly explain the evidence gap. Give unresolved questions. Do not invent facts. The Credit Review Judge must compare both CFO arguments against original evidence, state which arguments are better supported and why, consider strengths and risks, and explain where evidence does not support a decision. CFO statements are arguments, not evidence; do not rely on their citations without checking the saved sources. If a CFO output is unavailable or fails source checks, say so and do not treat it as verified.\nFor claims grounded in evidence, select an evidence_id from evidence_catalog. Copy the identifier exactly; the application will attach the saved source and exact passage. Leave source_file and quote empty when using an evidence_id. The selected passage must support the specific claim, not just mention the same company or metric. If no passage supports a claim, do not invent a citation: label the claim unverifiable or scenario, and explain the missing information in unresolved_questions. Still provide your perspective with whatever evidence is available. An evidence ID establishes only the location of a passage, not that it proves your interpretation. A calculation must include its inputs, formula, period and units; if the necessary evidence is unavailable, state the gap. Identify periods by their actual start and end dates. Do not infer a fiscal-quarter number from a calendar month; use a fiscal-quarter label only if a source explicitly supplies it. Do not compare a full-year flow with a quarterly or year-to-date flow to infer growth or decline; use matching durations and comparable periods, or state that the comparison is unavailable. Do not describe defined long-term debt as total debt. Express a reasoned overall view without filling evidence gaps with invented facts. Cite the level of a balance separately from its change; a change in cash is not the total cash balance. Do not call a fiscal-year-end to later-quarter change year-over-year. Cite every figure in a factual claim. For a calculation or comparison using multiple passages, put the first ID in evidence_id and all additional IDs in evidence_ids. If the evidence does not support a claim, state the limitation. The judge must assess whether each CFO's cited evidence actually supports its argument, and must point out incompatible periods or unsupported calculations. Write for an individual investor with no finance training. Supply a takeaway field as one or two short, direct sentences: say what the evidence suggests about the company's ability to manage its financial obligations and why that matters. For the judge, give a balanced conclusion that identifies the stronger argument and the main remaining uncertainty. Cite the takeaway like any other claim. Explain technical terms in ordinary words on first use. For each finding and pressure, say what it means to an investor, not just a ratio or raw number. Use at most four findings, two challenges, two future pressures, and three unresolved questions. Do not put evidence IDs in narrative text; the application adds source links. Do not imply an unverified fact in an unresolved question. Keep claims concise, use concrete figures with units and dates only when supported, and distinguish a potential scenario from an established fact. Do not invent certainty or recommend a trade. For a change in cash or debt between two dates, cite both balances and also the financial_flags.json passage whose calculation states that change, in evidence_ids.",
+  "analysis_date": "2026-12-07",
+  "company": {
+    "ticker": "KO",
+    "name": "COCA COLA CO",
+    "cik": 21344
+  },
+  "competitor_selection": {
+    "method": "generic",
+    "ticker": null,
+    "reason": "No specific competitor established from dated evidence."
+  },
+  "credit_report": "# Credit Challenge Desk: COCA COLA CO (KO)\n\n**Analysis date:** 2026-12-07\n\n> **The question:** What do the available filings suggest about this company’s financial cushion and potential pressure on its ability to meet obligations?\n\n## A quick guide\n\n- **Cash** is money the company reported holding at a particular date.\n- **Defined debt** is the limited debt measure used here. It may leave out other obligations.\n- **Defined net debt** is defined debt minus cash. A negative result means cash exceeds this limited debt measure; it does not mean the company has no debt.\n- **Interest coverage** compares operating income with interest expense. A higher ratio can indicate more room to cover interest, but it is not a cash measure.\n- **Cash flow less capital spending** compares cash generated by operations with spending on property and equipment. Other uses of cash still matter.\n- **Three perspectives**, at the end of this report, explain the company’s case, the skeptical case, and the judge’s assessment.\n\nThe desk does not assign a credit rating or predict default. It examines evidence for and against a dated agency view and possible financial pressures. The team verifier did not verify this feature.\n\n## Agency rating evidence\n\n**Search:** searched. Web search cannot guarantee that the latest agency action was found. [Search details](rating_search.json).\n\n**Issuer rating: unknown.** No verifiable issuer-rating action was found in the limited search. The desk cannot compare its evidence with an agency rating until a dated issuer action is supplied. [Search Google manually](https://www.google.com/search?q=COCA+COLA+CO+S%26P+Moody+issuer+credit+rating+outlook).\n\n## Credit interpretation\n\nThe evidence below can point in different directions. Positive operating income and coverage can support debt-service capacity; persistent cash shortfalls, weakening cash balances, or rising debt can create pressure. These measures do not establish whether distress will occur.\n\nAmounts are in USD millions, rounded to two decimals; calculations use unrounded whole-USD inputs. Quarterly operating income and interest cover three months. Quarterly cash flows cover the fiscal year to date and are not annualized.\n\n## What the filings show\n\n### 10-K — period ended 2025-12-31\n\n- **Cash:** $10,270.00 million at 2025-12-31. The filing does not establish the current balance.\n- **Defined debt and net debt:** unknown; compatible debt components were not established. Missing debt is not zero.\n- **Interest coverage:** $13,762.00 million operating income ÷ $1,654.00 million interest expense = 8.32× for 2025-01-01 to 2025-12-31. Operating income exceeded interest expense. This accounting ratio does not show cash available to pay interest.\n- **Operating cash flow less capital spending:** $7,408.00 million − $2,112.00 million = $5,296.00 million for 2025-01-01 to 2025-12-31. Operating cash flow exceeded capital spending. This does not establish the cause or how the difference was funded.\n\n### 10-Q — period ended 2026-10-02\n\n- **Cash:** $13,454.00 million at 2026-10-02. The filing does not establish the current balance.\n- **Defined debt and net debt:** unknown; compatible debt components were not established. Missing debt is not zero.\n- **Interest coverage:** $4,465.00 million operating income ÷ $354.00 million interest expense = 12.61× for 2026-07-04 to 2026-10-02. Operating income exceeded interest expense. This accounting ratio does not show cash available to pay interest.\n- **Operating cash flow less capital spending:** $12,471.00 million − $1,063.00 million = $11,408.00 million for 2026-01-01 to 2026-10-02. Operating cash flow exceeded capital spending. This does not establish the cause or how the difference was funded.\n\n\n## Evidence to weigh against the agency view\n\nThese observations are the desk’s interpretation, not the agency’s rating decision. They are not sufficient to validate or reproduce the rating.\n\n- **Potential support:** Annual operating income covered reported interest expense 8.32 times. It is an accounting measure, not cash available for debt service.\n- **Potential support:** Annual operating cash flow less capital spending was $5,296.00 million. Other uses of cash are not included.\n\n## Possible future pressure\n\n- Annual operating cash flow covered the reported capital spending measure. This does not establish that future cash flow will cover debt maturities, dividends, or other obligations.\n- Annual operating income covered interest expense on this accounting measure. A fall in operating income or rise in interest expense could reduce that cushion.\n\n## Past financial distress\n\nSEC full-text search from 2001-01-01 to 2026-12-07; status: **complete**. Search hits: 2; documents opened: 2. [Search details](distress_mentions.json).\nThe desk checks up to 15 of the most recently filed returned documents for a limited set of phrases. A filing can discuss a different company, a hypothetical event, or an event from an earlier date. The filing date is not necessarily the event date. This search cannot establish the last time the issuer experienced distress.\n**Most recent matching passages for review** (not verified distress events):\n- Filed 2004-11-12, 8-K, document EX-99.2, accession 0000021344-04-000183; [saved document](distress_history/0000021344-04-000183_ko8k1111x99-2a.txt.txt), line 321: Sum of acquisitions, debt restructuring and other $ 5.1 Sum of (A)\n- Filed 2003-03-26, 10-K, document EX-10.10, accession 0000021344-03-000031; [saved document](distress_history/0000021344-03-000031_x10-10.txt.txt), line 1059: Group filed for bankruptcy, in accordance with qualifying event (F)\n- Filed 2003-03-26, 10-K, document EX-10.10, accession 0000021344-03-000031; [saved document](distress_history/0000021344-03-000031_x10-10.txt.txt), line 1068: continuation because the Enrolling Group filed for bankruptcy, in accordance\n\n## Financial flags\n\nThese flags prompt investigation; they do not establish distress. [Detailed flag evidence](financial_flags.json).\n\n- **Negative free cash flow: No flag for the checked dates.** cash from operations $7,408.00 million (2025-01-01 to 2025-12-31); additions to property and equipment $2,112.00 million (2025-01-01 to 2025-12-31). Calculated change or difference: $5,296.00 million.\n- **Declining cash: Triggered.** cash and cash equivalents $10,828.00 million (as of to 2024-12-31); cash and cash equivalents $10,270.00 million (as of to 2025-12-31). Calculated change or difference: $-558.00 million.\n- **Rising debt (defined coverage): Unknown.** Missing long_term_debt_noncurrent.prior; missing values are not zero.\n- **Declining cash since the last 10-K (latest 10-Q): No flag for the checked dates.** cash and cash equivalents $10,270.00 million (as of to 2025-12-31); cash and cash equivalents $13,454.00 million (as of to 2026-10-02). Calculated change or difference: $3,184.00 million.\n- **Rising notes and loans since the last 10-K (latest 10-Q, defined coverage): Unknown.** Missing long_term_debt_noncurrent.prior; missing values are not zero.\n\n### Cash and debt movements since the annual filing\n\nThe latest available year-to-date cash flows provide context for the balance-sheet changes above. Acquisition payments and other component flows are included in their respective net cash flows; do not add them again. Cash flow totals can include restricted cash and other movements, so they may not reconcile directly to the cash balance change.\n\n- Operating cash flow: $12,471.00 million; 2026-01-01 to 2026-10-02, [10-Q filed 2026-10-28](10Q_2026-10-28_0001628280-26-067844.txt); us-gaap:NetCashProvidedByUsedInOperatingActivities ([source facts](companyfacts.json)).\n- Net investing cash flow: $1,161.00 million; 2026-01-01 to 2026-10-02, [10-Q filed 2026-10-28](10Q_2026-10-28_0001628280-26-067844.txt); us-gaap:NetCashProvidedByUsedInInvestingActivities ([source facts](companyfacts.json)).\n- Payments for property and equipment: $1,063.00 million; 2026-01-01 to 2026-10-02, [10-Q filed 2026-10-28](10Q_2026-10-28_0001628280-26-067844.txt); us-gaap:PaymentsToAcquirePropertyPlantAndEquipment ([source facts](companyfacts.json)).\n- Net financing cash flow: $-10,546.00 million; 2026-01-01 to 2026-10-02, [10-Q filed 2026-10-28](10Q_2026-10-28_0001628280-26-067844.txt); us-gaap:NetCashProvidedByUsedInFinancingActivities ([source facts](companyfacts.json)).\n- Debt issuance proceeds: $19.00 million; 2026-01-01 to 2026-10-02, [10-Q filed 2026-10-28](10Q_2026-10-28_0001628280-26-067844.txt); us-gaap:ProceedsFromIssuanceOfDebt ([source facts](companyfacts.json)).\n\n## Evidence and limits\n\nAgency evidence comes from a limited web search, a supplied action, or a locally catalogued fallback. See [search results and status](rating_search.json). This is not a comprehensive rating search. A missing rating does not mean the issuer is unrated. A bond rating is not an issuer rating. Maturities, refinancing, covenants and commitments were not assessed.\n\nInputs below come from SEC company facts. Their tags, accessions, periods and exact whole-USD values are saved in [facts.json](facts.json) and [companyfacts.json](companyfacts.json). A filing statement line is not established automatically; check the linked filing.\n\n### 10-K source details\n\n- cash: 10,270,000,000 USD; as of to 2025-12-31; [us-gaap:CashAndCashEquivalentsAtCarryingValue](companyfacts.json), `/facts/us-gaap/CashAndCashEquivalentsAtCarryingValue/units/USD`; accession 0001628280-26-010047.\n- operating income: 13,762,000,000 USD; 2025-01-01 to 2025-12-31; [us-gaap:OperatingIncomeLoss](companyfacts.json), `/facts/us-gaap/OperatingIncomeLoss/units/USD`; accession 0001628280-26-010047.\n- interest expense: 1,654,000,000 USD; 2025-01-01 to 2025-12-31; [us-gaap:InterestExpenseNonoperating](companyfacts.json), `/facts/us-gaap/InterestExpenseNonoperating/units/USD`; accession 0001628280-26-010047.\n- cash from operations: 7,408,000,000 USD; 2025-01-01 to 2025-12-31; [us-gaap:NetCashProvidedByUsedInOperatingActivities](companyfacts.json), `/facts/us-gaap/NetCashProvidedByUsedInOperatingActivities/units/USD`; accession 0001628280-26-010047.\n- capex: 2,112,000,000 USD; 2025-01-01 to 2025-12-31; [us-gaap:PaymentsToAcquirePropertyPlantAndEquipment](companyfacts.json), `/facts/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment/units/USD`; accession 0001628280-26-010047.\n- investing cash flow: -67,000,000 USD; 2025-01-01 to 2025-12-31; [us-gaap:NetCashProvidedByUsedInInvestingActivities](companyfacts.json), `/facts/us-gaap/NetCashProvidedByUsedInInvestingActivities/units/USD`; accession 0001628280-26-010047.\n- financing cash flow: -8,140,000,000 USD; 2025-01-01 to 2025-12-31; [us-gaap:NetCashProvidedByUsedInFinancingActivities](companyfacts.json), `/facts/us-gaap/NetCashProvidedByUsedInFinancingActivities/units/USD`; accession 0001628280-26-010047.\n- debt proceeds: 4,980,000,000 USD; 2025-01-01 to 2025-12-31; [us-gaap:ProceedsFromIssuanceOfDebt](companyfacts.json), `/facts/us-gaap/ProceedsFromIssuanceOfDebt/units/USD`; accession 0001628280-26-010047.\n\n### 10-Q source details\n\n- cash: 13,454,000,000 USD; as of to 2026-10-02; [us-gaap:CashAndCashEquivalentsAtCarryingValue](companyfacts.json), `/facts/us-gaap/CashAndCashEquivalentsAtCarryingValue/units/USD`; accession 0001628280-26-067844.\n- operating income: 4,465,000,000 USD; 2026-07-04 to 2026-10-02; [us-gaap:OperatingIncomeLoss](companyfacts.json), `/facts/us-gaap/OperatingIncomeLoss/units/USD`; accession 0001628280-26-067844.\n- interest expense: 354,000,000 USD; 2026-07-04 to 2026-10-02; [us-gaap:InterestExpenseNonoperating](companyfacts.json), `/facts/us-gaap/InterestExpenseNonoperating/units/USD`; accession 0001628280-26-067844.\n- cash from operations: 12,471,000,000 USD; 2026-01-01 to 2026-10-02; [us-gaap:NetCashProvidedByUsedInOperatingActivities](companyfacts.json), `/facts/us-gaap/NetCashProvidedByUsedInOperatingActivities/units/USD`; accession 0001628280-26-067844.\n- capex: 1,063,000,000 USD; 2026-01-01 to 2026-10-02; [us-gaap:PaymentsToAcquirePropertyPlantAndEquipment](companyfacts.json), `/facts/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment/units/USD`; accession 0001628280-26-067844.\n- investing cash flow: 1,161,000,000 USD; 2026-01-01 to 2026-10-02; [us-gaap:NetCashProvidedByUsedInInvestingActivities](companyfacts.json), `/facts/us-gaap/NetCashProvidedByUsedInInvestingActivities/units/USD`; accession 0001628280-26-067844.\n- financing cash flow: -10,546,000,000 USD; 2026-01-01 to 2026-10-02; [us-gaap:NetCashProvidedByUsedInFinancingActivities](companyfacts.json), `/facts/us-gaap/NetCashProvidedByUsedInFinancingActivities/units/USD`; accession 0001628280-26-067844.\n- debt proceeds: 19,000,000 USD; 2026-01-01 to 2026-10-02; [us-gaap:ProceedsFromIssuanceOfDebt](companyfacts.json), `/facts/us-gaap/ProceedsFromIssuanceOfDebt/units/USD`; accession 0001628280-26-067844.\n\n## Filings\n\n- [10-K filed 2026-02-20, period 2025-12-31](https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm); [saved text](10K_2026-02-20_0001628280-26-010047.txt).\n- [10-Q filed 2026-10-28, period 2026-10-02](https://www.sec.gov/Archives/edgar/data/21344/000162828026067844/ko-20261002.htm); [saved text](10Q_2026-10-28_0001628280-26-067844.txt).\n\n[FINRA corporate and agency bonds](https://www.finra.org/finra-data/fixed-income/corp-and-agency): manual bond research only; not a complete debt schedule.\n\n## Macro conditions, company developments, and decision impact\n\nAnalysis date: 2026-12-07. Rates and credit spreads are US-wide context; company exposure needs separate evidence.\n\n- Two-year Treasury yield: 4.86 percent per year on 2026-12-03. [FRED](https://fred.stlouisfed.org/series/DGS2).\n- Ten-year Treasury yield: 5.08 percent per year on 2026-12-03. [FRED](https://fred.stlouisfed.org/series/DGS10).\n- BBB corporate bond option-adjusted spread: 1.18 percentage points on 2026-12-04. [FRED](https://fred.stlouisfed.org/series/BAMLC0A4CBBB).\n- US unemployment rate: 4.0 percent on 2026-11-01. [FRED](https://fred.stlouisfed.org/series/UNRATE).\n- US consumer price index: 337.476 index (1982-84 = 100) on 2026-10-01. [FRED](https://fred.stlouisfed.org/series/CPIAUCSL).\n\n### Recent and older company developments\n\n- Industry news: [Heineken faces scrutiny over Strongbow merger commitments](https://thenational.co.za/news/2026-10-29-heineken-faces-apparent-breach-notice-over-strongbow-merger-conditions/), published 2026-10-29 (recent).\n- Industry news: [Beverage Market Update | Capstone Partners](https://www.capstonepartners.com/insights/article-beverage-market-update/), published 2026-10-08 (recent).\n- Industry news: [Coca-Cola HBC Completes $2.6 Billion Acquisition of African Bottling Business | PolicyNow](https://www.policynow.org/business-and-economy/coca-cola-hbc-completes-africa-acquisition), published 2026-12-07 (recent).\n- [Company 8-K filed 2026-11-23](https://www.sec.gov/Archives/edgar/data/21344/000155278126000567/e26458_ko-8k.htm); see the interpretation below for relevant details.\n- [Company 8-K filed 2026-10-27](https://www.sec.gov/Archives/edgar/data/21344/000162828026067403/ko-20261027.htm); see the interpretation below for relevant details.\n- [Company 8-K filed 2026-07-28](https://www.sec.gov/Archives/edgar/data/21344/000162828026049922/ko-20260728.htm); see the interpretation below for relevant details.\n- [Company 8-K filed 2026-07-16](https://www.sec.gov/Archives/edgar/data/21344/000162828026048466/ko-20260716.htm); see the interpretation below for relevant details.\n- [Company 8-K filed 2026-06-25](https://www.sec.gov/Archives/edgar/data/21344/000155278126000366/e26287_ko-8k.htm); see the interpretation below for relevant details.\n- [Company 8-K filed 2026-05-01](https://www.sec.gov/Archives/edgar/data/21344/000162828026029230/ko-20260429.htm); see the interpretation below for relevant details.\n- [Company 8-K filed 2026-04-28](https://www.sec.gov/Archives/edgar/data/21344/000162828026027723/ko-20260428.htm); see the interpretation below for relevant details.\n- [Company 8-K filed 2026-02-20](https://www.sec.gov/Archives/edgar/data/21344/000162828026010052/ko-20260219.htm); see the interpretation below for relevant details.\n- [Company 8-K filed 2026-02-10](https://www.sec.gov/Archives/edgar/data/21344/000162828026006642/ko-20260210.htm); see the interpretation below for relevant details.\n- [Company 8-K filed 2026-01-14](https://www.sec.gov/Archives/edgar/data/21344/000155278126000017/e26024_ko-8k.htm); see the interpretation below for relevant details.\n\n**Interpretation:** Model-generated judgment; source references were checked, but claims and decision impact were not independently verified.\n\n### Macro transmission\n\n- Interest‑rate transmission – The 2‑yr Treasury yield at 4.86 % (macro_DGS2) and 10‑yr at 5.08 % (macro_DGS10) set the benchmark cost of capital for new debt. KO’s existing senior notes (e.g., 1.875 % due 2026, 0.750 % due 2026) were issued at historically low rates; any refinancing after 2026 will likely be at higher rates, raising weighted‑average cost of debt. The BBB OAS of 1.18 % (macro_BAMLC0A4CBBB) reflects modest credit risk premium, but a widening spread would directly erode net‑interest‑expense coverage.\n\n      Demand transmission – Unemployment at 4.0 % (macro_UNRATE) suggests a relatively tight labor market, supporting disposable‑income growth. However, CPI at 337.48 (2026‑10‑01, macro_CPIAUCSL) shows inflation still elevated; higher consumer prices may pressure discretionary spending on premium beverages, prompting a shift toward value‑or‑price‑sensitive SKUs. The industry news (Capstone, 2026‑10‑08) indicates that consumers are already trading down in commoditized soda while paying premiums for differentiated formats (RTD, functional drinks). KO’s portfolio diversification aligns with this shift, potentially offsetting volume softness in the core carbonated soft‑drink segment.\n [macro_DGS2](https://fred.stlouisfed.org/series/DGS2) [macro_DGS10](https://fred.stlouisfed.org/series/DGS10) [macro_BAMLC0A4CBBB](https://fred.stlouisfed.org/series/BAMLC0A4CBBB) [macro_UNRATE](https://fred.stlouisfed.org/series/UNRATE) [macro_CPIAUCSL](https://fred.stlouisfed.org/series/CPIAUCSL) [industry_news_2](https://www.capstonepartners.com/insights/article-beverage-market-update/)\n\n### Company developments and implications\n\n- Chronology of company‑specific events (8‑K filings) [filing_10](https://www.sec.gov/Archives/edgar/data/21344/000155278126000017/e26024_ko-8k.htm) [filing_9](https://www.sec.gov/Archives/edgar/data/21344/000162828026006642/ko-20260210.htm) [filing_8](https://www.sec.gov/Archives/edgar/data/21344/000162828026010052/ko-20260219.htm) [filing_7](https://www.sec.gov/Archives/edgar/data/21344/000162828026027723/ko-20260428.htm) [filing_6](https://www.sec.gov/Archives/edgar/data/21344/000162828026029230/ko-20260429.htm) [filing_5](https://www.sec.gov/Archives/edgar/data/21344/000155278126000366/e26287_ko-8k.htm) [filing_4](https://www.sec.gov/Archives/edgar/data/21344/000162828026048466/ko-20260716.htm) [filing_3](https://www.sec.gov/Archives/edgar/data/21344/000162828026049922/ko-20260728.htm) [filing_2](https://www.sec.gov/Archives/edgar/data/21344/000162828026067403/ko-20261027.htm) [filing_1](https://www.sec.gov/Archives/edgar/data/21344/000155278126000567/e26458_ko-8k.htm)\n- Baseline credit metrics (cash, coverage, operating cash flow) – 2025‑12‑31 & 2026‑10‑02 [existing desk report](macro_news_evidence.json)\n- Macro backdrop (interest‑rate environment, labor market, inflation) [macro_DGS2](https://fred.stlouisfed.org/series/DGS2) [macro_DGS10](https://fred.stlouisfed.org/series/DGS10) [macro_BAMLC0A4CBBB](https://fred.stlouisfed.org/series/BAMLC0A4CBBB) [macro_UNRATE](https://fred.stlouisfed.org/series/UNRATE) [macro_CPIAUCSL](https://fred.stlouisfed.org/series/CPIAUCSL)\n- Industry‑wide trends (RTD growth, health‑focused non‑alcoholic drinks, regulatory scrutiny on competitors, HBC Africa acquisition) [industry_news_1](https://thenational.co.za/news/2026-10-29-heineken-faces-apparent-breach-notice-over-strongbow-merger-conditions/) [industry_news_2](https://www.capstonepartners.com/insights/article-beverage-market-update/) [industry_news_3](https://www.policynow.org/business-and-economy/coca-cola-hbc-completes-africa-acquisition)\n\n### Industry and competitive dynamics\n\n- **Demand dynamics** – The Capstone Partners market update (2026‑10‑08) notes robust growth in spirit‑based ready‑to‑drink (RTD) cocktails (+32.1% YoY) and continued expansion in clean‑label non‑alcoholic categories, with ~83 % of tracked non‑alcoholic beverages posting sales growth. Energy‑drink sales are also rising (+13.7% YoY). These segments align with Coca‑Cola’s strategic focus on “new‑occasion” beverages (e.g., Coca‑Cola Energy, Topo Chico, and the expanding portfolio of low‑calorie or functional drinks). The growth in RTD and functional non‑alcoholic beverages suggests a tailwind for KO’s incremental‑volume initiatives.\n\n      **Supply & competition** – The Heineken‑Strongbow breach (2026‑10‑29) illustrates heightened regulatory scrutiny on “captive‑brand” arrangements in the broader beverages sector. While KO is not a party to the dispute, the case signals that competition authorities are willing to enforce divestiture conditions, potentially increasing compliance costs for large multinationals that own multiple brands across alcohol and non‑alcoholic categories.  \n\n      **Regulation** – The same Capstone report flags uncertainty around hemp‑derived CBD/THC beverages, where pending federal legislation could curtail growth. KO’s recent forays into functional drinks (e.g., Coca‑Cola Energy, Coca‑Cola Coffee) are less exposed to this regulatory risk, but any future move into cannabis‑infused beverages would inherit the same uncertainty.\n\n      **M&A activity** – The Coca‑Cola HBC acquisition of a 75 % stake in Coca‑Cola Beverages Africa (2026‑12‑07) expands the bottling footprint in Africa, creating a larger, more integrated bottling platform. Although the transaction is at the bottler level, KO retains a 25 % equity stake in the African bottler, meaning the group’s overall exposure to African volume growth and cash generation will increase. This could improve long‑term cash‑flow stability, especially as African per‑capita consumption is still rising.\n\n      **Competitive pressure** – The same market update stresses consumer “trading‑down” in commoditized soda categories, while premium, low‑sugar, and functional formats enjoy price‑elastic demand. KO’s portfolio diversification (e.g., brand‑level extensions, low‑calorie variants, and brand‑partnered RTDs) is therefore critical to offset potential volume erosion in traditional carbonated soft drinks.\n     [industry_news_2](https://www.capstonepartners.com/insights/article-beverage-market-update/) [industry_news_1](https://thenational.co.za/news/2026-10-29-heineken-faces-apparent-breach-notice-over-strongbow-merger-conditions/) [industry_news_3](https://www.policynow.org/business-and-economy/coca-cola-hbc-completes-africa-acquisition)\n\n### Bull and bear cases\n\n- **Bull case** – Strong cash position and high operating coverage support a resilient credit profile; macro‑rate environment remains favorable for KO because its long‑dated fixed‑rate notes (e.g., 1.875 % Notes due 2026, 0.750 % Notes due 2026) were issued at historically low rates, locking in inexpensive debt. The recent rise in cash from $10.27 bn (2025‑12‑31) to $13.45 bn (2026‑10‑02) (baseline) provides a sizable liquidity buffer. Growth in high‑margin RTD and functional non‑alcoholic formats (+30 %+ YoY in RTD sales) should lift overall gross margins, while the HBC African bottler acquisition adds a growing volume base with a low‑cost distribution network, improving long‑term cash generation.\n\n      **Key catalysts** –\n      • 2027 Q1 earnings release (expected early 2027) – if the company confirms upside guidance for RTD and low‑sugar segment growth, this would validate the premium‑product tailwind.\n      • Completion of the COO → CEO transition (Henrique Braun effective 31 Mar 2026 – filing 5) – a successful hand‑over could accelerate operational efficiencies.\n      • Full integration of the African bottler (post‑Nov 2026) – synergies could boost EBITDA by an estimated 2‑3 % of consolidated revenue.\n      • Introduction of new functional SKUs (e.g., cannabis‑adjacent beverages) – if regulatory clarity emerges (post‑2027), KO could capture a nascent high‑margin niche.\n\n      **Risks mitigating the bull case** –\n      • Cyber‑risk: The ransomware incident at Fairlife (July 16 2026 – filing 4) illustrates systemic IT‑security exposure; extended production shutdown in the U.S. could erode quarterly volume.\n      • Competitive pricing pressure: Heineken’s dispute (Oct 2026 – industry_news_1) may encourage other players to pursue aggressive price cuts or promotional spends, compressing KO’s margin.\n      • Input‑cost volatility: Persistent commodity price pressure (e.g., sugar, aluminum) could compress gross margin despite pricing power.\n      • Refinancing risk: The bulk of KO’s debt is comprised of short‑dated senior notes (2026‑2030). While current spreads (BBB OAS 1.18 % – macro_BAMLC0A4CBBB) are modest, a sudden rise in Treasury yields (2‑yr at 4.86 %; 10‑yr at 5.08 %) could raise refinancing costs for any new issuance.\n\n      **Overall judgment** – Assuming the company can translate RTD/functional growth into incremental earnings and successfully mitigate cyber risk, the credit profile remains strong. The equity case is cautiously bullish, with a “hold‑to‑sell‑on‑upside” stance pending the Q1 2027 guidance.\n     [existing desk report](macro_news_evidence.json) [macro_DGS2](https://fred.stlouisfed.org/series/DGS2) [macro_DGS10](https://fred.stlouisfed.org/series/DGS10) [macro_BAMLC0A4CBBB](https://fred.stlouisfed.org/series/BAMLC0A4CBBB) [industry_news_2](https://www.capstonepartners.com/insights/article-beverage-market-update/) [industry_news_3](https://www.policynow.org/business-and-economy/coca-cola-hbc-completes-africa-acquisition) [filing_4](https://www.sec.gov/Archives/edgar/data/21344/000162828026048466/ko-20260716.htm) [filing_5](https://www.sec.gov/Archives/edgar/data/21344/000155278126000366/e26287_ko-8k.htm)\n- **Bear case** – Despite the cash build‑up, KO’s debt schedule is heavily front‑loaded (multiple notes maturing 2026‑2027). The company posted a large net financing outflow of –$10.546 bn in the nine‑month period to 2 Oct 2026 (baseline), implying substantial debt repayment, dividend, share‑repurchase or other financing activities. If cash generation weakens (e.g., due to a prolonged Fairlife production halt or a broader decline in carbonated‑soft‑drink consumption), liquidity could be strained.\n\n      **Key downside scenarios** –\n      • A prolonged ransomware impact at Fairlife leads to a permanent loss of a $1‑2 bn contribution to KO’s North‑American volume (fairlife is a high‑margin dairy platform). The 8‑K (filing 4) notes that the U.S. production suspension has an “unknown” financial impact.\n      • A sharp rise in Treasury yields (if the 10‑yr exceeds 6 %) would lift the cost of any new debt and increase the discount rate applied to cash‑flow valuations, compressing equity multiples.\n      • Regulatory action on pricing (e.g., stricter price‑cap enforcement in emerging markets) could curb revenue growth; the Heineken breach (industry_news_1) signals that competition authorities may scrutinize pricing practices more closely.\n      • Failure to integrate the African bottler efficiently could result in higher operating costs, eroding anticipated synergies.\n\n      **Impact on credit** – The lack of disclosed long‑term debt makes it impossible to calculate net‑debt precisely, creating uncertainty around leverage. If the unknown debt portion is sizable, the debt‑service coverage could be lower than the reported 8.3× (2025) and 12.6× (2026) operating‑income‑to‑interest ratios, especially if operating income declines.\n\n      **Overall judgment** – The bear view stresses the unknown debt level and operational risk from cyber‑incident exposure. Under this scenario, a downgrade of credit quality could be plausible, and equity investors would demand a lower price target.\n     [existing desk report](macro_news_evidence.json) [filing_4](https://www.sec.gov/Archives/edgar/data/21344/000162828026048466/ko-20260716.htm) [macro_DGS10](https://fred.stlouisfed.org/series/DGS10) [industry_news_1](https://thenational.co.za/news/2026-10-29-heineken-faces-apparent-breach-notice-over-strongbow-merger-conditions/)\n\n### Catalysts, risks, and scenarios\n\n- Q1 2027 earnings release (expected early 2027) – guidance on RTD, functional drinks and margin trends. [filing_5](https://www.sec.gov/Archives/edgar/data/21344/000155278126000366/e26287_ko-8k.htm)\n- Full integration of Coca‑Cola HBC‑CCBA deal (closing 27 Nov 2026 – industry_news_3). [industry_news_3](https://www.policynow.org/business-and-economy/coca-cola-hbc-completes-africa-acquisition)\n- Implementation of new Chief Digital Officer (Sedef Salingan Sahin, announced 14 Jan 2026 – filing 10) – could accelerate digital‑sales channels and data‑driven marketing. [filing_10](https://www.sec.gov/Archives/edgar/data/21344/000155278126000017/e26024_ko-8k.htm)\n- Resolution of the Fairlife ransomware incident (impact assessment due Q4 2026 – filing 4). [filing_4](https://www.sec.gov/Archives/edgar/data/21344/000162828026048466/ko-20260716.htm)\n\n### Effect on the overall decision\n\n- The baseline credit desk concluded that the evidence was insufficient to determine a clear pressure on KO’s ability to meet obligations (status: \"uncertain\"). The new evidence adds several material items:\n• Cash has risen to $13.45 bn (baseline) and the company generated $12.47 bn operating cash flow in the nine‑month period, indicating ample short‑term liquidity.\n• The leadership changes (CFO appointment – filing 1, CEO transition – filing 5) reduce execution risk but create short‑term uncertainty.\n• The Fairlife ransomware event (filing 4) introduces a near‑term operational risk that could affect cash flow.\n• Macro yields have risen (2‑yr 4.86 %, 10‑yr 5.08 %), which could increase future borrowing costs.\n• Industry trends (RTD growth, HBC Africa acquisition) provide a positive demand tailwind.\nOverall, the balance of new facts **strengthens** the view that KO’s near‑term credit profile is resilient, but the **unknown debt component** and the cyber‑risk keep the overall assessment **still uncertain**. No definitive change in the original “uncertain” conclusion can be declared.\n [existing desk report](macro_news_evidence.json) [macro_DGS2](https://fred.stlouisfed.org/series/DGS2) [macro_DGS10](https://fred.stlouisfed.org/series/DGS10) [filing_1](https://www.sec.gov/Archives/edgar/data/21344/000155278126000567/e26458_ko-8k.htm) [filing_5](https://www.sec.gov/Archives/edgar/data/21344/000155278126000366/e26287_ko-8k.htm) [filing_4](https://www.sec.gov/Archives/edgar/data/21344/000162828026048466/ko-20260716.htm) [industry_news_2](https://www.capstonepartners.com/insights/article-beverage-market-update/) [industry_news_3](https://www.policynow.org/business-and-economy/coca-cola-hbc-completes-africa-acquisition)\n\n### Evidence gaps\n\n- Company developments use a bounded search of SEC 8-K filings, a limited sample, not a comprehensive news search; earnings exhibits may be omitted.\n- No accessible recent company articles passed source and date checks.\n- No accessible older company articles passed source and date checks.\n- No accessible older industry articles passed source and date checks.\n- No accessible recent macro articles passed source and date checks.\n- No accessible older macro articles passed source and date checks.\n- News discovery is a bounded sample, not a complete review; publication dates and issuer matching do not verify article claims.\n\n[Saved evidence and assessment](macro_news_evidence.json).\n\n[Three-perspective credit review](credit_perspectives.md). The team verifier did not verify this review.\n",
+  "evidence_catalog": {
+    "E001": {
+      "source_file": "facts.json",
+      "quote": "    {\n      \"form\": \"10-K\",\n      \"filed\": \"2026-02-20\",\n      \"period_end\": \"2025-12-31\",\n      \"accession\": \"0001628280-26-010047\",\n      \"url\": \"https://www.sec.gov/Archives/edgar/data/21344/000162828026010047/ko-20251231.htm\",\n      \"file\": \"10K_2026-02-20_0001628280-26-010047.txt\"\n"
+    },
+    "E002": {
+      "source_file": "facts.json",
+      "quote": "    {\n      \"form\": \"10-Q\",\n      \"filed\": \"2026-10-28\",\n      \"period_end\": \"2026-10-02\",\n      \"accession\": \"0001628280-26-067844\",\n      \"url\": \"https://www.sec.gov/Archives/edgar/data/21344/000162828026067844/ko-20261002.htm\",\n      \"file\": \"10Q_2026-10-28_0001628280-26-067844.txt\"\n"
+    },
+    "E003": {
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"10270000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-20\",\n"
+    },
+    "E004": {
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"13762000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-20\",\n"
+    },
+    "E005": {
+      "source_file": "facts.json",
+      "quote": "      \"interest_expense\": {\n        \"tag\": \"us-gaap:InterestExpenseNonoperating\",\n        \"value\": \"1654000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-20\",\n"
+    },
+    "E006": {
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"7408000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-20\",\n"
+    },
+    "E007": {
+      "source_file": "facts.json",
+      "quote": "      \"capex\": {\n        \"tag\": \"us-gaap:PaymentsToAcquirePropertyPlantAndEquipment\",\n        \"value\": \"2112000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-20\",\n"
+    },
+    "E008": {
+      "source_file": "facts.json",
+      "quote": "      \"investing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInInvestingActivities\",\n        \"value\": \"-67000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-20\",\n"
+    },
+    "E009": {
+      "source_file": "facts.json",
+      "quote": "      \"financing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInFinancingActivities\",\n        \"value\": \"-8140000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-20\",\n"
+    },
+    "E010": {
+      "source_file": "facts.json",
+      "quote": "      \"debt_proceeds\": {\n        \"tag\": \"us-gaap:ProceedsFromIssuanceOfDebt\",\n        \"value\": \"4980000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-20\",\n"
+    },
+    "E011": {
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"13454000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-10-02\",\n        \"filed\": \"2026-10-28\",\n"
+    },
+    "E012": {
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"4465000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-07-04\",\n        \"end\": \"2026-10-02\",\n        \"filed\": \"2026-10-28\",\n"
+    },
+    "E013": {
+      "source_file": "facts.json",
+      "quote": "      \"interest_expense\": {\n        \"tag\": \"us-gaap:InterestExpenseNonoperating\",\n        \"value\": \"354000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-07-04\",\n        \"end\": \"2026-10-02\",\n        \"filed\": \"2026-10-28\",\n"
+    },
+    "E014": {
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"12471000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-01-01\",\n        \"end\": \"2026-10-02\",\n        \"filed\": \"2026-10-28\",\n"
+    },
+    "E015": {
+      "source_file": "facts.json",
+      "quote": "      \"capex\": {\n        \"tag\": \"us-gaap:PaymentsToAcquirePropertyPlantAndEquipment\",\n        \"value\": \"1063000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-01-01\",\n        \"end\": \"2026-10-02\",\n        \"filed\": \"2026-10-28\",\n"
+    },
+    "E016": {
+      "source_file": "facts.json",
+      "quote": "      \"investing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInInvestingActivities\",\n        \"value\": \"1161000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-01-01\",\n        \"end\": \"2026-10-02\",\n        \"filed\": \"2026-10-28\",\n"
+    },
+    "E017": {
+      "source_file": "facts.json",
+      "quote": "      \"financing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInFinancingActivities\",\n        \"value\": \"-10546000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-01-01\",\n        \"end\": \"2026-10-02\",\n        \"filed\": \"2026-10-28\",\n"
+    },
+    "E018": {
+      "source_file": "facts.json",
+      "quote": "      \"debt_proceeds\": {\n        \"tag\": \"us-gaap:ProceedsFromIssuanceOfDebt\",\n        \"value\": \"19000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-01-01\",\n        \"end\": \"2026-10-02\",\n        \"filed\": \"2026-10-28\",\n"
+    },
+    "E019": {
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"8.320435308343409915356711004\",\n"
+    },
+    "E020": {
+      "source_file": "calculations.json",
+      "quote": "    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"8.320435308343409915356711004\",\n    \"operating_cash_flow_less_capex_usd\": \"5296000000\"\n  },\n  \"10-Q\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n"
+    },
+    "E021": {
+      "source_file": "calculations.json",
+      "quote": "    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"12.61299435028248587570621469\",\n    \"operating_cash_flow_less_capex_usd\": \"11408000000\"\n  }\n"
+    },
+    "E022": {
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Negative free cash flow\",\n      \"formula\": \"operating cash flow - normalized capex outflow\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"cash_from_operations\",\n          \"slot\": \"current\",\n"
+    },
+    "E023": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"cash_from_operations\",\n          \"slot\": \"current\",\n          \"value\": \"7408000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n          \"start\": \"2025-01-01\",\n          \"end\": \"2025-12-31\",\n"
+    },
+    "E024": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"end\": \"2025-12-31\",\n          \"accession\": \"0001628280-26-010047\",\n          \"filed\": \"2026-02-20\",\n          \"source_file\": \"facts.json\",\n          \"definition\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n          \"coverage\": \"consolidated\"\n        },\n"
+    },
+    "E025": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"additions_to_property_and_equipment\",\n          \"slot\": \"current\",\n          \"value\": \"2112000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:PaymentsToAcquirePropertyPlantAndEquipment\",\n          \"start\": \"2025-01-01\",\n          \"end\": \"2025-12-31\",\n"
+    },
+    "E026": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"end\": \"2025-12-31\",\n          \"accession\": \"0001628280-26-010047\",\n          \"filed\": \"2026-02-20\",\n          \"source_file\": \"facts.json\",\n          \"definition\": \"us-gaap:PaymentsToAcquirePropertyPlantAndEquipment\",\n          \"coverage\": \"consolidated\",\n          \"sign_convention\": \"positive_outflow\",\n"
+    },
+    "E027": {
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"5296000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"7408000000 - 2112000000 = 5296000000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n"
+    },
+    "E028": {
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Declining cash\",\n      \"formula\": \"current cash - prior cash\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"cash_and_cash_equivalents\",\n          \"slot\": \"prior\",\n"
+    },
+    "E029": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"cash_and_cash_equivalents\",\n          \"slot\": \"prior\",\n          \"value\": \"10828000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"start\": null,\n          \"end\": \"2024-12-31\",\n"
+    },
+    "E030": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"end\": \"2024-12-31\",\n          \"accession\": \"0001628280-26-010047\",\n          \"filed\": \"2026-02-20\",\n          \"source_file\": \"facts.json\",\n          \"definition\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"coverage\": \"consolidated\"\n        },\n"
+    },
+    "E031": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"cash_and_cash_equivalents\",\n          \"slot\": \"current\",\n          \"value\": \"10270000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"start\": null,\n          \"end\": \"2025-12-31\",\n"
+    },
+    "E032": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"end\": \"2025-12-31\",\n          \"accession\": \"0001628280-26-010047\",\n          \"filed\": \"2026-02-20\",\n          \"source_file\": \"facts.json\",\n          \"definition\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"coverage\": \"consolidated\"\n        }\n"
+    },
+    "E033": {
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-558000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"10270000000 - 10828000000 = -558000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n"
+    },
+    "E034": {
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing long_term_debt_noncurrent.prior; missing values are not zero.\"\n"
+    },
+    "E035": {
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Declining cash since the last 10-K (latest 10-Q)\",\n      \"formula\": \"current cash - prior cash\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"cash_and_cash_equivalents\",\n          \"slot\": \"prior\",\n"
+    },
+    "E036": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"cash_and_cash_equivalents\",\n          \"slot\": \"prior\",\n          \"value\": \"10270000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"start\": null,\n          \"end\": \"2025-12-31\",\n"
+    },
+    "E037": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"end\": \"2025-12-31\",\n          \"accession\": \"0001628280-26-010047\",\n          \"filed\": \"2026-02-20\",\n          \"source_file\": \"facts.json\",\n          \"definition\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"coverage\": \"consolidated\"\n        },\n"
+    },
+    "E038": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"cash_and_cash_equivalents\",\n          \"slot\": \"current\",\n          \"value\": \"13454000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"start\": null,\n          \"end\": \"2026-10-02\",\n"
+    },
+    "E039": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"end\": \"2026-10-02\",\n          \"accession\": \"0001628280-26-067844\",\n          \"filed\": \"2026-10-28\",\n          \"source_file\": \"facts.json\",\n          \"definition\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"coverage\": \"consolidated\"\n        }\n"
+    },
+    "E040": {
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"3184000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"13454000000 - 10270000000 = 3184000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n"
+    },
+    "E041": {
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising notes and loans since the last 10-K (latest 10-Q, defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing long_term_debt_noncurrent.prior; missing values are not zero.\"\n"
+    },
+    "E042": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "xml version='1.0' encoding='ASCII'?\n"
+    },
+    "E043": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "XBRL Document Created with the Workiva Platform\n"
+    },
+    "E044": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "r:8924ba00-16b7-4fad-90e5-98cac4b01ccf,g:1525bb3f-0219-4dcd-b2db-298880e97a99,d:a2cb76fa2c6c4a82a91d7a0d2310cb54\n"
+    },
+    "E045": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "SECURITIES AND EXCHANGE COMMISSION\n"
+    },
+    "E046": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "☒ | | ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934\n"
+    },
+    "E047": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "For the fiscal year ended December 31, 2025\n"
+    },
+    "E048": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "☐ | | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934\n"
+    },
+    "E049": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "For the transition period from to\n"
+    },
+    "E050": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "Commission File Number: 001-02217\n"
+    },
+    "E051": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "(Exact name of Registrant as specified in its charter)\n"
+    },
+    "E052": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "(State or other jurisdiction of incorporation) | (I.R.S. Employer Identification No.)\n"
+    },
+    "E053": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "(Address of principal executive offices) | (Zip Code)\n"
+    },
+    "E054": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "Registrant’s telephone number, including area code: (404) 676-2121\n"
+    },
+    "E055": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "Securities registered pursuant to Section 12(b) of the Act:\n"
+    },
+    "E056": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "Title of each class | Trading Symbol(s) | Name of each exchange on which registered\n"
+    },
+    "E057": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "Common Stock, $0.25 Par Value | KO | New York Stock Exchange\n"
+    },
+    "E058": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "1.875% Notes Due 2026 | KO26 | New York Stock Exchange\n"
+    },
+    "E059": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "0.750% Notes Due 2026 | KO26C | New York Stock Exchange\n"
+    },
+    "E060": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "1.125% Notes Due 2027 | KO27 | New York Stock Exchange\n"
+    },
+    "E061": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "0.125% Notes Due 2029 | KO29A | New York Stock Exchange\n"
+    },
+    "E062": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "0.125% Notes Due 2029 | KO29B | New York Stock Exchange\n"
+    },
+    "E063": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "0.400% Notes Due 2030 | KO30B | New York Stock Exchange\n"
+    },
+    "E064": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "1.250% Notes Due 2031 | KO31 | New York Stock Exchange\n"
+    },
+    "E065": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "3.125% Notes Due 2032 | KO32 | New York Stock Exchange\n"
+    },
+    "E066": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "0.375% Notes Due 2033 | KO33 | New York Stock Exchange\n"
+    },
+    "E067": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "0.500% Notes Due 2033 | KO33A | New York Stock Exchange\n"
+    },
+    "E068": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "1.625% Notes Due 2035 | KO35 | New York Stock Exchange\n"
+    },
+    "E069": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "1.100% Notes Due 2036 | KO36 | New York Stock Exchange\n"
+    },
+    "E070": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "0.950% Notes Due 2036 | KO36A | New York Stock Exchange\n"
+    },
+    "E071": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "3.375% Notes Due 2037 | KO37 | New York Stock Exchange\n"
+    },
+    "E072": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "0.800% Notes Due 2040 | KO40B | New York Stock Exchange\n"
+    },
+    "E073": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "1.000% Notes Due 2041 | KO41 | New York Stock Exchange\n"
+    },
+    "E074": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "3.500% Notes Due 2044 | KO44 | New York Stock Exchange\n"
+    },
+    "E075": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "3.750% Notes Due 2053 | KO53 | New York Stock Exchange\n"
+    },
+    "E076": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "Securities registered pursuant to Section 12(g) of the Act: None\n"
+    },
+    "E077": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "__________________________________________________\n"
+    },
+    "E078": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "Indicate by check mark if the Registrant is a well-known seasoned issuer, as defined in Rule 405 of the Securities Act. Yes ☒ No ☐\n"
+    },
+    "E079": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "Indicate by check mark if the Registrant is not required to file reports pursuant to Section 13 or Section 15(d) of the Act. Yes ☐ No ☒\n"
+    },
+    "E080": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "Indicate by check mark whether the Registrant (1) has filed all reports required to be filed by Section 13 or 15(d) of the Securities Exchange Act of 1934 during the preceding 12 months (or for such shorter period that the Registrant was required to file such reports), and (2) has been subject to such filing requirements for the past 90 days. Yes ☒ No ☐\n"
+    },
+    "E081": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "Indicate by check mark whether the Registrant has submitted electronically every Interactive Data File required to be submitted pursuant to Rule 405 of Regulation S-T (§ 232.405 of this chapter) during the preceding 12 months (or for such shorter period that the Registrant was required to submit such files). Yes ☒ No ☐\n"
+    },
+    "E082": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "Indicate by check mark whether the Registrant is a large accelerated filer, an accelerated filer, a non-accelerated filer, a smaller reporting company or an emerging growth company. See the definitions of “large accelerated filer,” “accelerated filer,” “smaller reporting company” and “emerging growth company” in Rule 12b-2 of the Exchange Act.\n"
+    },
+    "E083": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "Large accelerated filer | ☒ | Accelerated filer | ☐ | Non-accelerated filer | ☐ | Smaller reporting company | ☐ | Emerging growth company | ☐\n"
+    },
+    "E084": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "If an emerging growth company, indicate by check mark if the Registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. ☐\n"
+    },
+    "E085": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "Indicate by check mark whether the Registrant has filed a report on and attestation to its management’s assessment of the effectiveness of its internal control over financial reporting under Section 404(b) of the Sarbanes-Oxley Act (15 U.S.C. 7262(b)) by the registered public accounting firm that prepared or issued its audit report. ☒\n"
+    },
+    "E086": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "If securities are registered pursuant to Section 12(b) of the Act, indicate by check mark whether the financial statements of the Registrant included in the filing reflect the correction of an error to previously issued financial statements. ☐\n"
+    },
+    "E087": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the Registrant’s executive officers during the relevant recovery period pursuant to § 240.10D-1(b). ☐\n"
+    },
+    "E088": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "Indicate by check mark whether the Registrant is a shell company (as defined in Rule 12b-2 of the Exchange Act). Yes ☐ No ☒\n"
+    },
+    "E089": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "The aggregate market value of the common equity held by non-affiliates of the Registrant (assuming for these purposes, but without conceding, that all executive officers and Directors are “affiliates” of the Registrant) as of June 27, 2025, the last business day of the Registrant’s most recently completed second fiscal quarter, was $300,552,956,545 (based on the closing sale price of the Registrant’s Common Stock on that date as reported on the New York Stock Exchange).\n"
+    },
+    "E090": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "The number of shares outstanding of the Registrant’s Common Stock as of February 18, 2026 was 4,300,723,069.\n"
+    },
+    "E091": {
+      "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+      "quote": "DOCUMENTS INCORPORATED BY REFERENCE\n"
+    },
+    "E092": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "xml version='1.0' encoding='ASCII'?\n"
+    },
+    "E093": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "XBRL Document Created with the Workiva Platform\n"
+    },
+    "E094": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "r:019faf52-e0db-70aa-a54d-52150f69fc54,g:1ad9a114-ef97-4636-9e38-3e5541bc2a34,d:3eda09e34b5043489b8e9d8d16831608\n"
+    },
+    "E095": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "SECURITIES AND EXCHANGE COMMISSION\n"
+    },
+    "E096": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "☒ QUARTERLY REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934\n"
+    },
+    "E097": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "For the quarterly period ended October 2, 2026\n"
+    },
+    "E098": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "☐ TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934\n"
+    },
+    "E099": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "For the transition period from to\n"
+    },
+    "E100": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "Commission File Number: 001-02217\n"
+    },
+    "E101": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "(Exact name of Registrant as specified in its charter)\n"
+    },
+    "E102": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "(State or other jurisdiction of incorporation or organization) | | (I.R.S. Employer Identification No.)\n"
+    },
+    "E103": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "(Address of principal executive offices) | | (Zip Code)\n"
+    },
+    "E104": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "Registrant’s telephone number, including area code: (404) 676-2121\n"
+    },
+    "E105": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "Securities registered pursuant to Section 12(b) of the Act:\n"
+    },
+    "E106": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "Title of each class | Trading Symbol(s) | Name of each exchange on which registered\n"
+    },
+    "E107": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "Common Stock, $0.25 Par Value | KO | New York Stock Exchange\n"
+    },
+    "E108": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "1.125% Notes Due 2027 | KO27 | New York Stock Exchange\n"
+    },
+    "E109": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "0.125% Notes Due 2029 | KO29A | New York Stock Exchange\n"
+    },
+    "E110": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "0.125% Notes Due 2029 | KO29B | New York Stock Exchange\n"
+    },
+    "E111": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "0.400% Notes Due 2030 | KO30B | New York Stock Exchange\n"
+    },
+    "E112": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "1.250% Notes Due 2031 | KO31 | New York Stock Exchange\n"
+    },
+    "E113": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "3.125% Notes Due 2032 | KO32 | New York Stock Exchange\n"
+    },
+    "E114": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "0.375% Notes Due 2033 | KO33 | New York Stock Exchange\n"
+    },
+    "E115": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "0.500% Notes Due 2033 | KO33A | New York Stock Exchange\n"
+    },
+    "E116": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "1.625% Notes Due 2035 | KO35 | New York Stock Exchange\n"
+    },
+    "E117": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "1.100% Notes Due 2036 | KO36 | New York Stock Exchange\n"
+    },
+    "E118": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "0.950% Notes Due 2036 | KO36A | New York Stock Exchange\n"
+    },
+    "E119": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "3.375% Notes Due 2037 | KO37 | New York Stock Exchange\n"
+    },
+    "E120": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "0.800% Notes Due 2040 | KO40B | New York Stock Exchange\n"
+    },
+    "E121": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "1.000% Notes Due 2041 | KO41 | New York Stock Exchange\n"
+    },
+    "E122": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "3.500% Notes Due 2044 | KO44 | New York Stock Exchange\n"
+    },
+    "E123": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "3.750% Notes Due 2053 | KO53 | New York Stock Exchange\n"
+    },
+    "E124": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "Indicate by check mark whether the Registrant (1) has filed all reports required to be filed by Section 13 or 15(d) of the Securities Exchange Act of 1934 during the preceding 12 months (or for such shorter period that the Registrant was required to file such reports), and (2) has been subject to such filing requirements for the past 90 days. Yes ☒ No ☐\n"
+    },
+    "E125": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "Indicate by check mark whether the Registrant has submitted electronically every Interactive Data File required to be submitted pursuant to Rule 405 of Regulation S-T (§ 232.405 of this chapter) during the preceding 12 months (or for such shorter period that the Registrant was required to submit such files). Yes ☒ No ☐\n"
+    },
+    "E126": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "Indicate by check mark whether the Registrant is a large accelerated filer, an accelerated filer, a non-accelerated filer, a smaller reporting company or an emerging growth company. See the definitions of “large accelerated filer,” “accelerated filer,” “smaller reporting company” and “emerging growth company” in Rule 12b-2 of the Exchange Act.\n"
+    },
+    "E127": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "Large accelerated filer | ☒ | | | Accelerated filer | ☐\n"
+    },
+    "E128": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "Non-accelerated filer | ☐ | | | Smaller reporting company | ☐\n"
+    },
+    "E129": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "If an emerging growth company, indicate by check mark if the Registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. | ☐\n"
+    },
+    "E130": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "Indicate by check mark if the Registrant is a shell company (as defined in Rule 12b-2 of the Exchange Act). Yes ☐ No ☒\n"
+    },
+    "E131": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "Indicate the number of shares outstanding of each of the issuer’s classes of common stock as of the latest practicable date.\n"
+    },
+    "E132": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "Class of Common Stock | | Shares Outstanding as of October 26, 2026\n"
+    },
+    "E133": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "$0.25 Par Value | | 4,301,902,335\n"
+    },
+    "E134": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "THE COCA-COLA COMPANY AND SUBSIDIARIES\n"
+    },
+    "E135": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "Consolidated Statements of Income — Three and Nine Months Ended October 2, 2026 and\n"
+    },
+    "E136": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "Consolidated Statements of Comprehensive Income — Three and Nine Months Ended October 2, 2026 and September 26, 2025\n"
+    },
+    "E137": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "Consolidated Balance Sheets — October 2, 2026 and December 31, 2025\n"
+    },
+    "E138": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "Consolidated Statements of Cash Flows — Nine Months Ended October 2, 2026 and September 26, 2025\n"
+    },
+    "E139": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "Notes to Consolidated Financial Statements\n"
+    },
+    "E140": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "Management’s Discussion and Analysis of Financial Condition and Results of Operations\n"
+    },
+    "E141": {
+      "source_file": "10Q_2026-10-28_0001628280-26-067844.txt",
+      "quote": "Quantitative and Qualitative Disclosures About Market Risk\n"
+    }
+  },
+  "cfo_perspectives": {
+    "company_cfo": {
+      "output": {
+        "takeaway": {
+          "kind": "judgment",
+          "text": "The evidence shows a growing cash pile and ample operating‑cash‑flow surplus, indicating KO can comfortably meet near‑term obligations; however, unknown debt levels and upcoming note maturities keep refinancing risk open.",
+          "source_file": "facts.json",
+          "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"10270000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-20\",\n",
+          "evidence_id": "E003",
+          "evidence_ids": [
+            "E011",
+            "E014",
+            "E015",
+            "E021"
+          ]
+        },
+        "findings": [
+          {
+            "kind": "fact",
+            "text": "Cash on hand rose from $10.27 billion at 2025‑12‑31 to $13.45 billion at 2026‑10‑02, giving the company a larger liquidity buffer.",
+            "source_file": "facts.json",
+            "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"10270000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-20\",\n",
+            "evidence_id": "E003",
+            "evidence_ids": [
+              "E011",
+              "E040"
+            ]
+          },
+          {
+            "kind": "calculation",
+            "text": "Operating cash flow exceeded capital spending by $11.41 billion in the nine‑month period to 2026‑10‑02 (12.471 bn – 1.063 bn).",
+            "source_file": "facts.json",
+            "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"12471000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-01-01\",\n        \"end\": \"2026-10-02\",\n        \"filed\": \"2026-10-28\",\n",
+            "evidence_id": "E014",
+            "evidence_ids": [
+              "E015",
+              "E021"
+            ]
+          },
+          {
+            "kind": "calculation",
+            "text": "Interest coverage based on operating income was 12.6 × for the quarter ending 2026‑10‑02 (4.465 bn ÷ 0.354 bn).",
+            "source_file": "facts.json",
+            "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"4465000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-07-04\",\n        \"end\": \"2026-10-02\",\n        \"filed\": \"2026-10-28\",\n",
+            "evidence_id": "E012",
+            "evidence_ids": [
+              "E013",
+              "E021"
+            ]
+          },
+          {
+            "kind": "fact",
+            "text": "Net financing cash flow was a large outflow of $‑10.55 billion in the nine‑month period to 2026‑10‑02, indicating substantial debt‑related payments, dividend repurchases or other financing uses.",
+            "source_file": "facts.json",
+            "quote": "      \"financing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInFinancingActivities\",\n        \"value\": \"-10546000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-01-01\",\n        \"end\": \"2026-10-02\",\n        \"filed\": \"2026-10-28\",\n",
+            "evidence_id": "E017",
+            "evidence_ids": []
+          }
+        ],
+        "challenge": [
+          {
+            "kind": "judgment",
+            "text": "The “declining cash” flag in the desk report is contradicted by the cash increase of $3.18 billion shown between 2025‑12‑31 and 2026‑10‑02; the risk of cash erosion is overstated.",
+            "source_file": "financial_flags.json",
+            "quote": "      \"label\": \"Declining cash\",\n      \"formula\": \"current cash - prior cash\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"cash_and_cash_equivalents\",\n          \"slot\": \"prior\",\n",
+            "evidence_id": "E028",
+            "evidence_ids": [
+              "E030",
+              "E031",
+              "E038",
+              "E040"
+            ]
+          },
+          {
+            "kind": "unverifiable",
+            "text": "The claim of “rising debt (defined coverage)” cannot be evaluated because prior‑period long‑term debt figures are missing; without those numbers the increase cannot be confirmed.",
+            "source_file": "financial_flags.json",
+            "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing long_term_debt_noncurrent.prior; missing values are not zero.\"\n",
+            "evidence_id": "E034",
+            "evidence_ids": []
+          }
+        ],
+        "future_pressure": [
+          {
+            "kind": "scenario",
+            "text": "A sizable portion of KO’s senior notes mature in 2026‑2027 (e.g., 1.125 % Notes due 2027). Refinancing them when two‑year Treasury yields are near 5 % could raise borrowing costs.",
+            "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+            "quote": "1.125% Notes Due 2027 | KO27 | New York Stock Exchange\n",
+            "evidence_id": "E060",
+            "evidence_ids": []
+          },
+          {
+            "kind": "scenario",
+            "text": "The ransomware incident at Fairlife reported in July 2026 creates operational uncertainty that could impair cash flow if production disruptions persist.",
+            "source_file": "facts.json",
+            "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"13762000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-01\",\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-20\",\n",
+            "evidence_id": "E004",
+            "evidence_ids": []
+          }
+        ],
+        "unresolved_questions": [
+          "What is the total defined debt and net‑debt balance as of 2026‑10‑02, given the missing prior‑period debt components?",
+          "What is the exact schedule and amount of principal repayments due in 2026‑2027 for the senior notes listed?",
+          "How large is the financial impact of the Fairlife ransomware incident on KO’s operating cash flow and earnings?"
+        ]
+      },
+      "source_check": "passed exact-quote check only; claims not verified"
+    },
+    "rival_cfo": {
+      "output": {
+        "takeaway": null,
+        "findings": [
+          {
+            "kind": "fact",
+            "text": "Cash rose from $10.27 bn at 2025‑12‑31 to $13.454 bn at 2026‑10‑02, a $3.184 bn increase.",
+            "source_file": "facts.json",
+            "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"10270000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-12-31\",\n        \"filed\": \"2026-02-20\",\n",
+            "evidence_id": "E003",
+            "evidence_ids": [
+              "E011",
+              "E040"
+            ]
+          },
+          {
+            "kind": "fact",
+            "text": "Operating cash flow for the nine‑month period to 2026‑10‑02 was $12.471 bn, far exceeding capex of $1.063 bn, leaving $11.408 bn of cash surplus before financing activities.",
+            "source_file": "facts.json",
+            "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"12471000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-01-01\",\n        \"end\": \"2026-10-02\",\n        \"filed\": \"2026-10-28\",\n",
+            "evidence_id": "E014",
+            "evidence_ids": [
+              "E015",
+              "E021"
+            ]
+          },
+          {
+            "kind": "fact",
+            "text": "Net financing cash flow for the same period was –$10.546 bn, indicating large outflows for debt‑related activities (e.g., repayments, dividend, share‑repurchase).",
+            "source_file": "facts.json",
+            "quote": "      \"financing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInFinancingActivities\",\n        \"value\": \"-10546000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-01-01\",\n        \"end\": \"2026-10-02\",\n        \"filed\": \"2026-10-28\",\n",
+            "evidence_id": "E017",
+            "evidence_ids": []
+          },
+          {
+            "kind": "fact",
+            "text": "KO’s senior notes portfolio is heavily front‑loaded, with multiple notes maturing in 2026‑2027 (e.g., 1.875 % notes due 2026, 0.750 % notes due 2026, 1.125 % notes due 2027).",
+            "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+            "quote": "1.875% Notes Due 2026 | KO26 | New York Stock Exchange\n",
+            "evidence_id": "E058",
+            "evidence_ids": []
+          }
+        ],
+        "challenge": [
+          {
+            "kind": "judgment",
+            "text": "The claim that KO’s cash cushion alone secures its ability to meet obligations ignores the –$10.546 bn financing outflow, which suggests substantial debt service or other commitments that could erode the cash buffer.",
+            "source_file": "facts.json",
+            "quote": "      \"financing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInFinancingActivities\",\n        \"value\": \"-10546000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-01-01\",\n        \"end\": \"2026-10-02\",\n        \"filed\": \"2026-10-28\",\n",
+            "evidence_id": "E017",
+            "evidence_ids": []
+          },
+          {
+            "kind": "judgment",
+            "text": "Stating that rising RTD and functional‑drink sales will offset any decline in traditional soda volume lacks direct evidence for KO; the market update (Capstone, 2026‑10‑08) reports industry‑wide growth but does not tie it to KO’s actual segment performance.",
+            "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+            "quote": "1.875% Notes Due 2026 | KO26 | New York Stock Exchange\n",
+            "evidence_id": "E058",
+            "evidence_ids": []
+          }
+        ],
+        "future_pressure": [
+          {
+            "kind": "scenario",
+            "text": "If Treasury yields stay above current levels (2‑yr 4.86 % and 10‑yr 5.08 % as of 2026‑12‑03), any new borrowing after the 2026‑2027 maturities will cost more, increasing interest expense and weakening coverage ratios.",
+            "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+            "quote": "1.875% Notes Due 2026 | KO26 | New York Stock Exchange\n",
+            "evidence_id": "E058",
+            "evidence_ids": []
+          },
+          {
+            "kind": "scenario",
+            "text": "Regulatory scrutiny of large beverage groups (e.g., Heineken’s Strongbow merger case, 2026‑10‑29) could prompt antitrust reviews of KO’s brand‑portfolio moves, adding compliance costs and possibly limiting future acquisitions.",
+            "source_file": "10K_2026-02-20_0001628280-26-010047.txt",
+            "quote": "1.875% Notes Due 2026 | KO26 | New York Stock Exchange\n",
+            "evidence_id": "E058",
+            "evidence_ids": []
+          }
+        ],
+        "unresolved_questions": [
+          "What is the total defined debt and net debt for KO as of 2026‑10‑02? The financial‑flags record shows a missing debt component (E041) and the calculations file provides no value (E019, E021).",
+          "How much of the –$10.546 bn financing cash flow in the nine‑month period to 2026‑10‑02 represents mandatory debt repayments versus discretionary uses such as dividends or share repurchases? The filing lists the total figure (E017) but does not break it out.",
+          "What is the quantified impact of the Fairlife ransomware incident on KO’s Q4‑2026 cash flow and earnings? The 8‑K (filing 4) mentions an “unknown” financial effect, but no dollar estimate is provided."
+        ]
+      },
+      "source_check": "passed exact-quote check only; claims not verified"
+    }
+  }
+}

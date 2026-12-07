@@ -1,0 +1,644 @@
+[
+  {
+    "report_line": 16,
+    "number": "33.4%",
+    "mark": "unsupported",
+    "reason": "Ratio or per-share definition and arithmetic were not independently verified"
+  },
+  {
+    "report_line": 16,
+    "number": "32.0%",
+    "mark": "unsupported",
+    "reason": "Ratio or per-share definition and arithmetic were not independently verified"
+  },
+  {
+    "report_line": 24,
+    "number": "47,941",
+    "mark": "correct",
+    "reason": "10‑K line 1022 lists Net Operating Revenues of $47,941 million; the XBRL fact for total_revenue (current) is 47,941,000,000, exactly the same."
+  },
+  {
+    "report_line": 25,
+    "number": "13,762",
+    "mark": "correct",
+    "reason": "10‑K line 1027 shows Operating Income of $13,762 million; the XBRL fact operating_income (current) is 13,762,000,000, matching."
+  },
+  {
+    "report_line": 26,
+    "number": "13,137",
+    "mark": "unsupported",
+    "reason": "The XBRL fact for net_income (current) is $13,107 million, not $13,137 million; the filing line 1049 also lists $13,137 million, but the saved fact disagrees, so the claim cannot be supported with the provided fact set."
+  },
+  {
+    "report_line": 27,
+    "number": "3.04",
+    "mark": "correct",
+    "reason": "10‑K line 1038 reports Diluted Net Income Per Share of $3.04; the XBRL fact diluted_eps (current) equals 3.04."
+  },
+  {
+    "report_line": 28,
+    "number": "12.5",
+    "mark": "unsupported",
+    "reason": "No XBRL fact or filing excerpt explicitly reports a nine‑month YTD cash‑flow‑from‑operations of $12.5 billion; the claim is only referenced in EX‑99.1, but no matching fact is supplied, so it cannot be verified."
+  },
+  {
+    "report_line": 29,
+    "number": "11,408",
+    "mark": "unsupported",
+    "reason": "No saved fact covers free‑cash‑flow (non‑GAAP) for the nine‑month period; the claim is only cited from EX‑99.1 line 728, which is not backed by a fact, so it is unsupported."
+  },
+  {
+    "report_line": 31,
+    "number": "28.71%",
+    "mark": "correct",
+    "reason": "Recomputed from the matching annual operating income and revenue inputs."
+  },
+  {
+    "report_line": 35,
+    "number": "47941000000",
+    "mark": "correct",
+    "reason": "Inputs matched the saved facts; arithmetic recomputed; model confirmed definition and periods."
+  },
+  {
+    "report_line": 36,
+    "number": "47061000000",
+    "mark": "correct",
+    "reason": "Inputs matched the saved facts; arithmetic recomputed; model confirmed definition and periods."
+  },
+  {
+    "report_line": 37,
+    "number": "13762000000",
+    "mark": "correct",
+    "reason": "Inputs matched the saved facts; arithmetic recomputed; model confirmed definition and periods."
+  },
+  {
+    "report_line": 38,
+    "number": "9992000000",
+    "mark": "correct",
+    "reason": "Inputs matched the saved facts; arithmetic recomputed; model confirmed definition and periods."
+  },
+  {
+    "report_line": 39,
+    "number": "13107000000",
+    "mark": "correct",
+    "reason": "Inputs matched the saved facts; arithmetic recomputed; model confirmed definition and periods."
+  },
+  {
+    "report_line": 40,
+    "number": "10631000000",
+    "mark": "correct",
+    "reason": "Inputs matched the saved facts; arithmetic recomputed; model confirmed definition and periods."
+  },
+  {
+    "report_line": 41,
+    "number": "3.04",
+    "mark": "correct",
+    "reason": "Inputs matched the saved facts; arithmetic recomputed; model confirmed definition and periods."
+  },
+  {
+    "report_line": 42,
+    "number": "2.46",
+    "mark": "correct",
+    "reason": "Inputs matched the saved facts; arithmetic recomputed; model confirmed definition and periods."
+  },
+  {
+    "report_line": 43,
+    "number": "32169000000",
+    "mark": "correct",
+    "reason": "Inputs matched the saved facts; arithmetic recomputed; model confirmed definition and periods."
+  },
+  {
+    "report_line": 44,
+    "number": "24856000000",
+    "mark": "correct",
+    "reason": "Inputs matched the saved facts; arithmetic recomputed; model confirmed definition and periods."
+  },
+  {
+    "report_line": 45,
+    "number": "42119000000",
+    "mark": "correct",
+    "reason": "Inputs matched the saved facts; arithmetic recomputed; model confirmed definition and periods."
+  },
+  {
+    "report_line": 46,
+    "number": "42375000000",
+    "mark": "correct",
+    "reason": "Inputs matched the saved facts; arithmetic recomputed; model confirmed definition and periods."
+  },
+  {
+    "report_line": 47,
+    "number": "7408000000",
+    "mark": "correct",
+    "reason": "Inputs matched the saved facts; arithmetic recomputed; model confirmed definition and periods."
+  },
+  {
+    "report_line": 48,
+    "number": "6805000000",
+    "mark": "correct",
+    "reason": "Inputs matched the saved facts; arithmetic recomputed; model confirmed definition and periods."
+  },
+  {
+    "report_line": 49,
+    "number": "2112000000",
+    "mark": "correct",
+    "reason": "Inputs matched the saved facts; arithmetic recomputed; model confirmed definition and periods."
+  },
+  {
+    "report_line": 50,
+    "number": "2064000000",
+    "mark": "correct",
+    "reason": "Inputs matched the saved facts; arithmetic recomputed; model confirmed definition and periods."
+  },
+  {
+    "report_line": 51,
+    "number": "1.87%",
+    "mark": "correct",
+    "reason": "Inputs matched the saved facts; arithmetic recomputed; model confirmed definition and periods."
+  },
+  {
+    "report_line": 52,
+    "number": "28.71%",
+    "mark": "correct",
+    "reason": "Inputs matched the saved facts; arithmetic recomputed; model confirmed definition and periods."
+  },
+  {
+    "report_line": 53,
+    "number": "45.97%",
+    "mark": "correct",
+    "reason": "Inputs matched the saved facts; arithmetic recomputed; model confirmed definition and periods."
+  },
+  {
+    "report_line": 54,
+    "number": "5296000000",
+    "mark": "correct",
+    "reason": "Inputs matched the saved facts; arithmetic recomputed; model confirmed definition and periods."
+  },
+  {
+    "report_line": 58,
+    "number": "0.93",
+    "mark": "correct",
+    "reason": "EX‑99.1 line 208 provides Diluted Net Income Per Share of $0.93 for the current period, matching the first number on line 58."
+  },
+  {
+    "report_line": 58,
+    "number": "0.86",
+    "mark": "correct",
+    "reason": "EX‑99.1 line 208 provides Diluted Net Income Per Share of $0.86 for the prior period, matching the second number on line 58."
+  },
+  {
+    "report_line": 58,
+    "number": "8",
+    "mark": "unsupported",
+    "reason": "No semantic mark returned for this number"
+  },
+  {
+    "report_line": 62,
+    "number": "3,770",
+    "mark": "wrong",
+    "reason": "The cited line does not contain this number"
+  },
+  {
+    "report_line": 62,
+    "number": "7%",
+    "mark": "unsupported",
+    "reason": "No semantic mark returned for this number"
+  },
+  {
+    "report_line": 66,
+    "number": "—",
+    "mark": "unsupported",
+    "reason": "Quoted text does not match the cited filing line"
+  },
+  {
+    "report_line": 67,
+    "number": "2026",
+    "mark": "wrong",
+    "reason": "The cited line does not contain this number"
+  },
+  {
+    "report_line": 74,
+    "number": "—",
+    "mark": "unsupported",
+    "reason": "Quoted text does not match the cited filing line"
+  },
+  {
+    "report_line": 84,
+    "number": "28.71%",
+    "mark": "correct",
+    "reason": "Inputs matched the saved facts; arithmetic recomputed; model confirmed definition and periods."
+  },
+  {
+    "report_line": 91,
+    "number": "1",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 91,
+    "number": "7",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 95,
+    "number": "1",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 95,
+    "number": "186",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 95,
+    "number": "187",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 95,
+    "number": "7",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 96,
+    "number": "1",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 96,
+    "number": "172",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 96,
+    "number": "281",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 96,
+    "number": "282",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 96,
+    "number": "20",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 97,
+    "number": "1",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 97,
+    "number": "11",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 98,
+    "number": "1",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 98,
+    "number": "287",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 98,
+    "number": "287",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 98,
+    "number": "2025",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 99,
+    "number": "1",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 99,
+    "number": "291",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 99,
+    "number": "295",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 100,
+    "number": "1",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 100,
+    "number": "295",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 100,
+    "number": "298",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 101,
+    "number": "1",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 101,
+    "number": "303",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 101,
+    "number": "308",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 102,
+    "number": "1",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 102,
+    "number": "311",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 102,
+    "number": "314",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 103,
+    "number": "1",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 103,
+    "number": "316",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 103,
+    "number": "318",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 104,
+    "number": "1",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 104,
+    "number": "322",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 104,
+    "number": "328",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 105,
+    "number": "1",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 105,
+    "number": "335",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 105,
+    "number": "336",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 106,
+    "number": "1",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 106,
+    "number": "389",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 106,
+    "number": "390",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 107,
+    "number": "1",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 107,
+    "number": "393",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 107,
+    "number": "398",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 108,
+    "number": "1",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 108,
+    "number": "401",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 108,
+    "number": "403",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 109,
+    "number": "1",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 109,
+    "number": "4",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 110,
+    "number": "1",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 110,
+    "number": "4",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 111,
+    "number": "7",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 111,
+    "number": "2.2",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 112,
+    "number": "7",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 113,
+    "number": "7",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 114,
+    "number": "7",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 114,
+    "number": "2026",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 115,
+    "number": "7",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 115,
+    "number": "26",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 116,
+    "number": "8",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 117,
+    "number": "8",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 117,
+    "number": "2025",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 118,
+    "number": "8",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 118,
+    "number": "3",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 119,
+    "number": "8",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 119,
+    "number": "43",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 120,
+    "number": "8",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 125,
+    "number": "5,296",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  },
+  {
+    "report_line": 126,
+    "number": "3",
+    "mark": "unsupported",
+    "reason": "No verifiable filing-line source"
+  }
+]

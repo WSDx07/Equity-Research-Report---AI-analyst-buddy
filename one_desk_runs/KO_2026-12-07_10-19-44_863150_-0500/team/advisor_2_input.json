@@ -1,0 +1,221 @@
+{
+  "task": "Synthesize the specialist evidence into an investment view.",
+  "context": {
+    "research": {
+      "claims": [
+        {
+          "section": "Overview",
+          "claim": "The filing defines the corporate scope as The Coca‑Cola Company and all entities included in its consolidated financial statements.",
+          "document": "10-K",
+          "line": 151,
+          "quote": "In this report, the terms “The Coca-Cola Company,” “Company,” “we,” “us” and “our” mean The Coca-Cola Company and all entities included in our consolidated financial statements."
+        },
+        {
+          "section": "Overview",
+          "claim": "The company describes itself as a total‑beverage business with products sold in more than two hundred countries and territories.",
+          "document": "10-K",
+          "line": 153,
+          "quote": "The Coca-Cola Company is a total beverage company, and beverage products bearing our trademarks, sold in the United States since 1886, are now sold in more than 200 countries and territories."
+        },
+        {
+          "section": "Overview",
+          "claim": "Its operating model is split between concentrate operations and finished‑product operations.",
+          "document": "10-K",
+          "line": 181,
+          "quote": "Our Company operates in two lines of business: concentrate operations and finished product operations."
+        },
+        {
+          "section": "Overview",
+          "claim": "Concentrate operations earn revenue by selling concentrates, syrups and select finished beverages to bottling partners.",
+          "document": "10-K",
+          "line": 182,
+          "quote": "Our concentrate operations typically generate net operating revenues by selling beverage concentrates, sometimes referred to as “beverage bases,” syrups, including fountain syrups, and certain finished beverages to authorized bottling operations (to which we typically refer as our “bottlers” or our “bottling partners”)."
+        },
+        {
+          "section": "Overview",
+          "claim": "Finished‑product operations sell finished beverages to retailers or distributors for downstream sale.",
+          "document": "10-K",
+          "line": 185,
+          "quote": "Our finished product operations generate net operating revenues by selling sparkling soft drinks and a variety of other finished beverages to retailers, or to distributors and wholesalers who in turn sell the beverages to retailers."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Quarterly net revenues increased seven percent, powered mainly by higher concentrate sales.",
+          "document": "EX-99.1",
+          "line": 21,
+          "quote": "Revenues: Net revenues grew 7% to $13.4 billion, and organic revenues (non-GAAP) grew 7%, driven by a 7% increase in concentrate sales and 1% growth in price/mix."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Operating margin improved to 33.4% compared with 32.0% a year earlier.",
+          "document": "EX-99.1",
+          "line": 22,
+          "quote": "Operating margin was 33.4% versus 32.0% in the prior year, and comparable operating margin (non-GAAP) was 32.9% versus 31.9% in the prior year."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "The firm reported gaining value share in the overall NARTD market.",
+          "document": "EX-99.1",
+          "line": 24,
+          "quote": "Market share: The company gained value share in total nonalcoholic ready-to‑drink (“NARTD”) beverages."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Global unit case volume rose five percent, driven by growth in India, China, Mexico and Brazil.",
+          "document": "EX-99.1",
+          "line": 61,
+          "quote": "Unit case volume grew 5%, led by India, China, Mexico and Brazil."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Trademark Coca‑Cola volume increased five percent while Coca‑Cola Zero Sugar rose sixteen percent across all regions.",
+          "document": "EX-99.1",
+          "line": 62,
+          "quote": "Sparkling soft drinks grew 5%. Trademark Coca-Cola grew 5% and Coca-Cola Zero Sugar grew 16%, both driven by growth across all geographic operating segments."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Management projects at least five percent organic revenue growth for the full‑year 2026.",
+          "document": "EX-99.1",
+          "line": 127,
+          "quote": "Organic revenues (non-GAAP) | At least 5% growth | Approx. 5% growth"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "The company targets a minimum nine percent increase in comparable currency‑neutral EPS excluding acquisitions and divestitures for 2026.",
+          "document": "EX-99.1",
+          "line": 137,
+          "quote": "Comparable currency neutral EPS excluding acquisitions and divestitures (non-GAAP) | At least 9% growth | 7% to 8% growth"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Risk factors highlight that adverse macro‑economic or geopolitical environments could erode financial performance.",
+          "document": "10-K",
+          "line": 286,
+          "quote": "Unfavorable general economic and geopolitical conditions could negatively impact our financial results."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Competitive pressure is identified as a material risk to the business.",
+          "document": "10-K",
+          "line": 290,
+          "quote": "Increased competition could hurt our business."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Innovation success is presented as a key determinant of future earnings.",
+          "document": "10-K",
+          "line": 292,
+          "quote": "If we are not successful in our innovation activities, our financial results may be negatively affected."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Expansion in emerging markets is flagged as essential for continued growth.",
+          "document": "10-K",
+          "line": 296,
+          "quote": "If we are unable to expand our business in emerging and developing markets, our growth could be negatively affected."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Talent acquisition and retention are cited as strategic imperatives.",
+          "document": "10-K",
+          "line": 301,
+          "quote": "If we are unable to attract, retain and inspire outstanding talent, our business could be negatively affected."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Supply‑chain disruptions are acknowledged as a recurring operational risk.",
+          "document": "10-K",
+          "line": 304,
+          "quote": "At times, we have experienced, and could continue to experience, disruptions in our manufacturing operations and supply chain."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Management expects to secure renewal of existing grant incentives.",
+          "document": "10-K",
+          "line": 442,
+          "quote": "We anticipate that we will be able to extend or renew the grants in these locations."
+        }
+      ],
+      "gaps": [
+        "Item 1 references detailed volume and revenue tables in Item 7 that are not reproduced in the excerpt; supporting numbers for those tables are absent.",
+        "The 10‑K risk section mentions quantitative inflation rates and retailer pricing pressures without providing specific figures; those data points cannot be cited.",
+        "The MD&A excerpt stops before a discussion of capital‑expenditure plans; no forward‑looking allocation details are available.",
+        "The earnings release (EX‑99.1) includes forward‑looking statements but the filing excerpt does not contain the full set of disclosed risks that could affect those statements.",
+        "10-K Item 1: Lines 186‑187 refer to detailed volume and revenue data in Item 7, but those numbers are not reproduced in this excerpt; the claim’s supporting evidence is therefore not directly visible here.",
+        "10-K Item 1: Lines 172 and 281‑282 reference Note 20 and the SEC website for additional information; the referenced documents are outside the provided text, so verification of those details requires external sources.",
+        "10-K Item 1: 11 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 1A: Lines 287 & 287 mention “high rates of inflation throughout 2025” but no quantitative data is provided to verify the rate or its impact – evidence gap.",
+        "10-K Item 1A: Lines 291–295 discuss potential retailer demands for lower prices and increased marketing fees; no specific instances or amounts are cited – evidence gap.",
+        "10-K Item 1A: Lines 295–298 forecast impacts of e‑commerce growth and productivity initiatives without concrete historical data – evidence gap.",
+        "10-K Item 1A: Lines 303–308 describe past supply‑chain disruptions and energy price impacts but do not quantify the frequency or financial magnitude – evidence gap.",
+        "10-K Item 1A: Lines 311–314 discuss integration challenges and third‑party service risks without specific past incidents – evidence gap.",
+        "10-K Item 1A: Lines 316–318 note labor relations and collective‑bargaining outcomes but provide no recorded strikes or cost figures – evidence gap.",
+        "10-K Item 1A: Lines 322–328 list numerous consumer‑preference and ingredient‑concern issues; no specific survey results or regulatory actions are cited – evidence gap.",
+        "10-K Item 1A: Lines 335–336 reference the company’s entry into the alcohol beverage category; no quantitative sales or profit data is presented – evidence gap.",
+        "10-K Item 1A: Lines 389–390 mention cybersecurity insurance coverage uncertainty; no policy limits or claim history are disclosed – evidence gap.",
+        "10-K Item 1A: Lines 393–398 cite sustainability goals and potential ESG‑related litigation but give no specific targets or past legal outcomes – evidence gap.",
+        "10-K Item 1A: Lines 401–403 refer to potential tariffs affecting alternative packaging materials; no particular tariff rates or cost impact estimates are provided – evidence gap.",
+        "10-K Item 1A: 4 source line numbers corrected using unique exact quotations in this item; claim meaning still requires review.",
+        "10-K Item 1A: 4 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 7: The filing does not provide independent third‑party verification of the 2.2 billion servings figure (line 550); the source is internal company information.",
+        "10-K Item 7: Statements about “being well positioned” (line 567) and “confidence” (line 804) reflect management opinion and are not independently substantiated within the filing.",
+        "10-K Item 7: Future capital‑expenditure expectations (line 802) are forward‑looking and lack supporting detailed budget breakdown in the excerpt.",
+        "10-K Item 7: The anticipated effective tax rate for 2026 (line 792) is a projection; actual rate may differ due to uncertainties noted.",
+        "10-K Item 7: 26 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 8: Management statements about future cash flows, earnings guidance, or strategic initiatives beyond the disclosed facts are not present in the provided excerpt and therefore cannot be extracted.",
+        "10-K Item 8: Any quantitative forecast of future tax liabilities, capital expenditures, or operating performance beyond 2025 is absent; such forward‑looking information would be a gap.",
+        "10-K Item 8: 3 source line numbers corrected using unique exact quotations in this item; claim meaning still requires review.",
+        "10-K Item 8: 43 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 8: The item exceeded the input limit; later lines were not analyzed."
+      ],
+      "insight": "Insight: The company gained value share in total nonalcoholic ready‑to‑drink (“NARTD”) beverages — EX-99.1 line 24: Market share: The company gained value share in total nonalcoholic ready-to‑drink (“NARTD”) beverages."
+    },
+    "financial": {
+      "observations": [
+        "Total net operating revenues for FY 2025 were $47,941 million — 10-K line 1022: Net Operating Revenues | $ | 47,941 | | $ | 47,061 | | $ | 45,754",
+        "Operating income for FY 2025 was $13,762 million — 10-K line 1027: Operating Income | 13,762 | | 9,992 | | 11,311",
+        "Consolidated net income for FY 2025 was $13,137 million — 10-K line 1049: Consolidated Net Income | $ | 13,137 | | $ | 10,649 | | $ | 10,703",
+        "Diluted earnings per share for FY 2025 were $3.04 — 10-K line 1038: Diluted Net Income Per Share1 | $ | 3.04 | | $ | 2.46 | | $ | 2.47",
+        "Stockholders’ equity attributable to shareowners at 12/31/2025 was $32,169 million — 10-K line 1100: Equity Attributable to Shareowners of The Coca-Cola Company | 32,169 | | 24,856",
+        "Cash and cash equivalents at year‑end 2025 were $10,270 million — 10-K line 1236: Cash and cash equivalents | $ | 10,270 | | $ | 10,828 | | $ | 9,366",
+        "Quarter‑ended October 2 2026 net revenues grew to $13.4 billion, driven by a 7% increase in concentrate sales and a 1% price/mix impact — EX‑99.1 line 21: Revenues: Net revenues grew 7% to $13.4 billion, and organic revenues (non‑GAAP) grew 7%, driven by a 7% increase in concentrate sales and 1% growth in price/mix.",
+        "Year‑to‑date cash flow from operations for the nine‑month period ending October 2 2026 was $12.5 billion — EX‑99.1 line 25: Cash flow: Year‑to‑date cash flow from operations and free cash flow (non‑GAAP) were $12.5 billion and $11.4 billion, respectively.",
+        "Free cash flow (non‑GAAP) for the nine‑month period ending October 2 2026 was $11,408 million — EX‑99.1 line 728: Free Cash Flow (Non‑GAAP) | $ | 11,408"
+      ],
+      "gaps": [
+        "Share price, price date, and price source are not supplied, preventing any price‑to‑earnings or valuation multiple calculations.",
+        "Debt‑to‑equity ratio cannot be derived because the filing does not provide a mapping of long‑term debt to the equity figure in a single cited line.",
+        "The 10‑K does not disclose a specific driver for the FY 2025 revenue increase; the filing only reports the amount.",
+        "The 10‑K does not disclose a specific driver for the FY 2025 operating‑income increase; the filing only reports the amount.",
+        "Free‑cash‑flow amount $5,296 million is calculated by the analyst tool but lacks a cited line in the provided excerpts, so the figure cannot be referenced directly."
+      ],
+      "insight": "Operating income rose $3,770 million year over year, reflecting higher concentrate sales and price/mix contributions that drove the 7% revenue increase in the third quarter — EX‑99.1 line 21: Revenues: Net revenues grew 7% to $13.4 billion, and organic revenues (non‑GAAP) grew 7%, driven by a 7% increase in concentrate sales and 1% growth in price/mix.",
+      "calculator_results": {
+        "revenue_growth_percent": "1.869913516499861881387985806",
+        "operating_margin_percent": "28.70611793663044158444755011",
+        "return_on_average_equity_percent": "45.96931170539237176676896098",
+        "debt_to_equity": null,
+        "free_cash_flow_usd": "5296000000",
+        "price_to_earnings": null,
+        "inputs": {
+          "price_usd_per_share": null,
+          "price_date": null,
+          "price_source": null,
+          "debt_tag": "us-gaap:LongTermDebtAndCapitalLeaseObligations"
+        }
+      }
+    },
+    "cited_filing_excerpts": {
+      "10-K": "[Cited filing excerpts; other lines omitted.]\n148: This report contains information that may constitute “forward-looking statements.” Generally, the words “believe,” “expect,” “intend,” “estimate,” “anticipate,” “project,” “will” and similar expressions identify forward-looking statements, which generally are not historical in nature. However, the absence of these words or similar expressions does not mean that a statement is not forward-looking. All statements that address operating performance, events or developments that we expect or anticipate will occur in the future are forward-looking statements. Management believes that these forward-looking statements are reasonable as and when made. However, caution should be taken not to place undue reliance on any such forward-looking statements because such statements speak only as of the date when made. Our Company undertakes no obligation to publicly update or revise any forward-looking statements, whether as a result of new information, future events or otherwise, except as required by law. In addition, forward-looking statements are subject to certain risks and uncertainties that could cause our Company’s actual results to differ materially from historical experience and our present expectations or projections. These risks and uncertainties include, but are not limited to, the possibility that the assumptions used to calculate our estimated aggregate incremental tax and interest liability related to the potential unfavorable outcome of the ongoing tax dispute with the United States Internal Revenue Service could significantly change; those described in Part I, “Item 1A. Risk Factors” and elsewhere in this report; and those described from time to time in our future reports filed with the Securities and Exchange Commission.\n149: Part I\n150: ITEM 1. BUSINESS\n151: In this report, the terms “The Coca-Cola Company,” “Company,” “we,” “us” and “our” mean The Coca-Cola Company and all entities included in our consolidated financial statements.\n152: General\n153: The Coca-Cola Company is a total beverage company, and beverage products bearing our trademarks, sold in the United States since 1886, are now sold in more than 200 countries and territories. We own or license and market numerous beverage brands, which we group into the following categories: Trademark Coca-Cola; sparkling flavors; water, sports, coffee and tea; juice, value-added dairy and plant-based beverages; and emerging beverages. We own and market several of the world’s largest nonalcoholic sparkling soft drink brands, including Coca-Cola, Sprite, Coca-Cola Zero Sugar, Fanta and Diet Coke/Coca-Cola Light.\n154: We make our branded beverage products available to consumers throughout the world through our network of independent bottling partners, distributors, wholesalers and retailers as well as our consolidated bottling and distribution operations. Beverages bearing trademarks owned by or licensed to the Company account for 2.2 billion of the estimated 65 billion servings of all beverages consumed worldwide every day.\n155: We believe our success depends on our ability to connect with consumers by providing them with a wide variety of beverage options to meet their desires, needs and lifestyles. Our success further depends on the ability of our people to execute effectively, every day.\n156: We are guided by our purpose, which is to refresh the world and make a difference. Our vision for the Company has three connected pillars:\n178: •“fountain syrups” means syrups that are sold to fountain retailers, such as restaurants and convenience stores, which use dispensing equipment to mix the syrups with sparkling or still water at the time of purchase to produce finished beverages that are served in cups or glasses for immediate consumption;\n179: •“Company Trademark Beverages” means beverages bearing our trademarks and certain other beverages bearing trademarks licensed to us by third parties for which we provide marketing support and from the sale of which we derive an economic benefit; and\n180: •“Trademark Coca-Cola Beverages” or “Trademark Coca-Cola” means nonalcoholic beverages bearing the trademark Coca-Cola or any trademark that includes Coca-Cola or Coke (that is, Coca-Cola, Diet Coke/Coca-Cola Light and Coca-Cola Zero Sugar and all their variations and any line extensions, including caffeine free Diet Coke, Cherry Coke, etc.). Likewise, when we use the capitalized word “Trademark” together with the name of one of our other beverage products (such as “Trademark Fanta,” “Trademark Sprite” or “Trademark Simply”), we mean nonalcoholic beverages bearing the indicated trademark (that is, Fanta, Sprite or Simply, respectively) and all its variations and line extensions (such that “Trademark Fanta” includes Fanta Orange, Fanta Zero Orange, Fanta Zero Sugar, Fanta Apple, etc.; “Trademark Sprite” includes Sprite, Sprite Zero Sugar, etc.; and “Trademark Simply” includes Simply Orange, Simply Apple, Simply Grapefruit, etc.).\n181: Our Company operates in two lines of business: concentrate operations and finished product operations.\n182: Our concentrate operations typically generate net operating revenues by selling beverage concentrates, sometimes referred to as “beverage bases,” syrups, including fountain syrups, and certain finished beverages to authorized bottling operations (to which we typically refer as our “bottlers” or our “bottling partners”). Our bottling partners combine concentrates with still or sparkling water and sweeteners (depending on the product), or combine syrups with still or sparkling water, to produce finished\n183: 3\n184: beverages. The finished beverages are packaged in authorized containers, such as cans and refillable and nonrefillable glass and plastic bottles, bearing our trademarks or trademarks licensed to us and are then sold to retailers directly or, in some cases, through wholesalers or other bottlers. In addition, outside the United States, our bottling partners are typically authorized to manufacture fountain syrups, using our concentrates, which they sell to fountain retailers for use in producing beverages for immediate consumption, or to authorized fountain wholesalers who in turn sell and distribute the fountain syrups to fountain retailers. Our concentrate operations are included in our geographic operating segments.\n185: Our finished product operations generate net operating revenues by selling sparkling soft drinks and a variety of other finished beverages to retailers, or to distributors and wholesalers who in turn sell the beverages to retailers. Generally, finished product operations generate higher net operating revenues but lower gross profit margins than concentrate operations. These operations consist primarily of our consolidated bottling and distribution operations, which are included in our Bottling Investments operating segment. In certain markets, the Company also operates non-bottling finished product operations in which we sell finished beverages to distributors and wholesalers that are generally not one of the Company’s bottling partners. These operations are generally included in our geographic operating segments. Additionally, we sell directly to consumers through retail stores operated by Costa. These sales are included in our EMEA operating segment, regardless of the physical location of the retail stores. In the United States, we manufacture fountain syrups and sell them to fountain retailers, who use the fountain syrups to produce beverages for immediate consumption, or to authorized fountain wholesalers or bottling partners who in turn sell and distribute the fountain syrups to fountain retailers. These fountain syrup sales are included in our North America operating segment.\n186: For information regarding net operating revenues and unit case volume related to our concentrate operations and finished product operations, refer to the heading “Our Business — General” set forth in Part II, “Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations” of this report.\n187: For information regarding how we measure the volume of Company beverage products sold by the Company and our bottling partners (“Coca-Cola system”), refer to the heading “Operations Review — Beverage Volume” set forth in Part II, “Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations” of this report.\n188: We own and market numerous valuable beverage brands, including the following:\n283: ITEM 1A. RISK FACTORS\n284: In addition to the other information set forth in this report, you should carefully consider the following factors, which could materially affect our business, financial condition and results of operations in future periods. The risks described below are not the only risks facing our Company. Additional risks not currently known to us or that we currently deem to be immaterial also may materially adversely affect our business, financial condition or results of operations in future periods.\n285: RISKS RELATED TO OUR OPERATIONS\n286: Unfavorable general economic and geopolitical conditions could negatively impact our financial results.\n287: Our business, operating results, financial condition and liquidity may be adversely affected by changes in global economic conditions, including global inflationary pressures, prevailing interest rates, credit market conditions, increased unemployment, levels of consumer and business confidence, bank failures, commodity (including energy) prices and supply, a recession or economic slowdown, trade policies, foreign currency exchange rates, changing policy positions or priorities, governmental rules and approaches to taxation, levels of government spending and deficits, and actual or anticipated default on sovereign debt. Many of the jurisdictions in which our products are sold have experienced, and could continue to experience, unfavorable changes in economic conditions, which could negatively affect the affordability of, and consumer demand for, our beverages, and certain markets in which our products are sold experienced high rates of inflation throughout 2025, which may continue in 2026. Under difficult economic conditions, consumers may seek to reduce discretionary spending by forgoing purchases of our products or by shifting away from our beverages to lower-priced products offered by other companies, including private-label brands, which could reduce our profitability and negatively affect our overall financial performance. In addition, the occurrence of global or regional health events, and any related governmental, private sector and individual consumer responses, could contribute to a recession, depression or global economic downturn.\n288: Other financial uncertainties in our major markets and unstable geopolitical conditions or events in certain markets, including international conflicts, civil unrest, acts of war, terrorism, governmental changes, or changes in international relations, could undermine global consumer confidence and reduce consumers’ purchasing power, thereby reducing demand for our products. Throughout 2025, the Company faced disruption to our operations due to international conflicts. Geopolitical instability has in the past led, and may in the future lead, to logistical, transportation and supply chain disruptions; business disruptions (including labor shortages); increased risk of cybersecurity incidents or other disruptions to our information systems; reduced availability and increased costs of transportation, energy, packaging, raw materials and other input costs; and heightened security risk, impacting employee safety and/or damage to infrastructure or our assets. At times, we have faced product boycotts resulting from political activism, which have reduced demand for our products. Restrictions on our ability to transfer earnings or capital across borders; price controls; limitations on profits; the negotiation of new trade agreements; new, expanded or retaliatory tariffs, including tariffs that increase suppliers’ sourcing costs; import authorization requirements; and other restrictions on business activities, which have been or may be imposed or expanded as a result of political and economic instability, deterioration of economic relations between countries or otherwise, could impact our profitability. In addition, U.S. trade sanctions against countries designated by the U.S. government as state sponsors of terrorism and/or financial institutions accepting transactions for commerce within such countries could increase significantly, which could make it difficult, or even impossible, for us to continue to make sales to bottlers in such countries. The imposition of retaliatory sanctions against U.S. multinational corporations by countries that are or may become subject to U.S. trade sanctions, or the delisting of our branded products by retailers in various countries in reaction to U.S. trade sanctions or other governmental actions or policies, could also negatively affect our business.\n289: 12\n290: Increased competition could hurt our business.\n291: We operate in the highly competitive commercial beverage industry. For additional information regarding the competitive environment in which we operate, including the names of certain of our significant competitors, refer to the heading “Competition” set forth in Part I, “Item 1. Business” of this report. Our ability to maintain or gain share of sales in the global market or in regional or local markets may be limited as a result of actions by competitors. Competitive pressures may cause the Company and our bottling partners to reduce prices we charge customers or may restrict our and our bottlers’ ability to increase prices, as may be necessary in response to commodity and other cost increases. Such pressures may also increase marketing costs along with in-store placement, slotting and other marketing fees. In addition, the rapid growth of e‑commerce may create additional consumer price deflation by, among other things, facilitating comparison shopping, and could potentially threaten the value of some of our legacy route-to-market strategies and thus negatively affect revenues. If we do not continuously strengthen our capabilities in marketing, data analytics (including artificial intelligence and machine learning) and innovation to understand and maintain consumer interest, brand loyalty and market share while strategically expanding into other profitable categories of the commercial beverage industry, our business could be negatively affected.\n292: If we are not successful in our innovation activities, our financial results may be negatively affected.\n293: Achieving our business growth objectives depends in part on our ability to evolve and improve our existing beverage products through innovation and to successfully develop, introduce and market new beverage products. The success of our innovation activities depends on, among other factors, our ability to correctly anticipate customer and consumer acceptance and trends; obtain, maintain and enforce necessary intellectual property rights; and avoid infringing on the intellectual property rights of others. If we are not successful in our innovation activities, we may not be able to achieve our growth objectives, which may have a negative impact on our financial results.\n294: Changes in the retail landscape or the loss of key customers could adversely affect our financial results.\n295: Our industry is being affected by the trend toward consolidation in, and the blurring of the lines between, retail channels, particularly in Europe and the United States. Retailers may seek lower prices from us and our bottling partners, may demand increased marketing or promotional expenditures in support of their businesses, and may be more likely to use their distribution networks to introduce and develop private-label brands, any of which could negatively affect the Coca-Cola system’s profitability. In addition, in developed markets, discounters and value stores are growing at a rapid pace, while in emerging and developing markets, modern trade is growing at a faster pace than traditional trade outlets. Our industry is also being affected by the rapid growth in sales through e-commerce retailers, e-commerce websites, mobile commerce applications and subscription services, which may result in a shift away from physical retail operations to digital channels. As we and our bottling partners continue to build e-commerce capabilities, we may not be able to develop and maintain successful relationships with existing and new e-commerce retailers without experiencing a deterioration of our relationships with key customers operating physical retail channels. If we are unable to successfully adapt to the rapidly changing retail landscape, including the rapid growth in digital commerce, our share of sales, volume growth and overall financial results could be negatively affected. In addition, our success depends in part on our ability to maintain good relationships with key customers.The loss of one or more of our key customers could have an adverse effect on our financial performance.\n296: If we are unable to expand our business in emerging and developing markets, our growth could be negatively affected.\n298: If we do not successfully manage the potential negative consequences of our productivity initiatives, our business operations could be adversely affected.\n300: 13\n301: If we are unable to attract, retain and inspire outstanding talent, our business could be negatively affected.\n303: Disruption of our supply chain, including increased commodity, raw material, packaging, energy, transportation and other input costs, may adversely affect our financial condition or results of operations.\n304: At times, we have experienced, and could continue to experience, disruptions in our manufacturing operations and supply chain. In connection with our manufacturing and bottling operations, we and our bottling partners are dependent upon, among other things, various ingredients and other raw materials and packaging materials. For additional information on the raw materials and supplies we use in our business, refer to the heading “Raw Materials” set forth in Part I, “Item 1. Business” of this report. Some of the raw materials and supplies used in the production of our products are available from a limited number of suppliers, or from a sole supplier, or are in short supply when seasonal demand is at its peak. We and our bottling partners may not be able to maintain favorable arrangements and relationships with these suppliers, and our contingency plans may not be effective in preventing disruptions that may arise from shortages of any ingredients or other raw materials. Furthermore, some of our suppliers are located in countries experiencing political instability or other risks and/or unfavorable economic conditions. In addition, adverse and extreme weather conditions may affect the supply of agricultural commodities from which key ingredients for our products are derived and manufactured. Any sustained or significant disruption to the manufacturing or sourcing of products or materials could increase costs and interrupt product supply, which could adversely impact our business.\n1019: CONSOLIDATED STATEMENTS OF INCOME\n1020: (In millions except per share data)\n1021: Year Ended December 31, | 2025 | 2024 | 2023\n1022: Net Operating Revenues | $ | 47,941 | | $ | 47,061 | | $ | 45,754\n1023: Cost of goods sold | 18,397 | | 18,324 | | 18,520\n1024: Gross Profit | 29,544 | | 28,737 | | 27,234\n1027: Operating Income | 13,762 | | 9,992 | | 11,311\n1038: Diluted Net Income Per Share1 | $ | 3.04 | | $ | 2.46 | | $ | 2.47\n1049: Consolidated Net Income | $ | 13,137 | | $ | 10,649 | | $ | 10,703\n1100: Equity Attributable to Shareowners of The Coca-Cola Company | 32,169 | | 24,856\n1236: Cash and cash equivalents | $ | 10,270 | | $ | 10,828 | | $ | 9,366",
+      "EX-99.1": "[Cited filing excerpts; other lines omitted.]\n18: ATLANTA, Oct. 27, 2026 – The Coca-Cola Company today reported third quarter 2026 results. “Our results this quarter demonstrate our system’s sustained momentum, giving us confidence in our updated full year guidance,” said Henrique Braun, CEO of The Coca-Cola Company. “By staying close to consumers and executing with agility across our global system, we are delivering quality growth while continuing to invest in the capabilities, brands and people that will fuel our future.”\n19: Highlights\n20: Quarterly Performance\n21: •Revenues: Net revenues grew 7% to $13.4 billion, and organic revenues (non-GAAP) grew 7%, driven by a 7% increase in concentrate sales and 1% growth in price/mix. Concentrate sales were 2 points ahead of unit case volume due to the timing of concentrate shipments.\n22: •Operating margin: Operating margin was 33.4% versus 32.0% in the prior year, and comparable operating margin (non-GAAP) was 32.9% versus 31.9% in the prior year. Operating margin performance included items impacting comparability, as well as currency tailwinds. Comparable operating margin (non-GAAP) expansion was driven by organic revenue (non-GAAP) growth and currency tailwinds, partially offset by an increase in marketing investments and higher operating expenses.\n23: •Earnings per share: EPS grew 8% to $0.93, and comparable EPS (non-GAAP) grew 11% to $0.91. Both EPS and comparable EPS (non-GAAP) performance included the impact of a 2-point currency tailwind.\n24: •Market share: The company gained value share in total nonalcoholic ready-to-drink (“NARTD”) beverages.\n25: •Cash flow: Year-to-date cash flow from operations and free cash flow (non-GAAP) were $12.5 billion and $11.4 billion, respectively.\n58: 3 Unit case volume is computed based on average daily sales.\n59: In addition to the data in the preceding tables, operating results included the following:\n60: Consolidated\n61: •Unit case volume grew 5%, led by India, China, Mexico and Brazil. Performance included the following:\n62: ◦Sparkling soft drinks grew 5%. Trademark Coca-Cola grew 5% and Coca-Cola Zero Sugar grew 16%, both driven by growth across all geographic operating segments. Diet Coke/Coca-Cola Light grew 6%, driven by growth in North America and Asia Pacific. Sparkling flavors grew 3%, driven by growth in Asia Pacific, Latin America and Europe, Middle East & Africa (“EMEA”).\n63: ◦Juice, value-added dairy and plant-based beverages was even, as growth in Asia Pacific, Latin America and North America was offset by a decline in EMEA. Growth in fairlife, Maaza and Minute Maid was offset by the impact of the sale of the company’s finished product operations in Nigeria in the fourth quarter of 2025.\n64: ◦Water, sports, coffee and tea grew 5%. Water grew 8%, driven by growth in Asia Pacific, Latin America and EMEA. Sports drinks declined 3%, as growth in EMEA and Latin America was more than offset by a decline\n65: 3\n134: •2% to 3% headwind from acquisitions and divestitures2\n135: Underlying effective tax rate\n136: (non-GAAP)3 | 19.7% | 19.9%\n137: Comparable currency neutral EPS excluding acquisitions and divestitures (non-GAAP) | At least 9% growth | 7% to 8% growth\n138: Comparable EPS (non-GAAP)\n139: At least 11% growth, which includes:\n140: •Approx. 3% currency tailwind1"
+    },
+    "revision_feedback": [
+      "No Insight line was supplied for the Advisor role; the field is empty.",
+      "Recommendation thesis references “return_on_average_equity_percent” but the metric is not presented in the observed tables.",
+      "No Insight line was supplied.",
+      "Insight review fail: Advisor insight is missing; the advisor section contains no explicit insight statement."
+    ]
+  },
+  "expected_output": "Return a recommendation, a thesis without digits that weighs the evidence on both sides, one calculator key and risks. A risk that states a number must end with \" — 10-K line 913: <exact text of that line>\" (document 10-K, 10-Q or EX-99.1, no brackets). The Insight may contain a sourced number. End with an insight field containing exactly one line: \"Insight: <one supported claim> — <10-K, 10-Q, 8-K or EX-99.1> line <number>: <exact quote>\". The claim must add more than a figure repeated from the release first paragraph. If no evidence supports such a claim, use an empty insight field and explain the gap."
+}

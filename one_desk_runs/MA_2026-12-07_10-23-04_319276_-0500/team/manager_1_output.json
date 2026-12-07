@@ -1,0 +1,39 @@
+{
+  "research_issues": [
+    "Insight missing exact quoted text from the filing (only filing and line provided).",
+    "Insight claim (net revenue grew 11%) contradicts the claim in the Overview section (net revenue grew 14%).",
+    "Valuation Insights section is empty – no claims or data supplied.",
+    "Investment Recommendation section is empty – no recommendation or supporting analysis supplied.",
+    "Automatic check failures: Claims 5, 7, 10, 11, 12, 18, 19, 20, 21, 22 have invalid or non‑verbatim document lines and/or quotes.",
+    "Research Insight restates a figure from the release first paragraph? (No, but still fails for missing quote)."
+  ],
+  "financial_issues": [
+    "Observation 5: lists two numbers (31, 10,566) in a single observation; should state one number per observation and avoid digits in program names.",
+    "Observation 8: quoted text does not match the cited filing line for the $2.8 billion dividend figure.",
+    "Observation 10: lists two numbers (31, 19,000) in a single observation; should be separate.",
+    "Observation 11: lists two numbers (31, 18,251) in a single observation; should be separate.",
+    "Observation 12: lists two numbers (2025, 3.15) in a single observation; should be separate.",
+    "Observation 14: quoted text does not match the cited filing line for the $4.6 billion Q3 2026 net income figure.",
+    "Observation 15: quoted text does not match the cited filing line for the $5.28 diluted EPS figure."
+  ],
+  "advisor_issues": [
+    "Advisor Insight missing the exact quoted sentence from the 10‑K (only line number provided)."
+  ],
+  "overall_issues": [
+    "Valuation Insights and Investment Recommendation sections are absent, leaving the research report incomplete.",
+    "Inconsistent growth percentages between research claims (14% net revenue YoY) and research insight (11% net revenue YoY).",
+    "Multiple claim citations are non‑verbatim or reference incorrect line numbers, reducing credibility."
+  ],
+  "research_insight": {
+    "status": "fail",
+    "reason": "Missing exact quote, and growth percentage contradicts claim data."
+  },
+  "financial_insight": {
+    "status": "unassessed",
+    "reason": ""
+  },
+  "advisor_insight": {
+    "status": "unassessed",
+    "reason": ""
+  }
+}
