@@ -407,7 +407,7 @@ def _risks(report: 'str') -> 'list[str]':
                     value = _plain(line)
                     if not value:
                         continue
-                    if re.search('unsupported claim removed|no flag applies only', value, re.I):
+                    if re.search('unsupported (numeric )?claim removed|no flag applies only', value, re.I):
                         continue
                     result.append(value)
     return list(dict.fromkeys(result))[:5]
