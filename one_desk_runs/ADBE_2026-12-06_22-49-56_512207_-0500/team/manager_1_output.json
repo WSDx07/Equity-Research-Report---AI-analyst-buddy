@@ -1,0 +1,59 @@
+{
+  "research_issues": [
+    "Claim 1 includes a number that is not present in its quoted line.",
+    "Claim 2 includes a number that is not present in its quoted line.",
+    "Claim 3 includes a number that is not present in its quoted line.",
+    "Claim 4 includes a number that is not present in its quoted line.",
+    "Claim 5 includes a number that is not present in its quoted line.",
+    "Claim 6 includes a number that is not present in its quoted line.",
+    "Claim 7 includes a number that is not present in its quoted line.",
+    "Claim 8 includes a number that is not present in its quoted line.",
+    "Claim 9 includes a number that is not present in its quoted line.",
+    "Claim 10 includes a number that is not present in its quoted line.",
+    "Claim 11 includes a number that is not present in its quoted line.",
+    "Claim 12 includes a number that is not present in its quoted line.",
+    "Claim 13 includes a number that is not present in its quoted line.",
+    "Claim 14 includes a number that is not present in its quoted line.",
+    "Claim 15 includes a number that is not present in its quoted line.",
+    "Claim 16 includes a number that is not present in its quoted line.",
+    "Claim 17 includes a number that is not present in its quoted line.",
+    "Insight needs a filing, line number, and exact quote from that line.",
+    "The first release paragraph could not be identified; the Insight cannot pass the headline check."
+  ],
+  "financial_issues": [
+    "Insight must be one line beginning exactly with \"Insight:\".",
+    "Insight needs a filing, line number, and exact quote from that line.",
+    "The first release paragraph could not be identified; the Insight cannot pass the headline check.",
+    "Observation 1: 6,760: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+    "Observation 2: 6,582: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+    "Observation 3: 67: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+    "Observation 4: 111: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+    "Observation 5: 2,354: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+    "Observation 6: 1,827: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+    "Observation 7: 4.62: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+    "Observation 8: 4,359: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+    "Observation 9: 1,597: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+    "Observation 10: 4,766: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation."
+  ],
+  "advisor_issues": [
+    "The first release paragraph could not be identified; the Insight cannot pass the headline check."
+  ],
+  "overall_issues": [
+    "All insights lack a verifiable first‑release paragraph for headline validation.",
+    "Numerous claim‑level mismatches between quoted numbers and source lines across research and financial sections.",
+    "Financial insight does not follow required \"Insight:\" formatting and lacks an exact quoted source.",
+    "Research insight is missing an exact quotation despite providing filing and line reference."
+  ],
+  "research_insight": {
+    "status": "fail",
+    "reason": "Missing exact quoted text and cannot be validated against the release’s first paragraph."
+  },
+  "financial_insight": {
+    "status": "unassessed",
+    "reason": ""
+  },
+  "advisor_insight": {
+    "status": "unassessed",
+    "reason": ""
+  }
+}

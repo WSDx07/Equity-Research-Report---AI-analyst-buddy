@@ -1,0 +1,382 @@
+{
+  "marks": [
+    {
+      "line": 19,
+      "value": "31,360",
+      "supported": false,
+      "reason": "The report cites a 10‑K line, but the saved 10‑K excerpt does not contain the employee count and no XBRL fact for total employees is provided."
+    },
+    {
+      "line": 20,
+      "value": "9.9 %",
+      "supported": false,
+      "reason": "The attrition rate is not present in the saved filing excerpts and no XBRL fact reports an attrition metric."
+    },
+    {
+      "line": 21,
+      "value": "78 %",
+      "supported": false,
+      "reason": "The employee‑engagement survey participation percentage is not found in the saved filing excerpts and no XBRL fact covers it."
+    },
+    {
+      "line": 18,
+      "value": "27",
+      "supported": false,
+      "reason": "The number of countries with field offices is not present in the saved filing excerpts and no XBRL fact reports it."
+    },
+    {
+      "line": 30,
+      "value": "$19.20 billion",
+      "supported": false,
+      "reason": "The cited 10‑K line refers to total ARR of $25.20 billion, not $19.20 billion; the $19.20 billion figure is not in the saved filing excerpts nor in any XBRL fact."
+    },
+    {
+      "line": 31,
+      "value": "$17.65 billion",
+      "supported": false,
+      "reason": "The 10‑K line is cited but the line does not appear in the saved excerpt and no XBRL fact for Digital Media segment revenue exists."
+    },
+    {
+      "line": 32,
+      "value": "$5.86 billion",
+      "supported": false,
+      "reason": "The 10‑K line is cited but not present in the saved excerpt and there is no XBRL fact for Digital Experience revenue."
+    },
+    {
+      "line": 33,
+      "value": "$5.41 billion",
+      "supported": false,
+      "reason": "The 10‑K line is cited but the exact subscription‑revenue number is absent from the saved excerpt and no XBRL fact reports it."
+    },
+    {
+      "line": 34,
+      "value": "$12.51 billion",
+      "supported": false,
+      "reason": "Operating‑expenses figure is not found in the saved filing excerpts and no XBRL fact provides operating‑expense totals."
+    },
+    {
+      "line": 35,
+      "value": "$7.13 billion",
+      "supported": true,
+      "reason": "XBRL fact \"net_income\" for the current fiscal year reports 7,130,000,000 USD, matching the claim."
+    },
+    {
+      "line": 36,
+      "value": "$10.03 billion",
+      "supported": true,
+      "reason": "XBRL fact \"cash_from_operations\" for the current fiscal year reports 10,031,000,000 USD, matching the claim."
+    },
+    {
+      "line": 41,
+      "value": "150 %",
+      "supported": false,
+      "reason": "The claim is “more than 150%” without an exact figure; no XBRL fact or filing excerpt provides a precise percentage."
+    },
+    {
+      "line": 43,
+      "value": "$2.52 billion",
+      "supported": false,
+      "reason": "Quarterly cash‑flow‑from‑operations figure is not present in the saved excerpts and no XBRL fact reports a quarterly amount."
+    },
+    {
+      "line": 45,
+      "value": "$4.62",
+      "supported": false,
+      "reason": "Quarterly diluted EPS is not found in the saved filing excerpts and no XBRL fact reports quarterly EPS."
+    },
+    {
+      "line": 46,
+      "value": "(2,232)",
+      "supported": false,
+      "reason": "The repurchase amount appears only in a cited 10‑Q line that is not included in the saved excerpt; no XBRL fact covers it."
+    },
+    {
+      "line": 46,
+      "value": "(2,057)",
+      "supported": false,
+      "reason": "Same as above – the second repurchase amount is not present in the saved excerpt and lacks an XBRL fact."
+    },
+    {
+      "line": 47,
+      "value": "(250)",
+      "supported": false,
+      "reason": "The debt‑repayment line is cited but not present in the saved 10‑Q excerpt and no XBRL fact reports a net borrowing amount."
+    },
+    {
+      "line": 48,
+      "value": "9.5 million",
+      "supported": false,
+      "reason": "The share‑repurchase volume is not found in any saved filing excerpt nor in an XBRL fact."
+    },
+    {
+      "line": 49,
+      "value": "$22.16 billion",
+      "supported": false,
+      "reason": "Remaining Performance Obligations figure is not present in the saved excerpts and no XBRL fact reports it."
+    },
+    {
+      "line": 50,
+      "value": "10.2 %",
+      "supported": false,
+      "reason": "ARR‑growth target is not in the saved filing excerpts and no XBRL fact provides a forward‑looking target."
+    },
+    {
+      "line": 51,
+      "value": "$4.65",
+      "supported": false,
+      "reason": "GAAP EPS target range is not in the saved excerpts and no XBRL fact provides it."
+    },
+    {
+      "line": 51,
+      "value": "$4.70",
+      "supported": false,
+      "reason": "Same as above – upper bound of the target range is unsupported."
+    },
+    {
+      "line": 52,
+      "value": "$18.12",
+      "supported": false,
+      "reason": "Non‑GAAP EPS target range is not in the saved excerpts and no XBRL fact provides it."
+    },
+    {
+      "line": 52,
+      "value": "$18.17",
+      "supported": false,
+      "reason": "Upper bound of the non‑GAAP EPS target range is unsupported."
+    },
+    {
+      "line": 53,
+      "value": "44.0 %",
+      "supported": false,
+      "reason": "Non‑GAAP operating‑margin assumption is not present in any saved filing excerpt nor in an XBRL fact."
+    },
+    {
+      "line": 54,
+      "value": "34.0 %",
+      "supported": false,
+      "reason": "GAAP operating‑margin assumption is not found in the saved excerpts or XBRL facts."
+    },
+    {
+      "line": 55,
+      "value": "22.0 %",
+      "supported": false,
+      "reason": "GAAP effective tax‑rate assumption is not present in the saved excerpts nor in an XBRL fact."
+    },
+    {
+      "line": 56,
+      "value": "18.0 %",
+      "supported": false,
+      "reason": "Non‑GAAP effective tax‑rate assumption is not present in the saved excerpts nor in an XBRL fact."
+    },
+    {
+      "line": 57,
+      "value": "$2.52 billion",
+      "supported": false,
+      "reason": "Same quarterly cash‑flow claim as line 43; unsupported for the same reasons."
+    },
+    {
+      "line": 58,
+      "value": "$1.91 billion",
+      "supported": false,
+      "reason": "Business‑Professionals subscription revenue figure is not in the saved excerpts and no XBRL fact reports it."
+    },
+    {
+      "line": 59,
+      "value": "$4.65 billion",
+      "supported": false,
+      "reason": "Creative‑&‑Marketing Professionals subscription revenue figure is not in the saved excerpts and no XBRL fact reports it."
+    },
+    {
+      "line": 60,
+      "value": "$6.56 billion",
+      "supported": false,
+      "reason": "Total subscription revenue for the quarter is not in the saved excerpts and no XBRL fact reports it."
+    },
+    {
+      "line": 62,
+      "value": "36.63 %",
+      "supported": true,
+      "reason": "Operating‑income (8,706,000,000) divided by total‑revenue (23,769,000,000) yields 0.3663 ≈ 36.63 %; both facts are present."
+    },
+    {
+      "line": 84,
+      "value": "10.53 %",
+      "supported": true,
+      "reason": "Revenue‑growth calculation ((23,769,000,000‑21,505,000,000)/21,505,000,000)×100 = 10.53 %; both facts are present."
+    },
+    {
+      "line": 85,
+      "value": "36.63 %",
+      "supported": true,
+      "reason": "Operating‑margin result matches the calculation described above and is derived from the XBRL facts."
+    },
+    {
+      "line": 86,
+      "value": "55.43 %",
+      "supported": true,
+      "reason": "Return on average equity = 7,130,000,000 ÷ ((11,623,000,000 + 14,105,000,000)/2) ≈ 55.43 %; both net‑income and equity facts are present."
+    },
+    {
+      "line": 87,
+      "value": "9,852,000,000",
+      "supported": true,
+      "reason": "Free‑cash‑flow = cash‑from‑operations (10,031,000,000) − additions‑to‑property‑and‑equipment (179,000,000) = 9,852,000,000; both facts are present."
+    },
+    {
+      "line": 91,
+      "value": "$6.80 billion",
+      "supported": false,
+      "reason": "The total‑revenue range is not found in any saved filing excerpt nor in an XBRL fact."
+    },
+    {
+      "line": 91,
+      "value": "$6.85 billion",
+      "supported": false,
+      "reason": "Upper bound of the total‑revenue range is unsupported for the same reason."
+    },
+    {
+      "line": 92,
+      "value": "$4.62",
+      "supported": false,
+      "reason": "Quarterly diluted GAAP EPS is not present in saved excerpts nor in XBRL facts."
+    },
+    {
+      "line": 92,
+      "value": "$6.13",
+      "supported": false,
+      "reason": "Quarterly diluted non‑GAAP EPS is not present in saved excerpts nor in XBRL facts."
+    },
+    {
+      "line": 66,
+      "value": "23769000000",
+      "supported": true,
+      "reason": "XBRL fact “total_revenue” current period matches the number."
+    },
+    {
+      "line": 67,
+      "value": "21505000000",
+      "supported": true,
+      "reason": "XBRL fact “total_revenue” prior period matches the number."
+    },
+    {
+      "line": 68,
+      "value": "8706000000",
+      "supported": true,
+      "reason": "XBRL fact “operating_income” current period matches the number."
+    },
+    {
+      "line": 69,
+      "value": "6741000000",
+      "supported": true,
+      "reason": "XBRL fact “operating_income” prior period matches the number."
+    },
+    {
+      "line": 70,
+      "value": "7130000000",
+      "supported": true,
+      "reason": "XBRL fact “net_income” current period matches the number."
+    },
+    {
+      "line": 71,
+      "value": "5560000000",
+      "supported": true,
+      "reason": "XBRL fact “net_income” prior period matches the number."
+    },
+    {
+      "line": 72,
+      "value": "16.70",
+      "supported": true,
+      "reason": "XBRL fact “diluted_eps” current period matches the number."
+    },
+    {
+      "line": 73,
+      "value": "12.36",
+      "supported": true,
+      "reason": "XBRL fact “diluted_eps” prior period matches the number."
+    },
+    {
+      "line": 74,
+      "value": "11623000000",
+      "supported": true,
+      "reason": "XBRL fact “stockholders_equity” current period matches the number."
+    },
+    {
+      "line": 75,
+      "value": "14105000000",
+      "supported": true,
+      "reason": "XBRL fact “stockholders_equity” prior period matches the number."
+    },
+    {
+      "line": 76,
+      "value": "6210000000",
+      "supported": true,
+      "reason": "XBRL fact “long_term_debt_noncurrent” current period matches the number."
+    },
+    {
+      "line": 77,
+      "value": "4129000000",
+      "supported": true,
+      "reason": "XBRL fact “long_term_debt_noncurrent” prior period matches the number."
+    },
+    {
+      "line": 78,
+      "value": "0",
+      "supported": true,
+      "reason": "XBRL fact “long_term_debt_current” current period matches the number."
+    },
+    {
+      "line": 79,
+      "value": "1500000000",
+      "supported": true,
+      "reason": "XBRL fact “long_term_debt_current” prior period matches the number."
+    },
+    {
+      "line": 80,
+      "value": "10031000000",
+      "supported": true,
+      "reason": "XBRL fact “cash_from_operations” current period matches the number."
+    },
+    {
+      "line": 81,
+      "value": "8056000000",
+      "supported": true,
+      "reason": "XBRL fact “cash_from_operations” prior period matches the number."
+    },
+    {
+      "line": 82,
+      "value": "179000000",
+      "supported": true,
+      "reason": "XBRL fact “additions_to_property_and_equipment” current period matches the number."
+    },
+    {
+      "line": 83,
+      "value": "183000000",
+      "supported": true,
+      "reason": "XBRL fact “additions_to_property_and_equipment” prior period matches the number."
+    },
+    {
+      "line": 84,
+      "value": "10.53",
+      "supported": true,
+      "reason": "Revenue‑growth result derived from the two revenue facts (23.769 bn and 21.505 bn)."
+    },
+    {
+      "line": 85,
+      "value": "36.63",
+      "supported": true,
+      "reason": "Operating‑margin result derived from operating‑income and total‑revenue facts."
+    },
+    {
+      "line": 86,
+      "value": "55.43",
+      "supported": true,
+      "reason": "Return‑on‑average‑equity result derived from net‑income and stockholders‑equity facts."
+    },
+    {
+      "line": 87,
+      "value": "9852000000",
+      "supported": true,
+      "reason": "Free‑cash‑flow result derived from cash‑from‑operations and additions‑to‑property‑and‑equipment facts."
+    }
+  ]
+}

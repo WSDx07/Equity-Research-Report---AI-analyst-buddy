@@ -1,0 +1,93 @@
+{
+  "takeaway": {
+    "kind": "judgment",
+    "text": "Adobe generates ample operating cash that dwarfs its capex, but falling cash balances and large financing outflows limit the liquidity buffer, so investors should monitor cash trends and debt clarity.",
+    "source_file": "calculations.json",
+    "quote": "    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"33.10266159695817490494296578\",\n    \"operating_cash_flow_less_capex_usd\": \"9852000000\"\n  },\n  \"10-Q\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n",
+    "evidence_id": "E021",
+    "evidence_ids": [
+      "E041"
+    ]
+  },
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Cash and cash equivalents fell from $5.431 B on 2025‑11‑28 to $4.359 B on 2026‑08‑28, a decline of $1.072 B.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-1072000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"4359000000 - 5431000000 = -1072000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E041",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Operating cash flow exceeded capital spending by $9.852 B for FY 2025‑2026 (10‑K) and by $7.466 B for the nine‑month period ending 2026‑08‑28 (10‑Q).",
+      "source_file": "calculations.json",
+      "quote": "    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"33.10266159695817490494296578\",\n    \"operating_cash_flow_less_capex_usd\": \"9852000000\"\n  },\n  \"10-Q\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n",
+      "evidence_id": "E021",
+      "evidence_ids": [
+        "E022"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Interest‑coverage was 33.10× for FY 2025‑2026 (operating income $8.706 B ÷ interest $0.263 B) and 35.67× for the nine‑month period (operating income $2.354 B ÷ interest $0.066 B).",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"33.10266159695817490494296578\",\n",
+      "evidence_id": "E020",
+      "evidence_ids": [
+        "E022"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Net financing cash flow was –$6.814 B for the nine‑month period (2025‑11‑29 to 2026‑08‑28), indicating sizable cash outflows likely for share repurchases, dividends or debt‑related activity.",
+      "source_file": "facts.json",
+      "quote": "      \"financing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInFinancingActivities\",\n        \"value\": \"-6814000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-11-29\",\n        \"end\": \"2026-08-28\",\n        \"filed\": \"2026-09-22\",\n",
+      "evidence_id": "E018",
+      "evidence_ids": []
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "fact",
+      "text": "The cash‑decline flag (E041) shows a $1.072 B drop since the 10‑K and an earlier $2.182 B drop one year earlier (E034), contradicting any claim that the cash cushion is growing.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-1072000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"4359000000 - 5431000000 = -1072000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E041",
+      "evidence_ids": [
+        "E034"
+      ]
+    },
+    {
+      "kind": "unverifiable",
+      "text": "Interest‑coverage ratios rely on a defined‑debt figure that is not disclosed; the “rising debt” flag (E035) reports insufficient evidence, so coverage may be overstated.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing long_term_debt_noncurrent.prior; missing values are not zero.\"\n",
+      "evidence_id": "E035",
+      "evidence_ids": []
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "fact",
+      "text": "Acquisition‑related cash payments of $1.560 B were made during the nine‑month period, directly reducing the cash cushion.",
+      "source_file": "facts.json",
+      "quote": "      \"acquisition_payments\": {\n        \"tag\": \"us-gaap:PaymentsToAcquireBusinessesNetOfCashAcquired\",\n        \"value\": \"1560000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-11-29\",\n        \"end\": \"2026-08-28\",\n        \"filed\": \"2026-09-22\",\n",
+      "evidence_id": "E019",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "A $150 M DOJ settlement announced in March 2026 will cut cash by roughly 3 % of the current balance and add a recurring expense, tightening liquidity.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What is Adobe’s total defined debt (including long‑term non‑current components) as of 2026‑08‑28? (evidence gap)",
+    "What proportion of the $6.814 B net financing cash outflow was spent on share repurchases versus dividends or debt repayments? (evidence gap)",
+    "What are the precise cash‑impact terms of the $150 M DOJ settlement referenced in news releases? (evidence gap)"
+  ]
+}

@@ -295,8 +295,16 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_error(404)
                 return
             self.send_response(200)
-            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            is_investor_brief = target.name == "investor_brief.html"
+            content_type = "text/html; charset=utf-8" if is_investor_brief else "text/plain; charset=utf-8"
+            self.send_header("Content-Type", content_type)
             self.send_header("X-Content-Type-Options", "nosniff")
+            if is_investor_brief:
+                self.send_header(
+                    "Content-Security-Policy",
+                    "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; "
+                    "img-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+                )
             self.send_header("Content-Length", str(len(data)))
             self.end_headers()
             self.wfile.write(data)

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "ticker": "ADBE",
+  "company_name": "ADOBE INC.",
+  "cik": "0000796343",
+  "as_of": "2026-12-06",
+  "prepared_at": "2026-12-07T04:06:05.190298+00:00",
+  "saved_run": "C:\\Users\\Shlok Bairagi\\Desktop\\Fin Master AI\\FIN 671\\one_desk_runs\\ADBE_2026-12-06_23-01-19_113839_-0500\\team",
+  "facts_file": "C:\\Users\\Shlok Bairagi\\Desktop\\Fin Master AI\\FIN 671\\one_desk_runs\\ADBE_2026-12-06_23-01-19_113839_-0500\\team\\facts.json",
+  "filings_file": "C:\\Users\\Shlok Bairagi\\Desktop\\Fin Master AI\\FIN 671\\one_desk_runs\\ADBE_2026-12-06_23-01-19_113839_-0500\\team\\filings.json",
+  "registry_file": "C:\\Users\\Shlok Bairagi\\Desktop\\Fin Master AI\\FIN 671\\one_desk_runs\\ADBE_2026-12-06_23-01-19_113839_-0500\\seeker\\registry-2026-12-06_21-22-52_017933_-0500_4e6f0d4e.json",
+  "registry_present": false,
+  "registry_facts": {},
+  "parent_cik": null,
+  "distribution_date": null,
+  "registration_accession": null,
+  "distribution_filing_documents": [],
+  "live_release": {
+    "run": "C:\\Users\\Shlok Bairagi\\Desktop\\Fin Master AI\\FIN 671\\one_desk_runs\\ADBE_2026-12-06_23-01-19_113839_-0500\\team",
+    "ticker": "ADBE",
+    "cik": "0000796343",
+    "form": "8-K",
+    "filing_date": "2026-09-10",
+    "accession": "000079634326000147",
+    "filing_time": {
+      "value": "2026-09-10T20:06:14+00:00",
+      "source": "SEC submissions acceptanceDateTime"
+    },
+    "documents": [
+      {
+        "form": "live_release_8-K",
+        "accession": "000079634326000147",
+        "name": "ADBE_8-K_0000796343-26-000147.txt",
+        "url": "saved agent-team filing",
+        "path": "worksheet_sources_20261206_230605\\saved_000079634326000147_ADBE_8-K_0000796343-26-000147.txt",
+        "kind": "reused saved filing"
+      }
+    ]
+  },
+  "live_run_source_files": [],
+  "run_filing_texts": [
+    "ADBE_10-K_0000796343-26-000003.txt",
+    "ADBE_10-K_0000796343-26-000003.txt",
+    "ADBE_10-Q_0000796343-26-000156.txt",
+    "ADBE_10-Q_0000796343-26-000156.txt"
+  ],
+  "first_company_filings_after_spin": [],
+  "parent_filings_after_spin": [],
+  "saved_source_documents": [
+    {
+      "form": "live_release_8-K",
+      "accession": "000079634326000147",
+      "name": "ADBE_8-K_0000796343-26-000147.txt",
+      "url": "saved agent-team filing",
+      "path": "worksheet_sources_20261206_230605\\saved_000079634326000147_ADBE_8-K_0000796343-26-000147.txt",
+      "kind": "reused saved filing"
+    }
+  ],
+  "form4_purchase_transactions": 0,
+  "form4_purchase_file": "C:\\Users\\Shlok Bairagi\\Desktop\\Fin Master AI\\FIN 671\\one_desk_runs\\ADBE_2026-12-06_23-01-19_113839_-0500\\team\\worksheet_sources_20261206_230605\\form4_purchases.json",
+  "form4_coverage": {
+    "filing_count_checked": 0,
+    "first_filing_date": null,
+    "last_filing_date": null,
+    "scope": "Form 4 filings in the saved run filing list, through the saved run analysis date"
+  },
+  "errors": [],
+  "limitations": [
+    "This command collects and saves sources only; it does not extract worksheet facts, calculate values, call a model, or create a report.",
+    "A missing or conflicting fact stays not known. Registry presence is distinct from an absent CIK entry.",
+    "The saved agent run may not include every filing. The worksheet must state the saved filing-list coverage."
+  ]
+}

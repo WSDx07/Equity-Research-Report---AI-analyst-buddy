@@ -1,0 +1,93 @@
+{
+  "takeaway": null,
+  "findings": [
+    {
+      "kind": "calculation",
+      "text": "Operating cash flow exceeded capital spending by $9.85 billion for FY 2025 (10‑K period).",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"9852000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"10031000000 - 179000000 = 9852000000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+      "evidence_id": "E028",
+      "evidence_ids": []
+    },
+    {
+      "kind": "calculation",
+      "text": "Operating cash flow exceeded capital spending by $7.47 billion for the nine‑month period ending Aug 28 2026 (10‑Q period).",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"7646000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-11-29\",\n        \"end\": \"2026-08-28\",\n        \"filed\": \"2026-09-22\",\n",
+      "evidence_id": "E015",
+      "evidence_ids": [
+        "E016"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Interest coverage was 33.1× in FY 2025 and 35.7× in the most recent quarter, indicating operating income greatly exceeded interest expense.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"8706000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2024-11-30\",\n        \"end\": \"2025-11-28\",\n        \"filed\": \"2026-01-15\",\n",
+      "evidence_id": "E005",
+      "evidence_ids": [
+        "E006",
+        "E013",
+        "E014"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Cash and cash equivalents were $5.43 billion at 2025‑11‑28 and $4.36 billion at 2026‑08‑28.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"5431000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-11-28\",\n        \"filed\": \"2026-01-15\",\n",
+      "evidence_id": "E004",
+      "evidence_ids": [
+        "E012"
+      ]
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The decline in cash – $1.07 billion between FY 2025 and Aug 2026 and $2.18 billion between 2024‑11‑29 and 2025‑11‑28 – reduces the liquidity cushion and may limit the ability to absorb unexpected cash needs.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-1072000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"4359000000 - 5431000000 = -1072000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E041",
+      "evidence_ids": [
+        "E034"
+      ]
+    },
+    {
+      "kind": "scenario",
+      "text": "Because the filing does not disclose any non‑current long‑term debt, the total debt picture is incomplete; hidden debt could increase net‑debt and stress coverage ratios.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing long_term_debt_noncurrent.prior; missing values are not zero.\"\n",
+      "evidence_id": "E035",
+      "evidence_ids": []
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "The $150 million DOJ settlement (cash component) and $1.56 billion acquisition payments recorded in the nine‑month cash‑flow statement will further draw down cash balances.",
+      "source_file": "facts.json",
+      "quote": "      \"acquisition_payments\": {\n        \"tag\": \"us-gaap:PaymentsToAcquireBusinessesNetOfCashAcquired\",\n        \"value\": \"1560000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-11-29\",\n        \"end\": \"2026-08-28\",\n        \"filed\": \"2026-09-22\",\n",
+      "evidence_id": "E019",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "If Adobe must refinance any undisclosed debt amid rising Treasury yields (2‑yr 4.86 % and 10‑yr 5.08 % as of Dec 2026), higher borrowing costs could strain cash flow.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"33.10266159695817490494296578\",\n",
+      "evidence_id": "E020",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What is the amount of non‑current long‑term debt (if any) as of the FY 2025 and FY 2026 reporting dates?",
+    "What are the maturities, interest rates and covenant terms of any existing debt that may need refinancing in the next 12‑24 months?",
+    "What are the expected revenue and cash‑flow contributions from the multi‑year AI partnership with Disney?",
+    "Unresolved_questions_kind_1: unverifiable",
+    "Unresolved_questions_kind_2: unverifiable",
+    "Unresolved_questions_kind_3: unverifiable",
+    "Note: The settlement cash outflow is disclosed in the 8‑K narrative but not quantified in the fact set; the Disney partnership has no disclosed financial terms.",
+    "Unresolved_questions_explanation: The evidence catalog does not contain the specific numbers for non‑current debt, debt maturities, or Disney partnership economics."
+  ]
+}

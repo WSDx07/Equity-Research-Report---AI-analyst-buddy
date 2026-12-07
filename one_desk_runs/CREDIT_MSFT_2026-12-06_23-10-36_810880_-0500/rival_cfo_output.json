@@ -1,0 +1,97 @@
+{
+  "takeaway": {
+    "kind": "fact",
+    "text": "Microsoft’s cash balance has fallen sharply, eroding the cushion that supports its ability to meet debt obligations.",
+    "source_file": "financial_flags.json",
+    "quote": "        }\n      ],\n      \"value\": \"-9307000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"20935000000 - 30242000000 = -9307000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+    "evidence_id": "E035",
+    "evidence_ids": []
+  },
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Cash dropped $654 million between 30 Jun 2026 ($20.935 bn) and 30 Sep 2026 ($20.281 bn), and fell $9.307 bn year‑over‑year from 30 Jun 2025 ($30.242 bn) to 30 Jun 2026.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-654000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"20281000000 - 20935000000 = -654000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E051",
+      "evidence_ids": [
+        "E035"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Defined long‑term debt was $40.294 bn at 30 Jun 2026 (10‑K) and $35.481 bn at 30 Sep 2026 (10‑Q), leaving net debt of $15.2 bn after cash.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": \"40294000000\",\n    \"net_debt_usd\": \"19359000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"50.88069485414618157980989839\",\n",
+      "evidence_id": "E021",
+      "evidence_ids": [
+        "E023"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Investing cash flow was a net outflow of $‑139.5 bn and financing cash flow outflow $‑52.546 bn for FY2025‑06‑01 to 2026‑06‑30, offsetting the $182.9 bn operating cash surplus.",
+      "source_file": "facts.json",
+      "quote": "      \"investing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInInvestingActivities\",\n        \"value\": \"-139500000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-07-01\",\n        \"end\": \"2026-06-30\",\n        \"filed\": \"2026-07-29\",\n",
+      "evidence_id": "E010",
+      "evidence_ids": [
+        "E011"
+      ]
+    },
+    {
+      "kind": "judgment",
+      "text": "An interest‑coverage ratio of ~51× (operating income $155.237 bn ÷ interest expense $3.051 bn) reflects accounting earnings, not cash actually available to service interest.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"155237000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-07-01\",\n        \"end\": \"2026-06-30\",\n        \"filed\": \"2026-07-29\",\n",
+      "evidence_id": "E006",
+      "evidence_ids": [
+        "E007"
+      ]
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "Relying on the high interest‑coverage ratio to claim debt‑service safety ignores the cash‑flow reality that large investing and financing outflows have been depleting liquidity.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"155237000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-07-01\",\n        \"end\": \"2026-06-30\",\n        \"filed\": \"2026-07-29\",\n",
+      "evidence_id": "E006",
+      "evidence_ids": [
+        "E007"
+      ]
+    },
+    {
+      "kind": "judgment",
+      "text": "Stating that operating cash flow exceeds capex ($66.987 bn FY2026) as a safety net overlooks that the net cash‑flow picture is negative when the $‑139.5 bn investing and $‑52.5 bn financing outflows are considered.",
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"cash_from_operations\",\n          \"slot\": \"current\",\n          \"value\": \"182935000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n          \"start\": \"2025-07-01\",\n          \"end\": \"2026-06-30\",\n",
+      "evidence_id": "E025",
+      "evidence_ids": [
+        "E029"
+      ]
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "If the $25 bn senior‑note offering announced on 30 Oct 2026 is fully drawn, net debt could rise to roughly $40 bn while cash remains near $20 bn, cutting the cash‑to‑debt cushion by half.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "The UK CMA’s proposed Strategic Market Status designation for Microsoft’s Business Software Ecosystem could force licensing changes that diminish bundled Azure revenue, pressuring future cash generation.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What proportion of the $25 bn senior‑note proceeds will be allocated to share repurchases, acquisitions, or debt repayment, and on what timetable will the cash be reflected on the balance sheet?",
+    "What are the total obligations that are not captured in the defined‑debt measure (e.g., operating‑lease liabilities, commercial paper, guarantees), and how do they affect leverage?",
+    "What are Microsoft’s FY2027 cash‑flow forecasts after incorporating expected AI‑related capital spending and possible regulatory impacts on Azure revenue?"
+  ]
+}

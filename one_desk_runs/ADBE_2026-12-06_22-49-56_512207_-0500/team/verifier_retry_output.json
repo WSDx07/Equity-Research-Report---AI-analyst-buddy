@@ -1,0 +1,310 @@
+{
+  "marks": [
+    {
+      "line": 17,
+      "value": "150 %",
+      "supported": false,
+      "reason": "The release (EX‑99.1 line 19) says ARR grew “more than 150%”, but no exact numeric fact for 150 % is provided in the filings; the claim cannot be verified."
+    },
+    {
+      "line": 18,
+      "value": "1 billion",
+      "supported": false,
+      "reason": "The statement (EX‑99.1 line 20) mentions “1 billion MAU”, but no XBRL fact or filing excerpt supplies a numeric fact for that count; unsupported."
+    },
+    {
+      "line": 19,
+      "value": "$6.76 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 25 reports “record revenue of $6.76 billion” for Q3 FY2026, matching the claim."
+    },
+    {
+      "line": 19,
+      "value": "13 %",
+      "supported": true,
+      "reason": "EX‑99.1 line 25 includes “13% year‑over‑year growth”, matching the claim."
+    },
+    {
+      "line": 19,
+      "value": "12 %",
+      "supported": true,
+      "reason": "EX‑99.1 line 25 also states “12% in constant currency”, matching the claim."
+    },
+    {
+      "line": 20,
+      "value": "$27.50 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 26 explicitly lists “Total Adobe Annualized Recurring Revenue (“ARR”) exiting the quarter was $27.50 billion”."
+    },
+    {
+      "line": 21,
+      "value": "$2.35 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 27 reports “GAAP operating income … $2.35 billion”."
+    },
+    {
+      "line": 21,
+      "value": "$2.97 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 27 reports “non‑GAAP operating income … $2.97 billion”."
+    },
+    {
+      "line": 22,
+      "value": "$1.83 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 27 reports “GAAP net income … $1.83 billion”."
+    },
+    {
+      "line": 22,
+      "value": "$2.42 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 27 reports “non‑GAAP net income … $2.42 billion”."
+    },
+    {
+      "line": 23,
+      "value": "$2.52 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 28 states “Record Q3 cash flows from operations were $2.52 billion”."
+    },
+    {
+      "line": 24,
+      "value": "$22.16 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 29 lists “Remaining Performance Obligations … $22.16 billion”."
+    },
+    {
+      "line": 25,
+      "value": "$6.56 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 32 reports “Total Customer Group subscription revenue was $6.56 billion”."
+    },
+    {
+      "line": 26,
+      "value": "$1.91 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 33 reports “Business Professionals & Consumers subscription revenue was $1.91 billion”."
+    },
+    {
+      "line": 27,
+      "value": "$4.65 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 34 reports “Creative & Marketing Professionals subscription revenue was $4.65 billion”."
+    },
+    {
+      "line": 28,
+      "value": "4,359 million",
+      "supported": true,
+      "reason": "EX‑99.1 line 104 shows “Cash and cash equivalents | $ | 4,359”."
+    },
+    {
+      "line": 29,
+      "value": "1,597 million",
+      "supported": true,
+      "reason": "EX‑99.1 line 120 lists “Debt | 1,597”."
+    },
+    {
+      "line": 30,
+      "value": "4,766 million",
+      "supported": true,
+      "reason": "EX‑99.1 line 126 lists “Debt | 4,766”."
+    },
+    {
+      "line": 31,
+      "value": "2,523 million",
+      "supported": true,
+      "reason": "EX‑99.1 line 154 lists “Net cash provided by operating activities | 2,523”."
+    },
+    {
+      "line": 46,
+      "value": "36.63 %",
+      "supported": true,
+      "reason": "DESK_METRIC row 69 shows operating margin 36.63 % calculated from operating_income = 8,706,000,000 USD and total_revenue = 23,769,000,000 USD (facts match)."
+    },
+    {
+      "line": 68,
+      "value": "10.53 %",
+      "supported": true,
+      "reason": "DESK_METRIC row 68 computes revenue growth as ((23,769,000,000‑21,505,000,000)/21,505,000,000) × 100 = 10.53 %, using facts for current and prior revenue."
+    },
+    {
+      "line": 69,
+      "value": "36.63 %",
+      "supported": true,
+      "reason": "Same calculation as line 46; supported by the same facts."
+    },
+    {
+      "line": 70,
+      "value": "55.43 %",
+      "supported": true,
+      "reason": "DESK_METRIC row 70 uses net_income = 7,130,000,000 USD and average equity ((11,623,000,000 + 14,105,000,000)/2) = 12,864,000,000 USD, yielding 55.43 %."
+    },
+    {
+      "line": 71,
+      "value": "9,852,000,000 USD",
+      "supported": true,
+      "reason": "DESK_METRIC row 71 subtracts additions_to_property_and_equipment = 179,000,000 USD from cash_from_operations = 10,031,000,000 USD, both present in facts, giving 9,852,000,000 USD."
+    },
+    {
+      "line": 75,
+      "value": "6.80 billion",
+      "supported": false,
+      "reason": "EX‑99.1 line 38 gives a target range “$6.80 billion to $6.85 billion”; the range values are forward‑looking targets, not verified facts."
+    },
+    {
+      "line": 75,
+      "value": "6.85 billion",
+      "supported": false,
+      "reason": "Same as above; target range not supported by a filed fact."
+    },
+    {
+      "line": 76,
+      "value": "4.62",
+      "supported": true,
+      "reason": "EX‑99.1 line 25 reports “Diluted earnings per share was $4.62 on a GAAP basis”."
+    },
+    {
+      "line": 76,
+      "value": "6.13",
+      "supported": true,
+      "reason": "EX‑99.1 line 25 reports “$6.13 on a non‑GAAP basis”."
+    },
+    {
+      "line": 102,
+      "value": "36.63 %",
+      "supported": true,
+      "reason": "Repeats the operating‑margin metric; supported by the same DESK_METRIC row 69 and underlying XBRL facts."
+    },
+    {
+      "line": 50,
+      "value": "23769000000 USD",
+      "supported": true,
+      "reason": "Company fact us‑gaap:Revenues current period equals 23,769,000,000 USD (2024‑11‑30 to 2025‑11‑28)."
+    },
+    {
+      "line": 51,
+      "value": "21505000000 USD",
+      "supported": true,
+      "reason": "Company fact us‑gaap:Revenues prior period equals 21,505,000,000 USD (2023‑12‑02 to 2024‑11‑29)."
+    },
+    {
+      "line": 52,
+      "value": "8706000000 USD",
+      "supported": true,
+      "reason": "Company fact us‑gaap:OperatingIncomeLoss current period equals 8,706,000,000 USD."
+    },
+    {
+      "line": 53,
+      "value": "6741000000 USD",
+      "supported": true,
+      "reason": "Company fact us‑gaap:OperatingIncomeLoss prior period equals 6,741,000,000 USD."
+    },
+    {
+      "line": 54,
+      "value": "7130000000 USD",
+      "supported": true,
+      "reason": "Company fact us‑gaap:NetIncomeLoss current period equals 7,130,000,000 USD."
+    },
+    {
+      "line": 55,
+      "value": "5560000000 USD",
+      "supported": true,
+      "reason": "Company fact us‑gaap:NetIncomeLoss prior period equals 5,560,000,000 USD."
+    },
+    {
+      "line": 56,
+      "value": "16.70 USD/share",
+      "supported": true,
+      "reason": "Company fact us‑gaap:EarningsPerShareDiluted current period equals 16.70 USD per share."
+    },
+    {
+      "line": 57,
+      "value": "12.36 USD/share",
+      "supported": true,
+      "reason": "Company fact us‑gaap:EarningsPerShareDiluted prior period equals 12.36 USD per share."
+    },
+    {
+      "line": 58,
+      "value": "11623000000 USD",
+      "supported": true,
+      "reason": "Company fact us‑gaap:StockholdersEquity current period equals 11,623,000,000 USD."
+    },
+    {
+      "line": 59,
+      "value": "14105000000 USD",
+      "supported": true,
+      "reason": "Company fact us‑gaap:StockholdersEquity prior period equals 14,105,000,000 USD."
+    },
+    {
+      "line": 60,
+      "value": "6210000000 USD",
+      "supported": true,
+      "reason": "Company fact us‑gaap:LongTermDebt current period equals 6,210,000,000 USD."
+    },
+    {
+      "line": 61,
+      "value": "4129000000 USD",
+      "supported": true,
+      "reason": "Company fact us‑gaap:LongTermDebt prior period equals 4,129,000,000 USD."
+    },
+    {
+      "line": 62,
+      "value": "0 USD",
+      "supported": true,
+      "reason": "Company fact us‑gaap:LongTermDebtCurrent current period equals 0 USD."
+    },
+    {
+      "line": 63,
+      "value": "1500000000 USD",
+      "supported": true,
+      "reason": "Company fact us‑gaap:LongTermDebtCurrent prior period equals 1,500,000,000 USD."
+    },
+    {
+      "line": 64,
+      "value": "10031000000 USD",
+      "supported": true,
+      "reason": "Company fact us‑gaap:NetCashProvidedByUsedInOperatingActivities current period equals 10,031,000,000 USD."
+    },
+    {
+      "line": 65,
+      "value": "8056000000 USD",
+      "supported": true,
+      "reason": "Company fact us‑gaap:NetCashProvidedByUsedInOperatingActivities prior period equals 8,056,000,000 USD."
+    },
+    {
+      "line": 66,
+      "value": "179000000 USD",
+      "supported": true,
+      "reason": "Company fact us‑gaap:PaymentsToAcquirePropertyPlantAndEquipment current period equals 179,000,000 USD."
+    },
+    {
+      "line": 67,
+      "value": "183000000 USD",
+      "supported": true,
+      "reason": "Company fact us‑gaap:PaymentsToAcquirePropertyPlantAndEquipment prior period equals 183,000,000 USD."
+    },
+    {
+      "line": 68,
+      "value": "10.53 %",
+      "supported": true,
+      "reason": "DESK_METRIC calculation matches the revenue‑growth formula using the supported revenue facts."
+    },
+    {
+      "line": 69,
+      "value": "36.63 %",
+      "supported": true,
+      "reason": "DESK_METRIC operating‑margin calculation matches the supported operating‑income and revenue facts."
+    },
+    {
+      "line": 70,
+      "value": "55.43 %",
+      "supported": true,
+      "reason": "DESK_METRIC return‑on‑average‑equity uses supported net‑income and equity facts."
+    },
+    {
+      "line": 71,
+      "value": "9852000000 USD",
+      "supported": true,
+      "reason": "DESK_METRIC free‑cash‑flow equals cash‑from‑operations (10,031,000,000) ‑ additions‑to‑property‑and‑equipment (179,000,000), both facts are present."
+    }
+  ]
+}

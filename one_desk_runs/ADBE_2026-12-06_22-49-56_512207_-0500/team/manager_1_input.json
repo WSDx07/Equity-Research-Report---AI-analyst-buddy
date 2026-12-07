@@ -1,0 +1,956 @@
+{
+  "task": "Check all five sections for completeness and consistency; assign issues to each specialist. For each role independently inspect its Insight and the supplied release first paragraph. Fail if the Insight is missing or its claim only restates a figure from that paragraph; consider metric, period, and meaning, not just matching numbers. Use unassessed if the paragraph or evidence is insufficient.",
+  "context": {
+    "sections": [
+      "Overview",
+      "Market Positioning and Growth Outlook",
+      "Valuation Insights",
+      "Future Developments and Strategic Recommendations",
+      "Investment Recommendation"
+    ],
+    "research": {
+      "claims": [
+        {
+          "section": "Overview",
+          "claim": "Adobe’s mission is to empower everyone to create (line 135).",
+          "document": "10-K",
+          "line": 135,
+          "quote": "Adobe’s mission is to empower everyone to create."
+        },
+        {
+          "section": "Overview",
+          "claim": "Adobe’s three reportable segments are Digital Media, Digital Experience and Publishing and Advertising (line 249).",
+          "document": "10-K",
+          "line": 249,
+          "quote": "In fiscal 2025, our business consisted of three reportable segments: Digital Media, Digital Experience and Publishing and Advertising."
+        },
+        {
+          "section": "Overview",
+          "claim": "Revenue for subscription offerings is recognized ratably over the subscription period (line 547).",
+          "document": "10-K",
+          "line": 547,
+          "quote": "Accordingly, revenue for these offerings is recognized ratably over the subscription period during which the cloud services are provided."
+        },
+        {
+          "section": "Overview",
+          "claim": "Adobe reported record Q3 revenue of $6.76 billion, a 13% YoY increase (line 25).",
+          "document": "EX-99.1",
+          "line": 25,
+          "quote": "Adobe achieved record revenue of $6.76 billion in its third quarter of FY2026, which represents 13% year-over-year growth, or 12% in constant currency."
+        },
+        {
+          "section": "Overview",
+          "claim": "Total Annualized Recurring Revenue (ARR) at quarter‑end was $27.50 billion (line 26).",
+          "document": "EX-99.1",
+          "line": 26,
+          "quote": "Total Adobe Annualized Recurring Revenue (“ARR”) exiting the quarter was $27.50 billion."
+        },
+        {
+          "section": "Overview",
+          "claim": "Adobe reached 1 billion monthly active users across creativity and productivity solutions (line 20).",
+          "document": "EX-99.1",
+          "line": 20,
+          "quote": "Achieves major milestone of 1 billion monthly active users (MAU) across creativity and productivity solutions"
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "AI is described as a generational opportunity to serve an increasingly large and diverse customer universe (line 157).",
+          "document": "10-K",
+          "line": 157,
+          "quote": "AI represents a generational opportunity to serve an increasingly large and diverse customer universe."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Adobe’s subscription revenue grew 14% YoY, with Creative & Marketing Professionals contributing $4.65 billion (line 34).",
+          "document": "EX-99.1",
+          "line": 34,
+          "quote": "Creative & Marketing Professionals subscription revenue was $4.65 billion, which represents 13% year-over-year growth, or 12% in constant currency."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Management uses ARR as the key metric for Digital Media health (line 560).",
+          "document": "10-K",
+          "line": 560,
+          "quote": "During fiscal 2025, Annualized Recurring Revenue (“ARR”) was the key performance metric our management used to assess the health and trajectory of our overall Digital Media segment."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Adobe markets solutions directly to enterprise customers through its sales force and field offices (line 256).",
+          "document": "10-K",
+          "line": 256,
+          "quote": "We market our solutions directly to enterprise customers through our sales force and local field offices and directly to businesses and consumers."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Risk factor: failure to innovate effectively could materially hurt results (line 349).",
+          "document": "10-K",
+          "line": 349,
+          "quote": "We participate in rapidly evolving and intensely competitive markets, and, if we do not compete effectively, our business and financial results could materially suffer."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Management states they evaluate acquisitions to accelerate strategy and increase customer value (line 292).",
+          "document": "10-K",
+          "line": 292,
+          "quote": "We evaluate acquisition opportunities to accelerate our strategy, further drive innovation and increase the value we offer to customers."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Firefly models are described as “commercially safe” and trained on data Adobe has rights to use (line 207).",
+          "document": "10-K",
+          "line": 207,
+          "quote": "Firefly models are commercially safe. They are trained on data Adobe has the rights to use."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Risk factor: AI‑related regulatory uncertainty, including the EU AI Act (line 355).",
+          "document": "10-K",
+          "line": 355,
+          "quote": "Some of our operations are subject to the EU AI Act and depending on how the EU AI Act is implemented and interpreted, we may have to adapt our business practices, contractual arrangements and services to comply with such obligations."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Management acknowledges the need to recruit and retain senior talent, noting higher compensation costs may not be offset (line 386).",
+          "document": "10-K",
+          "line": 386,
+          "quote": "We have experienced, and may continue to experience, higher compensation costs to retain and recruit senior management or highly skilled personnel that may not be offset by innovation, improved productivity or increased sales."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Management believes the company’s strategy is to increase revenue from existing users, attract new customers, and grow recurring revenue (line 574).",
+          "document": "10-K",
+          "line": 574,
+          "quote": "Overall, our strategy is designed to increase our revenue with existing users, continue to attract new customers, and grow our recurring and predictable revenue stream that is recognized ratably."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Judgment – Recommendation: Continue expanding the freemium user acquisition model to deepen engagement, as management explicitly cites this as a growth lever (line 23).",
+          "document": "EX-99.1",
+          "line": 23,
+          "quote": "We are expanding our user base through a freemium strategy and deepening engagement with agentic experiences to deliver long-term durable growth."
+        }
+      ],
+      "gaps": [
+        "No third‑party verification of AI model safety or data‑rights compliance (Business item 1, lines 207‑208).",
+        "Segment cost detail and profitability breakdown are not provided in the excerpt of the financial statements (Financial Statements item 8, Note 2 missing).",
+        "Quantitative impact of cross‑segment integration on revenue is not disclosed (MD&A item 7, lines 566‑572).",
+        "Forward‑looking financial targets are presented without accompanying probability assessments (EX‑99.1 forward‑looking statements, lines 52‑54).",
+        "Specific timelines or milestones for upcoming AI product launches are absent; only high‑level AI opportunity language is present (Business item 1, line 157).",
+        "10-K Item 1: No independent third‑party verification is provided for statements about AI model safety, data rights, or product performance – evidence exists only in the company’s own description.",
+        "10-K Item 1: 5 source line numbers corrected using unique exact quotations in this item; claim meaning still requires review.",
+        "10-K Item 1: 10 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 1A: Line 348 – The statement that “there can be no assurance that our new or enhanced solutions and AI innovations will be successful, adopted or monetizable” is forward‑looking; no evidence is provided in the filing to confirm actual success or adoption.",
+        "10-K Item 1A: Line 354 – “If our AI development, deployment, content labeling or governance is ineffective or inadequate, it may result in incidents …” is a conditional risk claim; the filing does not include any concrete incidents to verify this risk.",
+        "10-K Item 1A: Line 356 – “Uncertainty around new and evolving AI uses may require significant, additional investment …” is speculative; no specific investment amounts or outcomes are disclosed.",
+        "10-K Item 1A: Line 387 – “Service interruptions or failures of our information technology systems or those of third parties may impair the availability of our solutions” is a potential event; no historical outage data is presented.",
+        "10-K Item 1A: Line 389 – “It is also possible that hardware or software failures … could result in data loss or corruption” is a possibility; no actual incidents are reported in the excerpt.",
+        "10-K Item 1A: Line 460‑461 – Statements about hedging activities “have not, and may not in the future, offset more than a portion of the adverse financial impact” lack quantitative evidence of hedge effectiveness.",
+        "10-K Item 1A: 4 source line numbers corrected using unique exact quotations in this item; claim meaning still requires review.",
+        "10-K Item 1A: 19 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 7: Lines 557‑562 contain Management’s qualitative assessment of ‘strong demand’ and growth drivers, but no external market data or third‑party verification is provided in this excerpt to substantiate the demand claim.",
+        "10-K Item 7: Lines 566‑572 discuss cross‑segment integration benefits and revenue attribution between customer groups; the actual quantitative impact of such integrations on revenue is not disclosed here, leaving the magnitude of the benefit unclear.",
+        "10-K Item 7: Lines 577‑579 outline macroeconomic risk exposures; while risks are identified, the filing does not quantify potential financial impacts, so the materiality of those risks remains uncertain.",
+        "10-K Item 7: 2 source line numbers corrected using unique exact quotations in this item; claim meaning still requires review.",
+        "10-K Item 7: 60 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 8: Lines where management uses forward‑looking language (e.g., “we intend to”, “we plan to”) are not present in the excerpt; any such statements would be recorded as gaps.",
+        "10-K Item 8: The filing references Note 2 for segment details, but the full content of Note 2 is not provided; detailed segment cost allocations beyond the summary tables are therefore gaps.",
+        "10-K Item 8: The description of the goodwill impairment qualitative assessment (line 1541) states no impairment was found, but the underlying qualitative criteria and any quantitative numbers are not disclosed – gap in supporting evidence.",
+        "10-K Item 8: Legal proceedings (lines 1843‑1852) describe ongoing FTC and DOJ actions, but no quantified potential liability is disclosed – gap in estimating financial impact.",
+        "10-K Item 8: 47 claims omitted because their source line or quotation did not match this item."
+      ],
+      "insight": "Insight: AI represents a generational opportunity to serve an increasingly large and diverse customer universe — 10-K line 157"
+    },
+    "financial": {
+      "observations": [
+        "Total revenue for the three‑month period ended August 28 2026 was $6,760 million — 10‑Q line 72: Total revenue | $ | 6,760 | | | $ | 5,988 | | | $ | 19,776 | | | $ | 17,575",
+        "Subscription revenue for the quarter was $6,582 million — 10‑Q line 69: Subscription | $ | 6,582 | | | $ | 5,791 | | | $ | 19,196 | | | $ | 16,915",
+        "Product revenue for the quarter was $67 million — 10‑Q line 70: Product | 67 | | | 68 | | | 246 | | | 251",
+        "Services and other revenue for the quarter was $111 million — 10‑Q line 71: Services and other | 111 | | | 129 | | | 334 | | | 409",
+        "GAAP operating income for the quarter was $2,354 million — 10‑Q line 85: Operating income | 2,354 | | | 2,173 | | | 7,010 | | | 6,445",
+        "GAAP net income for the quarter was $1,827 million — 10‑Q line 93: Net income | $ | 1,827 | | | $ | 1,772 | | | $ | 5,428 | | | $ | 5,274",
+        "Diluted earnings per share (GAAP) for the quarter was $4.62 — 10‑Q line 96: Diluted net income per share | $ | 4.62 | | | $ | 4.18 | | | $ | 13.47 | | | $ | 12.26",
+        "Cash and cash equivalents at period end were $4,359 million — 10‑Q line 104: Cash and cash equivalents | $ | 4,359 | | | $ | 5,431",
+        "Current portion of debt (short‑term debt) was $1,597 million — 10‑Q line 120: Debt | $ | 1,597 | | | —",
+        "Long‑term debt (non‑current) was $4,766 million — 10‑Q line 126: Debt | $ | 4,766 | | | $ | 6,210"
+      ],
+      "gaps": [
+        "The FY 2025 full‑year revenue, operating income, net income, EPS, cash, and debt figures are not presented in any quoted line of the 10‑K excerpt; therefore a citation cannot be provided for those amounts.",
+        "The 10‑K excerpt does not contain a line that quantifies the contribution of AI‑first ARR growth (stated in the press release) to revenue, so the driver cannot be directly linked to a filing line.",
+        "The filing does not disclose a detailed reconciliation of non‑GAAP operating income to GAAP operating income for the quarter beyond the summary tables, limiting insight into the impact of stock‑based compensation and other adjustments.",
+        "Segment‑level revenue breakdown (Digital Media vs Digital Experience vs Publishing & Advertising) is referenced in the MD&A but no numeric segment totals appear in the quoted lines."
+      ],
+      "insight": "Product revenue was only $67 million, showing that subscription services dominate Adobe’s revenue mix — 10‑Q line 70: Product | 67 | | | 68 | | | 246 | | | 251"
+    },
+    "advisor": {
+      "recommendation": "Buy",
+      "thesis": "Adobe delivers strong profitability and high returns on equity while generating ample free cash flow, underscoring the durability of its subscription business. Management’s emphasis on AI as a generational growth lever and the continued expansion of its user base support a positive outlook. However, the company faces competitive and regulatory headwinds that could constrain innovation and margin expansion, and the lack of third‑party validation for AI model safety introduces uncertainty. On balance, the earnings power and cash generation outweigh these concerns, leading to a favorable investment case.",
+      "deciding_metric": "operating_margin_percent",
+      "risks": [
+        "Innovation risk – failure to keep pace with rapid technological change could materially hurt results — 10-K line 346: We may be unsuccessful at innovating in response to rapid technological or industry changes to meet customer needs, which could cause our business and financial results to suffer materially."
+      ],
+      "insight": "Insight: AI represents a generational opportunity to serve an increasingly large and diverse customer universe — 10-K line 157: AI represents a generational opportunity to serve an increasingly large and diverse customer universe."
+    },
+    "release_first_paragraph": {
+      "status": "unavailable",
+      "document": "EX-99.1",
+      "line": null,
+      "text": "",
+      "limitation": "Could not identify the release's first paragraph from saved text."
+    },
+    "facts": {
+      "company": {
+        "ticker": "ADBE",
+        "name": "ADOBE INC.",
+        "cik": 796343,
+        "source": "https://www.sec.gov/files/company_tickers.json"
+      },
+      "as_of": "2026-12-06",
+      "retrieved_at": "2026-12-06T22:50:14.100583-05:00",
+      "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000796343.json",
+      "fiscal_year_end": "2025-11-28",
+      "prior_fiscal_year_end": "2024-11-29",
+      "preferred_10k_accession": "0000796343-26-000003",
+      "concepts": {
+        "total_revenue": {
+          "tag": "us-gaap:Revenues",
+          "unit": "USD",
+          "current": {
+            "val": 23769000000,
+            "start": "2024-11-30",
+            "end": "2025-11-28",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 21505000000,
+            "start": "2023-12-02",
+            "end": "2024-11-29",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "operating_income": {
+          "tag": "us-gaap:OperatingIncomeLoss",
+          "unit": "USD",
+          "current": {
+            "val": 8706000000,
+            "start": "2024-11-30",
+            "end": "2025-11-28",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 6741000000,
+            "start": "2023-12-02",
+            "end": "2024-11-29",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "net_income": {
+          "tag": "us-gaap:NetIncomeLoss",
+          "unit": "USD",
+          "current": {
+            "val": 7130000000,
+            "start": "2024-11-30",
+            "end": "2025-11-28",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 5560000000,
+            "start": "2023-12-02",
+            "end": "2024-11-29",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "diluted_eps": {
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "unit": "USD/shares",
+          "current": {
+            "val": 16.7,
+            "start": "2024-11-30",
+            "end": "2025-11-28",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 12.36,
+            "start": "2023-12-02",
+            "end": "2024-11-29",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "stockholders_equity": {
+          "tag": "us-gaap:StockholdersEquity",
+          "unit": "USD",
+          "current": {
+            "val": 11623000000,
+            "end": "2025-11-28",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 14105000000,
+            "end": "2024-11-29",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "cash_and_cash_equivalents": {
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "unit": "USD",
+          "current": {
+            "val": 5431000000,
+            "end": "2025-11-28",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 7613000000,
+            "end": "2024-11-29",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "long_term_debt_noncurrent": {
+          "tag": "us-gaap:LongTermDebt",
+          "unit": "USD",
+          "current": {
+            "val": 6210000000,
+            "end": "2025-11-28",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 4129000000,
+            "end": "2024-11-29",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "long_term_debt_current": {
+          "tag": "us-gaap:LongTermDebtCurrent",
+          "unit": "USD",
+          "current": {
+            "val": 0,
+            "end": "2025-11-28",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 1500000000,
+            "end": "2024-11-29",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "cash_from_operations": {
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "unit": "USD",
+          "current": {
+            "val": 10031000000,
+            "start": "2024-11-30",
+            "end": "2025-11-28",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 8056000000,
+            "start": "2023-12-02",
+            "end": "2024-11-29",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "additions_to_property_and_equipment": {
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "unit": "USD",
+          "current": {
+            "val": 179000000,
+            "start": "2024-11-30",
+            "end": "2025-11-28",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 183000000,
+            "start": "2023-12-02",
+            "end": "2024-11-29",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        }
+      }
+    },
+    "calculator_results": {
+      "revenue_growth_percent": "10.52778423622413392234364101",
+      "operating_margin_percent": "36.62754007320459421936135302",
+      "return_on_average_equity_percent": "55.42599502487562189054726368",
+      "debt_to_equity": null,
+      "free_cash_flow_usd": "9852000000",
+      "price_to_earnings": null,
+      "inputs": {
+        "price_usd_per_share": null,
+        "price_date": null,
+        "price_source": null,
+        "debt_tag": "us-gaap:LongTermDebt"
+      }
+    },
+    "financialdatasets_crosscheck": {
+      "source": "https://api.financialdatasets.ai/financials/",
+      "retrieved_at": "2026-12-06T22:50:15.426315-05:00",
+      "analysis_date": "2026-12-06",
+      "basis": "Both sources derive from SEC filings; numeric agreement does not independently establish correctness or definition equivalence.",
+      "rows": [
+        {
+          "concept": "total_revenue",
+          "period_label": "current",
+          "sec_tag": "us-gaap:Revenues",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 23769000000,
+            "start": "2024-11-30",
+            "end": "2025-11-28",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "revenue",
+          "provider_fact": {
+            "ticker": "ADBE",
+            "report_period": "2025-11-28",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-01-15",
+            "accession_number": "0000796343-26-000003",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/0000796343-26-000003-index.htm",
+            "value": "23769000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "total_revenue",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:Revenues",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 21505000000,
+            "start": "2023-12-02",
+            "end": "2024-11-29",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "revenue"
+        },
+        {
+          "concept": "operating_income",
+          "period_label": "current",
+          "sec_tag": "us-gaap:OperatingIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 8706000000,
+            "start": "2024-11-30",
+            "end": "2025-11-28",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "operating_income",
+          "provider_fact": {
+            "ticker": "ADBE",
+            "report_period": "2025-11-28",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-01-15",
+            "accession_number": "0000796343-26-000003",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/0000796343-26-000003-index.htm",
+            "value": "8706000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "operating_income",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:OperatingIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 6741000000,
+            "start": "2023-12-02",
+            "end": "2024-11-29",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "operating_income"
+        },
+        {
+          "concept": "net_income",
+          "period_label": "current",
+          "sec_tag": "us-gaap:NetIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 7130000000,
+            "start": "2024-11-30",
+            "end": "2025-11-28",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "net_income",
+          "provider_fact": {
+            "ticker": "ADBE",
+            "report_period": "2025-11-28",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-01-15",
+            "accession_number": "0000796343-26-000003",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/0000796343-26-000003-index.htm",
+            "value": "7130000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "net_income",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:NetIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 5560000000,
+            "start": "2023-12-02",
+            "end": "2024-11-29",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "net_income"
+        },
+        {
+          "concept": "diluted_eps",
+          "period_label": "current",
+          "sec_tag": "us-gaap:EarningsPerShareDiluted",
+          "sec_unit": "USD/shares",
+          "sec_fact": {
+            "val": 16.7,
+            "start": "2024-11-30",
+            "end": "2025-11-28",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "earnings_per_share_diluted",
+          "provider_fact": {
+            "ticker": "ADBE",
+            "report_period": "2025-11-28",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-01-15",
+            "accession_number": "0000796343-26-000003",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/0000796343-26-000003-index.htm",
+            "value": "16.7"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "diluted_eps",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:EarningsPerShareDiluted",
+          "sec_unit": "USD/shares",
+          "sec_fact": {
+            "val": 12.36,
+            "start": "2023-12-02",
+            "end": "2024-11-29",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "earnings_per_share_diluted"
+        },
+        {
+          "concept": "stockholders_equity",
+          "period_label": "current",
+          "sec_tag": "us-gaap:StockholdersEquity",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 11623000000,
+            "end": "2025-11-28",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "balance_sheets",
+          "provider_field": "shareholders_equity",
+          "provider_fact": {
+            "ticker": "ADBE",
+            "report_period": "2025-11-28",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-01-15",
+            "accession_number": "0000796343-26-000003",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/0000796343-26-000003-index.htm",
+            "value": "11623000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "stockholders_equity",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:StockholdersEquity",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 14105000000,
+            "end": "2024-11-29",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "balance_sheets",
+          "provider_field": "shareholders_equity"
+        },
+        {
+          "concept": "cash_and_cash_equivalents",
+          "period_label": "current",
+          "sec_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 5431000000,
+            "end": "2025-11-28",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "cash_and_cash_equivalents",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 7613000000,
+            "end": "2024-11-29",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_noncurrent",
+          "period_label": "current",
+          "sec_tag": "us-gaap:LongTermDebt",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 6210000000,
+            "end": "2025-11-28",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_noncurrent",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:LongTermDebt",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 4129000000,
+            "end": "2024-11-29",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_current",
+          "period_label": "current",
+          "sec_tag": "us-gaap:LongTermDebtCurrent",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 0,
+            "end": "2025-11-28",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_current",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:LongTermDebtCurrent",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 1500000000,
+            "end": "2024-11-29",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "cash_from_operations",
+          "period_label": "current",
+          "sec_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 10031000000,
+            "start": "2024-11-30",
+            "end": "2025-11-28",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "cash_flow_statements",
+          "provider_field": "net_cash_flow_from_operations",
+          "provider_fact": {
+            "ticker": "ADBE",
+            "report_period": "2025-11-28",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-01-15",
+            "accession_number": "0000796343-26-000003",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/0000796343-26-000003-index.htm",
+            "value": "10031000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "cash_from_operations",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 8056000000,
+            "start": "2023-12-02",
+            "end": "2024-11-29",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "cash_flow_statements",
+          "provider_field": "net_cash_flow_from_operations"
+        },
+        {
+          "concept": "additions_to_property_and_equipment",
+          "period_label": "current",
+          "sec_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 179000000,
+            "start": "2024-11-30",
+            "end": "2025-11-28",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "additions_to_property_and_equipment",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 183000000,
+            "start": "2023-12-02",
+            "end": "2024-11-29",
+            "accn": "0000796343-26-000003",
+            "filed": "2026-01-15",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        }
+      ],
+      "status": "completed"
+    },
+    "automatic_checks": {
+      "research_issues": [
+        "Claim 1 includes a number that is not present in its quoted line.",
+        "Claim 2 includes a number that is not present in its quoted line.",
+        "Claim 3 includes a number that is not present in its quoted line.",
+        "Claim 4 includes a number that is not present in its quoted line.",
+        "Claim 5 includes a number that is not present in its quoted line.",
+        "Claim 6 includes a number that is not present in its quoted line.",
+        "Claim 7 includes a number that is not present in its quoted line.",
+        "Claim 8 includes a number that is not present in its quoted line.",
+        "Claim 9 includes a number that is not present in its quoted line.",
+        "Claim 10 includes a number that is not present in its quoted line.",
+        "Claim 11 includes a number that is not present in its quoted line.",
+        "Claim 12 includes a number that is not present in its quoted line.",
+        "Claim 13 includes a number that is not present in its quoted line.",
+        "Claim 14 includes a number that is not present in its quoted line.",
+        "Claim 15 includes a number that is not present in its quoted line.",
+        "Claim 16 includes a number that is not present in its quoted line.",
+        "Claim 17 includes a number that is not present in its quoted line.",
+        "Insight needs a filing, line number, and exact quote from that line.",
+        "The first release paragraph could not be identified; the Insight cannot pass the headline check."
+      ],
+      "financial_issues": [
+        "Insight must be one line beginning exactly with \"Insight:\".",
+        "Insight needs a filing, line number, and exact quote from that line.",
+        "The first release paragraph could not be identified; the Insight cannot pass the headline check.",
+        "Observation 1: 6,760: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+        "Observation 2: 6,582: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+        "Observation 3: 67: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+        "Observation 4: 111: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+        "Observation 5: 2,354: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+        "Observation 6: 1,827: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+        "Observation 7: 4.62: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+        "Observation 8: 4,359: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+        "Observation 9: 1,597: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+        "Observation 10: 4,766: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation."
+      ],
+      "advisor_issues": [
+        "The first release paragraph could not be identified; the Insight cannot pass the headline check."
+      ]
+    }
+  },
+  "expected_output": "Return issue lists by role and unresolved overall issues. Set research_insight, financial_insight and advisor_insight to objects with status pass, fail or unassessed and a reason."
+}

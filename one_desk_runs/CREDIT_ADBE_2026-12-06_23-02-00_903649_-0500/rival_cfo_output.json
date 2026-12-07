@@ -1,0 +1,207 @@
+{
+  "takeaway": null,
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Cash on hand fell from $5.431 bn as of 2025‑11‑28 to $4.359 bn as of 2026‑08‑28, a decline of $1.072 bn (‑19.7%).",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"5431000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-11-28\",\n        \"filed\": \"2026-01-15\",\n",
+      "evidence_id": "E004",
+      "evidence_ids": [
+        "E012",
+        "E041"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Net financing cash flow was –$6.814 bn for the nine‑month period 2025‑11‑29 to 2026‑08‑28, indicating large cash outflows for debt‑related activities, share repurchases or other financing uses.",
+      "source_file": "facts.json",
+      "quote": "      \"financing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInFinancingActivities\",\n        \"value\": \"-6814000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-11-29\",\n        \"end\": \"2026-08-28\",\n        \"filed\": \"2026-09-22\",\n",
+      "evidence_id": "E018",
+      "evidence_ids": [
+        "E010"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Acquisition payments net of cash acquired totaled $1.56 bn during the same nine‑month period, further draining cash.",
+      "source_file": "facts.json",
+      "quote": "      \"acquisition_payments\": {\n        \"tag\": \"us-gaap:PaymentsToAcquireBusinessesNetOfCashAcquired\",\n        \"value\": \"1560000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-11-29\",\n        \"end\": \"2026-08-28\",\n        \"filed\": \"2026-09-22\",\n",
+      "evidence_id": "E019",
+      "evidence_ids": [
+        "E011"
+      ]
+    },
+    {
+      "kind": "unverifiable",
+      "text": "The company’s defined long‑term debt is not disclosed; the financial‑flags file flags “Rising debt (defined coverage)” as insufficient evidence because prior‑period debt values are missing.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing long_term_debt_noncurrent.prior; missing values are not zero.\"\n",
+      "evidence_id": "E035",
+      "evidence_ids": []
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "Interest‑coverage of 33× is based on accounting operating income ($8.706 bn) rather than cash‑generated earnings; with cash declining and large financing outflows, the high ratio may overstate Adobe’s ability to meet interest in a cash‑tight environment.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"8706000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2024-11-30\",\n        \"end\": \"2025-11-28\",\n        \"filed\": \"2026-01-15\",\n",
+      "evidence_id": "E005",
+      "evidence_ids": [
+        "E006"
+      ]
+    },
+    {
+      "kind": "scenario",
+      "text": "The bullish view that Microsoft’s licensing scrutiny will benefit Adobe assumes regulatory outcomes that could open cloud markets to competitors, but the actual impact on Adobe’s subscription growth is uncertain.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "Rising Treasury yields (2‑yr 4.86 % and 10‑yr 5.08 % as of early Dec 2026) could increase the cost of refinancing any undisclosed debt, pressuring cash flow.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "The $150 million DOJ settlement (cash component $75 m) will reduce cash reserves and may entail additional compliance costs, adding near‑term liquidity pressure.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "If the Disney AI alliance fails to generate the expected premium pricing, Adobe may miss a key growth catalyst that investors are counting on.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "The performance‑share program ties large equity awards to share‑price and sales growth; if targets are missed, cash payouts could rise while equity dilution may affect market perception.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "Potential regulatory actions on Microsoft or EU SAP could reshape the competitive landscape, but their net effect on Adobe’s revenue mix is unclear.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "Continued high financing cash outflows suggest Adobe may be using cash for share buybacks or debt repayment; if debt levels are larger than disclosed, future cash requirements could increase.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "Operating cash flow, while strong, may be partially offset by increased working‑capital needs as subscription base expands, a factor not captured in the current cash‑flow‑less‑capex metric.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "The ongoing AI development spend (not disclosed) could rise sharply, pressuring margins and cash if revenue does not keep pace.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "If Adobe’s acquisition strategy accelerates, additional purchase‑price cash outflows could further erode the cash cushion.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "Any adverse change in foreign‑exchange rates (USD strength) could reduce the dollar value of overseas cash and earnings, affecting overall liquidity.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "Potential covenant breaches could arise if cash‑flow‑less‑capex declines, though covenant details are not publicly disclosed.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "The market’s current BBB‑spread (117 bp) could widen sharply if cash declines continue, raising borrowing costs.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "Future macro‑economic slowdown could curb subscription renewal rates, reducing operating cash flow.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "Upcoming regulatory decisions on Microsoft’s licensing may reduce competitive barriers for Adobe, but could also trigger antitrust scrutiny on Adobe’s own subscription contracts.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "Adobe’s heavy reliance on cloud‑infrastructure providers (AWS, Azure, GCP) means any price hikes from those vendors would increase operating costs.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "If the AI partnership with Disney leads to joint marketing spend, cash outflow could increase before any revenue benefit materializes.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "Potential share‑repurchase programs could further shrink cash balances.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What is the total amount and maturity profile of Adobe’s defined long‑term debt (both current and non‑current), given the missing data in the filings? (evidence gap – no long‑term‑debt figures are present in the catalog) (kind: unresolved_question)",
+    "How much incremental revenue and cash flow will the multi‑year AI partnership with Disney generate, since the filing disclosed no financial terms? (evidence gap – partnership terms not disclosed) (kind: unresolved_question)",
+    "What are the cash requirements and timing of Adobe’s performance‑share program and the $150 million DOJ settlement, and how might they affect liquidity in FY 2027? (evidence gap – settlement amount and program cash impact not in the catalog) (kind: unresolved_question)"
+  ]
+}

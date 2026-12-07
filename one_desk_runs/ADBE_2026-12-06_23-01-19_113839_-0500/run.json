@@ -1,0 +1,24 @@
+{
+  "started_at": "2026-12-06T23:01:19.113839-05:00",
+  "input": "ADBE",
+  "parts": [
+    {
+      "part": "pick",
+      "seconds": 0.0,
+      "ticker": "ADBE"
+    },
+    {
+      "part": "agent team",
+      "seconds": 282.27
+    },
+    {
+      "part": "worksheet",
+      "seconds": 6.75
+    }
+  ],
+  "run_dir": "C:\\Users\\Shlok Bairagi\\Desktop\\Fin Master AI\\FIN 671\\one_desk_runs\\ADBE_2026-12-06_23-01-19_113839_-0500",
+  "error": "ValueError: Final report does not contain the team's verified report",
+  "failed_part": "hook",
+  "failed_part_seconds": 0.03,
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Shlok Bairagi\\Desktop\\Fin Master AI\\FIN 671\\one_desk.py\", line 527, in run\n    worksheet_hook(report_path, worksheet, verified, team, ROOT / \"docs\" / \"lab07_worksheet_rules.md\", seeker_report)\n  File \"C:\\Users\\Shlok Bairagi\\Desktop\\Fin Master AI\\FIN 671\\one_desk.py\", line 174, in worksheet_hook\n    raise ValueError(\"Final report does not contain the team's verified report\")\nValueError: Final report does not contain the team's verified report\n"
+}

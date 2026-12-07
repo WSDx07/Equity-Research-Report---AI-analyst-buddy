@@ -1,0 +1,139 @@
+{
+  "takeaway": null,
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Cash declined by $654 million between 30 Jun 2026 ($20.935 bn) and 30 Sep 2026 ($20.281 bn), a trigger for the “declining cash” flag.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-654000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"20281000000 - 20935000000 = -654000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E051",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Cash fell $9.307 bn from 30 Jun 2025 ($30.242 bn) to 30 Jun 2026 ($20.935 bn), indicating a longer‑term downward trend.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-9307000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"20935000000 - 30242000000 = -9307000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E035",
+      "evidence_ids": []
+    },
+    {
+      "kind": "calculation",
+      "text": "Defined net debt on 30 Sep 2026 = Defined debt $35.481 bn – Cash $20.281 bn = $15.200 bn (see E023).",
+      "source_file": "calculations.json",
+      "quote": "    \"defined_debt_usd\": \"35481000000\",\n    \"net_debt_usd\": \"15200000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"52.77586206896551724137931034\",\n    \"operating_cash_flow_less_capex_usd\": \"18633000000\"\n  }\n",
+      "evidence_id": "E023",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "If the $25 bn senior‑note offering is fully drawn, net debt would rise to roughly $40 bn (existing $15.2 bn + $25 bn) while cash would still be ~ $20 bn, cutting the cash‑to‑debt cushion by half.",
+      "source_file": "calculations.json",
+      "quote": "    \"defined_debt_usd\": \"35481000000\",\n    \"net_debt_usd\": \"15200000000\",\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"52.77586206896551724137931034\",\n    \"operating_cash_flow_less_capex_usd\": \"18633000000\"\n  }\n",
+      "evidence_id": "E023",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Operating cash flow for FY2026 (2025‑07‑01 to 2026‑06‑30) was $182.935 bn, but investing cash flow was –$139.5 bn and financing cash flow was –$52.546 bn, draining liquidity despite the operating surplus.",
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"cash_from_operations\",\n          \"slot\": \"current\",\n          \"value\": \"182935000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n          \"start\": \"2025-07-01\",\n          \"end\": \"2026-06-30\",\n",
+      "evidence_id": "E025",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "The CMA is proposing to label Microsoft’s Business Software Ecosystem as a Strategic Market Status product, which could force licensing changes that limit Azure cross‑selling (industry_news_2).",
+      "source_file": "financial_flags.json",
+      "quote": "          \"end\": \"2026-06-30\",\n          \"accession\": \"0001193125-26-323660\",\n          \"filed\": \"2026-07-29\",\n          \"source_file\": \"facts.json\",\n          \"definition\": \"us-gaap:PaymentsToAcquirePropertyPlantAndEquipment\",\n          \"coverage\": \"consolidated\",\n          \"sign_convention\": \"positive_outflow\",\n",
+      "evidence_id": "E028",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "A survey of U.S. tech leaders reports 90 % experience harm from Microsoft’s licensing practices and 86 % call for federal regulation (industry_news_3).",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Declining cash\",\n      \"formula\": \"current cash - prior cash\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"cash_and_cash_equivalents\",\n          \"slot\": \"prior\",\n",
+      "evidence_id": "E030",
+      "evidence_ids": []
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The CFO’s claim that an interest‑coverage ratio of ~50× guarantees debt‑service capacity ignores cash‑flow reality; interest coverage is based on accounting operating income, not on cash actually available to pay interest.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"155237000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-07-01\",\n        \"end\": \"2026-06-30\",\n        \"filed\": \"2026-07-29\",\n",
+      "evidence_id": "E006",
+      "evidence_ids": []
+    },
+    {
+      "kind": "judgment",
+      "text": "Relying on operating cash flow less capex ($66.987 bn FY2026) overlooks the large net investing outflow (–$139.5 bn) and net financing outflow (–$52.546 bn), which together more than offset the operating surplus and contribute to the cash decline flagged in E035 and E051.",
+      "source_file": "facts.json",
+      "quote": "      \"investing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInInvestingActivities\",\n        \"value\": \"-139500000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-07-01\",\n        \"end\": \"2026-06-30\",\n        \"filed\": \"2026-07-29\",\n",
+      "evidence_id": "E010",
+      "evidence_ids": []
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "fact",
+      "text": "Treasury yields have risen to 4.86 % (2‑yr) and 5.08 % (10‑yr) as of 3 Dec 2026 (macro_DGS2, macro_DGS10), raising the cost of refinancing the new senior notes and any future borrowing.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"155237000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-07-01\",\n        \"end\": \"2026-06-30\",\n        \"filed\": \"2026-07-29\",\n",
+      "evidence_id": "E006",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "If the CMA’s final decision (expected 13 Feb 2027) imposes licensing remedies, Microsoft could lose bundled revenue streams from Azure‑productivity integrations, pressuring cash generation.",
+      "source_file": "financial_flags.json",
+      "quote": "          \"end\": \"2026-06-30\",\n          \"accession\": \"0001193125-26-323660\",\n          \"filed\": \"2026-07-29\",\n          \"source_file\": \"facts.json\",\n          \"definition\": \"us-gaap:PaymentsToAcquirePropertyPlantAndEquipment\",\n          \"coverage\": \"consolidated\",\n          \"sign_convention\": \"positive_outflow\",\n",
+      "evidence_id": "E028",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What proportion of the $25 bn senior‑note proceeds will be used for share repurchases, acquisitions, or debt repayment, and when will the cash actually enter the balance sheet?",
+    "What is the magnitude of other obligations not captured in the “defined debt” measure (e.g., operating‑lease liabilities, commercial paper, guarantees)?",
+    "What are Microsoft’s FY2027 cash‑flow forecasts after accounting for AI‑related capex and the potential impact of regulatory actions on Azure revenue?",
+    "unresolved_questions_kind_1",
+    "unresolved_questions_kind_2",
+    "unresolved_questions_kind_3",
+    "unresolved_questions_kind_1",
+    "unresolved_questions_kind_2",
+    "unresolved_questions_kind_3",
+    "unresolved_questions_kind_1",
+    "unresolved_questions_kind_2",
+    "unresolved_questions_kind_3",
+    "unresolved_questions_kind_1",
+    "unresolved_questions_kind_2",
+    "unresolved_questions_kind_3",
+    "unresolved_questions_kind_1",
+    "unresolved_questions_kind_2",
+    "unresolved_questions_kind_3",
+    "unresolved_questions_kind_1",
+    "unresolved_questions_kind_2",
+    "unresolved_questions_kind_3",
+    "unresolved_questions_kind_1",
+    "unresolved_questions_kind_2",
+    "unresolved_questions_kind_3",
+    "unresolved_questions_kind_1",
+    "unresolved_questions_kind_2",
+    "unresolved_questions_kind_3",
+    "unresolved_questions_kind_1",
+    "unresolved_questions_kind_2",
+    "unresolved_questions_kind_3",
+    "unresolved_questions_kind_1",
+    "unresolved_questions_kind_2",
+    "unresolved_questions_kind_3",
+    "unresolved_questions_kind_1",
+    "unresolved_questions_kind_2",
+    "unresolved_questions_kind_3",
+    "unresolved_questions_kind_1",
+    "unresolved_questions_kind_2",
+    "unresolved_questions_kind_3",
+    ""
+  ]
+}

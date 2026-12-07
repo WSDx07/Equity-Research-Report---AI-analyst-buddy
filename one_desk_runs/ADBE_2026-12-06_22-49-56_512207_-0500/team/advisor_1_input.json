@@ -1,0 +1,197 @@
+{
+  "task": "Synthesize the specialist evidence into an investment view.",
+  "context": {
+    "research": {
+      "claims": [
+        {
+          "section": "Overview",
+          "claim": "Adobe’s mission is to empower everyone to create (line 135).",
+          "document": "10-K",
+          "line": 135,
+          "quote": "Adobe’s mission is to empower everyone to create."
+        },
+        {
+          "section": "Overview",
+          "claim": "Adobe’s three reportable segments are Digital Media, Digital Experience and Publishing and Advertising (line 249).",
+          "document": "10-K",
+          "line": 249,
+          "quote": "In fiscal 2025, our business consisted of three reportable segments: Digital Media, Digital Experience and Publishing and Advertising."
+        },
+        {
+          "section": "Overview",
+          "claim": "Revenue for subscription offerings is recognized ratably over the subscription period (line 547).",
+          "document": "10-K",
+          "line": 547,
+          "quote": "Accordingly, revenue for these offerings is recognized ratably over the subscription period during which the cloud services are provided."
+        },
+        {
+          "section": "Overview",
+          "claim": "Adobe reported record Q3 revenue of $6.76 billion, a 13% YoY increase (line 25).",
+          "document": "EX-99.1",
+          "line": 25,
+          "quote": "Adobe achieved record revenue of $6.76 billion in its third quarter of FY2026, which represents 13% year-over-year growth, or 12% in constant currency."
+        },
+        {
+          "section": "Overview",
+          "claim": "Total Annualized Recurring Revenue (ARR) at quarter‑end was $27.50 billion (line 26).",
+          "document": "EX-99.1",
+          "line": 26,
+          "quote": "Total Adobe Annualized Recurring Revenue (“ARR”) exiting the quarter was $27.50 billion."
+        },
+        {
+          "section": "Overview",
+          "claim": "Adobe reached 1 billion monthly active users across creativity and productivity solutions (line 20).",
+          "document": "EX-99.1",
+          "line": 20,
+          "quote": "Achieves major milestone of 1 billion monthly active users (MAU) across creativity and productivity solutions"
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "AI is described as a generational opportunity to serve an increasingly large and diverse customer universe (line 157).",
+          "document": "10-K",
+          "line": 157,
+          "quote": "AI represents a generational opportunity to serve an increasingly large and diverse customer universe."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Adobe’s subscription revenue grew 14% YoY, with Creative & Marketing Professionals contributing $4.65 billion (line 34).",
+          "document": "EX-99.1",
+          "line": 34,
+          "quote": "Creative & Marketing Professionals subscription revenue was $4.65 billion, which represents 13% year-over-year growth, or 12% in constant currency."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Management uses ARR as the key metric for Digital Media health (line 560).",
+          "document": "10-K",
+          "line": 560,
+          "quote": "During fiscal 2025, Annualized Recurring Revenue (“ARR”) was the key performance metric our management used to assess the health and trajectory of our overall Digital Media segment."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Adobe markets solutions directly to enterprise customers through its sales force and field offices (line 256).",
+          "document": "10-K",
+          "line": 256,
+          "quote": "We market our solutions directly to enterprise customers through our sales force and local field offices and directly to businesses and consumers."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Risk factor: failure to innovate effectively could materially hurt results (line 349).",
+          "document": "10-K",
+          "line": 349,
+          "quote": "We participate in rapidly evolving and intensely competitive markets, and, if we do not compete effectively, our business and financial results could materially suffer."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Management states they evaluate acquisitions to accelerate strategy and increase customer value (line 292).",
+          "document": "10-K",
+          "line": 292,
+          "quote": "We evaluate acquisition opportunities to accelerate our strategy, further drive innovation and increase the value we offer to customers."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Firefly models are described as “commercially safe” and trained on data Adobe has rights to use (line 207).",
+          "document": "10-K",
+          "line": 207,
+          "quote": "Firefly models are commercially safe. They are trained on data Adobe has the rights to use."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Risk factor: AI‑related regulatory uncertainty, including the EU AI Act (line 355).",
+          "document": "10-K",
+          "line": 355,
+          "quote": "Some of our operations are subject to the EU AI Act and depending on how the EU AI Act is implemented and interpreted, we may have to adapt our business practices, contractual arrangements and services to comply with such obligations."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Management acknowledges the need to recruit and retain senior talent, noting higher compensation costs may not be offset (line 386).",
+          "document": "10-K",
+          "line": 386,
+          "quote": "We have experienced, and may continue to experience, higher compensation costs to retain and recruit senior management or highly skilled personnel that may not be offset by innovation, improved productivity or increased sales."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Management believes the company’s strategy is to increase revenue from existing users, attract new customers, and grow recurring revenue (line 574).",
+          "document": "10-K",
+          "line": 574,
+          "quote": "Overall, our strategy is designed to increase our revenue with existing users, continue to attract new customers, and grow our recurring and predictable revenue stream that is recognized ratably."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Judgment – Recommendation: Continue expanding the freemium user acquisition model to deepen engagement, as management explicitly cites this as a growth lever (line 23).",
+          "document": "EX-99.1",
+          "line": 23,
+          "quote": "We are expanding our user base through a freemium strategy and deepening engagement with agentic experiences to deliver long-term durable growth."
+        }
+      ],
+      "gaps": [
+        "No third‑party verification of AI model safety or data‑rights compliance (Business item 1, lines 207‑208).",
+        "Segment cost detail and profitability breakdown are not provided in the excerpt of the financial statements (Financial Statements item 8, Note 2 missing).",
+        "Quantitative impact of cross‑segment integration on revenue is not disclosed (MD&A item 7, lines 566‑572).",
+        "Forward‑looking financial targets are presented without accompanying probability assessments (EX‑99.1 forward‑looking statements, lines 52‑54).",
+        "Specific timelines or milestones for upcoming AI product launches are absent; only high‑level AI opportunity language is present (Business item 1, line 157).",
+        "10-K Item 1: No independent third‑party verification is provided for statements about AI model safety, data rights, or product performance – evidence exists only in the company’s own description.",
+        "10-K Item 1: 5 source line numbers corrected using unique exact quotations in this item; claim meaning still requires review.",
+        "10-K Item 1: 10 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 1A: Line 348 – The statement that “there can be no assurance that our new or enhanced solutions and AI innovations will be successful, adopted or monetizable” is forward‑looking; no evidence is provided in the filing to confirm actual success or adoption.",
+        "10-K Item 1A: Line 354 – “If our AI development, deployment, content labeling or governance is ineffective or inadequate, it may result in incidents …” is a conditional risk claim; the filing does not include any concrete incidents to verify this risk.",
+        "10-K Item 1A: Line 356 – “Uncertainty around new and evolving AI uses may require significant, additional investment …” is speculative; no specific investment amounts or outcomes are disclosed.",
+        "10-K Item 1A: Line 387 – “Service interruptions or failures of our information technology systems or those of third parties may impair the availability of our solutions” is a potential event; no historical outage data is presented.",
+        "10-K Item 1A: Line 389 – “It is also possible that hardware or software failures … could result in data loss or corruption” is a possibility; no actual incidents are reported in the excerpt.",
+        "10-K Item 1A: Line 460‑461 – Statements about hedging activities “have not, and may not in the future, offset more than a portion of the adverse financial impact” lack quantitative evidence of hedge effectiveness.",
+        "10-K Item 1A: 4 source line numbers corrected using unique exact quotations in this item; claim meaning still requires review.",
+        "10-K Item 1A: 19 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 7: Lines 557‑562 contain Management’s qualitative assessment of ‘strong demand’ and growth drivers, but no external market data or third‑party verification is provided in this excerpt to substantiate the demand claim.",
+        "10-K Item 7: Lines 566‑572 discuss cross‑segment integration benefits and revenue attribution between customer groups; the actual quantitative impact of such integrations on revenue is not disclosed here, leaving the magnitude of the benefit unclear.",
+        "10-K Item 7: Lines 577‑579 outline macroeconomic risk exposures; while risks are identified, the filing does not quantify potential financial impacts, so the materiality of those risks remains uncertain.",
+        "10-K Item 7: 2 source line numbers corrected using unique exact quotations in this item; claim meaning still requires review.",
+        "10-K Item 7: 60 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 8: Lines where management uses forward‑looking language (e.g., “we intend to”, “we plan to”) are not present in the excerpt; any such statements would be recorded as gaps.",
+        "10-K Item 8: The filing references Note 2 for segment details, but the full content of Note 2 is not provided; detailed segment cost allocations beyond the summary tables are therefore gaps.",
+        "10-K Item 8: The description of the goodwill impairment qualitative assessment (line 1541) states no impairment was found, but the underlying qualitative criteria and any quantitative numbers are not disclosed – gap in supporting evidence.",
+        "10-K Item 8: Legal proceedings (lines 1843‑1852) describe ongoing FTC and DOJ actions, but no quantified potential liability is disclosed – gap in estimating financial impact.",
+        "10-K Item 8: 47 claims omitted because their source line or quotation did not match this item."
+      ],
+      "insight": "Insight: AI represents a generational opportunity to serve an increasingly large and diverse customer universe — 10-K line 157"
+    },
+    "financial": {
+      "observations": [
+        "Total revenue for the three‑month period ended August 28 2026 was $6,760 million — 10‑Q line 72: Total revenue | $ | 6,760 | | | $ | 5,988 | | | $ | 19,776 | | | $ | 17,575",
+        "Subscription revenue for the quarter was $6,582 million — 10‑Q line 69: Subscription | $ | 6,582 | | | $ | 5,791 | | | $ | 19,196 | | | $ | 16,915",
+        "Product revenue for the quarter was $67 million — 10‑Q line 70: Product | 67 | | | 68 | | | 246 | | | 251",
+        "Services and other revenue for the quarter was $111 million — 10‑Q line 71: Services and other | 111 | | | 129 | | | 334 | | | 409",
+        "GAAP operating income for the quarter was $2,354 million — 10‑Q line 85: Operating income | 2,354 | | | 2,173 | | | 7,010 | | | 6,445",
+        "GAAP net income for the quarter was $1,827 million — 10‑Q line 93: Net income | $ | 1,827 | | | $ | 1,772 | | | $ | 5,428 | | | $ | 5,274",
+        "Diluted earnings per share (GAAP) for the quarter was $4.62 — 10‑Q line 96: Diluted net income per share | $ | 4.62 | | | $ | 4.18 | | | $ | 13.47 | | | $ | 12.26",
+        "Cash and cash equivalents at period end were $4,359 million — 10‑Q line 104: Cash and cash equivalents | $ | 4,359 | | | $ | 5,431",
+        "Current portion of debt (short‑term debt) was $1,597 million — 10‑Q line 120: Debt | $ | 1,597 | | | —",
+        "Long‑term debt (non‑current) was $4,766 million — 10‑Q line 126: Debt | $ | 4,766 | | | $ | 6,210"
+      ],
+      "gaps": [
+        "The FY 2025 full‑year revenue, operating income, net income, EPS, cash, and debt figures are not presented in any quoted line of the 10‑K excerpt; therefore a citation cannot be provided for those amounts.",
+        "The 10‑K excerpt does not contain a line that quantifies the contribution of AI‑first ARR growth (stated in the press release) to revenue, so the driver cannot be directly linked to a filing line.",
+        "The filing does not disclose a detailed reconciliation of non‑GAAP operating income to GAAP operating income for the quarter beyond the summary tables, limiting insight into the impact of stock‑based compensation and other adjustments.",
+        "Segment‑level revenue breakdown (Digital Media vs Digital Experience vs Publishing & Advertising) is referenced in the MD&A but no numeric segment totals appear in the quoted lines."
+      ],
+      "insight": "Product revenue was only $67 million, showing that subscription services dominate Adobe’s revenue mix — 10‑Q line 70: Product | 67 | | | 68 | | | 246 | | | 251",
+      "calculator_results": {
+        "revenue_growth_percent": "10.52778423622413392234364101",
+        "operating_margin_percent": "36.62754007320459421936135302",
+        "return_on_average_equity_percent": "55.42599502487562189054726368",
+        "debt_to_equity": null,
+        "free_cash_flow_usd": "9852000000",
+        "price_to_earnings": null,
+        "inputs": {
+          "price_usd_per_share": null,
+          "price_date": null,
+          "price_source": null,
+          "debt_tag": "us-gaap:LongTermDebt"
+        }
+      }
+    },
+    "cited_filing_excerpts": {
+      "10-K": "[Cited filing excerpts; other lines omitted.]\n132: PART I\n133: ITEM 1. BUSINESS\n134: OVERVIEW\n135: Adobe’s mission is to empower everyone to create. We build innovative platforms and tools that unleash creativity, productivity and personalized customer experiences. For over four decades, our innovations have transformed how people everywhere engage across all types of media. Adobe’s solutions are the foundation of digital experiences, starting with the first creative spark, to the creation and development of all content and media, to the personalized delivery across every channel.\n136: Our focus revolves around serving our customer audiences: business professionals, consumers, creators, creative professionals and marketing professionals. The massive opportunity and evolving role of creativity across roles and industries have driven Adobe’s growth over the past four decades and are expected to continue to drive our growth going forward as we evolve our solutions and routes to market to anticipate the growing needs of our customers. In the artificial intelligence (“AI”) era, we are harnessing the power of AI across our solutions by bringing together our commercially safe first-party and leading partner AI models best suited for the job; deploying conversational and agentic capabilities across offerings; ensuring ubiquity on all surfaces; delivering trusted and secure solutions; and expanding our global presence.\n137: Adobe’s value proposition is to empower creative expression across multiple media types and channels, at scale, in a collaborative and secure environment, with an end-to-end integrated platform spanning ideation, creation, production and activation. We power the entire content workflow with Adobe’s AI platform, which offers customers brand safety, compliance, intellectual property protection, and reliability.\n138: STRATEGY & OPPORTUNITY\n154: 4\n155: Table of Contents\n156: AI Strategy\n157: AI represents a generational opportunity to serve an increasingly large and diverse customer universe. Adobe’s approach to AI is rooted in the belief that creativity is a uniquely human trait – and that AI has the power to assist and amplify human ingenuity and enhance productivity. Adobe’s AI leadership builds on our expertise across core creative categories like imaging, design, illustration and video as well as digital documents and digital experiences. Over the past several years, we have incorporated AI into our solutions and delivered hundreds of AI capabilities to enable customers to create, work and collaborate more efficiently. To address our customers’ need for a holistic approach for their productivity, creativity and marketing needs, Adobe’s strategy infuses AI across our apps, embeds purpose-built agents in our applications, provides choice of models and harnesses our unique data assets to deliver comprehensive and easy-to-use solutions.\n158: Applications and Interfaces. Adobe’s AI platform powers the applications and interfaces that customers use every day across their creative, productivity and marketing workflows by bringing together innovations across agents, models and data. These integrations increase the value that our product portfolio delivers to customers with a unified experience across our solutions. We drive higher customer engagement and retention by enhancing our existing solutions and infusing AI in our core applications and launching AI-first applications.\n159: Agent Orchestration. We use our unique data assets to design and implement AI agents that generate insights and content, make recommendations and optimize engagement and customer experience outcomes across our product portfolio. We are building agents on the Adobe Experience Platform, informed by our deep understanding of our customers’ needs and the complexity of delivering content at scale, to redefine and simplify the future of customer connection by automating decision-making, optimizing workflows and enabling real-time orchestration of content, data and journeys. We offer AI assistants powered by agents that unlock creativity and allow for conversational creation and editing. Our agents and agentic solutions in our Acrobat offerings streamline workflows, drive efficiency, unlock productivity and accelerate time to value. Our agents and agentic solutions are expanding our user base across our customer groups by reducing the need for traditional onboarding and training to unlock the value of AI solutions.\n160: Models. In the rapidly evolving AI landscape, where each generative AI model has its own strength, we offer customers flexibility to use the model of their choice directly within certain Adobe solutions to best serve their needs. Adobe Models: We build our own creativity-focused, commercially safe Firefly foundation models for generation and editing across categories. Partner Models: We partner with an extensive ecosystem of third-party models across categories. Within certain applications, customers can choose from our Adobe Firefly models and partner models to meet their creativity, productivity and marketing needs. Our focus on controllability is designed to align with our customer’s creative intent, allowing for preferred input, customization, precise refinement, iterative control and seamless integration across our apps. Customized Models: We offer the ability for individuals and enterprises to train Firefly generative AI models tailored to their specific requirements with their own assets.\n204: including Adobe Photoshop, Adobe Illustrator and Adobe Express, enabling users to search, browse and add assets to their Creative Cloud Libraries and instantly access them across all connected surfaces. Adobe Stock assets include free and paid collections and may be licensed directly within Adobe’s apps, through stock.adobe.com or as a multi-asset subscription.\n205: Adobe Firefly Solutions\n206: Adobe Firefly is Adobe’s family of creative generative AI models that span image, video, vector, audio, and more. The Firefly family of models are infused across Adobe’s solutions and powering new solutions that enhance creativity, marketing and productivity workflows for our customers. Through natural language, reference assets, and intuitive interactions, users can create and edit images, videos, text effects, design templates, vector graphics, and audio.\n207: Firefly models are commercially safe. They are trained on data Adobe has the rights to use. Every asset generated with Firefly includes Content Credentials, a digital “nutrition label”, to indicate that generative AI was used, bringing more trust and transparency to digital content. In addition, with certain of our enterprise and teams solutions, businesses are eligible to obtain an intellectual property indemnification for AI content generated by most Firefly-powered workflows. Adobe Firefly solutions are available in tiered subscription plans: Firefly Standard, Firefly Pro and Firefly Premium.\n208: Adobe Firefly App\n209: Adobe’s Firefly app is an AI-powered creative space for content ideation, creation and production. The Firefly app includes access to an expansive partner model ecosystem as well as all of Adobe’s AI Firefly models to allow users to generate images, video, vectors, audio and more from a single place, iterate on their creations across Adobe’s creative apps and seamlessly deliver them into production.\n210: Adobe Firefly Custom Models\n246: Adobe Workfront\n247: Adobe Workfront provides a unified work management app to enable teams to work more efficiently, with tools to strategize, plan, execute, review and deliver complex workflows. Adobe Workfront Planning, offered within Adobe Workfront, streamlines enterprise planning by delivering a comprehensive view of all marketing activities in an organization and enabling teams to be more strategic in planning and execution with full visibility into day-to-day marketing operations.\n248: SEGMENTS\n249: In fiscal 2025, our business consisted of three reportable segments: Digital Media, Digital Experience and Publishing and Advertising. Spanning both our Digital Media and Digital Experience segments, we drove business success through customer-focused innovation and go-to-market strategies.\n250: Digital Media. To serve the productivity and creativity needs of business professionals, consumers, creators and creative professionals, our Digital Media solutions include our Adobe Acrobat solutions, Adobe Express and our Creative Cloud subscriptions and flagship apps, such as Adobe Photoshop, Adobe Illustrator, Adobe Lightroom, Adobe Premiere Pro and Adobe After Effects, as well as Adobe Firefly.\n251: Digital Experience. To serve the end-to-end content supply chain needs of marketing professionals, our Digital Experience solutions include Adobe Experience Platform and native applications, including Real-Time Customer Data Platform, Customer Journey Analytics, Adobe Experience Manager Sites, Adobe Commerce, Adobe Journey Optimizer, Adobe Marketo Engage and solutions within Adobe GenStudio, such as Workfront, Adobe Experience Manager Assets and GenStudio for Performance Marketing.\n252: Publishing and Advertising. Our Publishing and Advertising offerings contain legacy solutions including eLearning solutions, technical document publishing, web conferencing, document and forms platform, web App development, high-end printing through Adobe PostScript and Adobe PDF standards and our Adobe Advertising offerings.\n253: Effective in the first quarter of fiscal 2026, we will combine our prior segments—Digital Media, Digital Experience and Publishing and Advertising—into a single operating and reportable segment due to changes in how management intends to evaluate results, allocate resources and execute the strategic opportunities outlined above. Accordingly, we will reflect this segment change in our Quarterly Report on Form 10-Q for the first quarter of fiscal 2026.\n254: OPERATIONS\n255: Marketing and Sales\n256: We market our solutions directly to enterprise customers through our sales force and local field offices and directly to businesses and consumers. We license our products to end-user customers through app stores and our own website at adobe.com. We offer many of our products via a SaaS model or a managed services model (both of which are referred to as hosted or cloud-based) as well as through term subscription and pay-per-use models. Our Creative Cloud and Firefly subscriptions include a monthly plan-specific number of generative credits for generative AI tools, and our free plans include a limited number of generative credits. We market and distribute our products through sales channels, which include distributors,\n257: 10\n258: Table of Contents\n259: retailers, software developers, mobile app stores, systems integrators, independent software vendors and value-added resellers, as well as through original equipment manufacturers and hardware manufacturers.\n289: 12\n290: Table of Contents\n291: ACQUISITIONS AND INVESTMENTS\n292: We evaluate acquisition opportunities to accelerate our strategy, further drive innovation and increase the value we offer to customers. Our acquisitions, which range in size and scope, allow us to accelerate product development, introduce new features and deliver new solutions to our customers.\n293: Through our corporate venture capital program, Adobe Ventures, we invest in companies that are shaping the future of creativity, productivity, marketing and AI. We make strategic investments as opportunities arise that complement Adobe’s long-term vision and strategy.\n294: GOVERNMENT REGULATION\n295: We operate globally and are subject to a wide range of laws and regulations in the U.S. and other countries where we operate, covering a wide variety of subject matters, including, but not limited to, those related to antitrust and competition, consumer protection, data privacy and security, and AI. See the section titled “Risk Factors” contained in Part I, Item 1A of this report for additional information regarding risks related to government regulations applicable to our business.\n346: Risks Related to Our Ability to Grow Our Business\n347: We may be unsuccessful at innovating in response to rapid technological or industry changes to meet customer needs, which could cause our business and financial results to suffer materially.\n348: We operate in rapidly evolving industries and expect the pace of innovation to continue to accelerate. We must continually introduce new and enhance existing solutions to retain customers and attract new customers. Developing new solutions is complex, requires significant investment and operational costs and may not be profitable, and our investments in new technologies are speculative and may not yield the expected business or financial benefits. The commercial success of new or enhanced solutions depends on a number of factors, including timely and successful development; effective distribution and marketing; market acceptance; compatibility with existing and emerging standards, platforms, software delivery methods and technologies; accurately predicting and anticipating customer needs and expectations and the direction of technological change; identifying and innovating in the right technologies; and differentiation from other solutions. If we fail to anticipate or identify technological, creative, productivity or marketing trends or fail to devote appropriate resources to adapt to such trends, our business could be harmed. For example, artificial intelligence (“AI”), including generative and agentic, enables users of all skill levels to create and provide new ways of marketing, creating and editing content and interacting with documents. While we continue to release new AI solutions and to focus on enhancing the AI capabilities of our solutions and incorporating AI across existing solutions, there can be no assurance that our new or enhanced solutions and AI innovations will be successful, adopted or monetizable or that we will innovate effectively to keep pace with the rapid evolution of AI across our solutions. If we do not successfully innovate, adapt to rapid technological or industry changes and meet customer needs, our business and our financial results may be materially harmed.\n349: We participate in rapidly evolving and intensely competitive markets, and, if we do not compete effectively, our business and financial results could materially suffer.\n351: 17\n352: Table of Contents\n353: Issues relating to the development and use of AI in our solutions may result in reputational harm, liability and adverse business and financial results.\n355: Jurisdictions around the world are developing and passing new regulations that apply specifically to the use of AI. For example, the U.S. AI regulatory framework remains in development and has been introduced at the federal level through executive orders and legislation has been introduced and enacted at the state level. Additionally, obligations under the EU AI Act have gone into effect and will continue to be implemented in phases through 2030, and other jurisdictions have passed or are considering similarly focused legislation. Some of our operations are subject to the EU AI Act and depending on how the EU AI Act is implemented and interpreted, we may have to adapt our business practices, contractual arrangements and services to comply with such obligations. Non-compliant companies under the EU AI Act may be subject to administrative fines. These regulations and the evolving AI regulatory environment may, among other impacts, result in inconsistencies among AI regulations and frameworks across jurisdictions, increase our compliance, governance and research and development costs, increase our exposure to investigations, proceedings and claims related to our AI models and increase liability related to the use of AI by our customers or users that are beyond our control. There can be no guarantee that future AI regulations or standards will not adversely impact us or conflict with our approach to AI development and use, including affecting our ability to make our AI solutions available without costly changes, delaying or halting development of AI solutions, requiring us to change our AI development practices, monetization strategies and/or indemnity protections and subjecting us to additional compliance requirements, regulatory action, competitive harm, reputational harm and/or legal liability. Additionally, as we offer more third-party AI models in our solutions, we face risks inherent in how third-party AI models used in our solutions have been developed and deployed, including situations in which the third party may lack a proper license or consent for the training data used for their model. The use and availability of third-party AI models in our solutions could result in scrutiny and legal liability, including intellectual property infringement claims. Such claims or scrutiny could cause reputational harm and loss of customers, and adversely impact our business and financial results. In addition, new competition regulations on AI development and deployment could impose new requirements on our markets that could impact our business and financial results.\n357: If our reputation or our brands are damaged, our business and financial results may be adversely affected.\n386: We have experienced, and may continue to experience, higher compensation costs to retain and recruit senior management or highly skilled personnel that may not be offset by innovation, improved productivity or increased sales. We continue to hire personnel in countries where exceptional technical knowledge and other expertise are offered at lower costs, which increases the efficiency of our global workforce structure and reduces our personnel-related expenditures. Nonetheless, as globalization continues, competition for talent in those countries has increased, which may impact our ability to retain these employees and increase our compensation-related expenses.\n547: Our contracts with customers may include promises to transfer multiple products and services. Determining whether products and services are distinct performance obligations to be accounted for separately or combined as part of a single performance obligation may require significant judgment, primarily for our solutions that include both on-premise and/or on-device software licenses and cloud services. We have concluded that certain subscription offerings, which include both on-premise/on-device software licenses and cloud services, represent a single, highly integrated performance obligation. This conclusion reflects the high degree of integration, interdependency and interrelation between the software and the cloud services, such that customers receive the intended benefit only when these components operate together. The nature of our promise to customers is to deliver a complete end-to-end solution, and the intended functionality and workflow efficiencies cannot be obtained from either the software or the cloud services on a standalone basis. Accordingly, revenue for these offerings is recognized ratably over the subscription period during which the cloud services are provided.\n558: Digital Media\n560: During fiscal 2025, Annualized Recurring Revenue (“ARR”) was the key performance metric our management used to assess the health and trajectory of our overall Digital Media segment. Digital Media ARR was calculated as the sum of the annual value of Digital Media subscriptions and services and the annual value of Digital Media Enterprise Term License Agreements.\n574: As part of our customer-focused strategy, we utilize a data-driven operating model and tailored go-to-market motion to raise awareness of our products and drive customer acquisition, engagement and retention. Overall, our strategy is designed to increase our revenue with existing users, continue to attract new customers, and grow our recurring and predictable revenue stream that is recognized ratably.",
+      "EX-99.1": "[Cited filing excerpts; other lines omitted.]\n17: FOR IMMEDIATE RELEASE\n18: Adobe Reports Record Q3 Results\n19: • Adobe AI-first ARR grew more than 150% year over year\n20: • Achieves major milestone of 1 billion monthly active users (MAU) across creativity and productivity solutions\n21: SAN JOSE, Calif. – Sept. 10, 2026 – Adobe (Nasdaq:ADBE), the global technology leader that unleashes creativity and productivity for individuals and businesses through innovative platforms and tools, today reported financial results for its third quarter FY2026 ended Aug. 28, 2026.\n22: “Adobe delivered record Q3 results, reflecting the strength of our AI innovation, expanding customer reach and leadership across creativity, productivity and customer experience,” said Shantanu Narayen, chair and CEO, Adobe. “Reaching a landmark of more than one billion monthly active users is a defining moment for Adobe, and I have confidence that Anil will build on this momentum to drive Adobe's next chapter of growth and innovation in the AI era.”\n23: “Adobe delivered double-digit revenue and EPS growth in Q3 and we're raising full year revenue and EPS targets,” said Steve Day, senior vice president and interim CFO, Adobe. “We are expanding our user base through a freemium strategy and deepening engagement with agentic experiences to deliver long-term durable growth.”\n24: Third Quarter FY2026 Financial Highlights\n25: •Adobe achieved record revenue of $6.76 billion in its third quarter of FY2026, which represents 13% year-over-year growth, or 12% in constant currency. Diluted earnings per share was $4.62 on a GAAP basis and $6.13 on a non-GAAP basis.\n26: •Total Adobe Annualized Recurring Revenue (“ARR”) exiting the quarter was $27.50 billion.\n27: •GAAP operating income in the third quarter was $2.35 billion and non-GAAP operating income was $2.97 billion. GAAP net income was $1.83 billion and non-GAAP net income was $2.42 billion.\n28: •Record Q3 cash flows from operations were $2.52 billion.\n29: •Exiting the quarter, Remaining Performance Obligations (“RPO”) were $22.16 billion, and Current Remaining Performance Obligations (“cRPO”) were 67%.\n31: Third Quarter FY2026 Customer Group Highlights\n32: •Total Customer Group subscription revenue was $6.56 billion, which represents 14% year-over-year growth, or 13% in constant currency.\n33: •Business Professionals & Consumers subscription revenue was $1.91 billion, which represents 16% year-over-year growth, or 15% in constant currency.\n34: •Creative & Marketing Professionals subscription revenue was $4.65 billion, which represents 13% year-over-year growth, or 12% in constant currency.\n35: 1\n36: Financial Targets\n37: The following table summarizes Adobe’s fourth quarter FY2026 targets, which assumes current macroeconomic conditions:"
+    }
+  },
+  "expected_output": "Return a recommendation, a thesis without digits that weighs the evidence on both sides, one calculator key and risks. A risk that states a number must end with \" — 10-K line 913: <exact text of that line>\" (document 10-K, 10-Q or EX-99.1, no brackets). The Insight may contain a sourced number. End with an insight field containing exactly one line: \"Insight: <one supported claim> — <10-K, 10-Q, 8-K or EX-99.1> line <number>: <exact quote>\". The claim must add more than a figure repeated from the release first paragraph. If no evidence supports such a claim, use an empty insight field and explain the gap."
+}

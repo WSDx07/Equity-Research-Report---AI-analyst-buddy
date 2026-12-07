@@ -163,9 +163,10 @@ def worksheet_hook(report: Path, worksheet: Path, verified: Path, team: Path, ru
                    seeker_report: Path | None = None) -> None:
     sys.path.insert(0, str(GUARD_DIR))
     import worksheet_guard
-    report_text = report.read_text(encoding="utf-8")
+    from investor_briefs import prefix_brief_link, strip_leading_brief_link
+    report_text = strip_leading_brief_link(report.read_text(encoding="utf-8"))
     worksheet_text = worksheet.read_text(encoding="utf-8")
-    verified_text = verified.read_text(encoding="utf-8")
+    verified_text = prefix_brief_link(verified.read_text(encoding="utf-8"), "team")
     marker = "## Worksheet view\n\n"
     if marker not in report_text:
         raise ValueError("Final report does not contain the worksheet view")

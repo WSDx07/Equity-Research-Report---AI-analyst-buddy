@@ -1,0 +1,114 @@
+{
+  "takeaway": {
+    "kind": "fact",
+    "text": "Adobe generates strong operating cash (>$7 billion) and maintains high interest‑coverage ratios (>30×), giving it a solid cushion for near‑term obligations, but a falling cash balance and an opaque debt profile create uncertainty about future liquidity.",
+    "source_file": "financial_flags.json",
+    "quote": "        }\n      ],\n      \"value\": \"9852000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"10031000000 - 179000000 = 9852000000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+    "evidence_id": "E028",
+    "evidence_ids": [
+      "E022",
+      "E020"
+    ]
+  },
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Cash and cash equivalents were $5.43 billion at 28 Nov 2025 and $4.36 billion at 28 Aug 2026.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"5431000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-11-28\",\n        \"filed\": \"2026-01-15\",\n",
+      "evidence_id": "E004",
+      "evidence_ids": [
+        "E012"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Operating cash flow exceeded capital spending by $9.85 billion for FY 2025 (10‑K period).",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"9852000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"10031000000 - 179000000 = 9852000000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+      "evidence_id": "E028",
+      "evidence_ids": [
+        "E007",
+        "E008"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Operating cash flow exceeded capital spending by $7.47 billion for the nine‑month period ending 28 Aug 2026 (10‑Q period).",
+      "source_file": "calculations.json",
+      "quote": "    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"35.66666666666666666666666667\",\n    \"operating_cash_flow_less_capex_usd\": \"7466000000\"\n  }\n",
+      "evidence_id": "E022",
+      "evidence_ids": [
+        "E015",
+        "E016"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Interest coverage was 33.1× in FY 2025 and 35.7× in the most recent quarter, showing operating income far exceeds interest expense.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"33.10266159695817490494296578\",\n",
+      "evidence_id": "E020",
+      "evidence_ids": [
+        "E005",
+        "E006",
+        "E013",
+        "E014"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Current debt reported as $0 as of 28 Nov 2025; no long‑term debt components are disclosed in the filings.",
+      "source_file": "facts.json",
+      "quote": "      \"debt_current\": {\n        \"tag\": \"us-gaap:LongTermDebtCurrent\",\n        \"value\": \"0\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-11-28\",\n        \"filed\": \"2026-01-15\",\n",
+      "evidence_id": "E003",
+      "evidence_ids": []
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "Cash has fallen by $2.18 billion between 29 Nov 2024 and 28 Nov 2025 and by $1.07 billion between 28 Nov 2025 and 28 Aug 2026, reducing the liquidity cushion.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-1072000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"4359000000 - 5431000000 = -1072000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E041",
+      "evidence_ids": [
+        "E034"
+      ]
+    },
+    {
+      "kind": "scenario",
+      "text": "The large net financing cash outflows (‑$11.06 billion FY 2025 and ‑$6.81 billion quarter) and missing long‑term debt data hide the true leverage position.",
+      "source_file": "facts.json",
+      "quote": "      \"financing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInFinancingActivities\",\n        \"value\": \"-11060000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2024-11-30\",\n        \"end\": \"2025-11-28\",\n        \"filed\": \"2026-01-15\",\n",
+      "evidence_id": "E010",
+      "evidence_ids": [
+        "E018",
+        "E035"
+      ]
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "Acquisition payments of $1.56 billion in the nine‑month period ending 28 Aug 2026 will further draw down cash balances.",
+      "source_file": "facts.json",
+      "quote": "      \"acquisition_payments\": {\n        \"tag\": \"us-gaap:PaymentsToAcquireBusinessesNetOfCashAcquired\",\n        \"value\": \"1560000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-11-29\",\n        \"end\": \"2026-08-28\",\n        \"filed\": \"2026-09-22\",\n",
+      "evidence_id": "E019",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "If Adobe must refinance any undisclosed debt as Treasury yields rise (2‑yr 4.86 % and 10‑yr 5.08 % on 3 Dec 2026), higher borrowing costs could strain cash flow.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What is the amount of non‑current long‑term debt (if any) as of 28 Nov 2025 and 28 Aug 2026?",
+    "What are the maturities, interest rates and covenant terms of any existing debt that may need refinancing in the next 12‑24 months?",
+    "What are the expected revenue and cash‑flow contributions from the multi‑year AI partnership with Disney?"
+  ]
+}

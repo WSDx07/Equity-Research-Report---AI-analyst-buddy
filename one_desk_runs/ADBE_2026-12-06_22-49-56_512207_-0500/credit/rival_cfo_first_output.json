@@ -1,0 +1,91 @@
+{
+  "takeaway": null,
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Cash balances fell from $5.43 B at 2025‑11‑28 to $4.36 B at 2026‑08‑28, a decline of $1.07 B, triggering the “declining cash” flag.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-1072000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"4359000000 - 5431000000 = -1072000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E041",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Operating cash flow exceeded capital spending by $9.85 B for FY 2025 (10‑K) and by $7.47 B for the nine‑month period ending 2026‑08‑28 (10‑Q), indicating strong cash generation.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"9852000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"10031000000 - 179000000 = 9852000000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+      "evidence_id": "E028",
+      "evidence_ids": [
+        "E022"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Interest coverage ratios were 33.1× for FY 2025 and 35.7× for Q3 2026, showing operating income comfortably covered interest expense.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"8706000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2024-11-30\",\n        \"end\": \"2025-11-28\",\n        \"filed\": \"2026-01-15\",\n",
+      "evidence_id": "E005",
+      "evidence_ids": [
+        "E006",
+        "E013",
+        "E014"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Net financing cash flow was –$6.81 B for the nine‑month period ending 2026‑08‑28, indicating large outflows likely driven by share repurchases or dividends.",
+      "source_file": "facts.json",
+      "quote": "      \"financing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInFinancingActivities\",\n        \"value\": \"-6814000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-11-29\",\n        \"end\": \"2026-08-28\",\n        \"filed\": \"2026-09-22\",\n",
+      "evidence_id": "E018",
+      "evidence_ids": []
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "scenario",
+      "text": "The claim that the Disney AI alliance will materially boost Adobe’s cash flow is unverified because no financial terms were disclosed in the filing set.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "Relying on the high interest‑coverage ratio to guarantee debt‑service capacity is questionable, as the defined‑debt amount is missing; without a debt figure, coverage cannot be fully assessed.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing long_term_debt_noncurrent.prior; missing values are not zero.\"\n",
+      "evidence_id": "E035",
+      "evidence_ids": []
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "fact",
+      "text": "The $150 M DOJ settlement will reduce cash and increase operating expenses, cutting the cash cushion by roughly 3.5 % of the current balance.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Continued cash decline combined with large net financing outflows may force Adobe to raise external capital, exposing it to higher borrowing costs amid 10‑yr Treasury yields at 5.08 %.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What is the total defined debt (including long‑term non‑current components) for Adobe as of the latest filing?",
+    "What are the specific financial terms (revenue share, upfront fees, etc.) of the Disney AI partnership?",
+    "How much of the –$6.81 B net financing cash flow was used for share repurchases versus debt repayments or other financing activities?",
+    "Are there any covenants or maturity dates on debt that could create refinancing pressure in a rising‑rate environment?",
+    "What is the expected impact of the CMA’s potential decision on Microsoft licensing for Adobe’s enterprise customers?",
+    "Which portion of the net financing cash outflow was allocated to dividend payments versus other uses?",
+    "Will the new CEO’s performance‑share awards be funded from cash, equity dilution, or a mix?",
+    "Are there any off‑balance‑sheet obligations (e.g., operating leases) that could affect liquidity?",
+    "How does Adobe plan to offset the cash decline in the next fiscal year?",
+    "What is the breakdown of the $6.81 B net financing outflow by activity (share repurchase, debt repayment, etc.)?"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "research_issues": [
+    "Claim 5 includes a number that is not present in its quoted line.",
+    "Claim 12 includes a number that is not present in its quoted line.",
+    "Claim 17 includes a number that is not present in its quoted line.",
+    "Claim 18 has an invalid or non‑verbatim document line and quote.",
+    "Claim 20 has an invalid or non‑verbatim document line and quote.",
+    "Claim 24 has an invalid or non‑verbatim document line and quote.",
+    "No Insight line was supplied for any of the five sections; insight missing for Research role."
+  ],
+  "financial_issues": [
+    "The release’s first paragraph could not be identified; therefore the headline‑check for the insight fails.",
+    "No Valuation Insight was supplied for the “Valuation Insights” section; the section is incomplete.",
+    "Financial commentary lacks a justified metric for the deciding_metric (operating_margin_percent) tied to source text."
+  ],
+  "advisor_issues": [
+    "The release’s first paragraph could not be identified; therefore the headline‑check for the insight fails.",
+    "No Investment Recommendation Insight was supplied for the “Investment Recommendation” section; the section is incomplete.",
+    "The supplied Insight merely repeats the share‑repurchase figure already used elsewhere and does not provide a distinct advisory analysis."
+  ],
+  "overall_issues": [
+    "Multiple research claims contain numbers or quotations that do not match the source lines (claims 5, 12, 17, 18, 20, 24).",
+    "No Insight line was supplied for any of the five required sections, violating the completeness requirement.",
+    "The first release paragraph is unavailable, preventing headline verification for all roles."
+  ],
+  "research_insight": {
+    "status": "fail",
+    "reason": ""
+  },
+  "financial_insight": {
+    "status": "fail",
+    "reason": ""
+  },
+  "advisor_insight": {
+    "status": "fail",
+    "reason": ""
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "research_issues": [
+    "Claim 12 includes a number not present in its quoted line.",
+    "Claim 14 has an invalid or non‑verbatim document line and quote.",
+    "Claim 29 has an invalid or non‑verbatim document line and quote.",
+    "Insight citation is incomplete – missing required filing reference, exact line number, and verbatim quote.",
+    "First release paragraph unavailable – cannot perform headline‑check on Insight.",
+    "Valuation Insights section absent – no data or analysis supplied for the required section."
+  ],
+  "financial_issues": [
+    "No Insight line was supplied for the Financial Analyst role.",
+    "Observations 7‑9 each contain two numbers (value and growth %) – should be separated into individual observations.",
+    "Observations 10‑16 quote text that does not match the cited filing line; verification cannot be performed."
+  ],
+  "advisor_issues": [
+    "First release paragraph could not be identified; Insight cannot pass the headline check.",
+    "Investment Recommendation section missing – no recommendation, valuation multiples, or risk‑adjusted rationale provided."
+  ],
+  "overall_issues": [
+    "Valuation Insights section is missing – no claims, data, or narrative supplied.",
+    "Investment Recommendation section is missing – no recommendation narrative or supporting analysis provided.",
+    "First paragraph of the release (EX‑99.1) could not be identified, preventing headline‑check validation for all insights.",
+    "Research claims 12, 14, and 29 contain either numbers not present in the quoted line or non‑verbatim quotations.",
+    "Research Insight lacks a complete citation (filing, line number, exact quote) in the required format.",
+    "Financial observations 7‑9 combine two numeric items in a single observation; they should be split into separate observations.",
+    "Financial observations 10‑16 cite quotations that do not match the provided filing lines, making verification impossible.",
+    "Financial Insight is missing entirely."
+  ],
+  "research_insight": {
+    "status": "unassessed",
+    "reason": ""
+  },
+  "financial_insight": {
+    "status": "unassessed",
+    "reason": ""
+  },
+  "advisor_insight": {
+    "status": "unassessed",
+    "reason": ""
+  }
+}

@@ -1,0 +1,915 @@
+{
+  "role": "Credit Review Judge: lead with a clear, evidence-based overall judgment on credit strengths and pressures; weigh both CFO arguments, decide which are better supported, and explain the reasons and limits.",
+  "rules": "Review the credit report and provided saved evidence. You are a simulated viewpoint, never an actual executive. Do not assign a credit rating. For each finding, challenge, and future pressure provide a kind and text. Support factual, calculated, and judgment claims with relevant saved evidence. Report period, currency, units, inputs and formula where relevant. Label judgments, scenarios and unverifiable claims with their respective kind; cite evidence when available. Challenge at least one claim or gap where evidence permits; otherwise explicitly explain the evidence gap. Give unresolved questions. Do not invent facts. The Credit Review Judge must compare both CFO arguments against original evidence, state which arguments are better supported and why, consider strengths and risks, and explain where evidence does not support a decision. CFO statements are arguments, not evidence; do not rely on their citations without checking the saved sources. If a CFO output is unavailable or fails source checks, say so and do not treat it as verified.\nFor claims grounded in evidence, select an evidence_id from evidence_catalog. Copy the identifier exactly; the application will attach the saved source and exact passage. Leave source_file and quote empty when using an evidence_id. The selected passage must support the specific claim, not just mention the same company or metric. If no passage supports a claim, do not invent a citation: label the claim unverifiable or scenario, and explain the missing information in unresolved_questions. Still provide your perspective with whatever evidence is available. An evidence ID establishes only the location of a passage, not that it proves your interpretation. A calculation must include its inputs, formula, period and units; if the necessary evidence is unavailable, state the gap. Identify periods by their actual start and end dates. Do not infer a fiscal-quarter number from a calendar month; use a fiscal-quarter label only if a source explicitly supplies it. Do not compare a full-year flow with a quarterly or year-to-date flow to infer growth or decline; use matching durations and comparable periods, or state that the comparison is unavailable. Do not describe defined long-term debt as total debt. Express a reasoned overall view without filling evidence gaps with invented facts. Cite the level of a balance separately from its change; a change in cash is not the total cash balance. Do not call a fiscal-year-end to later-quarter change year-over-year. Cite every figure in a factual claim. For a calculation or comparison using multiple passages, put the first ID in evidence_id and all additional IDs in evidence_ids. If the evidence does not support a claim, state the limitation. The judge must assess whether each CFO's cited evidence actually supports its argument, and must point out incompatible periods or unsupported calculations. Write for an individual investor with no finance training. Supply a takeaway field as one or two short, direct sentences: say what the evidence suggests about the company's ability to manage its financial obligations and why that matters. For the judge, give a balanced conclusion that identifies the stronger argument and the main remaining uncertainty. Cite the takeaway like any other claim. Explain technical terms in ordinary words on first use. For each finding and pressure, say what it means to an investor, not just a ratio or raw number. Use at most four findings, two challenges, two future pressures, and three unresolved questions. Do not put evidence IDs in narrative text; the application adds source links. Do not imply an unverified fact in an unresolved question. Keep claims concise, use concrete figures with units and dates only when supported, and distinguish a potential scenario from an established fact. Do not invent certainty or recommend a trade. For a change in cash or debt between two dates, cite both balances and also the financial_flags.json passage whose calculation states that change, in evidence_ids.",
+  "analysis_date": "2026-12-06",
+  "company": {
+    "ticker": "ADBE",
+    "name": "ADOBE INC.",
+    "cik": 796343
+  },
+  "competitor_selection": {
+    "method": "generic",
+    "ticker": null,
+    "reason": "No specific competitor established from dated evidence."
+  },
+  "credit_report": "# Credit Challenge Desk: ADOBE INC. (ADBE)\n\n**Analysis date:** 2026-12-06\n\n> **The question:** What do the available filings suggest about this company’s financial cushion and potential pressure on its ability to meet obligations?\n\n## A quick guide\n\n- **Cash** is money the company reported holding at a particular date.\n- **Defined debt** is the limited debt measure used here. It may leave out other obligations.\n- **Defined net debt** is defined debt minus cash. A negative result means cash exceeds this limited debt measure; it does not mean the company has no debt.\n- **Interest coverage** compares operating income with interest expense. A higher ratio can indicate more room to cover interest, but it is not a cash measure.\n- **Cash flow less capital spending** compares cash generated by operations with spending on property and equipment. Other uses of cash still matter.\n- **Three perspectives**, at the end of this report, explain the company’s case, the skeptical case, and the judge’s assessment.\n\nThe desk does not assign a credit rating or predict default. It examines evidence for and against a dated agency view and possible financial pressures. The team verifier did not verify this feature.\n\n## Agency rating evidence\n\n**Search:** searched. Web search cannot guarantee that the latest agency action was found. [Search details](rating_search.json).\n\n**Issuer rating: unknown.** No verifiable issuer-rating action was found in the limited search. The desk cannot compare its evidence with an agency rating until a dated issuer action is supplied. [Search Google manually](https://www.google.com/search?q=ADOBE+INC.+S%26P+Moody+issuer+credit+rating+outlook).\n\n## Credit interpretation\n\nThe evidence below can point in different directions. Positive operating income and coverage can support debt-service capacity; persistent cash shortfalls, weakening cash balances, or rising debt can create pressure. These measures do not establish whether distress will occur.\n\nAmounts are in USD millions, rounded to two decimals; calculations use unrounded whole-USD inputs. Quarterly operating income and interest cover three months. Quarterly cash flows cover the fiscal year to date and are not annualized.\n\n## What the filings show\n\n### 10-K — period ended 2025-11-28\n\n- **Cash:** $5,431.00 million at 2025-11-28. The filing does not establish the current balance.\n- **Defined debt and net debt:** unknown; compatible debt components were not established. Missing debt is not zero.\n- **Interest coverage:** $8,706.00 million operating income ÷ $263.00 million interest expense = 33.10× for 2024-11-30 to 2025-11-28. Operating income exceeded interest expense. This accounting ratio does not show cash available to pay interest.\n- **Operating cash flow less capital spending:** $10,031.00 million − $179.00 million = $9,852.00 million for 2024-11-30 to 2025-11-28. Operating cash flow exceeded capital spending. This does not establish the cause or how the difference was funded.\n\n### 10-Q — period ended 2026-08-28\n\n- **Cash:** $4,359.00 million at 2026-08-28. The filing does not establish the current balance.\n- **Defined debt and net debt:** unknown; compatible debt components were not established. Missing debt is not zero.\n- **Interest coverage:** $2,354.00 million operating income ÷ $66.00 million interest expense = 35.67× for 2026-05-30 to 2026-08-28. Operating income exceeded interest expense. This accounting ratio does not show cash available to pay interest.\n- **Operating cash flow less capital spending:** $7,646.00 million − $180.00 million = $7,466.00 million for 2025-11-29 to 2026-08-28. Operating cash flow exceeded capital spending. This does not establish the cause or how the difference was funded.\n\n\n## Evidence to weigh against the agency view\n\nThese observations are the desk’s interpretation, not the agency’s rating decision. They are not sufficient to validate or reproduce the rating.\n\n- **Potential support:** Annual operating income covered reported interest expense 33.10 times. It is an accounting measure, not cash available for debt service.\n- **Potential support:** Annual operating cash flow less capital spending was $9,852.00 million. Other uses of cash are not included.\n\n## Possible future pressure\n\n- Annual operating cash flow covered the reported capital spending measure. This does not establish that future cash flow will cover debt maturities, dividends, or other obligations.\n- Annual operating income covered interest expense on this accounting measure. A fall in operating income or rise in interest expense could reduce that cushion.\n\n## Past financial distress\n\nSEC full-text search from 2001-01-01 to 2026-12-06; status: **complete**. Search hits: 0; documents opened: 0. [Search details](distress_mentions.json).\nThe desk checks up to 15 of the most recently filed returned documents for a limited set of phrases. A filing can discuss a different company, a hypothetical event, or an event from an earlier date. The filing date is not necessarily the event date. This search cannot establish the last time the issuer experienced distress.\nNo matching passage was found in the opened documents. This does not establish that the company has no history of distress.\n\n## Financial flags\n\nThese flags prompt investigation; they do not establish distress. [Detailed flag evidence](financial_flags.json).\n\n- **Negative free cash flow: No flag for the checked dates.** cash from operations $10,031.00 million (2024-11-30 to 2025-11-28); additions to property and equipment $179.00 million (2024-11-30 to 2025-11-28). Calculated change or difference: $9,852.00 million.\n- **Declining cash: Triggered.** cash and cash equivalents $7,613.00 million (as of to 2024-11-29); cash and cash equivalents $5,431.00 million (as of to 2025-11-28). Calculated change or difference: $-2,182.00 million.\n- **Rising debt (defined coverage): Unknown.** Missing long_term_debt_noncurrent.prior; missing values are not zero.\n- **Declining cash since the last 10-K (latest 10-Q): Triggered.** cash and cash equivalents $5,431.00 million (as of to 2025-11-28); cash and cash equivalents $4,359.00 million (as of to 2026-08-28). Calculated change or difference: $-1,072.00 million.\n- **Rising notes and loans since the last 10-K (latest 10-Q, defined coverage): Unknown.** Missing long_term_debt_noncurrent.prior; missing values are not zero.\n\n### Cash and debt movements since the annual filing\n\nThe latest available year-to-date cash flows provide context for the balance-sheet changes above. Acquisition payments and other component flows are included in their respective net cash flows; do not add them again. Cash flow totals can include restricted cash and other movements, so they may not reconcile directly to the cash balance change.\n\n- Operating cash flow: $7,646.00 million; 2025-11-29 to 2026-08-28, [10-Q filed 2026-09-22](10Q_2026-09-22_0000796343-26-000156.txt); us-gaap:NetCashProvidedByUsedInOperatingActivities ([source facts](companyfacts.json)).\n- Net investing cash flow: $-1,908.00 million; 2025-11-29 to 2026-08-28, [10-Q filed 2026-09-22](10Q_2026-09-22_0000796343-26-000156.txt); us-gaap:NetCashProvidedByUsedInInvestingActivities ([source facts](companyfacts.json)).\n- Cash paid for business acquisitions, net of cash acquired: $1,560.00 million; 2025-11-29 to 2026-08-28, [10-Q filed 2026-09-22](10Q_2026-09-22_0000796343-26-000156.txt); us-gaap:PaymentsToAcquireBusinessesNetOfCashAcquired ([source facts](companyfacts.json)).\n- Payments for property and equipment: $180.00 million; 2025-11-29 to 2026-08-28, [10-Q filed 2026-09-22](10Q_2026-09-22_0000796343-26-000156.txt); us-gaap:PaymentsToAcquirePropertyPlantAndEquipment ([source facts](companyfacts.json)).\n- Net financing cash flow: $-6,814.00 million; 2025-11-29 to 2026-08-28, [10-Q filed 2026-09-22](10Q_2026-09-22_0000796343-26-000156.txt); us-gaap:NetCashProvidedByUsedInFinancingActivities ([source facts](companyfacts.json)).\n\n## Evidence and limits\n\nAgency evidence comes from a limited web search, a supplied action, or a locally catalogued fallback. See [search results and status](rating_search.json). This is not a comprehensive rating search. A missing rating does not mean the issuer is unrated. A bond rating is not an issuer rating. Maturities, refinancing, covenants and commitments were not assessed.\n\nInputs below come from SEC company facts. Their tags, accessions, periods and exact whole-USD values are saved in [facts.json](facts.json) and [companyfacts.json](companyfacts.json). A filing statement line is not established automatically; check the linked filing.\n\n### 10-K source details\n\n- debt current: 0 USD; as of to 2025-11-28; [us-gaap:LongTermDebtCurrent](companyfacts.json), `/facts/us-gaap/LongTermDebtCurrent/units/USD`; accession 0000796343-26-000003.\n- cash: 5,431,000,000 USD; as of to 2025-11-28; [us-gaap:CashAndCashEquivalentsAtCarryingValue](companyfacts.json), `/facts/us-gaap/CashAndCashEquivalentsAtCarryingValue/units/USD`; accession 0000796343-26-000003.\n- operating income: 8,706,000,000 USD; 2024-11-30 to 2025-11-28; [us-gaap:OperatingIncomeLoss](companyfacts.json), `/facts/us-gaap/OperatingIncomeLoss/units/USD`; accession 0000796343-26-000003.\n- interest expense: 263,000,000 USD; 2024-11-30 to 2025-11-28; [us-gaap:InterestExpenseNonoperating](companyfacts.json), `/facts/us-gaap/InterestExpenseNonoperating/units/USD`; accession 0000796343-26-000003.\n- cash from operations: 10,031,000,000 USD; 2024-11-30 to 2025-11-28; [us-gaap:NetCashProvidedByUsedInOperatingActivities](companyfacts.json), `/facts/us-gaap/NetCashProvidedByUsedInOperatingActivities/units/USD`; accession 0000796343-26-000003.\n- capex: 179,000,000 USD; 2024-11-30 to 2025-11-28; [us-gaap:PaymentsToAcquirePropertyPlantAndEquipment](companyfacts.json), `/facts/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment/units/USD`; accession 0000796343-26-000003.\n- investing cash flow: -1,187,000,000 USD; 2024-11-30 to 2025-11-28; [us-gaap:NetCashProvidedByUsedInInvestingActivities](companyfacts.json), `/facts/us-gaap/NetCashProvidedByUsedInInvestingActivities/units/USD`; accession 0000796343-26-000003.\n- financing cash flow: -11,060,000,000 USD; 2024-11-30 to 2025-11-28; [us-gaap:NetCashProvidedByUsedInFinancingActivities](companyfacts.json), `/facts/us-gaap/NetCashProvidedByUsedInFinancingActivities/units/USD`; accession 0000796343-26-000003.\n- acquisition payments: 17,000,000 USD; 2024-11-30 to 2025-11-28; [us-gaap:PaymentsToAcquireBusinessesNetOfCashAcquired](companyfacts.json), `/facts/us-gaap/PaymentsToAcquireBusinessesNetOfCashAcquired/units/USD`; accession 0000796343-26-000003.\n\n### 10-Q source details\n\n- cash: 4,359,000,000 USD; as of to 2026-08-28; [us-gaap:CashAndCashEquivalentsAtCarryingValue](companyfacts.json), `/facts/us-gaap/CashAndCashEquivalentsAtCarryingValue/units/USD`; accession 0000796343-26-000156.\n- operating income: 2,354,000,000 USD; 2026-05-30 to 2026-08-28; [us-gaap:OperatingIncomeLoss](companyfacts.json), `/facts/us-gaap/OperatingIncomeLoss/units/USD`; accession 0000796343-26-000156.\n- interest expense: 66,000,000 USD; 2026-05-30 to 2026-08-28; [us-gaap:InterestExpenseNonoperating](companyfacts.json), `/facts/us-gaap/InterestExpenseNonoperating/units/USD`; accession 0000796343-26-000156.\n- cash from operations: 7,646,000,000 USD; 2025-11-29 to 2026-08-28; [us-gaap:NetCashProvidedByUsedInOperatingActivities](companyfacts.json), `/facts/us-gaap/NetCashProvidedByUsedInOperatingActivities/units/USD`; accession 0000796343-26-000156.\n- capex: 180,000,000 USD; 2025-11-29 to 2026-08-28; [us-gaap:PaymentsToAcquirePropertyPlantAndEquipment](companyfacts.json), `/facts/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment/units/USD`; accession 0000796343-26-000156.\n- investing cash flow: -1,908,000,000 USD; 2025-11-29 to 2026-08-28; [us-gaap:NetCashProvidedByUsedInInvestingActivities](companyfacts.json), `/facts/us-gaap/NetCashProvidedByUsedInInvestingActivities/units/USD`; accession 0000796343-26-000156.\n- financing cash flow: -6,814,000,000 USD; 2025-11-29 to 2026-08-28; [us-gaap:NetCashProvidedByUsedInFinancingActivities](companyfacts.json), `/facts/us-gaap/NetCashProvidedByUsedInFinancingActivities/units/USD`; accession 0000796343-26-000156.\n- acquisition payments: 1,560,000,000 USD; 2025-11-29 to 2026-08-28; [us-gaap:PaymentsToAcquireBusinessesNetOfCashAcquired](companyfacts.json), `/facts/us-gaap/PaymentsToAcquireBusinessesNetOfCashAcquired/units/USD`; accession 0000796343-26-000156.\n\n## Filings\n\n- [10-K filed 2026-01-15, period 2025-11-28](https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm); [saved text](10K_2026-01-15_0000796343-26-000003.txt).\n- [10-Q filed 2026-09-22, period 2026-08-28](https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm); [saved text](10Q_2026-09-22_0000796343-26-000156.txt).\n\n[FINRA corporate and agency bonds](https://www.finra.org/finra-data/fixed-income/corp-and-agency): manual bond research only; not a complete debt schedule.\n\n## Macro conditions, company developments, and decision impact\n\nAnalysis date: 2026-12-06. Rates and credit spreads are US-wide context; company exposure needs separate evidence.\n\n- Two-year Treasury yield: 4.86 percent per year on 2026-12-03. [FRED](https://fred.stlouisfed.org/series/DGS2).\n- Ten-year Treasury yield: 5.08 percent per year on 2026-12-03. [FRED](https://fred.stlouisfed.org/series/DGS10).\n- BBB corporate bond option-adjusted spread: 1.17 percentage points on 2026-12-03. [FRED](https://fred.stlouisfed.org/series/BAMLC0A4CBBB).\n- US unemployment rate: 4.0 percent on 2026-11-01. [FRED](https://fred.stlouisfed.org/series/UNRATE).\n- US consumer price index: 337.476 index (1982-84 = 100) on 2026-10-01. [FRED](https://fred.stlouisfed.org/series/CPIAUCSL).\n\n### Recent and older company developments\n\n- Company news: [Adobe gains marketing tie-ins with 5 Disney units in multi-year AI alliance](https://ppc.land/adobe-gains-marketing-tie-ins-with-5-disney-units-in-multi-year-ai-alliance/), published 2026-11-09 (recent).\n- Company news: [Office of Public Affairs |  Adobe Agrees to $150 Million Settlement and Injunction to Resolve Alleged Violations of the Restore Online Shoppers’ Confidence Act | United States Department of Justice](https://www.justice.gov/opa/pr/adobe-agrees-150-million-settlement-and-injunction-resolve-alleged-violations-restore-online), published 2026-03-13 (older).\n- Industry news: [Windows Of Opportunity: Key Takeaways From The CMA’s Proposed Decision And Roadmap In The Microsoft Business Software SMS Investigation | Legal 500](https://www.legal500.com/intelligence/united-kingdom/antitrust-competition-law/windows-of-opportunity-key-takeaways-from-the-cmas-proposed-decision-and-roadmap-in-the-microsoft-business-software-sms-investigation), published 2026-12-03 (recent).\n- Industry news: [Survey: Nine In Ten U.S. Tech Leaders Report Harm From Microsoft Software Licensing, 86% Want Federal Regulators To Act﻿ - Coalition For Fair Software Licensing](https://fairsoftwarelicensing.com/news/survey-nine-in-ten-u-s-tech-leaders-report-harm-from-microsoft-software-licensing-86-want-federal-regulators-to-act/), published 2026-10-27 (recent).\n- Industry news: [EU’s SAP Investigation (IP/25/2163): Digital Sovereignty, Competition, and the Future of the ERP Aftermarket](https://www.duygusener.com/en/post/eu-s-sap-investigation-ip-25-2163-digital-sovereignty-competition-and-the-future-of-the-erp-aft), published 2025-11-01 (older).\n- Macro news: [Eyes turn to Fed rate decision after surprise US job losses](https://aa.com.tr/en/economy/eyes-turn-to-fed-rate-decision-after-surprise-us-job-losses/4148756), published 2026-12-05 (recent).\n- [Company 8-K filed 2026-12-01](https://www.sec.gov/Archives/edgar/data/796343/000079634326000175/adbe-20260902.htm); see the interpretation below for relevant details.\n- [Company 8-K filed 2026-09-10](https://www.sec.gov/Archives/edgar/data/796343/000079634326000147/adbe-20260910.htm); see the interpretation below for relevant details.\n- [Company 8-K filed 2026-09-08](https://www.sec.gov/Archives/edgar/data/796343/000079634326000144/adbe-20260902.htm); see the interpretation below for relevant details.\n- [Company 8-K filed 2026-07-17](https://www.sec.gov/Archives/edgar/data/796343/000079634326000120/adbe-20260714.htm); see the interpretation below for relevant details.\n- [Company 8-K filed 2026-06-11](https://www.sec.gov/Archives/edgar/data/796343/000079634326000109/adbe-20260608.htm); see the interpretation below for relevant details.\n- [Company 8-K filed 2026-04-21](https://www.sec.gov/Archives/edgar/data/796343/000079634326000101/adbe-20260415.htm); see the interpretation below for relevant details.\n- [Company 8-K filed 2026-03-12](https://www.sec.gov/Archives/edgar/data/796343/000079634326000048/adbe-20260309.htm); see the interpretation below for relevant details.\n- [Company 8-K filed 2026-01-27](https://www.sec.gov/Archives/edgar/data/796343/000079634326000019/adbe-20260126.htm); see the interpretation below for relevant details.\n- [Company 8-K filed 2025-12-10](https://www.sec.gov/Archives/edgar/data/796343/000079634325000135/adbe-20251210.htm); see the interpretation below for relevant details.\n- [Company 8-K filed 2025-09-11](https://www.sec.gov/Archives/edgar/data/796343/000079634325000102/adbe-20250911.htm); see the interpretation below for relevant details.\n\n**Interpretation:** Model-generated judgment; source references were checked, but claims and decision impact were not independently verified.\n\n### Macro transmission\n\n- US Treasury yields are elevated (2‑yr 4.86 % and 10‑yr 5.08 % as of 2026‑12‑03, macro_DGS2, macro_DGS10). Higher benchmark rates lift Adobe’s cost of capital, pressuring DCF‑based valuations and raising the discount rate applied to future cash flows. The BBB corporate‑bond option‑adjusted spread is only 117 bp (macro_BAMLC0A4CBBB), indicating that the market still views Adobe’s credit risk as low, but any deterioration in cash balances could widen that spread. [macro_DGS2](https://fred.stlouisfed.org/series/DGS2) [macro_DGS10](https://fred.stlouisfed.org/series/DGS10) [macro_BAMLC0A4CBBB](https://fred.stlouisfed.org/series/BAMLC0A4CBBB)\n- The labor market remains tight (unemployment 4.0 % in Nov 2026, macro_UNRATE) and inflation is still above the Fed’s 2 % target (CPI index 337.476, macro_CPIAUCSL). These macro variables support the Fed’s likely 25 bp rate hike at the Dec 8‑9 meeting (macro_news_6), which would further increase borrowing costs for Adobe if it needs to refinance any debt in 2027‑28. [macro_UNRATE](https://fred.stlouisfed.org/series/UNRATE) [macro_CPIAUCSL](https://fred.stlouisfed.org/series/CPIAUCSL) [macro_news_6](https://aa.com.tr/en/economy/eyes-turn-to-fed-rate-decision-after-surprise-us-job-losses/4148756)\n\n### Company developments and implications\n\n- Leadership transition – on 2 Sep 2026 the Board appointed Anil Chakravarthy as President & CEO effective 1 Dec 2026 (filing_3). The former CEO, Shantanu Narayen, moved to Executive Chair. The transition is accompanied by a new compensation package (filing_1) that includes a $1.35 mn base salary, a 200 % cash‑incentive target, and a $20 mn performance‑share award tied to share‑price growth (10‑25 % CAGR) over FY 2027‑31. This aligns management incentives with long‑term shareholder value but also adds future equity‑dilution risk. [filing_3](https://www.sec.gov/Archives/edgar/data/796343/000079634326000144/adbe-20260902.htm) [filing_1](https://www.sec.gov/Archives/edgar/data/796343/000079634326000175/adbe-20260902.htm)\n- Retention & severance for senior legal officer (filing_4) and the amendment to the 2019 Equity Incentive Plan adding 12 mn shares (filing_6) increase the pool of potential equity awards, which could modestly dilute existing shareholders if the full awards vest. [filing_4](https://www.sec.gov/Archives/edgar/data/796343/000079634326000120/adbe-20260714.htm) [filing_6](https://www.sec.gov/Archives/edgar/data/796343/000079634326000101/adbe-20260415.htm)\n- 2026 Performance Share Program (company_news_2, filing_8) introduces a dual‑goal metric: relative total‑shareholder‑return vs. NASDAQ‑100 and net‑new‑sales growth for FY 2026‑28. Payout caps at 200 % of target. The stock‑price hurdle (10‑25 % CAGR) ties compensation to market perception of Adobe’s AI‑driven growth. [company_news_2](https://www.justice.gov/opa/pr/adobe-agrees-150-million-settlement-and-injunction-resolve-alleged-violations-restore-online) [filing_8](https://www.sec.gov/Archives/edgar/data/796343/000079634326000019/adbe-20260126.htm)\n- DOJ settlement – Adobe agreed to a $150 mn settlement (company_news_2). $75 mn will be a civil penalty and $75 mn will be provided as free services to affected consumers. The $75 mn cash outflow will reduce cash balances but is less than 2 % of the FY 2026 cash position (≈ $4.4 bn, baseline). The service component is an expense that does not affect cash, but may increase operating costs in the short term. [company_news_2](https://www.justice.gov/opa/pr/adobe-agrees-150-million-settlement-and-injunction-resolve-alleged-violations-restore-online) [existing desk report](macro_news_evidence.json)\n- Multi‑year AI partnership with Disney (company_news_1) makes Adobe the “Official AI Innovation Partner.” Adobe will supply Firefly, Premiere, Photoshop, etc., while Disney will promote Adobe’s tools across its parks, cruises, ESPN Edge and Studio LAB. No financial terms were disclosed, so the revenue impact is uncertain, but the partnership could unlock premium‑pricing opportunities for Adobe’s generative‑AI offerings and generate brand‑awareness synergies. [company_news_1](https://ppc.land/adobe-gains-marketing-tie-ins-with-5-disney-units-in-multi-year-ai-alliance/)\n\n### Industry and competitive dynamics\n\n- Enterprise‑software demand remains robust as firms accelerate digital transformation and AI adoption. Adobe’s Creative Cloud and Experience Cloud suites are positioned to capture a share of this spend. However, competition is intensifying: Microsoft’s dominant business‑software ecosystem is under regulatory scrutiny (industry_news_3) for licensing practices that could restrict cloud‑competitor access, potentially creating a more level playing field for Adobe’s cloud‑based offerings. [industry_news_3](https://www.legal500.com/intelligence/united-kingdom/antitrust-competition-law/windows-of-opportunity-key-takeaways-from-the-cmas-proposed-decision-and-roadmap-in-the-microsoft-business-software-sms-investigation)\n- A recent survey (industry_news_4) found 90 % of U.S. tech leaders view Microsoft’s licensing as a barrier to competition and 86 % call for federal action. If regulators intervene, Microsoft may be forced to relax licensing constraints on cloud platforms, which could benefit Adobe’s SaaS positioning, especially in the AI‑enabled media market. [industry_news_4](https://fairsoftwarelicensing.com/news/survey-nine-in-ten-u-s-tech-leaders-report-harm-from-microsoft-software-licensing-86-want-federal-regulators-to-act/)\n- In the EU, the SAP aftermarket investigation (industry_news_5) illustrates a broader regulatory focus on software‑maintenance contracts. Though Adobe is not a target, the precedent suggests that antitrust agencies are attentive to software‑licensing and maintenance practices, introducing a regulatory risk for any firm that bundles maintenance with subscription licenses. [industry_news_5](https://www.duygusener.com/en/post/eu-s-sap-investigation-ip-25-2163-digital-sovereignty-competition-and-the-future-of-the-erp-aft)\n- Supply‑side dynamics: the cloud‑infrastructure market remains dominated by AWS, Azure and GCP. Adobe’s AI tools require compute resources; any future licensing or pricing pressure on cloud providers (e.g., from the Microsoft or SAP investigations) could affect Adobe’s cost structure. Conversely, the Disney partnership may provide alternate high‑visibility compute workloads that showcase Adobe’s own infrastructure capabilities. [industry_news_3](https://www.legal500.com/intelligence/united-kingdom/antitrust-competition-law/windows-of-opportunity-key-takeaways-from-the-cmas-proposed-decision-and-roadmap-in-the-microsoft-business-software-sms-investigation) [industry_news_4](https://fairsoftwarelicensing.com/news/survey-nine-in-ten-u-s-tech-leaders-report-harm-from-microsoft-software-licensing-86-want-federal-regulators-to-act/) [company_news_1](https://ppc.land/adobe-gains-marketing-tie-ins-with-5-disney-units-in-multi-year-ai-alliance/)\n\n### Bull and bear cases\n\n- **Bull case** – Adobe’s AI‑centric product roadmap (Firefly, generative‑AI integration across Creative Cloud) combined with the Disney partnership fuels top‑line growth, while operating margins stay above 30 % (baseline). Strong operating cash flow (>$7.6 bn YoY, baseline) easily covers capital spending and leaves ample liquidity to fund acquisitions or share‑repurchases. The settlement is a one‑off hit; future regulatory outcomes (e.g., softer Microsoft licensing) could improve competitive positioning. Credit metrics remain solid, and the BBB‑spread suggests market confidence. [existing desk report](macro_news_evidence.json) [company_news_1](https://ppc.land/adobe-gains-marketing-tie-ins-with-5-disney-units-in-multi-year-ai-alliance/) [company_news_2](https://www.justice.gov/opa/pr/adobe-agrees-150-million-settlement-and-injunction-resolve-alleged-violations-restore-online) [industry_news_3](https://www.legal500.com/intelligence/united-kingdom/antitrust-competition-law/windows-of-opportunity-key-takeaways-from-the-cmas-proposed-decision-and-roadmap-in-the-microsoft-business-software-sms-investigation) [industry_news_4](https://fairsoftwarelicensing.com/news/survey-nine-in-ten-u-s-tech-leaders-report-harm-from-microsoft-software-licensing-86-want-federal-regulators-to-act/)\n- **Bear case** – Cash has fallen from $5.4 bn at FY 2025 end to $4.36 bn as of 2026‑08‑28 (baseline), reflecting sizable financing outflows (‑$6.8 bn FY 2025‑26) and acquisition payments ($1.56 bn). The debt level is unknown; any hidden long‑term debt could worsen net‑debt. The $150 mn settlement and the performance‑share program increase near‑term cash drain and potential equity dilution. Regulatory headwinds (Microsoft licensing, EU antitrust focus) could limit Adobe’s ability to bundle services, while higher Treasury yields raise future refinancing costs. A sustained decline in subscription renewals would compress margins and threaten coverage ratios. [existing desk report](macro_news_evidence.json) [company_news_2](https://www.justice.gov/opa/pr/adobe-agrees-150-million-settlement-and-injunction-resolve-alleged-violations-restore-online) [filing_1](https://www.sec.gov/Archives/edgar/data/796343/000079634326000175/adbe-20260902.htm) [industry_news_3](https://www.legal500.com/intelligence/united-kingdom/antitrust-competition-law/windows-of-opportunity-key-takeaways-from-the-cmas-proposed-decision-and-roadmap-in-the-microsoft-business-software-sms-investigation) [industry_news_5](https://www.duygusener.com/en/post/eu-s-sap-investigation-ip-25-2163-digital-sovereignty-competition-and-the-future-of-the-erp-aft) [macro_DGS10](https://fred.stlouisfed.org/series/DGS10)\n\n### Catalysts, risks, and scenarios\n\n- Q4 FY 2026 earnings release (expected early 2027) – will reveal whether AI‑driven subscription growth materializes and how the Disney partnership is monetized. [existing desk report](macro_news_evidence.json)\n- First‑quarter FY 2027 guidance – management’s outlook on net‑new‑sales targets and FY 2027 performance‑share goals (filing_8). [filing_8](https://www.sec.gov/Archives/edgar/data/796343/000079634326000019/adbe-20260126.htm)\n- Regulatory outcomes – CMA’s final decision on Microsoft’s strategic‑market status (expected Feb 2027, industry_news_3) and any EU antitrust rulings affecting software maintenance (industry_news_5). [industry_news_3](https://www.legal500.com/intelligence/united-kingdom/antitrust-competition-law/windows-of-opportunity-key-takeaways-from-the-cmas-proposed-decision-and-roadmap-in-the-microsoft-business-software-sms-investigation) [industry_news_5](https://www.duygusener.com/en/post/eu-s-sap-investigation-ip-25-2163-digital-sovereignty-competition-and-the-future-of-the-erp-aft)\n- Implementation milestones of the Disney AI alliance – any announced joint marketing activations (company_news_1) or commercialized Firefly‑Foundry models for Disney’s parks. [company_news_1](https://ppc.land/adobe-gains-marketing-tie-ins-with-5-disney-units-in-multi-year-ai-alliance/)\n- Settlement compliance timeline – any additional penalties or remedial actions required under the DOJ order (company_news_2). [company_news_2](https://www.justice.gov/opa/pr/adobe-agrees-150-million-settlement-and-injunction-resolve-alleged-violations-restore-online)\n\n### Effect on the overall decision\n\n- The baseline credit analysis highlighted strong operating cash flow and high interest‑coverage ratios but flagged a declining cash balance and unknown debt levels. New evidence does not materially alter that view: the leadership transition (filing_3, filing_1) is a governance change with no immediate cash impact; the $150 million DOJ settlement (company_news_2) adds a one‑time cash outflow that is modest relative to the cash on hand (≈ $4‑5 bn) and is already reflected in the company’s contingent‑liability disclosures, so it does not overturn the baseline cash‑coverage conclusion; the Disney AI partnership (company_news_1) is a revenue‑growth catalyst but its financial terms are undisclosed, therefore its effect on liquidity is uncertain. Consequently, the existing credit‑cushion assessment remains unchanged, but the identified risks are reinforced. [existing desk report](macro_news_evidence.json) [filing_3](https://www.sec.gov/Archives/edgar/data/796343/000079634326000144/adbe-20260902.htm) [filing_1](https://www.sec.gov/Archives/edgar/data/796343/000079634326000175/adbe-20260902.htm) [company_news_2](https://www.justice.gov/opa/pr/adobe-agrees-150-million-settlement-and-injunction-resolve-alleged-violations-restore-online) [company_news_1](https://ppc.land/adobe-gains-marketing-tie-ins-with-5-disney-units-in-multi-year-ai-alliance/)\n\n### Evidence gaps\n\n- Company developments use a bounded search of SEC 8-K filings, a limited sample, not a comprehensive news search; earnings exhibits may be omitted.\n- No accessible older macro articles passed source and date checks.\n- News discovery is a bounded sample, not a complete review; publication dates and issuer matching do not verify article claims.\n\n[Saved evidence and assessment](macro_news_evidence.json).\n\n[Three-perspective credit review](credit_perspectives.md). The team verifier did not verify this review.\n",
+  "evidence_catalog": {
+    "E001": {
+      "source_file": "facts.json",
+      "quote": "    {\n      \"form\": \"10-K\",\n      \"filed\": \"2026-01-15\",\n      \"period_end\": \"2025-11-28\",\n      \"accession\": \"0000796343-26-000003\",\n      \"url\": \"https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm\",\n      \"file\": \"10K_2026-01-15_0000796343-26-000003.txt\"\n"
+    },
+    "E002": {
+      "source_file": "facts.json",
+      "quote": "    {\n      \"form\": \"10-Q\",\n      \"filed\": \"2026-09-22\",\n      \"period_end\": \"2026-08-28\",\n      \"accession\": \"0000796343-26-000156\",\n      \"url\": \"https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm\",\n      \"file\": \"10Q_2026-09-22_0000796343-26-000156.txt\"\n"
+    },
+    "E003": {
+      "source_file": "facts.json",
+      "quote": "      \"debt_current\": {\n        \"tag\": \"us-gaap:LongTermDebtCurrent\",\n        \"value\": \"0\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-11-28\",\n        \"filed\": \"2026-01-15\",\n"
+    },
+    "E004": {
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"5431000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-11-28\",\n        \"filed\": \"2026-01-15\",\n"
+    },
+    "E005": {
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"8706000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2024-11-30\",\n        \"end\": \"2025-11-28\",\n        \"filed\": \"2026-01-15\",\n"
+    },
+    "E006": {
+      "source_file": "facts.json",
+      "quote": "      \"interest_expense\": {\n        \"tag\": \"us-gaap:InterestExpenseNonoperating\",\n        \"value\": \"263000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2024-11-30\",\n        \"end\": \"2025-11-28\",\n        \"filed\": \"2026-01-15\",\n"
+    },
+    "E007": {
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"10031000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2024-11-30\",\n        \"end\": \"2025-11-28\",\n        \"filed\": \"2026-01-15\",\n"
+    },
+    "E008": {
+      "source_file": "facts.json",
+      "quote": "      \"capex\": {\n        \"tag\": \"us-gaap:PaymentsToAcquirePropertyPlantAndEquipment\",\n        \"value\": \"179000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2024-11-30\",\n        \"end\": \"2025-11-28\",\n        \"filed\": \"2026-01-15\",\n"
+    },
+    "E009": {
+      "source_file": "facts.json",
+      "quote": "      \"investing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInInvestingActivities\",\n        \"value\": \"-1187000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2024-11-30\",\n        \"end\": \"2025-11-28\",\n        \"filed\": \"2026-01-15\",\n"
+    },
+    "E010": {
+      "source_file": "facts.json",
+      "quote": "      \"financing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInFinancingActivities\",\n        \"value\": \"-11060000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2024-11-30\",\n        \"end\": \"2025-11-28\",\n        \"filed\": \"2026-01-15\",\n"
+    },
+    "E011": {
+      "source_file": "facts.json",
+      "quote": "      \"acquisition_payments\": {\n        \"tag\": \"us-gaap:PaymentsToAcquireBusinessesNetOfCashAcquired\",\n        \"value\": \"17000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2024-11-30\",\n        \"end\": \"2025-11-28\",\n        \"filed\": \"2026-01-15\",\n"
+    },
+    "E012": {
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"4359000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-08-28\",\n        \"filed\": \"2026-09-22\",\n"
+    },
+    "E013": {
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"2354000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-05-30\",\n        \"end\": \"2026-08-28\",\n        \"filed\": \"2026-09-22\",\n"
+    },
+    "E014": {
+      "source_file": "facts.json",
+      "quote": "      \"interest_expense\": {\n        \"tag\": \"us-gaap:InterestExpenseNonoperating\",\n        \"value\": \"66000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-05-30\",\n        \"end\": \"2026-08-28\",\n        \"filed\": \"2026-09-22\",\n"
+    },
+    "E015": {
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"7646000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-11-29\",\n        \"end\": \"2026-08-28\",\n        \"filed\": \"2026-09-22\",\n"
+    },
+    "E016": {
+      "source_file": "facts.json",
+      "quote": "      \"capex\": {\n        \"tag\": \"us-gaap:PaymentsToAcquirePropertyPlantAndEquipment\",\n        \"value\": \"180000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-11-29\",\n        \"end\": \"2026-08-28\",\n        \"filed\": \"2026-09-22\",\n"
+    },
+    "E017": {
+      "source_file": "facts.json",
+      "quote": "      \"investing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInInvestingActivities\",\n        \"value\": \"-1908000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-11-29\",\n        \"end\": \"2026-08-28\",\n        \"filed\": \"2026-09-22\",\n"
+    },
+    "E018": {
+      "source_file": "facts.json",
+      "quote": "      \"financing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInFinancingActivities\",\n        \"value\": \"-6814000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-11-29\",\n        \"end\": \"2026-08-28\",\n        \"filed\": \"2026-09-22\",\n"
+    },
+    "E019": {
+      "source_file": "facts.json",
+      "quote": "      \"acquisition_payments\": {\n        \"tag\": \"us-gaap:PaymentsToAcquireBusinessesNetOfCashAcquired\",\n        \"value\": \"1560000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-11-29\",\n        \"end\": \"2026-08-28\",\n        \"filed\": \"2026-09-22\",\n"
+    },
+    "E020": {
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"33.10266159695817490494296578\",\n"
+    },
+    "E021": {
+      "source_file": "calculations.json",
+      "quote": "    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"33.10266159695817490494296578\",\n    \"operating_cash_flow_less_capex_usd\": \"9852000000\"\n  },\n  \"10-Q\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n"
+    },
+    "E022": {
+      "source_file": "calculations.json",
+      "quote": "    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"35.66666666666666666666666667\",\n    \"operating_cash_flow_less_capex_usd\": \"7466000000\"\n  }\n"
+    },
+    "E023": {
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Negative free cash flow\",\n      \"formula\": \"operating cash flow - normalized capex outflow\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"cash_from_operations\",\n          \"slot\": \"current\",\n"
+    },
+    "E024": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"cash_from_operations\",\n          \"slot\": \"current\",\n          \"value\": \"10031000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n          \"start\": \"2024-11-30\",\n          \"end\": \"2025-11-28\",\n"
+    },
+    "E025": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"end\": \"2025-11-28\",\n          \"accession\": \"0000796343-26-000003\",\n          \"filed\": \"2026-01-15\",\n          \"source_file\": \"facts.json\",\n          \"definition\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n          \"coverage\": \"consolidated\"\n        },\n"
+    },
+    "E026": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"additions_to_property_and_equipment\",\n          \"slot\": \"current\",\n          \"value\": \"179000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:PaymentsToAcquirePropertyPlantAndEquipment\",\n          \"start\": \"2024-11-30\",\n          \"end\": \"2025-11-28\",\n"
+    },
+    "E027": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"end\": \"2025-11-28\",\n          \"accession\": \"0000796343-26-000003\",\n          \"filed\": \"2026-01-15\",\n          \"source_file\": \"facts.json\",\n          \"definition\": \"us-gaap:PaymentsToAcquirePropertyPlantAndEquipment\",\n          \"coverage\": \"consolidated\",\n          \"sign_convention\": \"positive_outflow\",\n"
+    },
+    "E028": {
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"9852000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"10031000000 - 179000000 = 9852000000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n"
+    },
+    "E029": {
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Declining cash\",\n      \"formula\": \"current cash - prior cash\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"cash_and_cash_equivalents\",\n          \"slot\": \"prior\",\n"
+    },
+    "E030": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"cash_and_cash_equivalents\",\n          \"slot\": \"prior\",\n          \"value\": \"7613000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"start\": null,\n          \"end\": \"2024-11-29\",\n"
+    },
+    "E031": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"end\": \"2024-11-29\",\n          \"accession\": \"0000796343-26-000003\",\n          \"filed\": \"2026-01-15\",\n          \"source_file\": \"facts.json\",\n          \"definition\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"coverage\": \"consolidated\"\n        },\n"
+    },
+    "E032": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"cash_and_cash_equivalents\",\n          \"slot\": \"current\",\n          \"value\": \"5431000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"start\": null,\n          \"end\": \"2025-11-28\",\n"
+    },
+    "E033": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"end\": \"2025-11-28\",\n          \"accession\": \"0000796343-26-000003\",\n          \"filed\": \"2026-01-15\",\n          \"source_file\": \"facts.json\",\n          \"definition\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"coverage\": \"consolidated\"\n        }\n"
+    },
+    "E034": {
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-2182000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"5431000000 - 7613000000 = -2182000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n"
+    },
+    "E035": {
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing long_term_debt_noncurrent.prior; missing values are not zero.\"\n"
+    },
+    "E036": {
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Declining cash since the last 10-K (latest 10-Q)\",\n      \"formula\": \"current cash - prior cash\",\n      \"unit\": \"USD\",\n      \"inputs\": [\n        {\n          \"concept\": \"cash_and_cash_equivalents\",\n          \"slot\": \"prior\",\n"
+    },
+    "E037": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"cash_and_cash_equivalents\",\n          \"slot\": \"prior\",\n          \"value\": \"5431000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"start\": null,\n          \"end\": \"2025-11-28\",\n"
+    },
+    "E038": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"end\": \"2025-11-28\",\n          \"accession\": \"0000796343-26-000003\",\n          \"filed\": \"2026-01-15\",\n          \"source_file\": \"facts.json\",\n          \"definition\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"coverage\": \"consolidated\"\n        },\n"
+    },
+    "E039": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"cash_and_cash_equivalents\",\n          \"slot\": \"current\",\n          \"value\": \"4359000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"start\": null,\n          \"end\": \"2026-08-28\",\n"
+    },
+    "E040": {
+      "source_file": "financial_flags.json",
+      "quote": "          \"end\": \"2026-08-28\",\n          \"accession\": \"0000796343-26-000156\",\n          \"filed\": \"2026-09-22\",\n          \"source_file\": \"facts.json\",\n          \"definition\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"coverage\": \"consolidated\"\n        }\n"
+    },
+    "E041": {
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-1072000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"4359000000 - 5431000000 = -1072000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n"
+    },
+    "E042": {
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising notes and loans since the last 10-K (latest 10-Q, defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing long_term_debt_noncurrent.prior; missing values are not zero.\"\n"
+    },
+    "E043": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "xml version='1.0' encoding='ASCII'?\n"
+    },
+    "E044": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "XBRL Document Created with the Workiva Platform\n"
+    },
+    "E045": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "r:0ecd7dc5-c594-4ce1-a430-6f75be3e09a6,g:4e0d5a9e-f288-4c55-884d-80b9358e1abb,d:655e09196b284344b85b1234dead7079\n"
+    },
+    "E046": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "SECURITIES AND EXCHANGE COMMISSION\n"
+    },
+    "E047": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "☒ | ANNUAL REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934\n"
+    },
+    "E048": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "For the fiscal year ended November 28, 2025\n"
+    },
+    "E049": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "☐ | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934\n"
+    },
+    "E050": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "For the transition period from to\n"
+    },
+    "E051": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Commission File Number: 000-15175\n"
+    },
+    "E052": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "(Exact name of registrant as specified in its charter)\n"
+    },
+    "E053": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "(State or other jurisdiction of\n"
+    },
+    "E054": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "incorporation or organization) | (I.R.S. Employer\n"
+    },
+    "E055": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "345 Park Avenue, San Jose, California 95110-2704\n"
+    },
+    "E056": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "(Address of principal executive offices)\n"
+    },
+    "E057": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "(Registrant’s telephone number, including area code)\n"
+    },
+    "E058": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Securities registered pursuant to Section 12(b) of the Act:\n"
+    },
+    "E059": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Title of Each Class | Trading Symbol | Name of Each Exchange on Which Registered\n"
+    },
+    "E060": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Common Stock, $0.0001 par value per share | ADBE | NASDAQ\n"
+    },
+    "E061": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Securities registered pursuant to Section 12(g) of the Act: None\n"
+    },
+    "E062": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Indicate by check mark if the registrant is a well-known seasoned issuer, as defined in Rule 405 of the Securities Act. Yes ☒ No ☐\n"
+    },
+    "E063": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Indicate by check mark if the registrant is not required to file reports pursuant to Section 13 or Section 15(d) of the Act. Yes ☐ No ☒\n"
+    },
+    "E064": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Indicate by check mark whether the registrant (1) has filed all reports required to be filed by Section 13 or 15(d) of the Securities Exchange Act of 1934 during the preceding 12 months (or for such shorter period that the registrant was required to file such reports), and (2) has been subject to such filing requirements for the past 90 days. Yes ☒ No ☐\n"
+    },
+    "E065": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Indicate by check mark whether the registrant has submitted electronically every Interactive Data File required to be submitted pursuant to Rule 405 of Regulation S-T (§ 232.405 of this chapter) during the preceding 12 months (or for such shorter period that the registrant was required to submit such files). Yes ☒ No ☐\n"
+    },
+    "E066": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Indicate by check mark whether the registrant is a large accelerated filer, an accelerated filer, a non-accelerated filer, a smaller reporting company, or an emerging growth company. See the definitions of “large accelerated filer,” “accelerated filer,” “smaller reporting company,” and “emerging growth company” in Rule 12b-2 of the Exchange Act.\n"
+    },
+    "E067": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Large accelerated filer | ☒ | | Accelerated filer | ☐ | | Non-accelerated filer | ☐ | | Smaller reporting company | ☐ | | Emerging growth company | ☐\n"
+    },
+    "E068": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. ☐\n"
+    },
+    "E069": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Indicate by check mark whether the registrant has filed a report on and attestation to its management’s assessment of the effectiveness of its internal control over financial reporting under Section 404(b) of the Sarbanes-Oxley Act (15 U.S.C. 7262(b)) by the registered public accounting firm that prepared or issued its audit report. ☒\n"
+    },
+    "E070": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "If securities are registered pursuant to Section 12(b) of the Act, indicate by check mark whether the financial statements of the registrant included in the filing reflect the correction of an error to previously issued financial statements. ☐\n"
+    },
+    "E071": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Indicate by check mark whether any of those error corrections are restatements that required a recovery analysis of incentive-based compensation received by any of the registrant’s executive officers during the relevant recovery period pursuant to §240.10D-1(b). ☐\n"
+    },
+    "E072": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Indicate by check mark whether the registrant is a shell company (as defined in Rule 12b-2 of the Act). Yes ☐ No ☒\n"
+    },
+    "E073": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "The aggregate market value of the registrant’s common stock, $0.0001 par value per share, held by non-affiliates of the registrant on May 30, 2025, the last business day of the registrant’s most recently completed second fiscal quarter, was $144.94 billion (based on the closing sales price of the registrant’s common stock on that date). The determination of affiliate status for this calculation is not necessarily a conclusive determination for other purposes. As of January 9, 2026, 410.5 million shares of the registrant’s common stock, $0.0001 par value per share, were issued and outstanding.\n"
+    },
+    "E074": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "DOCUMENTS INCORPORATED BY REFERENCE\n"
+    },
+    "E075": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Portions of the Proxy Statement for the registrant’s 2026 Annual Meeting of Stockholders (the “Proxy Statement”), to be filed within 120 days of the end of the fiscal year ended November 28, 2025, are incorporated by reference in Part III hereof. Except with respect to information specifically incorporated by reference in this Form 10-K, the Proxy Statement is not deemed to be filed as part hereof.\n"
+    },
+    "E076": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Market for Registrant's Common Equity, Related Stockholder Matters and Issuer Purchases of Equity Securities\n"
+    },
+    "E077": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Management's Discussion and Analysis of Financial Condition and Results of Operations\n"
+    },
+    "E078": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Quantitative and Qualitative Disclosures About Market Risk\n"
+    },
+    "E079": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Financial Statements and Supplementary Data\n"
+    },
+    "E080": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Changes in and Disagreements with Accountants on Accounting and Financial Disclosure\n"
+    },
+    "E081": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Disclosure Regarding Foreign Jurisdictions That Prevent Inspections\n"
+    },
+    "E082": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Directors, Executive Officers and Corporate Governance\n"
+    },
+    "E083": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Security Ownership of Certain Beneficial Owners and Management and Related Stockholder Matters\n"
+    },
+    "E084": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Certain Relationships and Related Transactions, and Director Independence\n"
+    },
+    "E085": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Principal Accountant Fees and Services\n"
+    },
+    "E086": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Exhibits, Financial Statement Schedules\n"
+    },
+    "E087": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "In addition to historical information, this Annual Report on Form 10-K contains “forward-looking statements” within the meaning of applicable securities laws, including statements related to our product development plans and new or enhanced offerings; our business, strategy, artificial intelligence (“AI”) and innovation momentum; our market and AI opportunity and future growth; market and AI trends; macroeconomic conditions; fluctuations in foreign currency exchange rates; strategic investments; customer success and groups; and industry positioning. In addition, when used in this report, the words “will,” “expects,” “could,” “would,” “may,” “anticipates,” “intends,” “plans,” “believes,” “seeks,” “targets,” “estimates,” “looks for,” “looks to,” “continues” and similar expressions, as well as statements regarding our focus for the future, are generally intended to identify forward-looking statements. Each of the forward-looking statements we make in this report involves risks, uncertaint"
+    },
+    "E088": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "“Adobe,” “Acrobat,” “Photoshop,” “Adobe Firefly,” “Adobe GenStudio” and other trademarks of ours appearing in this report are our property. All other trademarks are the property of their respective owners.\n"
+    },
+    "E089": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Adobe’s mission is to empower everyone to create. We build innovative platforms and tools that unleash creativity, productivity and personalized customer experiences. For over four decades, our innovations have transformed how people everywhere engage across all types of media. Adobe’s solutions are the foundation of digital experiences, starting with the first creative spark, to the creation and development of all content and media, to the personalized delivery across every channel.\n"
+    },
+    "E090": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Our focus revolves around serving our customer audiences: business professionals, consumers, creators, creative professionals and marketing professionals. The massive opportunity and evolving role of creativity across roles and industries have driven Adobe’s growth over the past four decades and are expected to continue to drive our growth going forward as we evolve our solutions and routes to market to anticipate the growing needs of our customers. In the artificial intelligence (“AI”) era, we are harnessing the power of AI across our solutions by bringing together our commercially safe first-party and leading partner AI models best suited for the job; deploying conversational and agentic capabilities across offerings; ensuring ubiquity on all surfaces; delivering trusted and secure solutions; and expanding our global presence.\n"
+    },
+    "E091": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Adobe’s value proposition is to empower creative expression across multiple media types and channels, at scale, in a collaborative and secure environment, with an end-to-end integrated platform spanning ideation, creation, production and activation. We power the entire content workflow with Adobe’s AI platform, which offers customers brand safety, compliance, intellectual property protection, and reliability.\n"
+    },
+    "E092": {
+      "source_file": "10K_2026-01-15_0000796343-26-000003.txt",
+      "quote": "Adobe’s strategy is to empower our customer audiences—business professionals, consumers, creators, creative professionals and marketing professionals—to be more creative, productive and successful. Underpinning our customer-focused solutions is our AI strategy and Adobe’s AI platform. As a technology leader that unleashes creativity, productivity and customer experience orchestration, we deliver end-to-end professional creative and marketing solutions. We support our customers to transform the way they connect with their customers and bring creativity and marketing together in new and powerful ways through a connected ecosystem of tools, agents and workflows. We are scaling differentiated digital and enterprise routes to market and automated workflows to expand our brand value and global reach.\n"
+    },
+    "E093": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "xml version='1.0' encoding='ASCII'?\n"
+    },
+    "E094": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "XBRL Document Created with the Workiva Platform\n"
+    },
+    "E095": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "r:019fddea-d04f-77f1-91a2-2eb8b254a220,g:d743fa48-647c-43ba-8bcf-c2b0bf913427,d:c0793b47bb9046adb77b72597fbced15\n"
+    },
+    "E096": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "SECURITIES AND EXCHANGE COMMISSION\n"
+    },
+    "E097": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "________________________________\n"
+    },
+    "E098": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "☒ | QUARTERLY REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934\n"
+    },
+    "E099": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "For the quarterly period ended August 28, 2026\n"
+    },
+    "E100": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "☐ | TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934\n"
+    },
+    "E101": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "For the transition period from to\n"
+    },
+    "E102": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "Commission File Number: 000-15175\n"
+    },
+    "E103": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "(Exact name of registrant as specified in its charter)\n"
+    },
+    "E104": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "________________________________\n"
+    },
+    "E105": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "(State or other jurisdiction of\n"
+    },
+    "E106": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "incorporation or organization) | (I.R.S. Employer\n"
+    },
+    "E107": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "345 Park Avenue, San Jose, California 95110-2704\n"
+    },
+    "E108": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "(Address of principal executive offices and zip code)\n"
+    },
+    "E109": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "(Registrant’s telephone number, including area code)\n"
+    },
+    "E110": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "Securities registered pursuant to Section 12(b) of the Act:\n"
+    },
+    "E111": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "Title of each class | Trading Symbol | Name of each exchange on which registered\n"
+    },
+    "E112": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "Common Stock, $0.0001 par value per share | ADBE | NASDAQ\n"
+    },
+    "E113": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "________________________________\n"
+    },
+    "E114": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "Indicate by check mark whether the registrant (1) has filed all reports required to be filed by Section 13 or 15(d) of the Securities Exchange Act of 1934 during the preceding 12 months (or for such shorter period that the registrant was required to file such reports), and (2) has been subject to such filing requirements for the past 90 days. Yes ☒ No ☐\n"
+    },
+    "E115": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "Indicate by check mark whether the registrant has submitted electronically every Interactive Data File required to be submitted pursuant to Rule 405 of Regulation S-T (§232.405 of this chapter) during the preceding 12 months (or for such shorter period that the registrant was required to submit such files). Yes ☒ No ☐\n"
+    },
+    "E116": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "Indicate by check mark whether the registrant is a large accelerated filer, an accelerated filer, a non-accelerated filer, a smaller reporting company, or an emerging growth company. See the definitions of “large accelerated filer,” “accelerated filer,” “smaller reporting company,” and “emerging growth company” in Rule 12b-2 of the Exchange Act.\n"
+    },
+    "E117": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "Large accelerated filer | ☒ | Accelerated filer | ☐ | Non-accelerated filer | ☐ | Smaller reporting company | ☐ | Emerging growth company | ☐\n"
+    },
+    "E118": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "If an emerging growth company, indicate by check mark if the registrant has elected not to use the extended transition period for complying with any new or revised financial accounting standards provided pursuant to Section 13(a) of the Exchange Act. ☐\n"
+    },
+    "E119": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "Indicate by check mark whether the registrant is a shell company (as defined in Rule 12b-2 of the Exchange Act). Yes ☐ No ☒\n"
+    },
+    "E120": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "As of September 18, 2026, 389.2 million shares of the registrant’s common stock, $0.0001 par value per share, were issued and outstanding.\n"
+    },
+    "E121": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "Condensed Consolidated Financial Statements:\n"
+    },
+    "E122": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "Condensed Consolidated Balance Sheets\n"
+    },
+    "E123": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "August 28, 2026 and November 28, 2025\n"
+    },
+    "E124": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "Condensed Consolidated Statements of Income\n"
+    },
+    "E125": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "Three and Nine Months Ended August 28, 2026 and August 29, 2025\n"
+    },
+    "E126": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "Condensed Consolidated Statements of Comprehensive Income\n"
+    },
+    "E127": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "Three and Nine Months Ended August 28, 2026 and August 29, 2025\n"
+    },
+    "E128": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "Condensed Consolidated Statements of Stockholders’ Equity\n"
+    },
+    "E129": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "Three and Nine Months Ended August 28, 2026 and August 29, 2025\n"
+    },
+    "E130": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "Condensed Consolidated Statements of Cash Flows\n"
+    },
+    "E131": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "Nine Months Ended August 28, 2026 and August 29, 2025\n"
+    },
+    "E132": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "Notes to Condensed Consolidated Financial Statements\n"
+    },
+    "E133": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "Management’s Discussion and Analysis of Financial Condition and Results of Operations\n"
+    },
+    "E134": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "Quantitative and Qualitative Disclosures about Market Risk\n"
+    },
+    "E135": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "Unregistered Sales of Equity Securities and Use of Proceeds\n"
+    },
+    "E136": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "ITEM 1. CONDENSED CONSOLIDATED FINANCIAL STATEMENTS\n"
+    },
+    "E137": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "CONDENSED CONSOLIDATED BALANCE SHEETS\n"
+    },
+    "E138": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "(In millions, except par value)\n"
+    },
+    "E139": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "Cash and cash equivalents | $ | 4,359 | | | $ | 5,431\n"
+    },
+    "E140": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "Short-term investments | 1,280 | | | 1,164\n"
+    },
+    "E141": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "Trade receivables, net of allowances for doubtful accounts of $12 and $13, respectively | 2,081 | | | 2,344\n"
+    },
+    "E142": {
+      "source_file": "10Q_2026-09-22_0000796343-26-000156.txt",
+      "quote": "Prepaid expenses and other current assets | 1,438 | | | 1,224\n"
+    }
+  },
+  "cfo_perspectives": {
+    "company_cfo": {
+      "output": {
+        "takeaway": {
+          "kind": "fact",
+          "text": "Adobe generates strong operating cash (>$7 billion) and maintains high interest‑coverage ratios (>30×), giving it a solid cushion for near‑term obligations, but a falling cash balance and an opaque debt profile create uncertainty about future liquidity.",
+          "source_file": "financial_flags.json",
+          "quote": "        }\n      ],\n      \"value\": \"9852000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"10031000000 - 179000000 = 9852000000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+          "evidence_id": "E028",
+          "evidence_ids": [
+            "E022",
+            "E020"
+          ]
+        },
+        "findings": [
+          {
+            "kind": "fact",
+            "text": "Cash and cash equivalents were $5.43 billion at 28 Nov 2025 and $4.36 billion at 28 Aug 2026.",
+            "source_file": "facts.json",
+            "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"5431000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-11-28\",\n        \"filed\": \"2026-01-15\",\n",
+            "evidence_id": "E004",
+            "evidence_ids": [
+              "E012"
+            ]
+          },
+          {
+            "kind": "calculation",
+            "text": "Operating cash flow exceeded capital spending by $9.85 billion for FY 2025 (10‑K period).",
+            "source_file": "financial_flags.json",
+            "quote": "        }\n      ],\n      \"value\": \"9852000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"10031000000 - 179000000 = 9852000000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+            "evidence_id": "E028",
+            "evidence_ids": [
+              "E007",
+              "E008"
+            ]
+          },
+          {
+            "kind": "calculation",
+            "text": "Operating cash flow exceeded capital spending by $7.47 billion for the nine‑month period ending 28 Aug 2026 (10‑Q period).",
+            "source_file": "calculations.json",
+            "quote": "    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"35.66666666666666666666666667\",\n    \"operating_cash_flow_less_capex_usd\": \"7466000000\"\n  }\n",
+            "evidence_id": "E022",
+            "evidence_ids": [
+              "E015",
+              "E016"
+            ]
+          },
+          {
+            "kind": "calculation",
+            "text": "Interest coverage was 33.1× in FY 2025 and 35.7× in the most recent quarter, showing operating income far exceeds interest expense.",
+            "source_file": "calculations.json",
+            "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"33.10266159695817490494296578\",\n",
+            "evidence_id": "E020",
+            "evidence_ids": [
+              "E005",
+              "E006",
+              "E013",
+              "E014"
+            ]
+          },
+          {
+            "kind": "fact",
+            "text": "Current debt reported as $0 as of 28 Nov 2025; no long‑term debt components are disclosed in the filings.",
+            "source_file": "facts.json",
+            "quote": "      \"debt_current\": {\n        \"tag\": \"us-gaap:LongTermDebtCurrent\",\n        \"value\": \"0\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-11-28\",\n        \"filed\": \"2026-01-15\",\n",
+            "evidence_id": "E003",
+            "evidence_ids": []
+          }
+        ],
+        "challenge": [
+          {
+            "kind": "judgment",
+            "text": "Cash has fallen by $2.18 billion between 29 Nov 2024 and 28 Nov 2025 and by $1.07 billion between 28 Nov 2025 and 28 Aug 2026, reducing the liquidity cushion.",
+            "source_file": "financial_flags.json",
+            "quote": "        }\n      ],\n      \"value\": \"-1072000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"4359000000 - 5431000000 = -1072000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+            "evidence_id": "E041",
+            "evidence_ids": [
+              "E034"
+            ]
+          },
+          {
+            "kind": "scenario",
+            "text": "The large net financing cash outflows (‑$11.06 billion FY 2025 and ‑$6.81 billion quarter) and missing long‑term debt data hide the true leverage position.",
+            "source_file": "facts.json",
+            "quote": "      \"financing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInFinancingActivities\",\n        \"value\": \"-11060000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2024-11-30\",\n        \"end\": \"2025-11-28\",\n        \"filed\": \"2026-01-15\",\n",
+            "evidence_id": "E010",
+            "evidence_ids": [
+              "E018",
+              "E035"
+            ]
+          }
+        ],
+        "future_pressure": [
+          {
+            "kind": "scenario",
+            "text": "Acquisition payments of $1.56 billion in the nine‑month period ending 28 Aug 2026 will further draw down cash balances.",
+            "source_file": "facts.json",
+            "quote": "      \"acquisition_payments\": {\n        \"tag\": \"us-gaap:PaymentsToAcquireBusinessesNetOfCashAcquired\",\n        \"value\": \"1560000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-11-29\",\n        \"end\": \"2026-08-28\",\n        \"filed\": \"2026-09-22\",\n",
+            "evidence_id": "E019",
+            "evidence_ids": []
+          },
+          {
+            "kind": "scenario",
+            "text": "If Adobe must refinance any undisclosed debt as Treasury yields rise (2‑yr 4.86 % and 10‑yr 5.08 % on 3 Dec 2026), higher borrowing costs could strain cash flow.",
+            "source_file": "",
+            "quote": "",
+            "evidence_id": "",
+            "evidence_ids": []
+          }
+        ],
+        "unresolved_questions": [
+          "What is the amount of non‑current long‑term debt (if any) as of 28 Nov 2025 and 28 Aug 2026?",
+          "What are the maturities, interest rates and covenant terms of any existing debt that may need refinancing in the next 12‑24 months?",
+          "What are the expected revenue and cash‑flow contributions from the multi‑year AI partnership with Disney?"
+        ]
+      },
+      "source_check": "failed"
+    },
+    "rival_cfo": {
+      "output": {
+        "takeaway": null,
+        "findings": [
+          {
+            "kind": "fact",
+            "text": "Cash on hand fell from $5.431 bn as of 2025‑11‑28 to $4.359 bn as of 2026‑08‑28, a decline of $1.072 bn (‑19.7%).",
+            "source_file": "facts.json",
+            "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"5431000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2025-11-28\",\n        \"filed\": \"2026-01-15\",\n",
+            "evidence_id": "E004",
+            "evidence_ids": [
+              "E012",
+              "E041"
+            ]
+          },
+          {
+            "kind": "fact",
+            "text": "Net financing cash flow was –$6.814 bn for the nine‑month period 2025‑11‑29 to 2026‑08‑28, indicating large cash outflows for debt‑related activities, share repurchases or other financing uses.",
+            "source_file": "facts.json",
+            "quote": "      \"financing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInFinancingActivities\",\n        \"value\": \"-6814000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-11-29\",\n        \"end\": \"2026-08-28\",\n        \"filed\": \"2026-09-22\",\n",
+            "evidence_id": "E018",
+            "evidence_ids": [
+              "E010"
+            ]
+          },
+          {
+            "kind": "fact",
+            "text": "Acquisition payments net of cash acquired totaled $1.56 bn during the same nine‑month period, further draining cash.",
+            "source_file": "facts.json",
+            "quote": "      \"acquisition_payments\": {\n        \"tag\": \"us-gaap:PaymentsToAcquireBusinessesNetOfCashAcquired\",\n        \"value\": \"1560000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-11-29\",\n        \"end\": \"2026-08-28\",\n        \"filed\": \"2026-09-22\",\n",
+            "evidence_id": "E019",
+            "evidence_ids": [
+              "E011"
+            ]
+          },
+          {
+            "kind": "unverifiable",
+            "text": "The company’s defined long‑term debt is not disclosed; the financial‑flags file flags “Rising debt (defined coverage)” as insufficient evidence because prior‑period debt values are missing.",
+            "source_file": "financial_flags.json",
+            "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing long_term_debt_noncurrent.prior; missing values are not zero.\"\n",
+            "evidence_id": "E035",
+            "evidence_ids": []
+          }
+        ],
+        "challenge": [
+          {
+            "kind": "judgment",
+            "text": "Interest‑coverage of 33× is based on accounting operating income ($8.706 bn) rather than cash‑generated earnings; with cash declining and large financing outflows, the high ratio may overstate Adobe’s ability to meet interest in a cash‑tight environment.",
+            "source_file": "facts.json",
+            "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"8706000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2024-11-30\",\n        \"end\": \"2025-11-28\",\n        \"filed\": \"2026-01-15\",\n",
+            "evidence_id": "E005",
+            "evidence_ids": [
+              "E006"
+            ]
+          },
+          {
+            "kind": "scenario",
+            "text": "The bullish view that Microsoft’s licensing scrutiny will benefit Adobe assumes regulatory outcomes that could open cloud markets to competitors, but the actual impact on Adobe’s subscription growth is uncertain.",
+            "source_file": "",
+            "quote": "",
+            "evidence_id": "",
+            "evidence_ids": []
+          }
+        ],
+        "future_pressure": [
+          {
+            "kind": "scenario",
+            "text": "Rising Treasury yields (2‑yr 4.86 % and 10‑yr 5.08 % as of early Dec 2026) could increase the cost of refinancing any undisclosed debt, pressuring cash flow.",
+            "source_file": "",
+            "quote": "",
+            "evidence_id": "",
+            "evidence_ids": []
+          },
+          {
+            "kind": "scenario",
+            "text": "The $150 million DOJ settlement (cash component $75 m) will reduce cash reserves and may entail additional compliance costs, adding near‑term liquidity pressure.",
+            "source_file": "",
+            "quote": "",
+            "evidence_id": "",
+            "evidence_ids": []
+          },
+          {
+            "kind": "scenario",
+            "text": "If the Disney AI alliance fails to generate the expected premium pricing, Adobe may miss a key growth catalyst that investors are counting on.",
+            "source_file": "",
+            "quote": "",
+            "evidence_id": "",
+            "evidence_ids": []
+          },
+          {
+            "kind": "scenario",
+            "text": "The performance‑share program ties large equity awards to share‑price and sales growth; if targets are missed, cash payouts could rise while equity dilution may affect market perception.",
+            "source_file": "",
+            "quote": "",
+            "evidence_id": "",
+            "evidence_ids": []
+          },
+          {
+            "kind": "scenario",
+            "text": "Potential regulatory actions on Microsoft or EU SAP could reshape the competitive landscape, but their net effect on Adobe’s revenue mix is unclear.",
+            "source_file": "",
+            "quote": "",
+            "evidence_id": "",
+            "evidence_ids": []
+          },
+          {
+            "kind": "scenario",
+            "text": "Continued high financing cash outflows suggest Adobe may be using cash for share buybacks or debt repayment; if debt levels are larger than disclosed, future cash requirements could increase.",
+            "source_file": "",
+            "quote": "",
+            "evidence_id": "",
+            "evidence_ids": []
+          },
+          {
+            "kind": "scenario",
+            "text": "Operating cash flow, while strong, may be partially offset by increased working‑capital needs as subscription base expands, a factor not captured in the current cash‑flow‑less‑capex metric.",
+            "source_file": "",
+            "quote": "",
+            "evidence_id": "",
+            "evidence_ids": []
+          },
+          {
+            "kind": "scenario",
+            "text": "The ongoing AI development spend (not disclosed) could rise sharply, pressuring margins and cash if revenue does not keep pace.",
+            "source_file": "",
+            "quote": "",
+            "evidence_id": "",
+            "evidence_ids": []
+          },
+          {
+            "kind": "scenario",
+            "text": "If Adobe’s acquisition strategy accelerates, additional purchase‑price cash outflows could further erode the cash cushion.",
+            "source_file": "",
+            "quote": "",
+            "evidence_id": "",
+            "evidence_ids": []
+          },
+          {
+            "kind": "scenario",
+            "text": "Any adverse change in foreign‑exchange rates (USD strength) could reduce the dollar value of overseas cash and earnings, affecting overall liquidity.",
+            "source_file": "",
+            "quote": "",
+            "evidence_id": "",
+            "evidence_ids": []
+          },
+          {
+            "kind": "scenario",
+            "text": "Potential covenant breaches could arise if cash‑flow‑less‑capex declines, though covenant details are not publicly disclosed.",
+            "source_file": "",
+            "quote": "",
+            "evidence_id": "",
+            "evidence_ids": []
+          },
+          {
+            "kind": "scenario",
+            "text": "The market’s current BBB‑spread (117 bp) could widen sharply if cash declines continue, raising borrowing costs.",
+            "source_file": "",
+            "quote": "",
+            "evidence_id": "",
+            "evidence_ids": []
+          },
+          {
+            "kind": "scenario",
+            "text": "Future macro‑economic slowdown could curb subscription renewal rates, reducing operating cash flow.",
+            "source_file": "",
+            "quote": "",
+            "evidence_id": "",
+            "evidence_ids": []
+          },
+          {
+            "kind": "scenario",
+            "text": "Upcoming regulatory decisions on Microsoft’s licensing may reduce competitive barriers for Adobe, but could also trigger antitrust scrutiny on Adobe’s own subscription contracts.",
+            "source_file": "",
+            "quote": "",
+            "evidence_id": "",
+            "evidence_ids": []
+          },
+          {
+            "kind": "scenario",
+            "text": "Adobe’s heavy reliance on cloud‑infrastructure providers (AWS, Azure, GCP) means any price hikes from those vendors would increase operating costs.",
+            "source_file": "",
+            "quote": "",
+            "evidence_id": "",
+            "evidence_ids": []
+          },
+          {
+            "kind": "scenario",
+            "text": "If the AI partnership with Disney leads to joint marketing spend, cash outflow could increase before any revenue benefit materializes.",
+            "source_file": "",
+            "quote": "",
+            "evidence_id": "",
+            "evidence_ids": []
+          },
+          {
+            "kind": "scenario",
+            "text": "Potential share‑repurchase programs could further shrink cash balances.",
+            "source_file": "",
+            "quote": "",
+            "evidence_id": "",
+            "evidence_ids": []
+          }
+        ],
+        "unresolved_questions": [
+          "What is the total amount and maturity profile of Adobe’s defined long‑term debt (both current and non‑current), given the missing data in the filings? (evidence gap – no long‑term‑debt figures are present in the catalog) (kind: unresolved_question)",
+          "How much incremental revenue and cash flow will the multi‑year AI partnership with Disney generate, since the filing disclosed no financial terms? (evidence gap – partnership terms not disclosed) (kind: unresolved_question)",
+          "What are the cash requirements and timing of Adobe’s performance‑share program and the $150 million DOJ settlement, and how might they affect liquidity in FY 2027? (evidence gap – settlement amount and program cash impact not in the catalog) (kind: unresolved_question)"
+        ]
+      },
+      "source_check": "passed exact-quote check only; claims not verified"
+    }
+  }
+}
