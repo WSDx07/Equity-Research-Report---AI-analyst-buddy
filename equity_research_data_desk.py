@@ -232,7 +232,7 @@ class Desk:
             if main is None:
                 continue
             main_text = text_from_html(self.client.get(main["url"]))
-            if re.search(r"Item\s*2\.02\b", main_text, re.I):
+            if re.search(r"Item\s*2\.02(?!\d)", main_text, re.I):
                 result["8-K"] = detail
                 self.filing_text["8-K"] = main_text
                 break
