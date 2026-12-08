@@ -112,8 +112,11 @@ class ProviderRouter:
             content = choice["message"]["content"]
         except (KeyError, IndexError, TypeError):
             raise ValueError(f"Purdue API returned an invalid structured response for {schema.__name__}: missing response content.") from None
+        trimmed = first_json_object(content)
+        if trimmed is not content:
+            print(f"  {schema.__name__}: text after the JSON reply was ignored.", flush=True)
         try:
-            parsed = schema.model_validate_json(content)
+            parsed = schema.model_validate_json(trimmed)
         except ValidationError as exc:
             issues = exc.errors(include_input=False, include_url=False)
             details = "; ".join(f"{'.'.join(map(str, issue['loc'])) or 'response'}: {issue['msg']}" for issue in issues[:3])
@@ -123,6 +126,20 @@ class ProviderRouter:
             raise ValueError(f"Purdue API returned an invalid structured response for {schema.__name__}: response content is not valid JSON text.") from None
         self.used.append(f"Purdue/{self.purdue_model}")
         return SimpleNamespace(parsed=parsed, text=None)
+
+
+def first_json_object(content):
+    """Return only the first complete JSON object when the model adds text after it; otherwise return the content unchanged."""
+    if not isinstance(content, str):
+        return content
+    text = content.strip()
+    try:
+        value, end = json.JSONDecoder().raw_decode(text)
+    except ValueError:
+        return content
+    if not text[end:].strip() or not isinstance(value, dict):
+        return content
+    return json.dumps(value)
 
 
 def numbered(text: str) -> str:
