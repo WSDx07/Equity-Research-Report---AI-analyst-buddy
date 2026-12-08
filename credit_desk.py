@@ -424,11 +424,13 @@ def render(company, cutoff, filings, metrics, calculations, flags, review, ratin
     if search:
         lines += [f'**Search:** {search.get("status", "unknown")}. {search.get("note", "")} [Search details](rating_search.json).', '']
     if ratings.get('status') == 'unavailable':
-        query = quote_plus(company['name'] + ' S&P Moody issuer credit rating outlook')
+        query = quote_plus(company['name'] + ' Fitch S&P Moody issuer credit rating outlook')
         lines += [f'**Issuer rating: unknown.** {ratings.get("reason", "No verified action was available.")} The desk cannot compare its evidence with an agency rating until a dated issuer action is supplied. [Search Google manually](https://www.google.com/search?q={query}).', '']
     else:
         outlook = f'; outlook {ratings["outlook"]}' if ratings.get('outlook') else ''
-        lines += [f'**{ratings["agency"]}: {ratings["rating"]}** issuer rating; agency source dated {ratings["rating_date"]}{outlook}. **{ratings["status"]}.** [Agency source]({ratings["source"]}); [saved page text](agency_source.txt).', '',
+        action = f'; latest listed action: {ratings["rating_action"]}' if ratings.get('rating_action') else ''
+        saved_label = 'saved Fitch profile fields' if ratings.get('agency') == 'Fitch Ratings' else 'saved page text'
+        lines += [f'**{ratings["agency"]}: {ratings["rating"]}** issuer rating; agency source dated {ratings["rating_date"]}{action}{outlook}. **{ratings["status"]}.** [Agency source]({ratings["source"]}); [{saved_label}](agency_source.txt).', '',
                   'This dated agency source is not proof of the current rating. The filing measures below are not the agency’s full methodology and cannot by themselves confirm its rating.', '']
         if ratings.get('discovery_note'):
             lines += [ratings['discovery_note'], '']

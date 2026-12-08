@@ -1,0 +1,126 @@
+{
+  "takeaway": null,
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Macy’s generated $1.03 billion of operating income for the fiscal year ending 31 Jan 2026.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"1030000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-02-02\",\n        \"end\": \"2026-01-31\",\n        \"filed\": \"2026-03-27\",\n",
+      "evidence_id": "E004",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Interest expense for that year was $139 million.",
+      "source_file": "facts.json",
+      "quote": "      \"interest_expense\": {\n        \"tag\": \"us-gaap:InterestExpense\",\n        \"value\": \"139000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-02-02\",\n        \"end\": \"2026-01-31\",\n        \"filed\": \"2026-03-27\",\n",
+      "evidence_id": "E011",
+      "evidence_ids": []
+    },
+    {
+      "kind": "calculation",
+      "text": "Interest‑coverage ratio = Operating income ÷ Interest expense = **7.41×**.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"7.410071942446043165467625899\",\n",
+      "evidence_id": "E020",
+      "evidence_ids": []
+    },
+    {
+      "kind": "calculation",
+      "text": "Operating cash‑flow‑after‑capex = $1,430 m – $373 m = **$1.057 billion** surplus.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"1430000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-02-02\",\n        \"end\": \"2026-01-31\",\n        \"filed\": \"2026-03-27\",\n",
+      "evidence_id": "E005",
+      "evidence_ids": [
+        "E006"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Cash declined by $60 million between 1 Feb 2025 and 31 Jan 2026.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-60000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"1246000000 - 1306000000 = -60000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E034",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Cash fell another $26 million between 31 Jan 2026 and 31 Oct 2026.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-26000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"1220000000 - 1246000000 = -26000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E041",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Quarterly operating income collapsed to $30 million in the most recent quarter.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"30000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-08-02\",\n        \"end\": \"2026-10-31\",\n        \"filed\": \"2026-12-02\",\n",
+      "evidence_id": "E013",
+      "evidence_ids": []
+    },
+    {
+      "kind": "calculation",
+      "text": "Net debt‑related cash outflow = $844 m – $500 m = **$344 million** increase in debt balance (cash basis).",
+      "source_file": "facts.json",
+      "quote": "      \"debt_repayments\": {\n        \"tag\": \"us-gaap:RepaymentsOfDebt\",\n        \"value\": \"844000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-02-02\",\n        \"end\": \"2026-01-31\",\n        \"filed\": \"2026-03-27\",\n",
+      "evidence_id": "E010",
+      "evidence_ids": [
+        "E009"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Financing activities used $852 million of cash in FY 2026, indicating substantial cash outflows for debt‑related activity.",
+      "source_file": "facts.json",
+      "quote": "      \"financing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInFinancingActivities\",\n        \"value\": \"-852000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-02-02\",\n        \"end\": \"2026-01-31\",\n        \"filed\": \"2026-03-27\",\n",
+      "evidence_id": "E008",
+      "evidence_ids": []
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The CFO’s claim that a 7.4× interest‑coverage ratio proves ample debt‑service capacity is limited because the ratio uses accounting operating income, not cash‑based earnings, and we lack a defined‑debt figure to translate the coverage into a dollar amount of interest that can actually be paid.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"1030000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-02-02\",\n        \"end\": \"2026-01-31\",\n        \"filed\": \"2026-03-27\",\n",
+      "evidence_id": "E004",
+      "evidence_ids": [
+        "E011"
+      ]
+    },
+    {
+      "kind": "judgment",
+      "text": "The CFO’s focus on operating cash flow exceeding capex overlooks the large negative financing cash flow, which reduces overall liquidity and therefore weakens the argument that cash‑flow alone guarantees the ability to meet debt obligations.",
+      "source_file": "facts.json",
+      "quote": "      \"financing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInFinancingActivities\",\n        \"value\": \"-852000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-02-02\",\n        \"end\": \"2026-01-31\",\n        \"filed\": \"2026-03-27\",\n",
+      "evidence_id": "E008",
+      "evidence_ids": [
+        "E017"
+      ]
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "Higher Treasury yields (≈5 % ten‑year) combined with the BBB spread lift borrowing costs, meaning any new or refinanced debt will carry a larger interest expense and could strain cash resources.",
+      "source_file": "agency_source.txt",
+      "quote": "BBB- | Review - No Action | 2026-12-03 | Long Term Issuer Default Rating\n",
+      "evidence_id": "E044",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "Intensifying off‑price competition may force Macy’s to discount further or accelerate store closures, reducing margins and the cash needed for debt repayment.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising notes and loans since the last 10-K (latest 10-Q, defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing long_term_debt_noncurrent.prior; missing values are not zero.\"\n",
+      "evidence_id": "E042",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What is the total amount of long‑term debt (current + non‑current) as of 2026‑01‑31 and 2026‑10‑31? The filings do not disclose a complete debt schedule (see missing values in E035/E042).",
+    "When do the next significant debt maturities occur, and what covenant thresholds could be breached given the declining cash balances?",
+    "How much of the reported cash ($1.220 bn at 2026‑10‑31) is restricted or earmarked for non‑debt purposes, which is not captured by the cash‑and‑cash‑equivalents flag (E029‑E033)?"
+  ]
+}

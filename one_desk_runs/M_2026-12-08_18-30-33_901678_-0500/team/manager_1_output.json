@@ -1,0 +1,42 @@
+{
+  "research_issues": [
+    "Claim 13 has an invalid or non‑verbatim document line and quote.",
+    "Claim 15 includes a number that is not present in its quoted line.",
+    "Claim 16 includes a number that is not present in its quoted line.",
+    "Claim 28 has an invalid or non‑verbatim document line and quote.",
+    "Insight does not contain an exact quoted excerpt from the filing (missing verbatim text)."
+  ],
+  "financial_issues": [
+    "Insight is missing – no financial insight supplied.",
+    "Valuation Insights section is empty – no claims or analysis provided.",
+    "Observation 4 lists two numbers (39, 387) instead of a single figure and includes program names with digits.",
+    "Observation 5 lists two numbers (39, 586) instead of a single figure and includes program names with digits.",
+    "Observation 7: quoted text does not precisely match the cited filing line for merchandise inventories ($4,412 million).",
+    "Observation 12: quoted text does not precisely match the cited filing line for FY2026 net‑sales guidance ($21.725 billion).",
+    "Observation 14 lists two numbers (39, 987) instead of a single figure and includes program names with digits.",
+    "Observation 15 lists two numbers (39, 383) instead of a single figure and includes program names with digits."
+  ],
+  "advisor_issues": [
+    "Investment Recommendation section is empty – no recommendation or supporting analysis provided.",
+    "Insight does not contain an exact quoted excerpt from the filing (missing verbatim text)."
+  ],
+  "overall_issues": [
+    "All five required sections have not been fully populated: Valuation Insights and Investment Recommendation are missing content.",
+    "The release first paragraph provides only a generic statement of financial results; no supporting evidence links the supplied insights to this paragraph.",
+    "Automatic check: Insight needs a filing, line number, and exact quote from that line (applies to Research and Advisor insights).",
+    "Financial Insight is absent, causing a fail status.",
+    "Advisor Insight lacks a proper citation and verbatim quote."
+  ],
+  "research_insight": {
+    "status": "unassessed",
+    "reason": ""
+  },
+  "financial_insight": {
+    "status": "unassessed",
+    "reason": ""
+  },
+  "advisor_insight": {
+    "status": "unassessed",
+    "reason": ""
+  }
+}

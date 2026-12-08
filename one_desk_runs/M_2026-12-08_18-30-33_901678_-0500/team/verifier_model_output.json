@@ -1,0 +1,262 @@
+{
+  "marks": [
+    {
+      "line": 21,
+      "value": "$669 million",
+      "supported": false,
+      "reason": "The claim is not backed by any saved XBRL fact nor by a cited filing excerpt; the filing excerpt does not contain this number for FY2025."
+    },
+    {
+      "line": 21,
+      "value": "3.1 %",
+      "supported": false,
+      "reason": "The percentage is not found in any saved fact nor quoted in the cited filing line."
+    },
+    {
+      "line": 22,
+      "value": "1.2 %",
+      "supported": true,
+      "reason": "EX‑99.1 line 20 states the outlook is \"1.2% - 1.6%\" for FY2026, matching this value."
+    },
+    {
+      "line": 22,
+      "value": "1.6 %",
+      "supported": true,
+      "reason": "EX‑99.1 line 20 states the outlook is \"1.2% - 1.6%\" for FY2026, matching this value."
+    },
+    {
+      "line": 26,
+      "value": "$1,246 million",
+      "supported": true,
+      "reason": "Company fact \"cash_and_cash_equivalents\" current value is 1,246,000,000 USD, matching the claim."
+    },
+    {
+      "line": 27,
+      "value": "$4,412 million",
+      "supported": true,
+      "reason": "10‑K line 800 explicitly states merchandise inventories were $4,412 million as of Jan 31 2026."
+    },
+    {
+      "line": 28,
+      "value": "$2,432 million",
+      "supported": true,
+      "reason": "Company fact \"long_term_debt_noncurrent\" current value is 2,432,000,000 USD, matching the claim."
+    },
+    {
+      "line": 29,
+      "value": "$4,860 million",
+      "supported": true,
+      "reason": "Company fact \"stockholders_equity\" current value is 4,860,000,000 USD, matching the claim."
+    },
+    {
+      "line": 30,
+      "value": "$642 million",
+      "supported": true,
+      "reason": "Company fact \"net_income\" current value is 642,000,000 USD, matching the claim."
+    },
+    {
+      "line": 31,
+      "value": "$1,030 million",
+      "supported": true,
+      "reason": "Company fact \"operating_income\" current value is 1,030,000,000 USD, matching the claim."
+    },
+    {
+      "line": 32,
+      "value": "$16,238 million",
+      "supported": false,
+      "reason": "No XBRL fact or cited filing line provides total assets of $16,238 million for the period."
+    },
+    {
+      "line": 33,
+      "value": "2.1 %",
+      "supported": true,
+      "reason": "EX‑99.1 line 19 reports \"Bluemercury comparable sales increased 2.1%\"."
+    },
+    {
+      "line": 34,
+      "value": "$1.2 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 41 states cash and cash equivalents were $1.2 billion at quarter‑end."
+    },
+    {
+      "line": 35,
+      "value": "$2.4 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 42 states total debt was $2.4 billion at quarter‑end."
+    },
+    {
+      "line": 36,
+      "value": "$50 million",
+      "supported": true,
+      "reason": "EX‑99.1 line 45 says the company repurchased shares for $50 million."
+    },
+    {
+      "line": 42,
+      "value": "22621000000 USD",
+      "supported": true,
+      "reason": "Company fact \"total_revenue\" current value is 22,621,000,000 USD."
+    },
+    {
+      "line": 43,
+      "value": "23006000000 USD",
+      "supported": true,
+      "reason": "Company fact \"total_revenue\" prior value is 23,006,000,000 USD."
+    },
+    {
+      "line": 44,
+      "value": "1030000000 USD",
+      "supported": true,
+      "reason": "Company fact \"operating_income\" current value is 1,030,000,000 USD."
+    },
+    {
+      "line": 45,
+      "value": "909000000 USD",
+      "supported": true,
+      "reason": "Company fact \"operating_income\" prior value is 909,000,000 USD."
+    },
+    {
+      "line": 46,
+      "value": "642000000 USD",
+      "supported": true,
+      "reason": "Company fact \"net_income\" current value is 642,000,000 USD."
+    },
+    {
+      "line": 47,
+      "value": "582000000 USD",
+      "supported": true,
+      "reason": "Company fact \"net_income\" prior value is 582,000,000 USD."
+    },
+    {
+      "line": 48,
+      "value": "2.32 USD/share",
+      "supported": true,
+      "reason": "Company fact \"diluted_eps\" current value is 2.32 USD per share."
+    },
+    {
+      "line": 49,
+      "value": "2.07 USD/share",
+      "supported": true,
+      "reason": "Company fact \"diluted_eps\" prior value is 2.07 USD per share."
+    },
+    {
+      "line": 50,
+      "value": "4860000000 USD",
+      "supported": true,
+      "reason": "Company fact \"stockholders_equity\" current value is 4,860,000,000 USD."
+    },
+    {
+      "line": 51,
+      "value": "4552000000 USD",
+      "supported": true,
+      "reason": "Company fact \"stockholders_equity\" prior value is 4,552,000,000 USD."
+    },
+    {
+      "line": 52,
+      "value": "2432000000 USD",
+      "supported": true,
+      "reason": "Company fact \"long_term_debt_noncurrent\" current value is 2,432,000,000 USD."
+    },
+    {
+      "line": 53,
+      "value": "2773000000 USD",
+      "supported": true,
+      "reason": "Company fact \"long_term_debt_noncurrent\" prior value is 2,773,000,000 USD."
+    },
+    {
+      "line": 54,
+      "value": "0 USD",
+      "supported": true,
+      "reason": "Company fact \"long_term_debt_current\" current value is 0 USD."
+    },
+    {
+      "line": 55,
+      "value": "6000000 USD",
+      "supported": true,
+      "reason": "Company fact \"long_term_debt_current\" prior value is 6,000,000 USD."
+    },
+    {
+      "line": 56,
+      "value": "1430000000 USD",
+      "supported": true,
+      "reason": "Company fact \"cash_from_operations\" current value is 1,430,000,000 USD."
+    },
+    {
+      "line": 57,
+      "value": "1278000000 USD",
+      "supported": true,
+      "reason": "Company fact \"cash_from_operations\" prior value is 1,278,000,000 USD."
+    },
+    {
+      "line": 58,
+      "value": "373000000 USD",
+      "supported": true,
+      "reason": "Company fact \"additions_to_property_and_equipment\" current value is 373,000,000 USD."
+    },
+    {
+      "line": 59,
+      "value": "518000000 USD",
+      "supported": true,
+      "reason": "Company fact \"additions_to_property_and_equipment\" prior value is 518,000,000 USD."
+    },
+    {
+      "line": 60,
+      "value": "-1.67 %",
+      "supported": true,
+      "reason": "Calculated as (22,621,000,000 – 23,006,000,000) / 23,006,000,000 ≈ ‑1.673 %, rounded to –1.67 % as reported."
+    },
+    {
+      "line": 61,
+      "value": "4.55 %",
+      "supported": true,
+      "reason": "Operating income / total revenue = 1,030,000,000 / 22,621,000,000 ≈ 0.0455 = 4.55 %."
+    },
+    {
+      "line": 62,
+      "value": "13.64 %",
+      "supported": true,
+      "reason": "Net income / average equity = 642,000,000 / ((4,860,000,000 + 4,552,000,000)/2) ≈ 0.1364 = 13.64 %."
+    },
+    {
+      "line": 63,
+      "value": "0.5004 ratio",
+      "supported": true,
+      "reason": "Debt / equity = (2,432,000,000 + 0) / 4,860,000,000 ≈ 0.5004, matching the reported ratio."
+    },
+    {
+      "line": 64,
+      "value": "1057000000 USD",
+      "supported": true,
+      "reason": "Free cash flow = cash from operations (1,430,000,000) – capital expenditures (373,000,000) = 1,057,000,000 USD."
+    },
+    {
+      "line": 65,
+      "value": "4927 USD million",
+      "supported": true,
+      "reason": "10‑Q line 103 lists total revenue as 4,927 (USD million) for the quarter."
+    },
+    {
+      "line": 66,
+      "value": "0.28 %",
+      "supported": true,
+      "reason": "Quarter growth = (4,927 – 4,913) / 4,913 ≈ 0.00285 = 0.285 %, rounded to 0.28 %."
+    },
+    {
+      "line": 67,
+      "value": "0.06 USD/share",
+      "supported": true,
+      "reason": "10‑Q line 116 reports diluted EPS of $0.06 for the quarter."
+    },
+    {
+      "line": 80,
+      "value": "$2,432 million",
+      "supported": true,
+      "reason": "10‑K line 400 states total outstanding indebtedness was $2,432 million as of Jan 31 2026, matching the claim."
+    },
+    {
+      "line": 104,
+      "value": "$2,432 million",
+      "supported": true,
+      "reason": "Same as line 80; 10‑K line 400 provides this figure."
+    }
+  ]
+}

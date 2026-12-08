@@ -1,0 +1,83 @@
+{
+  "takeaway": null,
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Cash balance has slipped from $1.246 bn at FY 2026‑01‑31 to $1.220 bn at 2026‑10‑31, a $26 m decline that triggered the “declining cash since the last 10‑K” flag.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-26000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"1220000000 - 1246000000 = -26000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E041",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Operating income collapsed in the most recent quarter to $30 m (2026‑08‑02 to 2026‑10‑31) versus $1.030 bn for the prior fiscal year, indicating a severe earnings slowdown.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"30000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-08-02\",\n        \"end\": \"2026-10-31\",\n        \"filed\": \"2026-12-02\",\n",
+      "evidence_id": "E013",
+      "evidence_ids": []
+    },
+    {
+      "kind": "calculation",
+      "text": "Net debt likely increased because debt repayments ($844 m) far exceeded debt proceeds ($500 m) during FY 2025‑02‑02 to 2026‑01‑31, creating a $344 m net debt addition.",
+      "source_file": "facts.json",
+      "quote": "      \"debt_repayments\": {\n        \"tag\": \"us-gaap:RepaymentsOfDebt\",\n        \"value\": \"844000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-02-02\",\n        \"end\": \"2026-01-31\",\n        \"filed\": \"2026-03-27\",\n",
+      "evidence_id": "E010",
+      "evidence_ids": [
+        "E009"
+      ]
+    },
+    {
+      "kind": "scenario",
+      "text": "Off‑price competitors (e.g., TJ Maxx, Ross) are gaining market share, while Macy’s is closing stores (14 planned closures) and expanding its Backstage off‑price concept, which could erode full‑line margins and brand strength.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising notes and loans since the last 10-K (latest 10-Q, defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing long_term_debt_noncurrent.prior; missing values are not zero.\"\n",
+      "evidence_id": "E042",
+      "evidence_ids": []
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The claim that interest coverage remains healthy (7.4×) is questionable because the calculation uses accounting operating income, not cash‑based earnings, and we lack the defined debt balance needed to assess true coverage.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"1030000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-02-02\",\n        \"end\": \"2026-01-31\",\n        \"filed\": \"2026-03-27\",\n",
+      "evidence_id": "E004",
+      "evidence_ids": []
+    },
+    {
+      "kind": "judgment",
+      "text": "The assertion that operating cash flow comfortably exceeds capital spending ignores the large negative financing cash flow ($-852 m FY, $-229 m Q3), which reduces overall liquidity and may limit debt‑service capacity.",
+      "source_file": "facts.json",
+      "quote": "      \"financing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInFinancingActivities\",\n        \"value\": \"-852000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-02-02\",\n        \"end\": \"2026-01-31\",\n        \"filed\": \"2026-03-27\",\n",
+      "evidence_id": "E008",
+      "evidence_ids": [
+        "E017"
+      ]
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "Higher Treasury yields (5 % ten‑year) and a BBB spread of 1.21 % raise borrowing costs, increasing the burden of any new or refinanced debt.",
+      "source_file": "agency_source.txt",
+      "quote": "BBB- | Review - No Action | 2026-12-03 | Long Term Issuer Default Rating\n",
+      "evidence_id": "E044",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "Intensifying off‑price competition could force Macy’s to discount further or accelerate store closures, squeezing margins and cash flow needed for debt repayment.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising notes and loans since the last 10-K (latest 10-Q, defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing long_term_debt_noncurrent.prior; missing values are not zero.\"\n",
+      "evidence_id": "E042",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What is the total defined long‑term debt balance (both current and non‑current) as of 2026‑01‑31 and 2026‑10‑31?",
+    "When are the next significant debt maturities and what covenants could be at risk given the cash decline?",
+    "How much of the reported cash ($1.220 bn) is restricted or earmarked for non‑debt purposes?",
+    "kind"
+  ]
+}

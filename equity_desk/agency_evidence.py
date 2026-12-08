@@ -9,6 +9,182 @@ import requests
 from bs4 import BeautifulSoup
 
 
+FITCH_API = 'https://api.fitchratings.com/'
+FITCH_RATINGS_QUERY = '''query FitchIssuerRatings($slug: String!) {
+  getEntity(slug: $slug) {
+    name
+    identifiers { type value }
+    ratings {
+      ratingChangeDate ratingEffectiveDate ratingActionDescription ratingCode
+      ratingAlertCode ratingTypeDescription
+    }
+    ratingHistory {
+      ratingActionDescription ratingCode ratingAlertCode ratingEffectiveDate
+      ratingTypeDescription ratingLocalValue ratingLocalActionDescription
+      correctionFlag ratingChangeDate
+    }
+  }
+}'''
+
+
+def _fitch_slug(source):
+    parts = urlsplit(str(source))
+    host = (parts.hostname or '').lower()
+    match = re.fullmatch(r'/entity/([a-z0-9-]+-\d+)/?', parts.path, re.I)
+    if (parts.scheme != 'https' or host not in {'fitchratings.com', 'www.fitchratings.com'}
+            or not match or parts.query or parts.fragment):
+        return None
+    return match.group(1)
+
+
+def _fitch_payload(source, fetch=None):
+    slug = _fitch_slug(source)
+    if not slug:
+        raise ValueError('Not a Fitch Ratings issuer profile URL')
+    response = (fetch or requests.post)(FITCH_API, json={
+        'operationName': 'FitchIssuerRatings',
+        'variables': {'slug': slug},
+        'query': FITCH_RATINGS_QUERY,
+    }, timeout=25, headers={
+        'Origin': 'https://www.fitchratings.com',
+        'Referer': str(source),
+        'User-Agent': 'Mozilla/5.0 CreditEvidenceDesk/1.0',
+    })
+    response.raise_for_status()
+    payload = response.json()
+    entity = (payload.get('data') or {}).get('getEntity') if isinstance(payload, dict) else None
+    if not isinstance(entity, dict):
+        raise ValueError('Fitch did not return public entity data')
+    return entity
+
+
+def _fitch_normalize_name(value):
+    name = re.sub(r'[^a-z0-9 ]', ' ', str(value or '').casefold())
+    words = name.split()
+    while words and words[-1].rstrip('.') in {
+            'inc', 'incorporated', 'corp', 'corporation', 'company', 'co', 'ltd', 'limited', 'plc'}:
+        words.pop()
+    return ' '.join(words)
+
+
+def _fitch_date(row):
+    raw = row.get('ratingEffectiveDate') or row.get('ratingChangeDate')
+    try:
+        return datetime.fromisoformat(str(raw).replace('Z', '+00:00')).date()
+    except (ValueError, TypeError):
+        return None
+
+
+def _fitch_outlook(row):
+    code = str(row.get('ratingAlertCode') or '')
+    match = re.fullmatch(r'RO:(Pos|Neg|Sta|Evo)', code, re.I)
+    return ({'pos': 'Positive', 'neg': 'Negative', 'sta': 'Stable', 'evo': 'Evolving'}
+            .get(match.group(1).casefold()) if match else None)
+
+
+def _fitch_quote(row, action_date):
+    rating = row.get('ratingCode') or row.get('ratingLocalValue')
+    action = row.get('ratingActionDescription') or row.get('ratingLocalActionDescription') or 'Rating action'
+    rating_type = row.get('ratingTypeDescription') or ''
+    return f'{rating} | {action} | {action_date.isoformat()} | {rating_type}'
+
+
+def _fitch_rows(entity, company, source, cutoff):
+    identifiers = entity.get('identifiers') or []
+    cik = next((str(item.get('value', '')).lstrip('0') or '0' for item in identifiers
+                if isinstance(item, dict) and re.sub(r'[^a-z]', '', str(item.get('type', '')).casefold()) == 'cikcode'), None)
+    expected_cik = str(company.get('cik', '')).lstrip('0') or '0'
+    if not cik or cik != expected_cik:
+        return [], 'Fitch profile CIK does not match the selected issuer.'
+    issuer = str(entity.get('name') or '').strip()
+    if not issuer or _fitch_normalize_name(issuer) != _fitch_normalize_name(company.get('name')):
+        return [], 'Fitch profile company name does not match the selected issuer.'
+    cutoff_date = date.fromisoformat(str(cutoff))
+    rows = entity.get('ratingHistory') or entity.get('ratings') or []
+    candidates = []
+    for row in rows:
+        if not isinstance(row, dict) or row.get('correctionFlag'):
+            continue
+        rating_type = str(row.get('ratingTypeDescription') or '')
+        if 'issuer default rating' not in rating_type.casefold():
+            continue
+        action_date = _fitch_date(row)
+        rating = str(row.get('ratingCode') or row.get('ratingLocalValue') or '').strip()
+        if not action_date or action_date > cutoff_date or not rating:
+            continue
+        quote = _fitch_quote(row, action_date)
+        record = {
+            'agency': 'Fitch Ratings', 'issuer': issuer, 'cik': str(company['cik']),
+            'rating': rating, 'rating_date': action_date.isoformat(), 'scope': 'issuer',
+            'source': str(source), 'quote': quote,
+            'rating_action': row.get('ratingActionDescription') or row.get('ratingLocalActionDescription'),
+            'rating_type': rating_type,
+        }
+        outlook = _fitch_outlook(row)
+        if outlook:
+            record['outlook'] = outlook
+        candidates.append(record)
+    candidates.sort(key=lambda item: item['rating_date'], reverse=True)
+    return candidates, None if candidates else 'No dated Fitch issuer default rating was available on or before the analysis date.'
+
+
+def _validate_fitch_payload(record, company, cutoff, entity):
+    out = {'status': 'unavailable', 'reason': 'No verified Fitch issuer-rating action was supplied.'}
+    source = str(record.get('source') or '')
+    if not _fitch_slug(source):
+        return out | {'reason': 'The source must be an HTTPS Fitch Ratings issuer profile.'}
+    if (str(record.get('scope', '')).casefold() != 'issuer'
+            or str(record.get('cik', '')).lstrip('0') != str(company.get('cik', '')).lstrip('0')):
+        return out | {'reason': 'The proposed action is not an issuer rating for the selected CIK.'}
+    try:
+        action_date = date.fromisoformat(str(record.get('rating_date')))
+        cutoff_date = date.fromisoformat(str(cutoff))
+    except (ValueError, TypeError):
+        return out | {'reason': 'The Fitch rating date is missing or invalid.'}
+    if action_date > cutoff_date:
+        return out | {'reason': 'The Fitch rating action is after the analysis date.'}
+    candidates, error = _fitch_rows(entity, company, source, cutoff_date)
+    if error:
+        return out | {'reason': error}
+    match = next((item for item in candidates
+                  if item['rating_date'] == action_date.isoformat()
+                  and item['rating'].casefold() == str(record.get('rating', '')).casefold()), None)
+    if not match:
+        return out | {'reason': 'The Fitch profile did not support the supplied date and issuer rating together.'}
+    if str(record.get('quote') or '') != match['quote']:
+        return out | {'reason': 'The supplied Fitch rating details do not match the agency profile.'}
+    if record.get('outlook') and record['outlook'] != match.get('outlook'):
+        return out | {'reason': 'The supplied Fitch outlook is not supported by the agency profile.'}
+    age = (cutoff_date - action_date).days
+    state = 'stale dated action; current status unconfirmed' if age > 365 else 'dated action; current status unconfirmed'
+    source_text = (f"Fitch Ratings entity: {match['issuer']} (CIK {match['cik']}).\n"
+                   f"{match['quote']}\n"
+                   + (f"Outlook: {match['outlook']}\n" if match.get('outlook') else ''))
+    return {**match, 'status': state, 'verified_quote': match['quote'], 'source_text': source_text}
+
+
+def _verify_fitch_profile(source, company, cutoff, fetch=None):
+    audit_item = {'title': 'Fitch Ratings issuer profile', 'url': source, 'result': 'not verified'}
+    try:
+        entity = _fitch_payload(source, fetch)
+        records, error = _fitch_rows(entity, company, source, cutoff)
+        if error:
+            audit_item['result'] = error
+            return None, audit_item
+        for record in records:
+            checked = _validate_fitch_payload(record, company, cutoff, entity)
+            if checked.get('status') != 'unavailable':
+                checked['discovery_note'] = 'Issuer identity, CIK, rating type, grade and effective date matched Fitch’s public entity profile.'
+                audit_item.update(result='dated Fitch issuer rating verified', rating=checked['rating'],
+                                  rating_date=checked['rating_date'], rating_action=checked.get('rating_action'))
+                return checked, audit_item
+        audit_item['result'] = 'Fitch profile contained no verifiable issuer rating.'
+    except (requests.RequestException, ValueError, TypeError, KeyError) as exc:
+        code = getattr(getattr(exc, 'response', None), 'status_code', None)
+        audit_item['result'] = f"Fitch profile could not be checked: {'HTTP ' + str(code) if code else type(exc).__name__}."
+    return None, audit_item
+
+
 def discover(company, cutoff, get=None, articles_override=None):
     """Search GDELT news and inspect public S&P actions; never trust a search snippet as a rating."""
     get = get or requests.get
@@ -121,8 +297,8 @@ def discover(company, cutoff, get=None, articles_override=None):
     return (records[0] if records else None), audit
 
 
-def discover_exa(company, cutoff, session=None, get=None):
-    """Use Exa's public, keyless MCP search to find agency-page candidates."""
+def discover_exa(company, cutoff, session=None, get=None, fitch_fetch=None):
+    """Use Exa to locate dated S&P and Fitch issuer evidence, then verify it at the agency."""
     session = session or requests.Session()
     endpoint = 'https://mcp.exa.ai/mcp'
     headers = {'Accept': 'application/json, text/event-stream', 'Content-Type': 'application/json'}
@@ -148,23 +324,42 @@ def discover_exa(company, cutoff, session=None, get=None):
                            'clientInfo': {'name': 'credit-evidence-desk', 'version': '1.0'}}, 1)
         issuer = company['name']
         all_candidates = []
+        sp_articles = []
+        fitch_urls = []
         queries = [f'{issuer} S&P Global Ratings issuer credit rating outlook rating action',
-                   f'site:spratings.spglobal.com {issuer} issuer credit rating S&P Global Ratings']
+                   f'site:spratings.spglobal.com {issuer} issuer credit rating S&P Global Ratings',
+                   f'site:fitchratings.com/entity {issuer} Fitch Long Term Issuer Default Rating']
         for index, query in enumerate(queries):
             result = rpc('tools/call', {'name': 'web_search_exa', 'arguments': {
                 'query': query,
-                'objective': f'Find dated official S&P Global Ratings issuer credit rating actions for {issuer} published on or before {cutoff}; exclude issue-only ratings.',
+                'objective': f'Find official dated issuer-rating evidence for {issuer} from S&P Global Ratings or Fitch Ratings, published on or before {cutoff}; exclude bond or issue-only ratings.',
                 'numResults': 15}}, 2 + index)
             content = '\n'.join(item.get('text', '') for item in result.get('content', []) if item.get('type') == 'text')
             urls = list(dict.fromkeys(re.findall(r'^URL:\s*(https://[^\s]+)', content, re.M)))[:20]
-            articles = [{'url': url, 'title': 'Web search candidate'} for url in urls]
-            found, checked = discover(company, cutoff, get=get, articles_override=articles)
-            all_candidates.extend(checked['candidates'])
+            for url in urls:
+                host = (urlsplit(url).hostname or '').lower()
+                if host in {'fitchratings.com', 'www.fitchratings.com'} and _fitch_slug(url):
+                    fitch_urls.append(url)
+                elif host == 'spglobal.com' or host.endswith('.spglobal.com'):
+                    sp_articles.append({'url': url, 'title': 'Web search candidate'})
+
+        verified = []
+        if sp_articles:
+            found, checked = discover(company, cutoff, get=get, articles_override=sp_articles[:40])
+            all_candidates.extend(checked.get('candidates', []))
             if found:
-                checked['provider'] = 'Exa keyless MCP'
-                checked['candidates'] = all_candidates
-                checked['note'] = audit['note']
-                return found, checked
+                verified.append(found)
+        for url in list(dict.fromkeys(fitch_urls))[:8]:
+            found, candidate = _verify_fitch_profile(url, company, cutoff, fetch=fitch_fetch)
+            all_candidates.append(candidate)
+            if found:
+                verified.append(found)
+        if verified:
+            newest = max(verified, key=lambda item: item['rating_date'])
+            audit['status'] = 'searched'
+            audit['candidates'] = all_candidates
+            audit['note'] += ' Official agency profiles or actions were checked; search coverage may still be incomplete.'
+            return newest, audit
         return None, audit | {'status': 'searched', 'candidates': all_candidates}
     except (requests.RequestException, ValueError, TypeError, KeyError, StopIteration) as exc:
         code = getattr(getattr(exc, 'response', None), 'status_code', None)
@@ -204,6 +399,12 @@ def validate(record, company, cutoff, fetch=None):
     if not all(record.get(k) for k in needed):
         return out | {'reason': 'Required issuer, agency, date, rating, scope, source, CIK or quote is missing.'}
     agency = record['agency']
+    if agency == 'Fitch Ratings':
+        try:
+            entity = _fitch_payload(record['source'], fetch=fetch)
+        except (ValueError, TypeError, KeyError, requests.RequestException, OSError) as exc:
+            return out | {'reason': f'Fitch evidence could not be accessed or checked: {type(exc).__name__}.'}
+        return _validate_fitch_payload(record, company, cutoff, entity)
     hosts = {'S&P Global Ratings': ('spglobal.com',), "Moody's Ratings": ('moodys.com',)}
     host = (urlsplit(record['source']).hostname or '').lower()
     if agency not in hosts or not any(host == h or host.endswith('.' + h) for h in hosts[agency]) or urlsplit(record['source']).scheme != 'https':

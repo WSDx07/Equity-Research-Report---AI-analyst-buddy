@@ -1,0 +1,133 @@
+{
+  "takeaway": {
+    "kind": "judgment",
+    "text": "Macy’s generates a strong operating cash surplus ($1.06 bn) and maintains a comfortable interest‑coverage ratio (7.4×), but cash has been modestly declining and the total debt amount is not disclosed, leaving liquidity risk the primary uncertainty for investors.",
+    "source_file": "financial_flags.json",
+    "quote": "        }\n      ],\n      \"value\": \"1057000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"1430000000 - 373000000 = 1057000000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+    "evidence_id": "E028",
+    "evidence_ids": []
+  },
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Operating income of $1,030 million for the fiscal year ended 2026‑01‑31.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"1030000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-02-02\",\n        \"end\": \"2026-01-31\",\n        \"filed\": \"2026-03-27\",\n",
+      "evidence_id": "E004",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Interest expense of $139 million for the same period.",
+      "source_file": "facts.json",
+      "quote": "      \"interest_expense\": {\n        \"tag\": \"us-gaap:InterestExpense\",\n        \"value\": \"139000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-02-02\",\n        \"end\": \"2026-01-31\",\n        \"filed\": \"2026-03-27\",\n",
+      "evidence_id": "E011",
+      "evidence_ids": []
+    },
+    {
+      "kind": "calculation",
+      "text": "Interest‑coverage ratio = Operating income ÷ Interest expense = $1,030 m ÷ $139 m = **7.41×** (a level generally viewed as comfortable).",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"7.410071942446043165467625899\",\n",
+      "evidence_id": "E020",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Operating cash flow of $1,430 million and capital expenditures of $373 million for FY 2025‑2026.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"1430000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-02-02\",\n        \"end\": \"2026-01-31\",\n        \"filed\": \"2026-03-27\",\n",
+      "evidence_id": "E005",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Capex of $373 million for FY 2025‑2026.",
+      "source_file": "facts.json",
+      "quote": "      \"capex\": {\n        \"tag\": \"us-gaap:PaymentsToAcquirePropertyPlantAndEquipment\",\n        \"value\": \"373000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-02-02\",\n        \"end\": \"2026-01-31\",\n        \"filed\": \"2026-03-27\",\n",
+      "evidence_id": "E006",
+      "evidence_ids": []
+    },
+    {
+      "kind": "calculation",
+      "text": "Operating cash‑flow‑after‑capex = $1,430 m – $373 m = **$1,057 million** surplus.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"1057000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"1430000000 - 373000000 = 1057000000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+      "evidence_id": "E028",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Cash and cash equivalents of $1,246 million at 2026‑01‑31 and $1,220 million at 2026‑10‑31, providing a sizable cash cushion above $1.2 bn.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"1246000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-01-31\",\n        \"filed\": \"2026-03-27\",\n",
+      "evidence_id": "E003",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Cash balance of $1,306 million at 2025‑02‑01 (prior period).",
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"cash_and_cash_equivalents\",\n          \"slot\": \"prior\",\n          \"value\": \"1306000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"start\": null,\n          \"end\": \"2025-02-01\",\n",
+      "evidence_id": "E030",
+      "evidence_ids": []
+    },
+    {
+      "kind": "calculation",
+      "text": "Debt repayments of $844 million exceeded debt‑issuance proceeds of $500 million in FY 2025‑2026, resulting in a net debt‑reduction of $344 million.",
+      "source_file": "facts.json",
+      "quote": "      \"debt_repayments\": {\n        \"tag\": \"us-gaap:RepaymentsOfDebt\",\n        \"value\": \"844000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-02-02\",\n        \"end\": \"2026-01-31\",\n        \"filed\": \"2026-03-27\",\n",
+      "evidence_id": "E010",
+      "evidence_ids": []
+    },
+    {
+      "kind": "fact",
+      "text": "Debt‑issuance proceeds of $0 and debt repayments of $0 for the quarter ended 2026‑10‑31.",
+      "source_file": "facts.json",
+      "quote": "      \"debt_proceeds\": {\n        \"tag\": \"us-gaap:ProceedsFromIssuanceOfDebt\",\n        \"value\": \"0\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-02-01\",\n        \"end\": \"2026-10-31\",\n        \"filed\": \"2026-12-02\",\n",
+      "evidence_id": "E018",
+      "evidence_ids": []
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "Cash has declined $60 million from 2025‑02‑01 to 2026‑01‑31 and a further $26 million to 2026‑10‑31, but given the $1.2 bn cash base and a $1.06 bn operating cash surplus, the decline represents a modest erosion rather than an imminent liquidity crisis.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-60000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"1246000000 - 1306000000 = -60000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E034",
+      "evidence_ids": []
+    },
+    {
+      "kind": "unverifiable",
+      "text": "The filing does not provide a complete schedule of long‑term debt (total amount and maturities), so the true debt burden cannot be quantified; however, net‑debt likely fell because repayments exceeded proceeds.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing long_term_debt_noncurrent.prior; missing values are not zero.\"\n",
+      "evidence_id": "E035",
+      "evidence_ids": []
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "If operating cash flow falls below the FY surplus level of $1.06 bn, the company’s cash cushion could be squeezed, increasing reliance on existing cash balances.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"1057000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"1430000000 - 373000000 = 1057000000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+      "evidence_id": "E028",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "Zero debt‑issuance proceeds in the most recent quarter mean the firm relies on internally generated cash; any unexpected financing need (e.g., covenant breach) could pressure liquidity.",
+      "source_file": "facts.json",
+      "quote": "      \"debt_proceeds\": {\n        \"tag\": \"us-gaap:ProceedsFromIssuanceOfDebt\",\n        \"value\": \"0\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-02-01\",\n        \"end\": \"2026-10-31\",\n        \"filed\": \"2026-12-02\",\n",
+      "evidence_id": "E018",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What is the total amount of long‑term debt (including current portion) and its repayment schedule? The filings lack a complete debt schedule (see missing values in E035).",
+    "What revolving credit facilities or other liquidity sources does Macy’s have, and what are their covenant limits? No evidence of such facilities appears in the supplied documents.",
+    "How much restricted cash, marketable securities, or other short‑term investments are held that are not captured by the cash‑and‑cash‑equivalents flag (E029‑E033)?"
+  ]
+}
