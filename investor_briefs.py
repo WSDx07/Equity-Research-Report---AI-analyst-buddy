@@ -40,6 +40,56 @@ def _plain(value: 'str | None') -> 'str':
     value = html.unescape(value)
     return re.sub('\\s+', ' ', value).strip()
 
+def _prepare_credit_source_checks(report: 'str') -> 'tuple[str, list[dict]]':
+    """Replace long source-check diagnostics with numbered, traceable markers."""
+    marker = re.compile(r'\*\*Source check failed; unverified\.\*\*\s*(.*?)(?=\s*\[Source(?:\s|\])|$)', re.I)
+    introduction = re.compile(r'^\s*\*\*Some claims in this perspective need source checks\. Treat marked claims as unverified\.\*\*\s*$', re.I)
+    checks, cleaned = [], []
+    introductory_warning = False
+    section = ''
+    for line in report.splitlines(keepends=True):
+        if re.search(r'\*\*Scenario\.\*\*', line, re.I):
+            line = re.sub(r'\s*\*\*Scenario\.\*\*', '', line, flags=re.I)
+            line = re.sub(r'^(\s*[-*]\s*)', r'\1**Possible future outcome (not a prediction):** ', line, count=1)
+            if not re.match(r'^\s*[-*]\s*\*\*Possible future outcome', line):
+                line = '**Possible future outcome (not a prediction):** ' + line
+        heading = re.match(r'^#{1,6}\s+(.+?)\s*$', line.rstrip('\r\n'))
+        if heading:
+            section = heading.group(1)
+        if introduction.match(line.rstrip('\r\n')):
+            introductory_warning = True
+            continue
+        match = marker.search(line.rstrip('\r\n'))
+        if not match:
+            cleaned.append(line)
+            continue
+        number = len(checks) + 1
+        claim = _plain(line[:match.start()])
+        reason = match.group(1).strip() or 'The saved source check did not verify this claim.'
+        references = line[match.end():].strip()
+        checks.append({'number': number, 'section': section, 'claim': claim,
+                       'reason': reason, 'references': references})
+        cleaned.append(line[:match.start()] + f' [Unverified {number}](#source-check-{number})' + line[match.end():])
+    if introductory_warning and not checks:
+        checks.append({'number': 1, 'section': 'Credit review', 'claim': 'Some claims require source checks.',
+                       'reason': 'The saved report does not identify the affected claims in its text; review the original source-check details.', 'references': ''})
+    return ''.join(cleaned), checks
+
+def _source_check_appendix(checks: 'list[dict]') -> 'str':
+    if not checks:
+        return ''
+    entries = []
+    for item in checks:
+        refs = _render_markdown(item['references']) if item['references'] else ''
+        entries.append('<li id="source-check-' + str(item['number']) + '"><strong>Unverified '
+                       + str(item['number']) + ' · ' + html.escape(item['section']) + ':</strong> '
+                       + html.escape(item['claim']) + '<br><span>Source check: '
+                       + html.escape(item['reason']) + '</span>' + refs + '</li>')
+    return ('<section class="panel data-issues" aria-labelledby="source-check-title">'
+            '<h2 id="source-check-title">Appendix: Source checks</h2>'
+            '<p>Numbered claims in the brief did not pass their source checks. The details below explain why.</p><ol>'
+            + ''.join(entries) + '</ol></section>')
+
 def _sections(markdown: 'str') -> 'list[tuple[int, str, str]]':
     sections = []
     level = 0
@@ -479,7 +529,8 @@ def _analyst_views(report: 'str', kind: 'str', issues: 'list[str]') -> 'str':
                 if child_level <= level:
                     break
                 if re.search(r'^(In plain English|What supports this view|What this view questions|What could change|What we still need to know)$', heading, re.I) and body.strip():
-                    parts.append('<h4>' + html.escape(heading) + '</h4>' + _render_markdown(body))
+                    explanation = '<p class="muted">These are possible future outcomes the analyst considered. They are not predictions or confirmed events.</p>' if heading == 'What could change' else ''
+                    parts.append('<h4>' + html.escape(heading) + '</h4>' + explanation + _render_markdown(body))
             if not parts and introduction.strip():
                 parts.append(_render_markdown(introduction))
             if parts:
@@ -622,7 +673,7 @@ def _analyst_outlook(report: 'str') -> 'str':
                       + _render_markdown('\n'.join(lines)) + '</article>')
     if not blocks and not selected and not decision:
         return ''
-    summary_warning = credit_warning or (' Source-check warnings on the credit judge’s view also apply here.' if summary_label.startswith('Saved credit') else '')
+    summary_warning = credit_warning
     summary_html = ('<div class="outlook-summary"><h3>AI analyst summary</h3><p class="muted">'
                     + html.escape(summary_label) + '; this is a judgment, not a verified forecast.' + html.escape(summary_warning) + '</p>'
                     + _render_markdown(summary)
@@ -660,6 +711,8 @@ def _render_markdown(markdown: 'str') -> 'str':
             scheme = urlsplit(href).scheme.casefold()
             if scheme and scheme not in {'http', 'https', 'mailto'}:
                 child.attrSet('href', '#')
+                continue
+            if href.startswith('#'):
                 continue
             child.attrSet('target', '_blank')
             child.attrSet('rel', 'noopener noreferrer')
@@ -1004,6 +1057,9 @@ def _brief_css() -> 'str':
 
 def _brief_html(report: 'str', report_path: 'Path', kind: 'str', directories: 'list[Path]') -> 'str':
     issues: list[str] = []
+    source_checks = []
+    if kind in {'credit', 'one-desk'}:
+        report, source_checks = _prepare_credit_source_checks(report)
     facts, _ = _find_json(directories, 'facts.json', lambda row: 'concepts' in row)
     credit_facts, credit_dir = _find_json(directories, 'facts.json', lambda row: 'metrics_by_filing' in row)
     credit_calculations = _load_json(credit_dir, 'calculations.json') if credit_dir else None
@@ -1192,7 +1248,7 @@ const renderCredit=()=>{const s=data.creditScenario;if(!s)return;const cashSlide
         + outlook_html
         + '<section id="financials" aria-labelledby="financial-evidence-title"><div class="panel"><div class="section-kicker">SUPPORTING DETAIL</div><h2 id="financial-evidence-title">Financial evidence</h2></div>'
         + financial_analysis_html + scenario_html + charts_html + evidence_section + risk_html + calc_html + source_html + '</section>'
-        + _data_issue_appendix(issues) + footer + '</div></div>'
+        + _data_issue_appendix(issues) + _source_check_appendix(source_checks) + footer + '</div></div>'
         + '</main><script id="brief-data" type="application/json">' + script_data
         + '</script><script>' + js + '</script></body></html>\n'
     )

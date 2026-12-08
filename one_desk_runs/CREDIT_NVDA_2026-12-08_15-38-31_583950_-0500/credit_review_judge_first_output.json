@@ -1,0 +1,104 @@
+{
+  "takeaway": {
+    "kind": "judgment",
+    "text": "NVIDIA’s cash balance now exceeds its defined long‑term debt, giving a near‑term liquidity buffer, but the sharp rise in that debt and large financing outflows create refinancing risk that investors should watch.",
+    "source_file": "",
+    "quote": "",
+    "evidence_id": "",
+    "evidence_ids": []
+  },
+  "findings": [
+    {
+      "kind": "calculation",
+      "text": "Cash of $10,605 million on 2026‑01‑25 (E005) exceeds defined long‑term debt of $8,468 million (E003 + E004), producing net‑debt of –$2,137 million.",
+      "source_file": "facts.json",
+      "quote": "      \"cash\": {\n        \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n        \"value\": \"10605000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-01-25\",\n        \"filed\": \"2026-02-25\",\n",
+      "evidence_id": "E005",
+      "evidence_ids": [
+        "E003",
+        "E004"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Interest‑coverage ratio for FY2026 is 503.4× (operating income $130,387 million ÷ interest expense $259 million) – 503.4× (E006 ÷ E007).",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"130387000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-27\",\n        \"end\": \"2026-01-25\",\n        \"filed\": \"2026-02-25\",\n",
+      "evidence_id": "E006",
+      "evidence_ids": [
+        "E007"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Operating cash flow for FY2026 was $102,718 million (E008), well above investing outflows $52,228 million (E009) and financing outflows $48,474 million (E010), leaving positive cash from operations.",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"102718000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-27\",\n        \"end\": \"2026-01-25\",\n        \"filed\": \"2026-02-25\",\n",
+      "evidence_id": "E008",
+      "evidence_ids": [
+        "E009",
+        "E010"
+      ]
+    },
+    {
+      "kind": "calculation",
+      "text": "Between the 10‑K and the latest 10‑Q, cash rose by $11,838 million (E050) while defined debt grew by $24,898 million (E060), leaving net‑debt of $10,923 million at 2026‑07‑26 (calculated from E015, E013, E014).",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"11838000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"22443000000 - 10605000000 = 11838000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E050",
+      "evidence_ids": [
+        "E060",
+        "E015",
+        "E013",
+        "E014"
+      ]
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The CFO’s statement that the 503× interest‑coverage ratio “guarantees” ability to meet debt service is overstated; the ratio uses accounting operating income, not cash available for interest, and therefore does not fully reflect liquidity risk.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"130387000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-01-27\",\n        \"end\": \"2026-01-25\",\n        \"filed\": \"2026-02-25\",\n",
+      "evidence_id": "E006",
+      "evidence_ids": [
+        "E007"
+      ]
+    },
+    {
+      "kind": "judgment",
+      "text": "The claim that rising debt “creates modest refinancing pressure” understates the risk: financing cash outflows of $27,459 million in H1‑2026 (E020) together with a $24,898 million debt increase (E060) indicate substantial use of cash for debt‑related activities, which could tighten liquidity if market rates stay high.",
+      "source_file": "facts.json",
+      "quote": "      \"financing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInFinancingActivities\",\n        \"value\": \"-27459000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-01-26\",\n        \"end\": \"2026-07-26\",\n        \"filed\": \"2026-08-26\",\n",
+      "evidence_id": "E020",
+      "evidence_ids": [
+        "E060"
+      ]
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "Defined long‑term debt now stands at $33.4 billion (E013 + E014). If Treasury yields remain near 5 % (macro_DGS10), refinancing this amount could raise borrowing costs and strain cash reserves.",
+      "source_file": "facts.json",
+      "quote": "      \"debt_current\": {\n        \"tag\": \"us-gaap:LongTermDebtCurrent\",\n        \"value\": \"1000000000\",\n        \"unit\": \"USD\",\n        \"start\": null,\n        \"end\": \"2026-07-26\",\n        \"filed\": \"2026-08-26\",\n",
+      "evidence_id": "E013",
+      "evidence_ids": [
+        "E014"
+      ]
+    },
+    {
+      "kind": "scenario",
+      "text": "U.S. export‑control investigations into H200 AI chip shipments to China could limit a high‑growth market, reducing future operating cash generation and adding compliance costs.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What are the total debt‑like obligations (e.g., commercial paper, lease liabilities, off‑balance‑sheet guarantees) that are not captured by the defined long‑term debt figures (E003, E004, E013, E014)?",
+    "What is the status and expected resolution timeline of the SEC accounting review that has delayed the 10‑Q filing (mentioned in the CFO‑Dive article but not disclosed in filings)?",
+    "When will the $11.9 billion Hugging Face acquisition close and what portion will be financed by new debt versus equity, affecting leverage beyond the defined debt shown in the 10‑Q?"
+  ]
+}

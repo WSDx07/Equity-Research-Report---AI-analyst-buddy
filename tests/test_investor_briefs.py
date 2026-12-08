@@ -8,6 +8,30 @@ import investor_briefs as briefs
 
 
 class InvestorBriefTests(unittest.TestCase):
+    def test_credit_source_warnings_move_to_appendix_with_linked_claims(self):
+        report = ('# Example (EXM)\nAnalysis date: 2026-12-06\n'
+                  '## Credit Review Judge\n**Some claims in this perspective need source checks. Treat marked claims as unverified.**\n'
+                  '### In plain English\nDebt is manageable. **Source check failed; unverified.** Amount not found. [Source E1](https://example.com/source)\n'
+                  '### What supports this view\n- Cash is high. **Source check failed; unverified.** Amount not supported. [Source E2](https://example.com/cash)\n')
+        page = briefs._brief_html(report, Path('credit_report.md'), 'credit', [])
+        main, appendix = page.split('<h2 id="source-check-title">', 1)
+        self.assertNotIn('Source-check warning:', main)
+        self.assertNotIn('Source check failed; unverified.', main)
+        self.assertIn('Unverified 1', main)
+        self.assertIn('href="#source-check-1"', main)
+        self.assertIn('id="source-check-1"', appendix)
+        self.assertIn('Amount not found.', appendix)
+        self.assertIn('Amount not supported.', appendix)
+        self.assertIn('https://example.com/cash', appendix)
+
+    def test_credit_scenarios_are_explained_as_possible_outcomes(self):
+        report = ('## Credit Review Judge\n### In plain English\nThe evidence is mixed.\n'
+                  '### What could change\n- Refinancing costs could rise. **Scenario.** [Source](https://example.com/a)\n')
+        page = briefs._brief_html(report, Path('credit_report.md'), 'credit', [])
+        self.assertIn('Possible future outcome (not a prediction)', page)
+        self.assertIn('These are possible future outcomes the analyst considered.', page)
+        self.assertNotIn('<strong>Scenario.</strong>', page)
+        self.assertIn('https://example.com/a', page)
     def test_financial_analysis_preserves_saved_reasoning_metric_and_credit_warnings(self):
         report = ('## Investment Recommendation\n**Hold** — Mixed outlook.\n'
                   '### Why Hold, not Buy or Sell\nProfitability supports the view, but leverage creates risk.\n\n'
