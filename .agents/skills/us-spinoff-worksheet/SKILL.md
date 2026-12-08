@@ -17,7 +17,7 @@ From the project root in PowerShell, substitute the saved run and reader-file pa
 
 The saved runs need `facts.json`, `filings.json`, and the saved filing text. The `.env` needs `SEC_USER_AGENT` and `PURDUE_API_KEY`. Reader files stay outside the repository. The strict reader uses filing-based listing evidence and an independent exchange-price comparison. The separate `read_user_asserted_bars.py` uses `TR.CLOSEPRICE(Adjusted=0)` under the user's stated interpretation; it does not establish an independent exchange comparison. Preserve that limitation and the selected instrument's volume coverage in the output. Use the same-company form without `--live-run` and `--live-bars` when the worksheet and release are for the same ticker. Omit a missing bars argument to produce `not computed` for the corresponding price and view. `--release-accession` selects an 8-K; otherwise the most recent saved 8-K with Item 2.02 is used. If its SEC acceptance time is unavailable, the pre-release price and view stay `not computed`.
 
-The command saves an SEC source pack and a dated worksheet in the saved run, calculates in Python, and makes one Purdue model request for the qualitative judgment. Its renderer emits marked numeric lines for the guard. Its filing-text extraction is conservative and supports limited statement and narrative formats. It identifies unsupported or ambiguous facts as not established, rather than claiming the filing does not contain them. It does not establish that all covenants or restrictions have been found. The guard and lifecycle hook remain incomplete: source columns, units, reporting tags, periods, semantic context, and spelled-out numbers are not all independently verified. The hook is configured and trusted; an actual PostToolUse event blocked a seeded error. A live Stop event with an erroneous worksheet has not been observed; a format pass is not proof of correctness.
+The command saves an SEC source pack and a dated worksheet in the saved run. It does the calculations in Python. It makes one Purdue model request for the qualitative judgment. Its renderer emits marked numeric lines for the guard. Its filing-text extraction is conservative and supports limited statement and narrative formats. It identifies unsupported or ambiguous facts as not established, rather than claiming the filing does not contain them. It does not establish that all covenants or restrictions have been found. The guard and lifecycle hook remain incomplete: source columns, units, reporting tags, periods, semantic context, and spelled-out numbers are not all independently verified. The hook is configured and trusted; an actual PostToolUse event blocked a seeded error. A live Stop event with an erroneous worksheet has not been observed; a format pass is not proof of correctness.
 
 The sections below document the individual helper workflow and the marked-draft format. They are not additional model calls required by the automated command.
 
@@ -32,7 +32,7 @@ The sections below document the individual helper workflow and the marked-draft 
 
 ## Source collection
 
-First save the required SEC source documents beside the run. This command reads the saved run, uses the SEC User-Agent in `.env`, and uses the seeker's SEC client, which pauses requests to remain within its 5-request-per-second limit:
+First save the required SEC source documents beside the run. This command reads the saved run and uses the SEC User-Agent in `.env`. It uses the seeker's SEC client, which pauses between requests to stay within its limit of 5 requests per second:
 
 ```powershell
 python .\.agents\skills\us-spinoff-worksheet\scripts\prepare_worksheet.py --run "<saved-run-folder>" --ticker "<ticker>" --registry ".\spinoff_runs\<registry-file>.json" --env ".\.env"
@@ -40,7 +40,15 @@ python .\.agents\skills\us-spinoff-worksheet\scripts\prepare_worksheet.py --run 
 
 If the live release belongs to another ticker, also pass `--live-run "<saved-release-run-folder>"`. Use `--release-accession "<accession>"` to select a specific release 8-K.
 
-The command only collects sources. It does not create a worksheet, calculate values, or call a model. It saves the Form 10 folder and its exhibits by the registry's filing accession when the CIK is present. It also saves the parent's distribution 8-K from the registry evidence, the first company 10-K or 10-Q after the recorded distribution date, the latest available parent 10-K/10-Q after the spin, the selected live-release 8-K folder, and transaction code `P` rows from Form 4 filings in the saved run's filing list. The live release manifest includes the SEC acceptance time when the SEC submissions file provides it. Review `sources.json` and preserve every listed retrieval gap. If the CIK is absent from the registry, the command does not fetch spinoff filings.
+The command only collects sources. It does not create a worksheet, calculate values, or call a model. It saves the Form 10 folder and its exhibits by the registry's filing accession when the CIK is present. It also saves these items:
+
+- the parent's distribution 8-K from the registry evidence
+- the first company 10-K or 10-Q after the recorded distribution date
+- the latest available parent 10-K/10-Q after the spin
+- the selected live-release 8-K folder
+- the transaction code `P` rows from Form 4 filings in the saved run's filing list
+
+ The live release manifest includes the SEC acceptance time when the SEC submissions file provides it. Review `sources.json` and preserve every listed retrieval gap. If the CIK is absent from the registry, the command does not fetch spinoff filings.
 
 Read these sources:
 
@@ -78,7 +86,7 @@ Run the deterministic calculator. It does not call a model:
 python .\.agents\skills\us-spinoff-worksheet\scripts\worksheet_math.py --inputs "<run-folder>\worksheet_inputs.json" --rules ".\docs\lab07_worksheet_rules.md" --output "<run-folder>\worksheet_calculations.json"
 ```
 
-Show the printed inputs and formulas for owner cash flow, low and mid equity value, both per-share values, margin of safety, each daily dollar volume, and the 20-day median. The course formula is after-tax earnings + depreciation - capital spending. Capitalize owner cash flow directly as equity value under the rule file. Do not add cash or subtract debt a second time. If a current diluted count is unavailable, the user authorized the labelled historical diluted EPS share proxy described in the rules. Explain that it is not current and can exclude potentially dilutive securities; per-share results using it are estimates. If neither count or another required input is available, print `not computed` for the affected result and name the gap.
+Show the printed inputs and formulas for these values: owner cash flow, low and mid equity value, both per-share values, margin of safety, each daily dollar volume, and the 20-day median. The course formula is after-tax earnings + depreciation - capital spending. Capitalize owner cash flow directly as equity value under the rule file. Do not add cash or subtract debt a second time. If a current diluted count is unavailable, the user authorized the labelled historical diluted EPS share proxy described in the rules. Explain that it is not current and can exclude potentially dilutive securities; per-share results using it are estimates. If neither count or another required input is available, print `not computed` for the affected result and name the gap.
 
 ## One qualitative model call
 
@@ -89,7 +97,11 @@ Make exactly one model call for the investment-advisor judgment. Use the persona
 - The dated market price and its comparison with the low case.
 - The relevant debt, restrictions, parent liabilities, and not-known items.
 
-Do not include a raw price or volume series, reader data, or unsourced claims in the model call. Ask for two short parts only: why the company may be cheap or why the spinoff explanation does not fit; and the exact evidence in the next filing that would change the view. Do not ask the model to calculate, estimate, or make a Buy/Hold/Sell recommendation. Put the liquidity section after the call in code-generated text.
+Do not include a raw price or volume series, reader data, or unsourced claims in the model call. Ask for two short parts only:
+  1. why the company may be cheap, or why the spinoff explanation does not fit;
+  2. the exact evidence in the next filing that would change the view.
+
+Do not ask the model to calculate, estimate, or make a Buy/Hold/Sell recommendation. Put the liquidity section after the call in code-generated text.
 
 ## Required worksheet output
 
@@ -126,7 +138,7 @@ Print each liquidity row as:
 Liquidity bar: YYYY-MM-DD | dollar_volume=10000 [calc id=daily_dollar_volume ticker=XYZ reader=target]
 ```
 
-Print exactly the configured 20 daily dollar volumes in ascending date order. Mark the median line as `[calc id=median_dollar_volume ticker=XYZ reader=target]`. The hook checks each amount against the dated close and volume in the reader file, checks that the dates are the latest 20 reader observations, then recomputes the median from the 20 printed daily dollar volumes. Use `reader=live` on a bar for the live-release ticker. The hook treats dates, CIKs, accessions, line numbers, and form or item numbers as identifiers. Any other number without a valid marker fails.
+Print exactly the configured 20 daily dollar volumes in ascending date order. Mark the median line as `[calc id=median_dollar_volume ticker=XYZ reader=target]`. The hook checks each amount against the dated close and volume in the reader file, and checks that the dates are the latest 20 reader observations. Then it recomputes the median from the 20 printed daily dollar volumes. Use `reader=live` on a bar for the live-release ticker. The hook treats dates, CIKs, accessions, line numbers, and form or item numbers as identifiers. Any other number without a valid marker fails.
 
 ## Save and check
 
@@ -146,7 +158,7 @@ The exact check command for a seeded copy is the same command with `--worksheet`
 
 ## Hit-rate table
 
-Keep live runs in `runs/live` and practice runs in `runs/practice`. Each run belongs in its own subfolder and must contain exactly one saved `worksheet.json` with a `live_view` object: `ticker`, timezone-aware ISO `filing_time`, timezone-aware ISO `view_time`, `direction`, and `reader_file`. A missing or ambiguous view is shown as not computed. The table reads the reader file each time, so it can calculate a reaction when that file has been updated; it does not fetch or refresh reader data itself. It calculates reaction from the last close before filing to the first available close after filing, marks a row `after` when the view time is later than the first post-filing close, and does not write to a view or timestamp. Incomplete reader coverage may prevent the first available close from being the actual first close; inspect the reader coverage. Preserve the user-asserted field limitation where applicable.
+Keep live runs in `runs/live` and practice runs in `runs/practice`. Put each run in its own subfolder. Each subfolder must contain exactly one saved `worksheet.json` with a `live_view` object. The object has these fields: `ticker`, timezone-aware ISO `filing_time`, timezone-aware ISO `view_time`, `direction`, and `reader_file`. A missing or ambiguous view is shown as not computed. The table reads the reader file each time. Thus it can calculate a reaction after someone updates that file. It does not get or refresh reader data itself. It calculates the reaction from the last close before the filing to the first available close after the filing. It marks a row `after` when the view time is later than the first close after the filing. It does not write to a view or a timestamp. Incomplete reader coverage may prevent the first available close from being the actual first close; inspect the reader coverage. Preserve the user-asserted field limitation where applicable.
 
 ```powershell
 .\.venv\Scripts\python.exe .\.agents\skills\us-spinoff-worksheet\scripts\hit_rate_table.py --runs ".\runs\live"
@@ -156,4 +168,4 @@ The denominator excludes rows marked `after`, views marked `not computed`, and r
 
 ## Execution limits
 
-`prepare_worksheet.py` collects sources only. Use `run_worksheet.py` for the automated workflow. Neither the conservative extractor nor a successful model response proves that every fact in a filing has been found. Review the saved sources and preserve gaps. A clean guard result establishes only the checks it actually performs; it does not resolve the guard limitations above or prove that Codex has trusted and run the hook.
+`prepare_worksheet.py` collects sources only. Use `run_worksheet.py` for the automated workflow. Neither the conservative extractor nor a successful model response proves that every fact in a filing has been found. Review the saved sources and preserve gaps. A clean guard result proves only the checks that the guard actually does. It does not resolve the guard limitations above. It does not prove that Codex trusted and ran the hook.
