@@ -396,7 +396,8 @@ def verify(folder: Path, output_folder: Path, client, model: str) -> Path:
         previous_start = len(output)
         if line.startswith("## "):
             section = line[3:]
-        if index == 1 or line.startswith(("#", "Analysis date:")):
+        # "Model: gpt-oss:120b" names the model that wrote the report; its digits are not a claim.
+        if index == 1 or line.startswith(("#", "Analysis date:", "Model:")):
             output.append(line)
             continue
         # The recommendation's first line contains the advisor's thesis.
