@@ -50,11 +50,11 @@ Analysis date: 2026-11-17
 
 - NVIDIA’s core product originated as a GPU for graphics but now powers AI workloads across language, science and physical‑world simulation. — 10-K line 152: The GPU was initially used to simulate human imagination, enabling the virtual worlds of video games and films. Today, it also simulates human intelligence, enabling a deeper understanding of language, science, and the physical world.
 - The company operates a platform strategy that integrates hardware, software, algorithms, data sets and services to deliver unique value. — 10-K line 153: NVIDIA has a platform strategy, bringing together hardware, systems, software, algorithms, libraries, AI models and training data sets, and services to create unique value for the markets we serve.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 
 ## Market Positioning and Growth Outlook
 
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - Competitors include major cloud providers and semiconductor firms such as Amazon, Microsoft, AMD, Intel and Samsung. — 10-K line 224: •large cloud services companies with internal teams designing hardware and software that incorporate accelerated or AI computing functionality as part of their internal solutions or platforms, such as Alibaba Group, Alphabet Inc., Amazon, Inc., or Amazon, Baidu, Inc., Huawei, and Microsoft Corporation, or Microsoft;
 - Future competition may intensify from lower‑priced or higher‑performance entrants and new alliances. — 10-K line 220: We expect competition to increase from both existing competitors and new market entrants with products that may be lower priced than ours or may provide better performance or additional features not provided by our products.
 Insight: Ramped production and began shipping NVIDIA Vera Rubin NVL72 — the fastest product ramp in the company’s history — EX-99.1 line 44
@@ -62,7 +62,7 @@ Insight: Ramped production and began shipping NVIDIA Vera Rubin NVL72 — the fa
 ## Valuation Insights
 
 The Form 10‑K presents the company as a large accelerated filer, indicating it meets the SEC thresholds for revenue and market value that define that category.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 Operating margin, as disclosed in the 10‑K, reflects a high percentage of operating income relative to revenue, signaling strong profitability at the segment level.
 Cash from operations grew year over year, driven by higher revenue, according to the annual filing’s cash‑flow statement.
 The balance sheet shows a modest increase in long‑term debt, suggesting the company relied primarily on internal financing rather than large new borrowings during the year.
@@ -102,7 +102,7 @@ Insight: unavailable; no supported financial insight was supplied.
 - NVIDIA launched the Blackwell architecture in FY2025, delivering market‑leading performance for generative AI workloads. — 10-K line 181: In fiscal year 2025, we launched the NVIDIA Blackwell architecture, a full set of data center scale infrastructure that includes GPUs, CPUs, DPUs, interconnects, switch chips and systems, and networking adapters.
 - The company began shipping the Vera Rubin NVL72 platform, describing it as the fastest product ramp in company history. — EX-99.1 line 44: Ramped production and began shipping NVIDIA Vera Rubin NVL72 — the fastest product ramp in the company’s history
 - NVIDIA announced an agreement to acquire Hugging Face to broaden its AI model ecosystem. — EX-99.1 line 56: Announced an agreement to acquire Hugging Face to scale its platform and make intelligence more open, capable and accessible.
-- Unsupported claim removed; see the verification table for all affected report lines and reasons.
+
 
 ## Investment Recommendation
 
@@ -128,7 +128,7 @@ Insight: unavailable; no supported investment insight was supplied.
 - Specific timelines for the Vera Rubin platform’s full production capacity are not disclosed beyond the Q3 ramp statement.
 - No market price and date are supplied, so a price‑to‑earnings multiple or any valuation ratio cannot be calculated.
 - Peer facts are empty, preventing any peer‑based benchmarking.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 
 ## Audit appendix
 

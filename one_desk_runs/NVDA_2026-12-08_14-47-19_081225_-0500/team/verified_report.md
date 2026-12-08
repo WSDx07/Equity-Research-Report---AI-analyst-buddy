@@ -8,7 +8,7 @@ Model: gpt-oss:120b (Purdue GenAI Studio)
 ## Overview
 
 - NVIDIA pioneered accelerated computing to help solve the most challenging computational problems. NVIDIA is now a data center scale AI infrastructure company reshaping all industries. — 10-K line 149: NVIDIA pioneered accelerated computing to help solve the most challenging computational problems. NVIDIA is now a data center scale AI infrastructure company reshaping all industries.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - Introduced with the Blackwell architecture, our data‑center‑scale offerings feature extreme co‑design where the infrastructure’s chips, networking, systems, software, and algorithms are holistically architected and optimized to maximize performance and scale. Hundreds of thousands of GPUs can be interconnected to function as a single giant computer. — 10-K line 151: Introduced with the Blackwell architecture, our data-center-scale offerings feature extreme co‑design where the infrastructure’s chips, networking, systems, software, and algorithms are holistically architected and optimized to maximize performance and scale. Hundreds of thousands of GPUs can be interconnected to function as a single giant computer.
 - The GPU was initially used to simulate human imagination, enabling the virtual worlds of video games and films. Today, it also simulates human intelligence, enabling a deeper understanding of language, science, and the physical world. — 10-K line 152: The GPU was initially used to simulate human imagination, enabling the virtual worlds of video games and films. Today, it also simulates human intelligence, enabling a deeper understanding of language, science, and the physical world.
 - We report our business results in two segments. — 10-K line 165: We report our business results in two segments.
@@ -26,7 +26,7 @@ Model: gpt-oss:120b (Purdue GenAI Studio)
 - Revenue of $115.8 billion, up 103% from a year ago. — EX-99.1 line 9: Revenue of $115.8 billion, up 103% from a year ago
 - Data Center revenue of $107.6 billion, up 110% from a year ago. — EX-99.1 line 10: Data Center revenue of $107.6 billion, up 110% from a year ago
 - Revenue | $ | 215,938 | | | $ | 130,497 | | | Up 65% — 10-K line 642: Revenue | $ | 215,938 | | | $ | 130,497 | | | Up 65%
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - Operating expenses | $ | 23,076 | | | $ | 16,405 | | | Up 41% — 10-K line 644: Operating expenses | $ | 23,076 | | | $ | 16,405 | | | Up 41%
 - Operating income | $ | 130,387 | | | $ | 81,453 | | | Up 60% — 10-K line 645: Operating income | $ | 130,387 | | | $ | 81,453 | | | Up 60%
 - Data Center revenue for fiscal year 2026 was up 68% from a year ago. — 10-K line 649: Data Center revenue for fiscal year 2026 was up 68% from a year ago.
@@ -67,7 +67,7 @@ Cash and cash equivalents at the end of fiscal 2026 were $10,605 million — 10-
 Cash and cash equivalents at the end of fiscal 2025 were $8,589 million — 10-K line 772: Cash and cash equivalents | $ | 10,605 | | | $ | 8,589
 Net cash provided by operating activities for fiscal 2026 was $102,718 million — 10-K line 780: Net cash provided by operating activities | $ | 102,718 | | | $ | 64,089
 Net cash provided by operating activities for fiscal 2025 was $64,089 million — 10-K line 780: Net cash provided by operating activities | $ | 102,718 | | | $ | 64,089
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 Share repurchases in fiscal 2026 totalled $40.4 billion — 10-K line 792: In fiscal year 2026, we repurchased 282 million shares of our common stock for $40.4 billion.
 Cash dividends paid in fiscal 2026 were $974 million — 10-K line 794: In fiscal year 2026, we paid cash dividends to our shareholders of $974 million.
 Capital expenditures in fiscal 2026 were $6.1 billion — 10-K line 815: During fiscal year 2026 and fiscal year 2025, we spent $6.1 billion and $3.4 billion on capital expenditures, respectively.
@@ -111,7 +111,7 @@ Insight: unavailable; no sourced financial insight was supplied.
 - Ramped production and began shipping NVIDIA Vera Rubin NVL72 — the fastest product ramp in the company’s history — with racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius, and coming online soon at SpaceXSI. — EX-99.1 line 44: Ramped production and began shipping NVIDIA Vera Rubin NVL72 — the fastest product ramp in the company’s history — with racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius, and coming online soon at SpaceXSI.
 - Expanded the Vera Rubin cloud ecosystem, announcing general availability of Vera Rubin NVL72 systems and Vera CPUs on Oracle Cloud Infrastructure, general availability of Google Cloud’s Vera Rubin-powered A5X instances and the continued buildout of SpaceXSI’s infrastructure. — EX-99.1 line 45: Expanded the Vera Rubin cloud ecosystem, announcing general availability of Vera Rubin NVL72 systems and Vera CPUs on Oracle Cloud Infrastructure, general availability of Google Cloud’s Vera Rubin-powered A5X instances and the continued buildout of SpaceXSI’s infrastructure.
 - Announced Vera Rubin open architecture advances to help the industry scale faster, and revealed that Cisco, Google, Meta, Microsoft and Visionbay are joining many technology leaders advancing infrastructure for Vera Rubin. — EX-99.1 line 46: Announced Vera Rubin open architecture advances to help the industry scale faster, and revealed that Cisco, Google, Meta, Microsoft and Visionbay are joining many technology leaders advancing infrastructure for Vera Rubin.
-- Unsupported claim removed; see the verification table for all affected report lines and reasons.
+
 - Expanded Anthropic’s access to NVIDIA Grace Blackwell and Vera Rubin capacity through cloud providers, and continued to collaborate on design and engineering to optimize future NVIDIA architectures for Anthropic’s workloads. — EX-99.1 line 48: Expanded Anthropic’s access to NVIDIA Grace Blackwell and Vera Rubin capacity through cloud providers, and continued to collaborate on design and engineering to optimize future NVIDIA architectures for Anthropic’s workloads.
 - Announced the NVIDIA Vera CPU rack-scale platform for high-performance computing — combining NVIDIA’s first fully custom data center CPU with the gold standard for HPC networking to drive extreme efficiency and throughput for scientific modeling, simulation and agentic science. — EX-99.1 line 49: Announced the NVIDIA Vera CPU rack-scale platform for high-performance computing — combining NVIDIA’s first fully custom data center CPU with the gold standard for HPC networking to drive extreme efficiency and throughput for scientific modeling, simulation and agentic science.
 - Introduced NVIDIA Rubin HPC, a new GPU in the Vera Rubin platform designed to accelerate simulation and data processing for science, engineering and analytics workflows. — EX-99.1 line 50: Introduced NVIDIA Rubin HPC, a new GPU in the Vera Rubin platform designed to accelerate simulation and data processing for science, engineering and analytics workflows.
@@ -160,7 +160,7 @@ Insight: Expanded the Vera Rubin cloud ecosystem, announcing general availabilit
 - Business section gaps: line 152 – statements about GPU enabling “simulation of human intelligence” and being “essential for deep learning algorithms” are descriptive assertions; independent validation is not supplied in the text.
 - Business section gaps: line 153 – description of a “platform strategy” and value creation is a management‑level narrative; no quantitative backing is presented.
 - Business section gaps: line 155 – assertion that “All major cloud service providers … use our data‑center‑scale infrastructure” lacks a disclosed list or third‑party confirmation within this excerpt.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - Business section gaps: line 161 – forward‑looking expectation that “we expect a broader set of PC users to choose NVIDIA GPUs” is a management forecast, not a proven fact.
 - Business section gaps: line 187 – future scaling of Blackwell architecture for gaming in FY 2026 is a forward‑looking statement; actual market impact remains uncertain.
 - Business section gaps: line 198‑199 – strategic statements about “advancing the accelerated computing platform” and “extending AI leadership” are management viewpoints, not independently verified outcomes.
@@ -198,7 +198,7 @@ Insight: Expanded the Vera Rubin cloud ecosystem, announcing general availabilit
 
 ## Audit appendix
 
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - research Insight: Revised Insight has not received a second Manager semantic review.
 - financial Insight: No Insight line was supplied.
 - financial Insight: Revised Insight has not received a second Manager semantic review.

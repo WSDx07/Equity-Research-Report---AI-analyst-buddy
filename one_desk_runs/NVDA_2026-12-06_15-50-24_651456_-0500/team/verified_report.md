@@ -13,7 +13,7 @@ Analysis date: 2026-12-06
 - NVIDIA focuses on markets where its computing and AI infrastructure platforms can deliver large acceleration — 10-K line 169: We specialize in markets where our computing and AI infrastructure platforms can provide tremendous acceleration for applications.
 - The Data Center platform generated third‑quarter revenue of $107.6 billion, more than doubling year‑over‑year — EX-99.1 line 43: •Third-quarter revenue was $107.6 billion, up 21% from the previous quarter and up 110% from a year ago.
 - NVIDIA’s gaming portfolio includes GeForce RTX GPUs, the GeForce NOW cloud‑gaming service and console‑related system‑on‑chips — 10-K line 185: Our products for the gaming market include GeForce RTX GPUs for gaming desktop and laptop PCs, GeForce NOW cloud gaming service, as well as SoCs and development services for game consoles.
-- Unsupported claim removed; see the verification table for all affected report lines and reasons.
+
 - Competition is expected to increase from existing rivals and new entrants offering lower‑priced or higher‑performance solutions — 10-K line 220: We expect competition to increase from both existing competitors and new market entrants with products that may be lower priced than ours or may provide better performance or additional features not provided by our products.
 - Key competitors include firms that make GPUs, CPUs, DPUs, embedded SoCs and high‑performance interconnect products — 10-K line 221: A significant source of competition comes from companies that provide or intend to provide GPUs, CPUs, DPUs, embedded SoCs, and other accelerated, AI computing processor products, and providers of semiconductor-based high-performance interconnect products based on InfiniBand, Ethernet, Fibre Channel, and proprietary technologies.
 Insight: NVIDIA announced an agreement to acquire Hugging Face to scale its platform and make intelligence more open, capable and accessible — EX-99.1 line 56
@@ -28,7 +28,7 @@ FY2026 diluted earnings per share were $4.90 — 10‑K line 971: Diluted | $ | 
 FY2026 cash provided by operating activities was $102,718 million — 10‑K line 1092: Net cash provided by operating activities | 102,718 | | | 64,089 | | | 28,090
 FY2026 long‑term debt (non‑current) was $7,469 million — 10‑K line 1020: Long‑term debt | 7,469 | | | 8,463
 Q3 FY27 revenue was $115.8 billion — EX‑99.1 line 9: Revenue of $115.8 billion, up 103% from a year ago
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 Q3 FY27 net income was $65.3 billion — EX‑99.1 line 23: Net income | $65.3
 Q3 FY27 diluted earnings per share were $2.70 — EX‑99.1 line 24: Diluted earnings per share | $2.70
 The quarterly press release notes that the Vera Rubin NVL72 platform has begun shipping — EX‑99.1 line 11: "Vera Rubin NVL72, the most versatile and advanced computing platform ever built, has shipped"
@@ -69,7 +69,7 @@ Insight: unavailable; no supported financial insight was supplied.
 - NVIDIA launched the Vera Rubin NVL72 platform, its fastest product ramp ever, with shipments to major cloud providers — EX-99.1 line 44: Ramped production and began shipping NVIDIA Vera Rubin NVL72 — the fastest product ramp in the company’s history — with racks running at partners including CoreWeave, Google Cloud, Microsoft Azure, Oracle Cloud Infrastructure and Nebius, and coming online soon at SpaceXSI.
 - The company announced an agreement to acquire Hugging Face to broaden its AI model ecosystem — EX-99.1 line 56: Announced an agreement to acquire Hugging Face to scale its platform and make intelligence more open, capable and accessible.
 - NVIDIA is expanding manufacturing capacity with partners such as Amkor, Samsung and others to meet growing demand — EX-99.1 line 57: Announced plans with global supply chain partners, including Amkor Technology, IBIDEN, King Yuan Electronics, Samsung Electro-Mechanics, Siliconware Precision Industries and Unimicron Technology Corporation, to scale critical manufacturing capabilities to meet demand for NVIDIA infrastructure.
-- Unsupported claim removed; see the verification table for all affected report lines and reasons.
+
 - Judgment: To mitigate reliance on constrained Chinese supply and regulatory risk, NVIDIA should continue diversifying its fab and assembly footprint beyond Asia while accelerating development of next‑generation architectures that can be sold in unrestricted markets. This recommendation assumes that broader geographic sourcing will reduce exposure to export‑control bottlenecks; evidence needed would include future capacity commitments from non‑Asian suppliers and cost‑benefit analysis of supply‑chain diversification. — 10-K line 215: We have expanded our supplier relationships to build redundancy and resilience in our operations to provide long‑term manufacturing capacity aligned with growing customer demand.
 
 ## Investment Recommendation
@@ -88,7 +88,7 @@ Insight: NVIDIA announced an agreement to acquire Hugging Face to scale its plat
 ## Evidence gaps
 
 - The 10‑K does not contain a single‑sentence statement that quantifies market share; any claim about specific share would be unsupported.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - Valuation cannot be performed because no market price, price date, or price source is supplied; therefore P/E and other multiples are unavailable.
 - The 10‑K does not break out FY2026 revenue by segment, limiting the ability to attribute growth to specific business lines.
 
@@ -98,7 +98,7 @@ Insight: NVIDIA announced an agreement to acquire Hugging Face to scale its plat
 - No disclosed pricing strategy or future margin targets beyond reported quarterly gross margins (research gap).
 - Valuation analysis incomplete due to absent market price information (financial gap).
 - Lack of attribution for FY2026 net‑income growth beyond operating income and cash flow (financial gap).
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - research Insight: Insight needs a filing, line number, and exact quote from that line.
 - research Insight: Revised Insight has not received a second Manager semantic review.
 - financial Insight: No Insight line was supplied.

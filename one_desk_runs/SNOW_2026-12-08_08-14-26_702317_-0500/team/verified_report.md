@@ -7,14 +7,14 @@ Analysis date: 2026-12-08
 ## Overview
 
 - Snowflake describes its platform as the core technology that powers the AI Data Cloud and supports data consolidation, insight generation, AI‑driven problem solving, application building and data sharing. — 10-K line 172: Our platform is the innovative technology that powers the AI Data Cloud, enabling customers to consolidate data into a single source of truth to drive meaningful insights, apply AI to solve business problems, build data applications, and share data and data products.
-- Unsupported claim removed; see the verification table for all affected report lines and reasons.
+
 - The service is delivered as a multi‑cloud offering spanning three public cloud providers and 53 regional sites. — 10-K line 195: Our platform is available on three major public clouds across 53 regional deployments around the world.
 - The dominant revenue source is usage‑based fees for compute, storage and data‑transfer. — 10-K line 818: We generate the substantial majority of our revenue from fees charged to our customers based on the compute, storage, and data transfer resources consumed on our platform.
 - Revenue recognition follows consumption of compute, storage and data‑transfer resources. — 10-K line 1236: Management recognizes revenue as customers consume compute, storage, and data transfer resources.
 
 ## Market Positioning and Growth Outlook
 
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - The firm reported net losses of $1.3 billion for FY2026 and FY2025 and $838 million for FY2024. — 10-K line 380: We generated net losses of $1.3 billion, $1.3 billion and $838.0 million for the fiscal years ended January 31, 2026, 2025 and 2024, respectively.
 - Snowflake’s platform is hosted on AWS, Azure and GCP. — 10-K line 380: our platform currently operates on public cloud infrastructure provided by Amazon Web Services (AWS), Microsoft Azure (Azure), and Google Cloud Platform (GCP)
 Insight: CoWork expanded to over 8,500 accounts, adding more than 2,700 accounts in the quarter — EX-99.1 line 19: CoWork expanded to over 8,500 accounts(1), adding more than 2,700 accounts(1) in the quarter.
@@ -24,7 +24,7 @@ Insight: CoWork expanded to over 8,500 accounts, adding more than 2,700 accounts
 Total revenue for FY 2026 was $4.7 billion — 10-K line 1236: The Company’s total revenue for the year ended January 31, 2026 was $4.7 billion, of which a significant portion is recognized under capacity arrangements.
 Stockholders’ equity at January 31, 2026 was $1,924,102 (thousands) — 10-K line 1285: Total Snowflake Inc. stockholders’ equity | 1,924,102
 Cash and cash equivalents at January 31, 2026 were $2,828,163 (thousands) — 10-K line 1251: Cash and cash equivalents | $ | 2,828,163
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 Product revenue for the third quarter of FY 2027 was $1,681.7 million — EX-99.1 line 49: Product revenue | $1,681.7 | 45 | %
 
 Operating margin was -30.64% for the fiscal year ended 2026-01-31: operating income divided by total revenue. The inputs and formula are in the table below. <!-- METRIC_COMMENTARY {"key":"operating_margin_percent"} -->
@@ -60,7 +60,7 @@ Insight: unsupported numeric claim removed; review the saved filings.
 
 ## Future Developments and Strategic Recommendations
 
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 
 ## Investment Recommendation
 
@@ -94,7 +94,7 @@ Insight: unavailable; no sourced investment insight was supplied.
 - MD&A: raw usage data underpinning the net‑revenue‑retention calculation are not included (lines 870‑874).
 - Financial statements: underlying audit work‑papers for the critical‑audit‑matter determination are not available (lines 1235‑1239).
 - Financial statements: detailed contract terms or consumption metrics for capacity and on‑demand arrangements are not disclosed (lines 1660‑1663).
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - The filing does not provide a line that quantifies operating income (loss) for FY 2026, so the driver of the reported operating loss cannot be identified.
 - No line presents the net income (loss) amount for FY 2026; therefore the specific expense or charge causing the loss is missing.
 - Diluted earnings per share for FY 2026 are not shown in any cited line; the filing lacks a disclosed EPS figure to explain its change.

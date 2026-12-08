@@ -31,7 +31,7 @@ Data limitation: No annual 10-K facts established; quarterly facts are not annua
 - Pricing and product mix improvements contributed to the sales uplift. — EX-99.1 line 8: Price/mix was up 3% with continued execution on the Company’s price for value strategy and increased licensing income.
 - International sales showed a comparable increase, though organic growth was lower than in the Americas. — EX-99.1 line 8: Rest of World pro forma net sales1 increased 4% and pro forma organic2 sales increased 1%.
 - Higher pricing and licensing drove the overseas performance. — EX-99.1 line 8: Price/mix was up 5% with continued execution on the Company’s price for value strategy and increased licensing income.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - Earnings per share are forecast within a defined range. — EX-99.1 line 8: Adjusted Pro Forma Operating EPS2 is expected to be $2.25 to $2.35 per share.
 Insight: The Seed Business is a global leader in developing and supplying commercial seed combining advanced germplasm and traits that offer maximum yield potential for farmers around the world — 10-Q line 1559.
 
@@ -54,11 +54,11 @@ Peer periods may differ; compare their fiscal year ends and business models. The
 
 Financial Datasets cross-check: detailed source values, periods and differences are saved in financialdatasets_comparison.json. Both datasets use SEC filings.
 Not comparable or unavailable: additions_to_property_and_equipment, cash_from_operations, diluted_eps, long_term_debt_current, long_term_debt_noncurrent, net_income, operating_income, stockholders_equity, total_revenue.
-- Unsupported claim removed; see the verification table for all affected report lines and reasons.
+
 
 ## Future Developments and Strategic Recommendations
 
-- Unsupported claim removed; see the verification table for all affected report lines and reasons.
+
 
 ## Investment Recommendation
 

@@ -10,14 +10,14 @@ Analysis date: 2026-12-06
 
 - Macy’s operates an omnichannel retail model with 665 physical stores, websites and mobile apps across three brands. — 10-K line 146: Macy’s, Inc. (the “Company”, “we”, “us” or “our”) is a premier omnichannel retail organization that operates 665 stores, websites and mobile applications under three iconic brands: Macy's, Bloomingdale's and Bluemercury.
 - The merchandise mix spans value‑conscious shoppers to premium luxury consumers. — 10-K line 146: The Company sells a wide range of merchandise, including apparel and accessories, cosmetics, home furnishings and other consumer goods and operates across a broad spectrum that spans from value-conscious, off‑price shoppers to premium luxury consumers.
-- Unsupported claim removed; see the verification table for all affected report lines and reasons.
+
 - Sales are heavily weighted to the fourth quarter holiday period. — 10-K line 208: The Company’s business is seasonal, with a significant portion of annual sales and earnings typically occurring in the fourth quarter, which includes the holiday selling period.
 
 ## Market Positioning and Growth Outlook
 
 - Macy’s competes with a broad set of retailers and platforms, from department stores to direct‑to‑consumer brands. — 10-K line 215: The Company operates in a highly competitive retail landscape, competing with a broad set of retailers and platforms, including department stores, off‑price retailers, specialty retailers, mass merchants, marketplaces and direct‑to‑consumer brands.
 - The Bold New Chapter strategy targets profitable growth through customer‑experience upgrades, merchandise relevance, store‑digital integration and cost‑saving operations. — 10-K line 152: Our multi‑year enterprise strategy, Bold New Chapter, is designed to help the Company return to sustainable, profitable growth by improving the customer experience, elevating product relevance, evolving our store and digital footprint, investing in the growth areas of our business and modernizing our operating model.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - Go‑forward business comparable sales rose 1.7% on an owned‑plus‑licensed‑plus‑marketplace basis in fiscal 2025. — 10-K line 521: Macy's, Inc. go-forward business comparable sales, inclusive of go-forward locations and digital across nameplates, were up 1.7% on an owned-plus-licensed-plus-marketplace basis.
 - Management raised full‑year 2026 comparable‑sales outlook to 1.2%‑1.6% and Adjusted EBITDA guidance to 7.9%‑8.1% of revenue. — EX-99.1 line 20: Macy’s, Inc. raised its full year 2026 outlook for comparable sales growth to 1.2% - 1.6% and Adjusted EBITDA as a percentage of revenue to 7.9% - 8.1%.
 Insight: Reported comparable-sales growth outlook for fiscal 2026: 1.2% to 1.6% — EX-99.1 line 20. <!-- RELEASE_OUTLOOK {"key":"comparable_sales"} -->
@@ -97,7 +97,7 @@ Insight: unavailable; no sourced investment insight was supplied.
 - Specific competitive‑position metrics (e.g., market‑share percentages) are not disclosed in the provided lines, so any claim about relative market share would be unsupported.
 - The filing does not explicitly explain the rise in net income beyond the increase in operating income; a specific driver for the net‑income growth is missing.
 - While cash balances fell, the filing provides no narrative tying the decline to particular operational or financing decisions; the underlying cause of the cash‑balance reduction is not disclosed.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 
 ## Audit appendix
 

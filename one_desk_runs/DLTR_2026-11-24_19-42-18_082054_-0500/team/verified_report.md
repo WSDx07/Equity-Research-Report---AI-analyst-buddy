@@ -60,7 +60,7 @@ The current portion of long‑term debt was eliminated in the latest filing, whi
 Cash provided by operating activities, captured by the us‑gaap:NetCashProvidedByUsedInOperatingActivitiesContinuingOperations tag, was consistent with the prior year, reflecting steady operating cash generation.
 The filing does not disclose a free‑cash‑flow measure, nor does it provide a market price for the common stock, so valuation multiples such as price‑to‑earnings cannot be calculated.
 No peer company data were supplied, therefore comparative analysis against industry peers cannot be performed.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 Certain non‑GAAP measures, such as adjusted earnings and free cash flow, are discussed in the release, yet the underlying reconciliation tables are not included, leaving gaps in the evidentiary trail for those metrics.
 
 | Measure | Result | Inputs, source and calculation |
@@ -97,7 +97,7 @@ Insight: unavailable; no supported financial insight was supplied.
 
 - Cost‑containment initiatives are being executed to protect margins amid inflation and tariff volatility. — 10-K line 212: We are actively implementing mitigation strategies to offset the impact of cost pressures and inflation, including tariffs, by re-negotiating supplier terms, re-engineering products for efficiency, shifting country of origin where it adds advantage, discontinuing lower-margin or underperforming items and executing targeted retail price changes.
 - A new distribution hub in Oklahoma is slated to become operational, increasing logistical capacity for western and southwestern stores. — 10-K line 216: In April 2025, we announced plans to return to Marietta, Oklahoma, with a new, enhanced distribution center expected to be fully operational by spring 2027, with capacity to serve approximately 700 stores across the West and Southwest regions.
-- Unsupported claim removed; see the verification table for all affected report lines and reasons.
+
 - Strategic plans include ongoing store expansion and systematic upgrades to boost productivity and customer experience. — 10-K line 329: Continuing new store growth, as well as improving store standards and operational consistency through refresh and renovation programs, shelf productivity optimization, and initiatives to elevate store execution and cleanliness;
 
 ## Investment Recommendation
@@ -128,7 +128,7 @@ Insight: unavailable; the cited quotation could not be verified.
 
 ## Audit appendix
 
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - The filing provides no quantitative competitive‑market‑share data versus peers – a material gap for the Market Positioning section.
 - Specific timelines for the store‑renovation program are absent – a gap for the Future Developments section.
 - Valuation section lacks a stock price and peer financials, preventing P/E and relative‑valuation calculations.

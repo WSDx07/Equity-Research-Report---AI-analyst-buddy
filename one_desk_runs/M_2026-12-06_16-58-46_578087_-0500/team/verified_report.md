@@ -6,11 +6,11 @@ Analysis date: 2026-12-06
 
 - Macy’s, Inc. is a premier omnichannel retail organization that operates 665 stores, websites and mobile applications under three iconic brands. — 10-K line 146: Macy’s, Inc. (the “Company”, “we”, “us” or “our”) is a premier omnichannel retail organization that operates 665 stores, websites and mobile applications under three iconic brands: Macy's, Bloomingdale's and Bluemercury.
 - Macy’s provides a wide range of merchandise, including apparel, cosmetics, home furnishings and other consumer goods to a broad, middle‑to‑higher‑income customer base. — 10-K line 147: •Macy’s is a modern department store that provides a wide range of merchandise, encompassing men's, women's and children's apparel and accessories, cosmetics, home furnishings and other consumer goods.
-- Unsupported claim removed; see the verification table for all affected report lines and reasons.
+
 
 ## Market Positioning and Growth Outlook
 
-- Unsupported claim removed; see the verification table for all affected report lines and reasons.
+
 - Bloomingdale’s and Bluemercury are positioned as differentiated growth platforms, receiving targeted investment to enhance curation, service and digital/physical reach. — 10-K line 154: We view Bloomingdale’s and Bluemercury as differentiated growth platforms within our portfolio and are investing in these brands to support differentiated product curation, enhance customer service and expand digital and selective physical locations.
 - Bloomingdale’s posted its strongest comparable‑sales growth in 14 quarters and recorded its best holiday performance. — 10-K line 513: Bloomingdale's achieved its highest owned-plus-licensed-plus-marketplace comparable sales growth in 14 quarters, sequential improvement in its net promoter score and its best holiday on record.
 - Bluemercury delivered its 20th consecutive quarter of comparable‑sales growth, marking six straight years of upward trends. — 10-K line 514: Bluemercury achieved its 20th consecutive quarter and sixth consecutive year of comparable sales growth.
@@ -65,7 +65,7 @@ Insight: unavailable; no sourced financial insight was supplied.
 ## Future Developments and Strategic Recommendations
 
 - Macy’s opened a new state‑of‑the‑art fulfillment and store‑replenishment center, China Grove, featuring automation, robotics and AI. — 10-K line 518: We opened our new state-of-the-art fulfillment and store replenishment center, China Grove, which incorporates automation, robotics and artificial intelligence into our delivery ecosystem.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - Macy’s is actively evaluating opportunities to monetize its real‑estate portfolio, including store sales and non‑store assets such as warehouses and parking garages. — 10-K line 293: We continue to explore opportunities to monetize our real estate portfolio, including sales of stores as well as non-store real estate, such as warehouses, outparcels and parking garages.
 - Management acknowledges that its strategic plans may fail, which would negatively affect profitability and growth. — 10-K line 268: Our strategic plans and initiatives may not be successful, which could negatively affect our profitability and growth.
 - If competitors deploy AI technology more effectively or faster, Macy’s could lose competitive advantage or market share. — 10-K line 285: If our competitors are able to deploy AI technology more effectively or faster, we could lose competitive advantage or market share.
@@ -85,12 +85,12 @@ Deciding metric selected by the advisor:
 - Risk: AI competition — 10‑K line 285: "If our competitors are able to deploy AI technology more effectively or faster, we could lose competitive advantage or market share."
 - Risk: Real‑estate monetisation uncertainty — 10‑K line 293: "We continue to explore opportunities to monetize our real estate portfolio, including sales of stores as well as non‑store real estate, such as warehouses, outparcels and parking garages."
 - Risk: Strategic execution risk — 10‑K line 268: "Our strategic plans and initiatives may not be successful, which could negatively affect our profitability and growth."
-- Unsupported claim removed; see the verification table for all affected report lines and reasons.
+
 Insight: unavailable; no sourced investment insight was supplied.
 
 ## Evidence gaps
 
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - No specific timeline or financial projection is disclosed for the real‑estate monetization strategy beyond the general intent statement (line 293).
 - The 10‑K does not contain a forward‑looking quantitative forecast for AI‑driven productivity gains; only a risk statement (line 285) is available.
 - The filing does not quantify the specific impact of digital‑channel growth on the revenue decline; the press release mentions digital sales but provides no detailed breakdown.
@@ -99,7 +99,7 @@ Insight: unavailable; no sourced investment insight was supplied.
 
 ## Audit appendix
 
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - research Insight: Revised Insight has not received a second Manager semantic review.
 - financial Insight: Insight needs a filing, line number, and exact quote from that line.
 - financial Insight: Insight repeats the release's first paragraph.

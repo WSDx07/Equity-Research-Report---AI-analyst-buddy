@@ -11,13 +11,13 @@ Analysis date: 2026-12-06
 - The Company runs an omnichannel retail model with 665 physical stores and digital platforms across three brands. — 10-K line 146: Macy’s, Inc. (the “Company”, “we”, “us” or “our”) is a premier omnichannel retail organization that operates 665 stores, websites and mobile applications under three iconic brands: Macy's, Bloomingdale's and Bluemercury.
 - Macy’s offers a broad assortment that spans apparel, cosmetics, home goods and other consumer merchandise. — 10-K line 147: Macy’s is a modern department store that provides a wide range of merchandise, encompassing men's, women's and children's apparel and accessories, cosmetics, home furnishings and other consumer goods.
 - Management’s “Bold New Chapter” plan targets profitable growth through customer‑experience upgrades, merchandise relevance, store‑digital evolution, and operating‑model modernization. — 10-K line 152: Our multi‑year enterprise strategy, Bold New Chapter, is designed to help the Company return to sustainable, profitable growth by improving the customer experience, elevating product relevance, evolving our store and digital footprint, investing in the growth areas of our business and modernizing our operating model.
-- Unsupported claim removed; see the verification table for all affected report lines and reasons.
+
 - Sales and earnings are heavily weighted to the fourth‑quarter holiday season. — 10-K line 208: The Company’s business is seasonal, with a significant portion of annual sales and earnings typically occurring in the fourth quarter, which includes the holiday selling period.
 
 ## Market Positioning and Growth Outlook
 
 - FY 2025 go‑forward comparable sales grew 1.7% year‑over‑year across all brands and digital channels. — 10-K line 521: Macy's, Inc. go‑forward business comparable sales, inclusive of go‑forward locations and digital across nameplates, were up 1.7% on an owned‑plus‑licensed‑plus‑marketplace basis.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - In Q3 2026, overall comparable sales rose 1.0% and go‑forward comparable sales rose 1.1%, beating guidance. — EX-99.1 line 15: Macy’s, Inc. comparable sales1 rose 1.0% exceeding guidance, with go‑forward1,2 comparable sales up 1.1%.
 - Management increased FY 2026 comparable‑sales guidance to a range of 1.2%‑1.6% and raised Adjusted EBITDA guidance to 7.9%‑8.1% of revenue. — EX-99.1 line 20: Macy’s, Inc. raised its full year 2026 outlook for comparable sales growth to 1.2% - 1.6% and Adjusted EBITDA as a percentage of revenue to 7.9% - 8.1%.
 - Bloomingdale’s posted record‑high comparable‑sales growth and its best holiday performance, underscoring luxury‑segment strength. — 10-K line 513: Bloomingdale's achieved its highest owned‑plus‑licensed‑plus‑marketplace comparable sales growth in 14 quarters, sequential improvement in its net promoter score and its best holiday on record.
@@ -80,11 +80,11 @@ Peer periods may differ; compare their fiscal year ends and business models. The
 Financial Datasets cross-check: detailed source values, periods and differences are saved in financialdatasets_comparison.json. Both datasets use SEC filings.
 Exact numeric matches: total_revenue (current), operating_income (current), net_income (current), diluted_eps (current), stockholders_equity (current), cash_from_operations (current).
 Not comparable or unavailable: total_revenue (prior), operating_income (prior), net_income (prior), diluted_eps (prior), stockholders_equity (prior), cash_and_cash_equivalents (current), cash_and_cash_equivalents (prior), long_term_debt_noncurrent (current), long_term_debt_noncurrent (prior), long_term_debt_current (current), long_term_debt_current (prior), cash_from_operations (prior), additions_to_property_and_equipment (current), additions_to_property_and_equipment (prior).
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 
 ## Future Developments and Strategic Recommendations
 
-- Unsupported claim removed; see the verification table for all affected report lines and reasons.
+
 - AI is being deployed for personalized shopping assistance, agentic commerce, and hyper‑personalized experiences. — 10-K line 285: We are applying artificial intelligence to how customers discover, shop and engage with our brands through intelligent shopping assistance, agentic commerce and hyper‑personalized experience.
 - Management acknowledges execution risk: failure of the Bold New Chapter initiatives could impair profitability. — 10-K line 268: Our strategic plans and initiatives may not be successful, which could negatively affect our profitability and growth.
 - Seasonality drives cash‑flow timing, creating higher working‑capital needs before the holiday period. — 10-K line 294: Our revenues and cash requirements are affected by the seasonal nature of our business.
@@ -108,7 +108,7 @@ Insight: unsupported numeric claim removed; review the saved filings.
 ## Evidence gaps
 
 - The 10‑K does not provide explicit market‑share percentages or a quantified competitive ranking; therefore no claim about relative market share can be made.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - Segment‑level revenue and operating‑income figures are missing from both the FY 2025 10‑K and the Q3 2026 EX‑99.1, preventing a precise attribution of the revenue decline to specific nameplates or channels.
 - The 10‑K MD&A references store‑closure impacts but does not quantify the net‑sales effect of newly opened or re‑imagined stores for FY 2025.
 - Future‑period guidance is qualitative; the filing does not provide explicit forecasts for revenue, operating income, or cash flow, limiting forward‑looking valuation.
@@ -117,7 +117,7 @@ Insight: unsupported numeric claim removed; review the saved filings.
 
 - Missing content for the five required sections (Overview, Market Positioning and Growth Outlook, Valuation Insights, Future Developments and Strategic Recommendations, Investment Recommendation).
 - Research Insight is missing; fails completeness check.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - research Insight: Revised Insight has not received a second Manager semantic review.
 - financial Insight: Insight must be one line beginning exactly with "Insight:".
 - financial Insight: Revised Insight has not received a second Manager semantic review.

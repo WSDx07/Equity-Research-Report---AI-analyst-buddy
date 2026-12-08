@@ -8,18 +8,18 @@ Analysis date: 2026-12-06
 
 ## Overview
 
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - Management’s stated strategy – Bold New Chapter – targets sustainable, profitable growth through customer‑experience upgrades, product relevance, store/digital evolution, targeted investments, and operational modernization. — 10-K line 152: Our multi‑year enterprise strategy, Bold New Chapter, is designed to help the Company return to sustainable, profitable growth by improving the customer experience, elevating product relevance, evolving our store and digital footprint, investing in the growth areas of our business and modernizing our operating model.
 
 ## Market Positioning and Growth Outlook
 
-- Unsupported claim removed; see the verification table for all affected report lines and reasons.
+
 Insight: unsupported numeric claim removed; review the saved filings.
 
 ## Valuation Insights
 
 Operating income for FY 2025 was $1,030 million — 10-K line 542: Operating income | | $ | 1,030 | | | | | 4.6 | % | | $ | 909 | | | | | 4.0 | % | | $ | 301
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 Net income for FY 2025 was $642 million — 10-K line 828: Net income | $ | 642 | | | $ | 582 | | | $ | 45
 
 Operating margin was 4.55% for the fiscal year ended 2026-01-31: operating income divided by total revenue. The inputs and formula are in the table below. <!-- METRIC_COMMENTARY {"key":"operating_margin_percent"} -->
@@ -65,7 +65,7 @@ Insight:  (no valuation insight available because price and earnings denominator
 - Management flags execution risk that the Bold New Chapter strategy may not deliver anticipated benefits on schedule. — 10-K line 113: the Company's ability to successfully implement the Bold New Chapter strategy, including the ability to realize the anticipated benefits within the expected time frame or at all;
 - A new fulfillment and replenishment hub (China Grove) is intended to modernize supply‑chain operations, improve delivery accuracy/timeliness, lower costs, and fund growth. — 10-K line 274: opened new state-of-the-art fulfillment and store replenishment center, China Grove, helping to modernize our supply chain and providing the opportunity to increase accuracy and timeliness of deliveries, reduce delivery costs, invest in growth ambitions and simplify our business model.
 - Macy’s is actively evaluating real‑estate monetization through sales of retail and ancillary properties. — 10-K line 293: We continue to explore opportunities to monetize our real estate portfolio, including sales of stores as well as non-store real estate, such as warehouses, outparcels and parking garages.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 
 ## Investment Recommendation
 
@@ -78,7 +78,7 @@ Deciding metric selected by the advisor:
 |---|---:|---|
 | Operating margin | 4.55 % | operating_income current: 1030000000 USD (us-gaap:OperatingIncomeLoss, 2025-02-02 to 2026-01-31, 0001628280-26-021721 filed 2026-03-27); total_revenue current: 22621000000 USD (us-gaap:Revenues, 2025-02-02 to 2026-01-31, 0001628280-26-021721 filed 2026-03-27); formula: operating income / total revenue × 100 | <!-- DESK_METRIC {"key":"operating_margin_percent"} -->
 
-- Unsupported claim removed; see the verification table for all affected report lines and reasons.
+
 Insight: unsupported numeric claim removed; review the saved filings.
 
 ## Evidence gaps
@@ -88,7 +88,7 @@ Insight: unsupported numeric claim removed; review the saved filings.
 - No explicit evidence of expected margin impact from the new fulfillment center; only anticipated benefits are described.
 - No market price for Macy’s common stock and no earnings denominator (e.g., trailing twelve‑month EPS) were supplied; therefore a valuation multiple cannot be calculated.
 - Peer financial data for comparable retailers were not provided; comparative analysis is not possible.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 
 ## Audit appendix
 

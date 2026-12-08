@@ -9,11 +9,11 @@ Analysis date: 2026-12-06
 ## Overview
 
 - Rocket Lab is an end‑to‑end space company with an established track record of mission success. — 10-K line 179: Rocket Lab is an end‑to‑end space company with an established track record of mission success.
-- Unsupported claim removed; see the verification table for all affected report lines and reasons.
+
 
 ## Market Positioning and Growth Outlook
 
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - The company operates two private launch pads in Mahia that can support up to 120 launches per year, eliminating slot‑availability constraints faced by competitors. — 10-K line 195: This launch complex can support up to 120 launches every year.
 - Rocket Lab has a unique kick stage that delivers spacecraft to precise individual orbits, increasing deployment flexibility and cost‑effectiveness. — 10-K line 192: A unique kick stage that delivers spacecraft to precise and individual orbits increasing deployment flexibility and cost effectiveness for our customers.
 Insight: unsupported numeric claim removed; review the saved filings.
@@ -58,7 +58,7 @@ Insight: unavailable; no supported financial insight was supplied.
 
 ## Future Developments and Strategic Recommendations
 
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - Risk factors note that an inability to operate Electron at its anticipated launch rate could adversely impact the business. — 10-K line 63: any inability of us to operate our Electron Launch Vehicle (“Electron”) at its anticipated launch rate, including due to any government action related to launch failure and our ability to operate, could adversely impact our business, financial condition and results of operations;
 - Supply‑chain disruption of key raw materials, including rare‑earth minerals, is identified as a material risk. — 10-K line 75: disruptions in the supply of key raw materials or components used to produce our products or increases in prices of raw materials, including restrictions on our ability to obtain rare earth minerals;
 - Management is pursuing the acquisition of Iridium Communications, which has been fully funded through an ATM equity offering and lender approval. — EX-99.1 line 21: Fully funded Rocket Lab’s pending acquisition of Iridium Communications through a completed ATM equity offering and received approval by Iridium lenders to maintain Iridium’s credit facility post-transaction
@@ -80,7 +80,7 @@ Insight: unsupported numeric claim removed; review the saved filings.
 
 ## Evidence gaps
 
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - The 10‑K does not contain a quantified forecast of revenue growth beyond historical figures; forward‑looking revenue guidance appears only in the press release (line 24‑27) which is limited to a range and does not include a growth rate.
 - There is no disclosed quantitative impact of the Iridium acquisition on future cash flow or earnings; only the funding status is described (line 21).
 - The filing does not disclose specific drivers for the year‑over‑year revenue increase (e.g., new launch contracts, backlog growth) in the provided excerpts.

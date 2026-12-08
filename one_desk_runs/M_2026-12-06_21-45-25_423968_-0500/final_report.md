@@ -28,7 +28,7 @@ Insight: Macy’s, Inc. raised its full year 2026 outlook for comparable sales g
 
 ## Valuation Insights
 
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 Other revenue increased $27 million — EX-99.1 line 31: Other revenue of $227 million increased $27 million, or 13.5%.
 Credit card net revenues increased $20 million — EX-99.1 line 32: Credit card net revenues increased $20 million, or 12.7%, to $178 million.
 Macy’s Media Network net revenue increased $7 million — EX-99.1 line 33: Macy’s Media Network net revenue increased $7 million, or 16.7%, to $49 million.
@@ -101,7 +101,7 @@ Insight: unavailable; no sourced investment insight was supplied.
 - The Business section does not provide quantitative evidence of customer base size or loyalty‑program performance, leaving a gap for claims about annual active consumers or program impact.
 - The MD&A excerpt contains no explicit discussion of competitive market share, limiting the ability to substantiate competitive positioning beyond the forward‑looking risk language.
 - Risk‑factor language includes many forward‑looking statements about execution risk, AI implementation, cybersecurity and macro‑economic uncertainty, but no concrete data are presented to confirm outcomes, resulting in gaps for those risk categories.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - The reason for the change in long‑term debt from prior to current FY is not detailed in the cited lines; the 10‑K balance sheet line shows the amount but no narrative driver.
 
 ## Audit appendix

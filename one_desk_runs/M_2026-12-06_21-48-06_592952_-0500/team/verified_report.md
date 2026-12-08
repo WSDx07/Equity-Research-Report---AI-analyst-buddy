@@ -20,7 +20,7 @@ Analysis date: 2026-12-06
 - The firm reports no material cybersecurity breach to date. — 10-K line 341: To date, no cybersecurity incident or attack has had a material impact on our business or results of operations.
 - Supply chain dependence is heavily weighted to overseas manufacturers. — 10-K line 346: We source the majority of our merchandise from manufacturers located outside the U.S., primarily Asia.
 - Logistics bottlenecks and labor shortages have disrupted inventory flow. — 10-K line 347: We have experienced delays in merchandise inventory receipts and product delivery due to a shortage of vessels and air freight, port congestion, worker shortage impacting shipping and ports, truck driver shortages, rail congestion at major freight hubs and increased demand for consumer goods.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - Inventory level at year‑end was just over four thousand four hundred twelve. — 10-K line 800: The Company’s merchandise inventories were $4,412 as of January 31, 2026.
 - Fiscal‑year net sales were roughly twenty‑one point seven six four billion. — 10-K line 813: Net sales | $ | 21,764
 - Net income for the fiscal year topped six hundred forty‑two million. — 10-K line 828: Net income | $ | 642
@@ -53,7 +53,7 @@ Cash and cash equivalents at period end were $1,220 million — EX-99.1 line 1
 Merchandise inventories were $6,424 million — EX-99.1 line 178: Merchandise inventories | 6,424 | | | 4,412 | | | 6,298
 Long‑term debt was $2,399 million — EX-99.1 line 195: Long-Term Debt | 2,399 | | | 2,432 | | | 2,432
 Net cash provided by operating activities was $586 million — EX-99.1 line 225: Net cash provided by operating activities | 586 | | | 247
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 
 Operating margin was 4.55% for the fiscal year ended 2026-01-31: operating income divided by total revenue. The inputs and formula are in the table below. <!-- METRIC_COMMENTARY {"key":"operating_margin_percent"} -->
 
@@ -95,7 +95,7 @@ Insight: unsupported numeric claim removed; review the saved filings.
 
 ## Future Developments and Strategic Recommendations
 
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - A settlement of interchange‑fee litigation added three hundred twenty‑eight million of net income. — 10-K line 820: Interchange fee settlement, net | 328
 
 ## Investment Recommendation
@@ -118,14 +118,14 @@ Insight: unavailable; no sourced investment insight was supplied.
 
 ## Evidence gaps
 
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 
 ## Audit appendix
 
 - Research gaps listed above remain unaddressed.
 - Financial gaps listed above remain unaddressed.
 - Advisor insight missing.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - research Insight: No Insight line was supplied.
 - research Insight: Revised Insight has not received a second Manager semantic review.
 - financial Insight: Revised Insight has not received a second Manager semantic review.

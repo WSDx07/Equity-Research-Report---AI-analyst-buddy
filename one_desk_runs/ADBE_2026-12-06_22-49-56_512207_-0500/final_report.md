@@ -25,7 +25,7 @@ Analysis date: 2026-12-06
 - Management statement – quarterly revenue growth. — EX-99.1 line 25: Adobe achieved record revenue of $6.76 billion in its third quarter of FY2026, which represents 13% year-over-year growth, or 12% in constant currency.
 - Management statement – ARR level at quarter end. — EX-99.1 line 26: Total Adobe Annualized Recurring Revenue (“ARR”) exiting the quarter was $27.50 billion.
 - Fact – industry acceleration risk acknowledged. — 10-K line 348: We operate in rapidly evolving industries and expect the pace of innovation to continue to accelerate.
-- Unsupported claim removed; see the verification table for all affected report lines and reasons.
+
 - Fact – AI‑related risk. — 10-K line 353: Issues relating to the development and use of AI in our solutions may result in reputational harm, liability and adverse business and financial results.
 - Management statement – ARR as primary health metric. — 10-K line 560: During fiscal 2025, Annualized Recurring Revenue (“ARR”) was the key performance metric our management used to assess the health and trajectory of our overall Digital Media segment.
 - Established fact – Digital Media segment scope. — 10-K line 613: Our Digital Media segment provides products and services that enable individuals, teams, businesses, and enterprises to create, publish and promote their content anywhere and accelerate their productivity by transforming how they view, share, engage with and collaborate on documents and creative content.
@@ -78,7 +78,7 @@ Operating margin was 36.63% for the fiscal year ended 2025-11-28: operating inco
 
 Peer periods may differ; compare their fiscal year ends and business models. The share price is a user input without an independently verified date or source.
 
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - Diluted earnings per share was $4.62 on a GAAP basis and $6.13 on a non-GAAP basis. — EX-99.1 line 25: •Adobe achieved record revenue of $6.76 billion in its third quarter of FY2026, which represents 13% year-over-year growth, or 12% in constant currency. Diluted earnings per share was $4.62 on a GAAP basis and $6.13 on a non-GAAP basis.
 Financial Datasets cross-check: detailed source values, periods and differences are saved in financialdatasets_comparison.json. Both datasets use SEC filings.
 Exact numeric matches: total_revenue (current), operating_income (current), net_income (current), diluted_eps (current), stockholders_equity (current), cash_from_operations (current).
@@ -95,7 +95,7 @@ Insight: unavailable; no sourced financial insight was supplied.
 - Fact – operational continuity risk. — 10-K line 388: We do not have redundancy for all our systems, many of our critical applications (“apps”) reside in only one of our data centers, and our disaster recovery planning may not account for all eventualities.
 - Fact – insurance coverage limitation. — 10-K line 401: While we maintain insurance to cover operational risks, such as cybersecurity risk and technology outages, our insurance may not be sufficient to cover all liability described herein.
 - Established fact – investment portfolio composition. — 10-K line 423: As of November 28, 2025, our investment portfolio consisted of money market funds, corporate debt securities, U.S. Treasury securities, time deposits and other investments.
-- Unsupported claim removed; see the verification table for all affected report lines and reasons.
+
 
 ## Investment Recommendation
 
@@ -118,7 +118,7 @@ Insight: Adobe’s mission is to empower everyone to create — 10-K line 135: A
 - MD&A – no external market size or share data provided to substantiate competitive positioning claims; all growth language is internal.
 - Financial statements – detailed segment cost breakdowns, goodwill impairment analysis, and legal‑contingency exposure amounts are omitted from the excerpt.
 - Earnings release – forward‑looking narrative beyond the quoted paragraphs (e.g., detailed product roadmap, timeline for AI feature roll‑outs) is absent.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - The first paragraph of the earnings release (EX‑99.1) could not be identified, so any headline‑level insight cannot be validated against the release text.
 - Annual (10‑K) filing line numbers for the FY2025 financial metrics are not provided in the extracted excerpt, preventing citation of those numbers.
 - The filing mentions AI‑first ARR growth as a driver (line 19) but does not quantify the direct impact on revenue or operating income, creating a gap in linking the driver to the observed financial changes.

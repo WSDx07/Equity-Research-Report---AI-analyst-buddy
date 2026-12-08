@@ -46,14 +46,14 @@ Analysis date: 2026-12-02
 
 ## Overview
 
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 
 ## Market Positioning and Growth Outlook
 
 - The Company operates in a highly competitive retail landscape, competing with a broad set of retailers and platforms, including department stores, off‑price retailers, specialty retailers, mass merchants, marketplaces and direct‑to‑consumer brands. Competitive factors include customer experience, brand relevance and newness, value and pricing clarity, convenience, service, speed and reliability of fulfillment and digital experience quality. — 10-K line 215: The Company operates in a highly competitive retail landscape, competing with a broad set of retailers and platforms, including department stores, off-price retailers, specialty retailers, mass merchants, marketplaces and direct-to-consumer brands. Competitive factors include customer experience, brand relevance and newness, value and pricing clarity, convenience, service, speed and reliability of fulfillment and digital experience quality.
 - Our multi‑year enterprise strategy, Bold New Chapter, is designed to help the Company return to sustainable, profitable growth by improving the customer experience, elevating product relevance, evolving our store and digital footprint, investing in the growth areas of our business and modernizing our operating model. — 10-K line 152: Our multi‑year enterprise strategy, Bold New Chapter, is designed to help the Company return to sustainable, profitable growth by improving the customer experience, elevating product relevance, evolving our store and digital footprint, investing in the growth areas of our business and modernizing our operating model.
 - Macy’s, Inc. comparable sales1 rose 1.0% exceeding guidance — EX-99.1 line 15: Macy’s, Inc. comparable sales1 rose 1.0% exceeding guidance
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 Insight: The company opened the China Grove fulfillment center to modernize its supply chain — 10-K line 274
 
 ## Valuation Insights
@@ -109,7 +109,7 @@ Insight: The company opened the China Grove fulfillment center to modernize its 
 
 Peer periods may differ; compare their fiscal year ends and business models. The share price is a user input without an independently verified date or source.
 
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 Financial Datasets cross-check: detailed source values, periods and differences are saved in financialdatasets_comparison.json. Both datasets use SEC filings.
 Not comparable or unavailable: additions_to_property_and_equipment, cash_and_cash_equivalents, cash_from_operations, diluted_eps, long_term_debt_current, long_term_debt_noncurrent, net_income, operating_income, stockholders_equity, total_revenue.
 Insight: Macy’s, Inc. raised its full‑year comparable‑sales outlook and its adjusted EBITDA target in the third‑quarter release — EX‑99.1 line 20: "Macy’s, Inc. raised its full year 2026 outlook for comparable sales growth to 1.2% - 1.6% and Adjusted EBITDA as a percentage of revenue to 7.9% - 8.1%."
@@ -140,7 +140,7 @@ Insight: unavailable; no supported investment insight was supplied.
 ## Evidence gaps
 
 - The filings do not provide market‑valuation metrics such as price‑to‑earnings multiples, enterprise value or comparable peer valuation data; therefore a Valuation Insights section cannot be populated.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - Valuation cannot be evaluated without a disclosed share price and earnings denominator.
 - Peer comparison is not possible due to lack of peer financial facts.
 - Leverage analysis is hindered by missing long‑term debt information.
@@ -148,7 +148,7 @@ Insight: unavailable; no supported investment insight was supplied.
 ## Audit appendix
 
 - Valuation Insights section is missing – one of the five required sections is not present.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - Financial observations contain raw digits rather than narrative statements.
 - research Insight: Insight needs a filing, line number, and exact quote from that line.
 - research Insight: Revised Insight has not received a second Manager semantic review.

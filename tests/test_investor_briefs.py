@@ -8,6 +8,81 @@ import investor_briefs as briefs
 
 
 class InvestorBriefTests(unittest.TestCase):
+    def test_financial_analysis_preserves_saved_reasoning_metric_and_credit_warnings(self):
+        report = ('## Investment Recommendation\n**Hold** — Mixed outlook.\n'
+                  '### Why Hold, not Buy or Sell\nProfitability supports the view, but leverage creates risk.\n\n'
+                  'Deciding metric selected by the advisor:\n\n'
+                  '| Measure | Result | Inputs, source and calculation |\n|---|---|---|\n'
+                  '| Operating margin | 20 % | 20 USD / 100 USD; FY 2025 | <!-- DESK_METRIC {} -->\n'
+                  '## Credit Review Judge\nSome claims in this perspective need source checks.\n'
+                  '### What supports this view\n- Cash supports liquidity. [Filing](https://example.com/cash)\n'
+                  '### What this view questions\n- Debt increased. **Source check failed; unverified.**\n')
+        result = briefs._financial_analyst_analysis(report, 'one-desk', [])
+        self.assertIn('AI analysis of the financial evidence', result)
+        self.assertIn('Profitability supports the view', result)
+        self.assertIn('Operating margin', result)
+        self.assertIn('FY 2025', result)
+        self.assertNotIn('DESK_METRIC', result)
+        self.assertIn('https://example.com/cash', result)
+        self.assertIn('Source-check warning', result)
+        self.assertIn('Source check failed; unverified', result)
+
+    def test_chart_change_handles_negative_and_zero_baselines(self):
+        def chart(a, b):
+            return {'unit': 'USD', 'observations': [{'value': str(a)}, {'value': str(b)}]}
+        self.assertIn('+25.0%', briefs._chart_change(chart(100, 125)))
+        self.assertIn('percentage change is omitted', briefs._chart_change(chart(-100, 20)))
+        self.assertIn('percentage change is omitted', briefs._chart_change(chart(0, 20)))
+        self.assertIn('No change', briefs._chart_change(chart(100, 100)))
+
+    def test_outlook_summary_uses_saved_decision_with_source(self):
+        report = ('## Investment Recommendation\n**Hold** — Existing thesis.\n'
+                  '## Effect on the overall decision\n'
+                  '- The saved Hold remains unchanged. [Source](https://example.com/evidence)\n'
+                  '## What could change the view\n- Future margins could improve.\n')
+        result = briefs._analyst_outlook(report)
+        self.assertIn('AI analyst summary', result)
+        self.assertIn('The saved Hold remains unchanged', result)
+        self.assertIn('https://example.com/evidence', result)
+        self.assertLess(result.index('AI analyst summary'), result.index('What could change the view'))
+
+    def test_rating_and_outlook_show_saved_reasoning_and_evidence(self):
+        report = ('## Investment Recommendation\n**Hold** — Mixed outlook.\n'
+                  '### Why Hold, not Buy or Sell\nProfitability is strong, but customer concentration is a risk.\n'
+                  '### What would change the rating\n- Buy if margins improve.\n- Sell if concentration worsens.\n'
+                  '## Macro conditions\nContext.\n'
+                  '### Effect on the overall decision\n- The saved Hold remains unchanged. [Report](https://example.com/report)\n'
+                  '### Company developments and implications\n- New product could support demand. [Filing](https://example.com/filing)\n'
+                  '### Macro transmission\n- Rates may affect valuations. [Rate](https://example.com/rate)\n'
+                  '### What could change the view\n- Future margins could improve.\n')
+        view = briefs._analyst_views(report, 'equity', [])
+        self.assertIn('customer concentration is a risk', view)
+        self.assertIn('Buy if margins improve', view)
+        outlook = briefs._analyst_outlook(report)
+        self.assertIn('New product could support demand', outlook)
+        self.assertIn('Rates may affect valuations', outlook)
+        self.assertIn('https://example.com/filing', outlook)
+        self.assertEqual(outlook.count('New product could support demand'), 1)
+
+    def test_credit_summary_uses_judge_findings_and_keeps_warnings(self):
+        report = ('## Effect on the overall decision\n- Liquidity pressure needs attention. [Source](https://example.com/a)\n'
+                  '## Simulated company CFO\n### What supports this view\n- CFO claim.\n'
+                  '## Credit Review Judge\nSome claims in this perspective need source checks.\n'
+                  '### In plain English\nLiquidity is uncertain.\n'
+                  '### What supports this view\n- Cash supports liquidity. [Source](https://example.com/cash)\n'
+                  '### What this view questions\n- Debt may increase. **Source check failed; unverified.**\n'
+                  '### What could change\n- Refinancing costs could rise.\n'
+                  '### What we still need to know\n- What are the maturities?\n')
+        outlook = briefs._analyst_outlook(report)
+        self.assertIn('Credit strengths and evidence', outlook)
+        self.assertIn('Cash supports liquidity', outlook)
+        self.assertIn('Credit pressures and challenges', outlook)
+        self.assertIn('Source check failed; unverified', outlook)
+        self.assertIn('Some credit judge claims require source checks', outlook)
+        self.assertIn('What could change the credit view', outlook)
+        self.assertIn('Open credit questions', outlook)
+        self.assertNotIn('CFO claim', outlook)
+
     def _equity_fixture(self, folder: Path):
         folder.mkdir(parents=True, exist_ok=True)
         facts = {
@@ -194,8 +269,12 @@ The report does not assign a rating or predict default.
             self.assertIn("Revenue", equity_page)
             self.assertIn("tabindex=\"0\"", equity_page)
             self.assertIn("USD 1,000,000.00", equity_page)
-            self.assertIn("1250000 USD", equity_page)
-            self.assertIn("@media(max-width:720px)", equity_page)
+            self.assertIn("1,250,000 USD", equity_page)
+            self.assertIn("@media(max-width:780px)", equity_page)
+            self.assertIn('id="analyst"', equity_page)
+            self.assertLess(equity_page.index('id="analyst"'), equity_page.index('id="overview"'))
+            self.assertLess(equity_page.index('id="overview"'), equity_page.index('id="financials"'))
+            self.assertIn('Financial evidence</h2>', equity_page)
             self.assertIn("&lt;script&gt;window.compromised=true&lt;/script&gt;", equity_page)
             self.assertNotIn("<script>window.compromised=true</script>", equity_page)
 
@@ -207,7 +286,7 @@ The report does not assign a rating or predict default.
             self.assertIn("cash-decline", credit_page)
             self.assertIn("debt-increase", credit_page)
             self.assertIn("stressed defined debt", credit_page)
-            self.assertIn("not forecasts, ratings, or distress thresholds", credit_page)
+            self.assertIn("not forecasts or credit ratings", credit_page)
             self.assertIn("triggered: stressed cash is below the prior reported balance", credit_page)
             self.assertNotIn('<input id="share-price"', credit_page)
             self.assertIn("Comparable dated values", credit_page)
@@ -235,9 +314,10 @@ The report does not assign a rating or predict default.
             missing_report = missing_debt / "credit_report.md"
             missing_report.write_text(self._credit_report(), encoding="utf-8")
             missing_page = briefs.generate_investor_brief(missing_report, kind="credit", data_dirs=[missing_debt]).read_text(encoding="utf-8")
-            self.assertIn("Defined-debt scenario: unavailable", missing_page)
+            self.assertIn("Defined-debt stress control", missing_page)
+            self.assertIn("Appendix: Items not computed", missing_page)
             self.assertNotIn('<input id="debt-increase"', missing_page)
-            self.assertIn("if(debtOutput)", missing_page)
+            self.assertIn("setText('stressed-debt'", missing_page)
 
     def test_missing_inputs_are_unavailable_and_do_not_create_charts(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -245,9 +325,10 @@ The report does not assign a rating or predict default.
             report.write_text("# Example (EXM)\n\n## Overview\nNo structured facts.\n", encoding="utf-8")
             html_path = briefs.generate_investor_brief(report, kind="equity")
             page = html_path.read_text(encoding="utf-8")
-            self.assertIn("Unavailable", page)
+            self.assertIn("Appendix: Items not computed", page)
             self.assertNotIn("Comparable dated values", page)
             self.assertIn("Share price scenario", page)
+            self.assertNotIn('<h2 id="price-title">', page)
             self.assertIn("open interactive investor brief", report.read_text(encoding="utf-8").casefold())
 
     def test_local_markdown_viewer_opens_brief_in_new_tab(self):

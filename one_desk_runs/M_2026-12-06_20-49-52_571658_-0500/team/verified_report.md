@@ -20,7 +20,7 @@ Insight: unavailable; no sourced research insight was supplied.
 
 ## Valuation Insights
 
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 Third‑quarter comparable sales rose 1.0% — EX-99.1 line 15: •Macy’s, Inc. comparable sales1 rose 1.0% exceeding guidance, with go-forward1,2 comparable sales up 1.1%.
 
 Operating margin was 4.55% for the fiscal year ended 2026-01-31: operating income divided by total revenue. The inputs and formula are in the table below. <!-- METRIC_COMMENTARY {"key":"operating_margin_percent"} -->
@@ -87,7 +87,7 @@ Insight: unsupported numeric claim removed; review the saved filings.
 
 - No explicit filing evidence was found quantifying the impact of seasonal inventory fluctuations on cash flow beyond narrative statements.
 - The earnings release does not provide a citation for the updated full‑year guidance; only the press‑release paragraph is available.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - The 10‑K lists higher operating income but does not attribute the increase to any particular operating factor (e.g., margin expansion, cost savings); the filing excerpt lacks a stated driver.
 - The EX‑99.1 release mentions net‑sales decline and comparable‑sales growth but does not explain the underlying causes of the sales dip (e.g., store closures, product mix), nor does it tie the SG&A increase to specific initiatives beyond a generic timing comment.
 

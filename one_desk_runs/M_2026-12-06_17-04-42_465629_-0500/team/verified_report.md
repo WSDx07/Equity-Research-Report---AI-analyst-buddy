@@ -9,7 +9,7 @@ Analysis date: 2026-12-06
 ## Market Positioning and Growth Outlook
 
 - The Company operates in a highly competitive retail landscape, competing with a broad set of retailers and platforms, including department stores, off‑price retailers, specialty retailers, mass merchants, marketplaces and direct‑to‑consumer brands. — 10-K line 215: The Company operates in a highly competitive retail landscape, competing with a broad set of retailers and platforms, including department stores, off-price retailers, specialty retailers, mass merchants, marketplaces and direct-to-consumer brands.
-- Unsupported claim removed; see the verification table for all affected report lines and reasons.
+
 - In fiscal 2025 the Company completed the second year of executing Bold New Chapter, focusing on an enhanced omni‑channel shopping experience across all three nameplates. — 10-K line 507: The Company completed its second year of the execution of its Bold New Chapter strategy, which is focused on the needs of our customer and is centered on an enhanced omni-channel shopping experience across all three of our nameplates.
 Reported comparable-sales growth outlook for fiscal 2026: 1.2% to 1.6% — EX-99.1 line 20. <!-- RELEASE_OUTLOOK {"key":"comparable_sales"} -->
 Insight: unavailable; no sourced research insight was supplied.
@@ -75,7 +75,7 @@ Insight: Operating income reached $1.030 billion for FY 2025, showing a high
 ## Future Developments and Strategic Recommendations
 
 - The Company opened a new state‑of‑the‑art fulfillment and store replenishment center, China Grove, that incorporates automation, robotics and artificial intelligence into the delivery ecosystem. — 10-K line 518: We opened our new state-of-the-art fulfillment and store replenishment center, China Grove, which incorporates automation, robotics and artificial intelligence into our delivery ecosystem.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - The Company continues to explore opportunities to monetize its real‑estate portfolio, including sales of stores and non‑store assets, and may pursue redevelopment or mixed‑use projects. — 10-K line 293: We continue to explore opportunities to monetize our real estate portfolio, including sales of stores as well as non-store real estate, such as warehouses, outparcels and parking garages.
 - If competitors deploy AI technology more effectively or faster, Macy's could lose competitive advantage or market share. — 10-K line 285: If our competitors are able to deploy AI technology more effectively or faster, we could lose competitive advantage or market share.
 - Management states that the new fulfillment center provides an opportunity to increase accuracy and timeliness of deliveries, reduce delivery costs and invest in growth ambitions. — 10-K line 274: opened new state-of-the-art fulfillment and store replenishment center, China Grove, helping to modernize our supply chain and providing the opportunity to increase accuracy and timeliness of deliveries, reduce delivery costs, invest in growth ambitions and simplify our business model.
@@ -98,7 +98,7 @@ Insight: unavailable; no sourced investment insight was supplied.
 ## Evidence gaps
 
 - The filing does not provide specific market‑share percentages for each nameplate, so a claim about relative market positioning by share cannot be substantiated.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - The 10‑K filing does not provide a line‑by‑line explanation of the FY 2025 revenue decline; no specific driver (e.g., store closures, mix shift) is quoted in the extracted pages.
 - The 10‑K MD&A excerpt lacks a direct statement linking operating‑income growth to particular operational actions (e.g., cost reductions, margin expansion).
 - No price, price‑date, or market‑price source is supplied, so a valuation multiple cannot be calculated or discussed.
@@ -107,7 +107,7 @@ Insight: unavailable; no sourced investment insight was supplied.
 ## Audit appendix
 
 - The release_first_paragraph is marked as “candidate” with a limitation that original HTML paragraph boundaries are not confirmed.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - Advisor insight citation is incomplete or not an exact quote from the filing.
 - research Insight: Insight needs a filing, line number, and exact quote from that line.
 - research Insight: Revised Insight has not received a second Manager semantic review.

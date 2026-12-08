@@ -8,7 +8,7 @@ Analysis date: 2026-12-07
 
 - Mastercard is a technology company in the global payments industry, enabling electronic payments that are secure, simple, smart and accessible. — 10-K line 200: Mastercard is a technology company in the global payments industry. We connect consumers, financial institutions, merchants, governments, digital partners, businesses and other organizations worldwide by enabling electronic payments and making those payment transactions secure, simple, smart and accessible.
 - Third‑quarter 2026 net revenue was $9.8 billion, up 14% year‑over‑year on a currency‑neutral basis. — EX-99.1 line 12: •Third quarter net revenue of $9.8 billion, an increase of 14%, as reported and on a currency-neutral basis
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - Payment network net revenue grew 11% in Q3 2026, driven by volume and pricing factors. — EX-99.1 line 47: Payment network net revenue increased 11%, as reported and on a currency-neutral basis. Primary drivers of the increase were as follows:
 - Gross dollar volume grew 7% locally to $3.0 trillion in Q3 2026. — EX-99.1 line 48: •Gross dollar volume growth of 7% on a local currency basis to $3.0 trillion.
 - Cross‑border volume grew 11% locally in Q3 2026. — EX-99.1 line 49: •Cross‑border volume growth of 11% on a local currency basis.
@@ -18,7 +18,7 @@ Analysis date: 2026-12-07
 
 - Mastercard’s franchise model creates and sustains a comprehensive series of value exchanges across its ecosystem. — 10-K line 291: Our franchise model creates and sustains a comprehensive series of value exchanges across our ecosystem.
 - The “Priceless®” brand has been used in more than 120 countries for nearly 30 years. — 10-K line 463: Over the course of nearly 30 years, “Priceless®” has evolved from an advertising campaign in more than 120 countries worldwide to a broader platform that reinforces special memories, passions and experiences in people’s personal and business lives.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - Global regulatory and legislative activity may materially adversely affect the business. — 10-K line 605: Global regulatory and legislative activity related to the payments industry may have a material adverse impact on our overall business and results of operations.
 - Interchange rates are a significant cost component for merchants. — 10-K line 614: Interchange rates are a significant component of the costs that merchants pay in connection with the acceptance of products associated with our payment network.
 - Governments and merchant groups are seeking interchange‑rate reductions through legislation, regulation and litigation. — 10-K line 615: Governments and merchant groups in a number of countries have implemented or are seeking interchange rate reductions through legislation, regulation and litigation.
@@ -70,7 +70,7 @@ Insight: Q3 2026 net revenue grew 14% driven by payment network volume growth 
 ## Future Developments and Strategic Recommendations
 
 - CEO Michael Miebach highlighted the launch of the Global Money Platform through BVNK as a new growth engine. — EX-99.1 line 15: “Another strong quarter for Mastercard, delivering net revenue growth of 14%. More Mastercard credentials in more hands give us a powerful foundation, backed by our global reach and innovation. From advancing Agentic Commerce to our new Global Money Platform through BVNK, we’re shaping how people pay, manage and exchange across currencies. We’re not waiting for the future of commerce. We’re building it.”
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - Judgment: Continuing to expand value‑added services, which grew 19% in Q3 2026, should help sustain revenue momentum. — EX-99.1 line 53: Value-added services and solutions net revenue increased 19%, as reported and on a currency-neutral basis. The growth was driven primarily by our underlying key drivers, strong demand across several of our services, and pricing. This includes a minimal decrease from acquisitions and dispositions.
 
 ## Investment Recommendation
@@ -95,12 +95,12 @@ Insight: unavailable; no sourced investment insight was supplied.
 - Specific future product rollout timelines (e.g., Agentic Commerce) are not detailed; only high‑level statements appear in the earnings release.
 - Competitive positioning against specific rivals (e.g., Visa, emerging fintechs) is not quantified; risk factor mentions competition pressure (line 118) but no market‑share data.
 - Potential effects of cyber‑security incidents are noted as risks (line 121) but no recent incident data or loss estimates are provided.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 
 ## Audit appendix
 
 - Valuation Insights and Investment Recommendation sections are absent, leaving the research report incomplete.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - Multiple claim citations are non‑verbatim or reference incorrect line numbers, reducing credibility.
 - research Insight: Insight needs a filing, line number, and exact quote from that line.
 - research Insight: Revised Insight has not received a second Manager semantic review.

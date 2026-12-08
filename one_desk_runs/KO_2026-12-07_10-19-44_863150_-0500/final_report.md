@@ -21,7 +21,7 @@ Analysis date: 2026-12-07
 ## Market Positioning and Growth Outlook
 
 - Quarterly net revenues increased seven percent, powered mainly by higher concentrate sales. — EX-99.1 line 21: Revenues: Net revenues grew 7% to $13.4 billion, and organic revenues (non-GAAP) grew 7%, driven by a 7% increase in concentrate sales and 1% growth in price/mix.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - The firm reported gaining value share in the overall NARTD market. — EX-99.1 line 24: Market share: The company gained value share in total nonalcoholic ready-to‑drink (“NARTD”) beverages.
 - Global unit case volume rose five percent, driven by growth in India, China, Mexico and Brazil. — EX-99.1 line 61: Unit case volume grew 5%, led by India, China, Mexico and Brazil.
 - Trademark Coca‑Cola volume increased five percent while Coca‑Cola Zero Sugar rose sixteen percent across all regions. — EX-99.1 line 62: Sparkling soft drinks grew 5%. Trademark Coca-Cola grew 5% and Coca-Cola Zero Sugar grew 16%, both driven by growth across all geographic operating segments.
@@ -31,7 +31,7 @@ Insight: The company gained value share in total nonalcoholic ready‑to‑drink
 
 Total net operating revenues for FY 2025 were $47,941 million — 10-K line 1022: Net Operating Revenues | $ | 47,941 | | $ | 47,061 | | $ | 45,754
 Operating income for FY 2025 was $13,762 million — 10-K line 1027: Operating Income | 13,762 | | 9,992 | | 11,311
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 Diluted earnings per share for FY 2025 were $3.04 — 10-K line 1038: Diluted Net Income Per Share1 | $ | 3.04 | | $ | 2.46 | | $ | 2.47
 
 Operating margin was 28.71% for the fiscal year ended 2025-12-31: operating income divided by total revenue. The inputs and formula are in the table below. <!-- METRIC_COMMENTARY {"key":"operating_margin_percent"} -->
@@ -67,7 +67,7 @@ Not comparable or unavailable: total_revenue (prior), operating_income (prior), 
 
 ## Future Developments and Strategic Recommendations
 
-- Unsupported claim removed; see the verification table for all affected report lines and reasons.
+
 - Risk factors highlight that adverse macro‑economic or geopolitical environments could erode financial performance. — 10-K line 286: Unfavorable general economic and geopolitical conditions could negatively impact our financial results.
 - Competitive pressure is identified as a material risk to the business. — 10-K line 290: Increased competition could hurt our business.
 - Innovation success is presented as a key determinant of future earnings. — 10-K line 292: If we are not successful in our innovation activities, our financial results may be negatively affected.
@@ -91,7 +91,7 @@ Insight: unavailable; no sourced investment insight was supplied.
 
 ## Evidence gaps
 
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - The 10‑K risk section mentions quantitative inflation rates and retailer pricing pressures without providing specific figures; those data points cannot be cited.
 - The MD&A excerpt stops before a discussion of capital‑expenditure plans; no forward‑looking allocation details are available.
 - The earnings release (EX‑99.1) includes forward‑looking statements but the filing excerpt does not contain the full set of disclosed risks that could affect those statements.

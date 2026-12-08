@@ -20,7 +20,7 @@ Analysis date: 2026-12-06
 - Acrobat Studio unifies Acrobat and Express to deliver insights, content creation and collaboration. — 10-K line 147: With Acrobat Studio, which brings together Adobe Acrobat and Express to deliver more product value, we are evolving Acrobat from a leading document productivity app to an integrated destination for people to get insights faster, create standout content and collaborate more seamlessly.
 - Photoshop is described as the world’s most advanced digital imaging and design app. — 10-K line 191: Adobe Photoshop is the world’s most advanced digital imaging and design app, with powerful editing and effects tools to transform photos.
 - Premiere Pro is a nonlinear video‑editing app used by filmmakers, TV editors, YouTubers and videographers. — 10-K line 195: Adobe Premiere Pro is a nonlinear video editing app used by filmmakers, TV editors, YouTubers and videographers.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - Experience Platform AI Assistant enables generative and agentic AI for creative and marketing professionals. — 10-K line 219: Additionally, Adobe Experience Platform AI Assistant is a conversational experience that enables creative and marketing professionals to use generative AI and agentic AI capabilities to enhance productivity, improve product mastery and accelerate their workflow efficiency.
 - In fiscal 2025 Adobe operated three reportable segments: Digital Media, Digital Experience and Publishing and Advertising. — 10-K line 249: In fiscal 2025, our business consisted of three reportable segments: Digital Media, Digital Experience and Publishing and Advertising.
 - Adobe’s partner ecosystem is expanded through the Global Services and Solution Partner Program. — 10-K line 266: Another key component of Adobe’s strategy is developing a large partner ecosystem to expand the availability of Adobe solutions in the global marketplace. To assist partners in building their respective digital practices, Adobe Global Services provides a comprehensive set of deliverables through Adobe’s Solution Partner Program.
@@ -31,7 +31,7 @@ Analysis date: 2026-12-06
 - Adobe operates in rapidly evolving and intensely competitive markets. — 10-K line 349: We participate in rapidly evolving and intensely competitive markets, and, if we do not compete effectively, our business and financial results could materially suffer.
 - Significant portion of revenue is generated outside the United States. — 10-K line 408: We derive a large portion of our total revenue from, and have significant operations, outside of the United States.
 - Enterprise solutions often have extended, complex sales cycles. — 10-K line 424: Some of our enterprise solutions have extended and complex sales cycles, which may increase our costs and make our sales cycles unpredictable.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 Insight: unsupported numeric claim removed; review the saved filings.
 
 ## Valuation Insights
@@ -40,7 +40,7 @@ Revenue growth driver cited as AI‑first ARR expansion — EX‑99.1 line 19: �
 Operating‑income driver cited as “strength of our AI innovation, expanding customer reach” — EX‑99.1 line 22: “Adobe delivered record Q3 results, reflecting the strength of our AI innovation, expanding customer reach and leadership across creativity, productivity and customer experience,” said Shantanu Narayen, chair and CEO, Adobe.
 Net‑income driver cited as “record Q3 cash flows from operations” and “AI‑driven subscription growth” — EX‑99.1 line 28: “Record Q3 cash flows from operations were $2.52 billion.”
 Cash‑flow driver cited as strong operating cash generation — EX‑99.1 line 28 (same line as above).
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 ARR growth target cited for FY2026 — EX‑99.1 line 47: “Total Adobe ending ARR growth | 10.2% year over year”
 FY2026 GAAP EPS target cited — EX‑99.1 line 41: “Earnings per share1 | GAAP: $4.65 to $4.70 | Non‑GAAP: $6.30 to $6.35”
 Non‑GAAP operating margin assumption for FY2026 cited — EX‑99.1 line 42: “Targets assume non‑GAAP operating margin of ~44.0%”
@@ -112,13 +112,13 @@ Insight: Adobe’s partner ecosystem is a key lever for expanding market reach �
 
 ## Evidence gaps
 
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - The 10‑K does not include a line that isolates the change in long‑term debt from the current‑portion, nor a line that explicitly ties the change in cash‑and‑cash‑equivalents to the financing activities; therefore the specific drivers for the balance‑sheet movements are not documented with a verifiable line.
 
 ## Audit appendix
 
 - First paragraph of the release (EX‑99.1) could not be identified, preventing headline‑check validation for all insights.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - Research Insight lacks a complete citation (filing, line number, exact quote) in the required format.
 - Financial Insight is missing entirely.
 - research Insight: The first release paragraph could not be identified; the Insight cannot pass the headline check.

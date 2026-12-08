@@ -231,6 +231,16 @@ def _equity_charts(facts: 'dict | None') -> 'list[dict]':
         current, prior = concept.get('current') or {}, concept.get('prior') or {}
         if not prior or current.get('end') == prior.get('end'):
             continue
+        if bool(current.get('start')) != bool(prior.get('start')):
+            continue
+        if current.get('start'):
+            try:
+                from datetime import date as _date
+                durations = [(_date.fromisoformat(row['end']) - _date.fromisoformat(row['start'])).days for row in (prior, current)]
+                if min(durations) < 0 or abs(durations[0] - durations[1]) > 14:
+                    continue
+            except (KeyError, TypeError, ValueError):
+                continue
         unit = str(concept.get('unit') or current.get('unit') or 'reported units')
         observations = []
         for name, row in ('Prior', prior), ('Current', current):
@@ -432,13 +442,30 @@ def _analyst_views(report: 'str', kind: 'str', issues: 'list[str]') -> 'str':
     sections = _sections(report)
     cards = []
     if kind in {'equity', 'one-desk'}:
-        equity = next((body for _, heading, body in sections if re.search(r'^Investment Recommendation\s*$', heading, re.I)), '')
+        equity_index = next((i for i, (_, heading, _) in enumerate(sections) if re.search(r'^Investment Recommendation\s*$', heading, re.I)), None)
+        equity = sections[equity_index][2] if equity_index is not None else ''
         lines = equity.splitlines()
         thesis = next((line.strip() for line in lines if re.match(r'^\s*\*\*(?:Buy|Hold|Sell)\*\*', line, re.I)), '')
         if thesis:
+            details = []
+            level = sections[equity_index][0]
+            for child_level, heading, body in sections[equity_index + 1:]:
+                if child_level <= level:
+                    break
+                if not re.search(r'^(?:Why\b|What would change|What could change|Reasons? for|Investment (?:thesis|rationale)|Key (?:risks|drivers))', heading, re.I):
+                    continue
+                # Keep the advisor's reasoning and conditions; the financial table stays in the report.
+                cleaned = []
+                for line in body.splitlines():
+                    if line.lstrip().startswith('|') or re.search(r'<!--|unsupported (?:numeric )?claim removed|deciding metric selected', line, re.I):
+                        continue
+                    cleaned.append(line)
+                text = '\n'.join(cleaned).strip()
+                if text:
+                    details.append('<h4>' + html.escape(heading) + '</h4>' + _render_markdown(text))
             cards.append('<article><h3>Equity analyst’s view</h3>'
                          '<p class="muted">This is the advisor’s judgment. Its thesis is not independently checked by the verifier.</p>'
-                         + _render_markdown(thesis) + '</article>')
+                         + _render_markdown(thesis) + ''.join(details) + '</article>')
         else:
             _add_data_issue(issues, 'Equity analyst view', 'the saved report did not contain an extractable advisor thesis.')
     if kind in {'credit', 'one-desk'}:
@@ -459,7 +486,152 @@ def _analyst_views(report: 'str', kind: 'str', issues: 'list[str]') -> 'str':
                 cards.append('<article><h3>Credit analyst’s view</h3><p class="muted">This is the simulated Credit Review Judge’s assessment, including its uncertainties and source-check results.</p>' + ''.join(parts) + '</article>')
         if not any('Credit analyst’s view' in card for card in cards):
             _add_data_issue(issues, 'Credit analyst view', 'the saved report did not contain an extractable Credit Review Judge assessment.')
-    return '<section class="panel"><h2>Our AI analysts’ views</h2>' + ''.join(cards) + '</section>' if cards else ''
+    return '<section class="panel analyst-view" id="analyst"><div class="section-kicker">DESK RESEARCH</div><h2>Our AI analysts’ views</h2>' + ''.join(cards) + '</section>' if cards else ''
+
+def _financial_analyst_analysis(report: 'str', kind: 'str', issues: 'list[str]') -> 'str':
+    """Present saved financial interpretations without creating new claims."""
+    sections = _sections(report)
+    cards = []
+    if kind in {'equity', 'one-desk'}:
+        index = next((i for i, (_, heading, _) in enumerate(sections)
+                      if re.fullmatch(r'Investment Recommendation', heading, re.I)), None)
+        if index is not None:
+            level, _, body = sections[index]
+            thesis = next((line.strip() for line in body.splitlines()
+                           if re.match(r'^\s*\*\*(?:Buy|Hold|Sell)\*\*', line, re.I)), '')
+            paragraphs, table = [], ''
+            for child_level, heading, child_body in sections[index + 1:]:
+                if child_level <= level:
+                    break
+                if not re.search(r'^(?:Why\b|Investment (?:thesis|rationale)|Reasons? for)', heading, re.I):
+                    continue
+                narrative = child_body.split('Deciding metric selected by the advisor:', 1)[0]
+                narrative = re.sub(r'(?s)<!--.*?-->', '', narrative)
+                narrative = '\n'.join(line for line in narrative.splitlines()
+                                      if not line.lstrip().startswith('|')
+                                      and not re.search(r'unsupported (?:numeric )?claim removed', line, re.I)).strip()
+                if narrative:
+                    paragraphs.append(_render_markdown(narrative))
+                metric_lines = [re.sub(r'\s*<!--.*?-->\s*$', '', line)
+                                for line in child_body.splitlines() if line.lstrip().startswith('|')]
+                if len(metric_lines) >= 3:
+                    table = '<h4>Metric selected by the advisor</h4><div class="financial-table">' + _render_markdown('\n'.join(metric_lines)) + '</div>'
+                break
+            if not paragraphs and thesis:
+                paragraphs.append(_render_markdown(thesis))
+            if paragraphs:
+                cards.append('<article><h3>Equity: what the financial evidence means</h3>'
+                             '<p class="muted">The advisor’s interpretation is a judgment and is not independently checked by the verifier. '
+                             'Reported metrics and calculations retain the periods and sources given in the saved report.</p>'
+                             + ''.join(paragraphs) + table + '</article>')
+    if kind in {'credit', 'one-desk'}:
+        index = next((i for i, (_, heading, _) in enumerate(sections)
+                      if re.fullmatch(r'Credit Review Judge', heading, re.I)), None)
+        if index is not None:
+            level, _, introduction = sections[index]
+            parts = []
+            warning = ('<p><strong>Source-check warning:</strong> Some claims in this assessment need review. Claims marked unverified did not pass their source checks.</p>'
+                       if re.search(r'source checks|unverified|failed', introduction, re.I) else '')
+            for child_level, heading, body in sections[index + 1:]:
+                if child_level <= level:
+                    break
+                if re.fullmatch(r'What supports this view|What this view questions', heading, re.I) and body.strip():
+                    parts.append('<h4>' + html.escape(heading) + '</h4>' + _render_markdown(body))
+            if parts:
+                cards.append('<article><h3>Credit: what the financial evidence means</h3>'
+                             '<p class="muted">The simulated credit judge weighs financial strengths and pressures; this is not a credit rating or a forecast of default.</p>'
+                             + warning + ''.join(parts) + '</article>')
+    if not cards:
+        _add_data_issue(issues, 'Financial analyst interpretation', 'the saved report did not contain an extractable financial interpretation.')
+        return ''
+    return ('<section class="panel financial-analysis"><div class="section-kicker">ANALYST INTERPRETATION</div>'
+            '<h2>AI analysis of the financial evidence</h2>' + ''.join(cards) + '</section>')
+
+def _analyst_outlook(report: 'str') -> 'str':
+    """Show saved forward-looking analysis without inventing a forecast."""
+    sections = _sections(report)
+    decision = next((body for _, heading, body in sections if re.fullmatch(r'Effect on the overall decision', heading, re.I) and body.strip()), '')
+    summary = '\n'.join(line.strip() for line in decision.splitlines() if line.strip().startswith(('- ', '* ')))
+    summary_label = 'Saved macro and news decision assessment'
+    if not summary:
+        recommendation, thesis = _recommendation(report)
+        if thesis:
+            summary = '**' + recommendation + '** — ' + thesis
+            summary_label = 'Saved equity advisor’s assessment'
+    if not summary:
+        for index, (level, heading, _) in enumerate(sections):
+            if re.fullmatch(r'Credit Review Judge', heading, re.I):
+                for child_level, child_heading, body in sections[index + 1:]:
+                    if child_level <= level:
+                        break
+                    if re.fullmatch(r'In plain English', child_heading, re.I) and body.strip():
+                        summary = body.strip()
+                        summary_label = 'Saved credit judge’s assessment'
+                        break
+                break
+    selected = {}
+    credit_warning = ''
+    if summary:
+        for label, pattern, limit in (
+            ('Company developments and their possible effects', r'^Company developments and implications$', 3),
+            ('Macro conditions and valuation', r'^Macro transmission$', 2),
+            ('What could change the view', r'^(?:What could change the view|Catalysts, risks, and scenarios)$', 2),
+        ):
+            for index, (_, heading, body) in enumerate(sections):
+                if not re.fullmatch(pattern, heading, re.I):
+                    continue
+                bullets = [line.strip() for line in body.splitlines()
+                           if line.strip().startswith(('- ', '* '))
+                           and not re.search(r'unsupported (?:numeric )?claim removed', line, re.I)]
+                if bullets:
+                    selected[index] = (label, bullets[:limit])
+                    break
+        judge_index = next((i for i, (_, heading, _) in enumerate(sections)
+                            if re.fullmatch(r'Credit Review Judge', heading, re.I)), None)
+        if judge_index is not None:
+            judge_level, _, judge_intro = sections[judge_index]
+            if re.search(r'source checks|unverified|failed', judge_intro, re.I):
+                credit_warning = ' Some credit judge claims require source checks; retain the warnings attached to them.'
+            for index in range(judge_index + 1, len(sections)):
+                child_level, child_heading, body = sections[index]
+                if child_level <= judge_level:
+                    break
+                labels = {'What supports this view': 'Credit strengths and evidence',
+                          'What this view questions': 'Credit pressures and challenges',
+                          'What could change': 'What could change the credit view',
+                          'What we still need to know': 'Open credit questions'}
+                if child_heading not in labels:
+                    continue
+                bullets = [line.strip() for line in body.splitlines()
+                           if line.strip().startswith(('- ', '* '))
+                           and not re.search(r'unsupported (?:numeric )?claim removed', line, re.I)]
+                if bullets:
+                    selected[index] = (labels[child_heading], bullets[:2])
+    blocks = []
+    for index, (_, heading, body) in enumerate(sections):
+        if not re.search(r'^(Future Developments and Strategic Recommendations|Business Strategy & Outlook|Market Positioning and Growth Outlook|Possible future pressure|Effect on the overall decision|Company developments and implications|Macro transmission|Industry and competitive dynamics|Bull and bear cases|Catalysts, risks, and scenarios|What could change the view)$', heading, re.I):
+            continue
+        lines = [line for line in body.splitlines()
+                 if line.strip() and not re.search(r'unsupported (?:numeric )?claim removed|^\s*<!--', line, re.I)
+                 and line.strip() not in (selected.get(index, ('', []))[1])]
+        if re.fullmatch(r'Effect on the overall decision', heading, re.I) and summary:
+            lines = [line for line in lines if line.strip() not in summary.splitlines()]
+        if not lines:
+            continue
+        blocks.append('<article class="outlook-block"><h3>' + html.escape(heading) + '</h3>'
+                      + _render_markdown('\n'.join(lines)) + '</article>')
+    if not blocks and not selected and not decision:
+        return ''
+    summary_warning = credit_warning or (' Source-check warnings on the credit judge’s view also apply here.' if summary_label.startswith('Saved credit') else '')
+    summary_html = ('<div class="outlook-summary"><h3>AI analyst summary</h3><p class="muted">'
+                    + html.escape(summary_label) + '; this is a judgment, not a verified forecast.' + html.escape(summary_warning) + '</p>'
+                    + _render_markdown(summary)
+                    + ''.join('<h4>' + html.escape(label) + '</h4>' + _render_markdown('\n'.join(bullets))
+                              for label, bullets in selected.values()) + '</div>') if summary else ''
+    return ('<section class="panel outlook" id="outlook"><div class="section-kicker">FORWARD VIEW</div>'
+            '<h2>Outlook &amp; developments</h2>'
+            '<p class="muted">Analysis and evidence saved by the desk. Macro and news interpretations are AI judgments; source references were checked, but individual claims and their decision impact were not independently verified. Future outcomes are uncertain.</p>'
+            + summary_html + ''.join(blocks) + '</section>')
 
 def _source_links(report: 'str') -> 'list[tuple[str, str]]':
     result, seen = [], set()
@@ -502,20 +674,46 @@ def _money(value, decimals=2) -> 'str':
 def _chart_svg(series: 'dict') -> 'str':
     observations = series['observations']
     values = [_decimal(row['value']) for row in observations]
-    low, high = min(values), max(values)
-    if high == low:
-        y1 = y2 = 50.0
-    else:
-        span = high - low
-        y1 = 82 - float((values[0] - low) / span) * 64
-        y2 = 82 - float((values[1] - low) / span) * 64
-    aria = html.escape('; '.join((f'{row['period']}: {row['value']} {series['unit']}' for row in observations)), quote=True)
-    out = [f'<svg class="spark" viewBox="0 0 360 110" role="img" aria-label="{html.escape(series['label'], quote=True)}: {aria}">', f'<title>{html.escape(series['label'])}</title>', '<line x1="34" y1="82" x2="326" y2="82" class="axis"/>', f'<path d="M 52,{y1:.1f} L 308,{y2:.1f}" class="trend"/>']
-    for x, y, row in (52, y1, observations[0]), (308, y2, observations[1]):
-        label = html.escape(f'{row['period']}: {row['value']} {series['unit']}; filed {row.get('filed') or 'date unavailable'}', quote=True)
-        out.append(f'<circle cx="{x}" cy="{y:.1f}" r="6" class="point" tabindex="0" aria-label="{label}"><title>{label}</title></circle>')
+    largest = max(abs(value) for value in values)
+    # Both bars use the same zero baseline and scale, including negative values.
+    aria = html.escape('; '.join(f"{row['period']}: {row['value']} {series['unit']}" for row in observations), quote=True)
+    out = [f'<svg class="spark comparison-bars" viewBox="0 0 480 115" role="img" aria-label="{html.escape(series["label"], quote=True)}: {aria}">',
+           f'<title>{html.escape(series["label"])}: prior and latest reported values</title>',
+           '<line x1="260" y1="12" x2="260" y2="96" class="axis"/><text x="260" y="111" text-anchor="middle" class="bar-zero">0</text>']
+    for i, (row, value) in enumerate(zip(observations, values)):
+        length = float(abs(value) / largest) * 190 if largest else 0
+        x = 260 - length if value < 0 else 260
+        y = 22 + i * 42
+        label = html.escape(f"{row['period']}: {row['value']} {series['unit']}; filed {row.get('filed')}", quote=True)
+        out.append(f'<text x="4" y="{y + 15}" class="bar-label">{"Earlier" if i == 0 else "Latest"}</text>')
+        out.append(f'<rect x="{x:.2f}" y="{y}" width="{length:.2f}" height="22" class="bar {"bar-prior" if i == 0 else "bar-current"}" tabindex="0" aria-label="{label}"><title>{label}</title></rect>')
     out.append('</svg>')
     return ''.join(out)
+
+def _chart_change(series: 'dict') -> 'str':
+    prior, current = (_decimal(row['value']) for row in series['observations'])
+    delta = current - prior
+    unit = series['unit']
+    direction = 'Increased' if delta > 0 else 'Decreased' if delta < 0 else 'No change'
+    absolute = abs(delta)
+    if unit == 'USD' and absolute >= Decimal('1000000000'):
+        amount = f'about USD {absolute / Decimal("1000000000"):,.2f} billion'
+    elif unit == 'USD' and absolute >= Decimal('1000000'):
+        amount = f'about USD {absolute / Decimal("1000000"):,.2f} million'
+    else:
+        amount = f'{absolute:,.2f} {unit}'
+    if delta == 0:
+        description = 'No change between these reported values.'
+    else:
+        description = f'{direction} by {amount}.'
+    if prior > 0 and current >= 0:
+        percent = delta / prior * Decimal('100')
+        description += f' Change from earlier value: {percent:+,.1f}%.'
+    elif prior <= 0:
+        description += ' A percentage change is omitted because the earlier value is zero or negative.'
+    else:
+        description += ' A percentage change is omitted because the values cross zero.'
+    return description
 
 def _chart_cards(charts: 'list[dict]') -> 'str':
     if not charts:
@@ -528,10 +726,11 @@ def _chart_cards(charts: 'list[dict]') -> 'str':
                 source = f'<a href="{html.escape(row['source_url'], quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(row.get('form') or 'SEC filing')}, filed {html.escape(row.get('filed') or 'date unavailable')}</a>'
             else:
                 source = ''
-            rows.append('<tr><th scope="row">' + html.escape(row['period']) + '</th><td>' + html.escape(row['value']) + ' ' + html.escape(series['unit']) + '</td><td>' + source + '</td></tr>')
-        cards.append('<article class="chart-card"><h3>' + html.escape(series['label']) + '</h3>' + _chart_svg(series) + '<table><caption>Comparable reported values</caption><thead><tr><th>Period</th><th>Exact value</th><th>Source</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></article>')
+            exact_value = format(_decimal(row['value']), ',f')
+            rows.append('<tr><th scope="row">' + html.escape(row['period']) + '</th><td>' + html.escape(exact_value) + ' ' + html.escape(series['unit']) + '</td><td>' + source + '</td></tr>')
+        cards.append('<article class="chart-card"><h3>' + html.escape(series['label']) + '</h3><p class="chart-insight">' + html.escape(_chart_change(series)) + '</p>' + _chart_svg(series) + '<table><caption>Reported values and filing sources</caption><thead><tr><th>Period</th><th>Exact value</th><th>Source</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></article>')
         continue
-    return '<section class="panel" aria-labelledby="charts-title"><h2 id="charts-title">Comparable dated values</h2><p>Focus a point with the keyboard or hover over it for the exact value. The table lists the same values.</p><div class="charts">' + ''.join(cards) + '</div></section>'
+    return '<section class="panel" aria-labelledby="charts-title"><h2 id="charts-title">Comparable dated values</h2><p>Compare two reported periods. Bars share a zero baseline within each chart; charts use separate scales. Percentage change is (latest − earlier) ÷ earlier × 100. The tables show the exact dates, values and filing sources.</p><div class="charts">' + ''.join(cards) + '</div></section>'
 
 def _add_data_issue(issues: 'list[str]', label: 'str', reason: 'str') -> 'None':
     item = f'{label}: {reason}'
@@ -755,16 +954,53 @@ def _legacy_brief_html(report: 'str', report_path: 'Path', kind: 'str', director
 
 @lru_cache(maxsize=1)
 def _brief_css() -> 'str':
-    tree = ast.parse(Path(__file__).read_text(encoding='utf-8'))
-    legacy = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == '_legacy_brief_html')
-    for node in ast.walk(legacy):
-        if not isinstance(node, ast.Assign):
-            continue
-        if any(isinstance(target, ast.Name) and target.id == 'css' for target in node.targets):
-            value = ast.literal_eval(node.value)
-            if isinstance(value, str):
-                return value
-    return ''
+    return r'''
+    :root{color-scheme:light;--ink:#172a35;--muted:#62737d;--line:#dce4e5;--accent:#1b685d;--paper:#fff;--bg:#f3f6f5;--gold:#c68342}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+    a{color:#176a60;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#123d38}h1,h2,h3,h4,p{margin-top:0}h1,h2,h3{letter-spacing:-.025em}h1{font-size:clamp(2rem,4.5vw,3.35rem);line-height:1.1;margin:.25rem 0}.eyebrow,.section-kicker{font-size:.7rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+    header{background:#fff;border-top:5px solid var(--accent);border-bottom:1px solid var(--line);padding:1.3rem max(1.25rem,calc((100vw - 1200px)/2)) 1.6rem}header .masthead{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-bottom:1px solid var(--line);padding-bottom:.85rem;margin-bottom:1.35rem}header .brand{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:#254c49}header .eyebrow{color:var(--muted)}header .heading-row{display:flex;justify-content:space-between;align-items:end;gap:2rem}header p{margin:.25rem 0;color:var(--muted)}header .header-link{font-size:.85rem;font-weight:650}header .pill{display:inline-flex;align-items:center;gap:.45rem;border:1px solid #b8d8cf;border-radius:5px;padding:.55rem .8rem;background:#eef7f4;color:#185548;font-size:.84rem;font-weight:700}
+    .wrap{max-width:1200px;margin:0 auto;padding:1.5rem 1.25rem 3rem}.summary-strip{display:flex;gap:0;border:1px solid var(--line);border-radius:8px;background:white;overflow:hidden;margin-bottom:1.5rem}.summary-strip>div{flex:1;min-width:0;padding:1rem 1.2rem;border-right:1px solid var(--line)}.summary-strip>div:last-child{border:0}.summary-strip span{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700}.summary-strip strong{display:block;font-size:1.15rem;margin-top:.2rem;overflow-wrap:anywhere}
+    .report-layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:2rem;align-items:start}.report-nav{position:sticky;top:1rem;padding:.5rem 0;color:var(--muted);font-size:.83rem}.report-nav strong{display:block;color:var(--ink);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem}.report-nav a{display:block;padding:.4rem 0;color:#52716e;text-decoration:none}.report-nav a:hover{text-decoration:underline}.report-main{min-width:0}.panel,.scqr article{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:1.5rem 1.7rem;box-shadow:0 5px 24px #1f453b08}.panel{margin:0 0 1.15rem}.panel h2{font-size:1.45rem;line-height:1.25;margin:.2rem 0 .85rem}.panel h3{font-size:1.05rem;margin:1.25rem 0 .55rem}.panel h4{font-size:.92rem;margin:1rem 0 .35rem}.muted,small{color:var(--muted);font-size:.88rem}.panel p:last-child{margin-bottom:0}.panel li{margin:.45rem 0}.outlook-block+.outlook-block,.panel article+article{border-top:1px solid var(--line);margin-top:1.25rem;padding-top:.45rem}.outlook-block p,.outlook-block li{overflow-wrap:anywhere}
+    .scqr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:0 0 1.15rem}.scqr article{padding:1.1rem 1.25rem;border-top:3px solid #a9cec2}.scqr h2{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0 0 .45rem}.scqr p{font-size:.92rem;margin:0}.locked-rec{padding:.8rem 1rem;background:#eef7f4;border-left:3px solid var(--accent);margin:.9rem 0}label{display:block;font-weight:700;margin:.9rem 0 .3rem}.slider-row{display:flex;align-items:center;gap:1rem}.slider-row input{width:100%;accent-color:var(--accent)}output{font-variant-numeric:tabular-nums;font-weight:700;min-width:7rem;text-align:right}.metrics-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:1rem 0}.metrics-grid>div{background:#f4f8f7;border:1px solid var(--line);border-radius:6px;padding:.8rem}.metrics-grid span{display:block;font-size:.78rem;color:var(--muted)}.metrics-grid strong{display:block;margin-top:.2rem;overflow-wrap:anywhere}.scenario-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+    details{border-top:1px solid var(--line);padding:.7rem 0;margin-top:.55rem}summary{cursor:pointer;font-weight:700}summary:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e0a44c;outline-offset:3px}.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.chart-card{border:1px solid var(--line);border-radius:7px;padding:.8rem;min-width:0;overflow:auto}.spark{width:100%;height:auto;overflow:visible}.axis{stroke:#9eacb8;stroke-width:1}.trend{fill:none;stroke:var(--accent);stroke-width:3}.point{fill:var(--gold);stroke:#fff;stroke-width:2}.point:focus{stroke:#172534;stroke-width:4}.chart-card table{width:100%;border-collapse:collapse;font-size:.8rem}.chart-card caption{text-align:left;font-weight:700}.chart-card th,.chart-card td{border-bottom:1px solid var(--line);padding:.4rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}.source-list{columns:2;overflow-wrap:anywhere}.data-issues{border-left:3px solid #c99b63}.footer{font-size:.8rem;color:var(--muted);margin:1.5rem 0}ul{padding-left:1.3rem}blockquote{border-left:3px solid var(--line);padding-left:.8rem;color:var(--muted)}
+    @media(max-width:780px){.report-layout{grid-template-columns:1fr;gap:.5rem}.report-nav{position:static;display:flex;gap:1rem;overflow:auto;white-space:nowrap}.report-nav strong{display:none}.report-nav a{padding:.3rem 0}.summary-strip{flex-wrap:wrap}.summary-strip>div{flex:1 1 45%;border-bottom:1px solid var(--line)}header .heading-row{align-items:start;flex-direction:column;gap:.6rem}.scqr,.charts,.scenario-controls{grid-template-columns:1fr}.metrics-grid{grid-template-columns:1fr}.panel{padding:1.2rem}.slider-row{align-items:flex-start;flex-direction:column;gap:.3rem}.slider-row output{text-align:left}.source-list{columns:1}}
+    /* Editorial research layout: compact masthead, rules and a contents rail. */
+    :root{--ink:#171b1e;--muted:#596268;--line:#c8cece;--accent:#145e60;--paper:#fff;--bg:#fff}
+    body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.52;background:#fff;color:var(--ink)}
+    header{max-width:1200px;margin:0 auto;padding:0 1.25rem;border:0;background:#fff}
+    header .masthead{padding:.65rem 0 .45rem;margin:0;border-bottom:2px solid #202729;align-items:baseline}
+    header .brand{font-size:.69rem;letter-spacing:.04em;color:#1b2528}header .eyebrow{font-size:.69rem;letter-spacing:.04em}
+    header .heading-row{padding:1.05rem 0 .9rem;border-bottom:1px solid #202729;align-items:center}
+    header h1{font-family:Georgia,serif;font-size:clamp(1.9rem,3vw,2.55rem);font-weight:600;letter-spacing:-.03em}
+    header .heading-row .eyebrow{display:none}header p{font-size:.78rem;color:#49545a}
+    header .header-link{font-size:.75rem;font-weight:500}header .pill{background:none;border:0;border-radius:0;padding:0;color:#175b59;font-size:.85rem}
+    .wrap{max-width:1200px;margin:0 auto;padding:.3rem 1.25rem 3rem}.summary-strip{border:0;border-bottom:1px solid #333;border-radius:0;margin:0 0 1.45rem;background:white}
+    .summary-strip>div{padding:.65rem 1rem .65rem 0;border:0}.summary-strip span{font-size:.68rem;color:#414c50;letter-spacing:0;text-transform:none}.summary-strip strong{font-size:1.08rem;font-weight:600;margin-top:.1rem}
+    .report-layout{grid-template-columns:190px minmax(0,1fr);gap:2rem}.report-nav{font-size:.78rem;line-height:1.25;border-top:2px solid #242b2d;padding:0;top:1rem}.report-nav strong{font-size:.72rem;letter-spacing:0;margin:0;padding:.65rem 0;border-bottom:1px solid var(--line);text-transform:none}.report-nav a{padding:.55rem 0;border-bottom:1px solid #e1e4e3;color:#26383a}
+    .panel{border:0;border-top:1px solid #272e30;border-radius:0;padding:1rem 0 1.5rem;margin:0;background:#fff;box-shadow:none}.panel h2{font-family:Georgia,serif;font-size:1.55rem;line-height:1.25;font-weight:500;margin:.15rem 0 .9rem}.panel h3{font-size:1.02rem;margin:1rem 0 .45rem}.panel h4{font-size:.9rem}.panel article+article,.outlook-block+.outlook-block{border-top:1px solid var(--line)}
+    .section-kicker{font-size:.68rem;letter-spacing:.04em;color:#2b6862}.muted,small{font-size:.79rem;color:#58666a}.analyst-view{border-top:2px solid #222}.analyst-view h2{font-size:1.8rem}.analyst-view article p:not(.muted){font-size:1.02rem;line-height:1.7;max-width:70ch}.analyst-view article h3{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
+    .scqr{gap:0;border-top:1px solid #222;margin:0 0 1rem}.scqr article{border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:.9rem 1rem .9rem 0}.scqr article:nth-child(even){padding-left:1rem}.scqr h2{font-size:.7rem;color:#285e5c}.scqr p{font-size:.87rem;line-height:1.5}
+    .chart-card,.metrics-grid>div{border-radius:0;box-shadow:none}.chart-card{border:0;border-top:1px solid var(--line);padding:.6rem 0}.metrics-grid>div{background:#f3f5f4}.data-issues{border-left:0}.locked-rec{border-radius:0}
+    .bar-prior{fill:#a5b7b3}.bar-current{fill:#196962}.bar:focus{stroke:#0e3130;stroke-width:3}.bar-label,.bar-zero{font:12px Arial,sans-serif;fill:#4c5c5d}.chart-insight{font-size:.9rem;font-weight:650;line-height:1.45}.outlook-summary{border-left:3px solid var(--accent);padding:.15rem 0 .15rem 1rem;margin:1.1rem 0 1.4rem}.outlook-summary h3{margin:.1rem 0 .4rem}.outlook-summary p:last-child{margin-bottom:0}
+    @media(max-width:780px){header .heading-row{gap:.3rem;padding:.8rem 0}.report-layout{grid-template-columns:1fr;gap:.5rem}.report-nav{border-top:0;border-bottom:1px solid var(--line);display:flex;gap:1rem}.report-nav a{border:0}.summary-strip>div{flex:1 1 50%;border-bottom:1px solid #e5e9e8}.panel{padding:1rem 0}.scqr article:nth-child(even){padding-left:0}}
+    /* Digital research report: dark masthead, cool paper and precise teal accents. */
+    :root{--ink:#14283b;--muted:#5a6e7e;--line:#dbe5ed;--accent:#007f80;--paper:#fff;--bg:#edf3f7;--gold:#f3aa56}
+    body{background:radial-gradient(ellipse at 85% 5%,#dceff0 0,transparent 30%),var(--bg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+    a{color:#08787d}a:hover{color:#075153}header{max-width:none;padding:0 max(1.25rem,calc((100vw - 1160px)/2));background:linear-gradient(112deg,#0b2034 0%,#10364a 58%,#115659 125%);border:0;color:#fff;position:relative;overflow:hidden}
+    header:after{content:'';position:absolute;right:3%;top:-160px;width:380px;height:380px;border:1px solid #a5f5e71c;border-radius:50%;box-shadow:0 0 0 55px #a5f5e708,0 0 0 110px #a5f5e706;pointer-events:none}
+    header .masthead{border-color:#b8e7e735;padding:1rem 0;position:relative;z-index:1}header .brand{color:#d9f5f1;font-size:.69rem;letter-spacing:.16em}header .eyebrow{color:#9ed6d0;letter-spacing:.1em}header .heading-row{position:relative;z-index:1;border:0;padding:1.8rem 0 2.2rem;align-items:center}
+    header h1{font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700;font-size:clamp(2rem,4vw,3rem);letter-spacing:-.045em;color:white}header p{color:#bed2dc;font-size:.84rem}header a,header a:hover{color:#a6e8df}header .pill{padding:.55rem .9rem;border:1px solid #84d9cb77;border-radius:6px;background:#35c9b51c;color:#c8fff5;font-size:.8rem}
+    .wrap{max-width:1200px;padding:0 1.25rem 3rem}.summary-strip{position:relative;z-index:2;margin:-1rem 0 1.8rem;border:1px solid #d8e6eb;border-radius:8px;background:#fff;box-shadow:0 10px 28px #0e354814}.summary-strip>div{padding:1rem 1.2rem;border-right:1px solid #e6eef1}.summary-strip>div:last-child{border-right:0}.summary-strip span{font-size:.67rem;color:#667b88;letter-spacing:.08em;text-transform:uppercase}.summary-strip strong{color:#123047;font-size:1.13rem}
+    .report-layout{grid-template-columns:190px minmax(0,1fr);gap:2rem}.report-nav{border:0;border-left:2px solid #cbdeda;padding:0 0 0 1rem}.report-nav strong{color:#54717a;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;border:0;padding:.2rem 0 .7rem}.report-nav a{color:#45616c;border:0;padding:.46rem .45rem;border-radius:5px}.report-nav a:hover{background:#dbece9;color:#0c635e;text-decoration:none}
+    .panel{border:1px solid var(--line);border-radius:8px;background:#fff;box-shadow:0 5px 22px #183c4c08;padding:1.35rem 1.5rem;margin:0 0 1rem}.panel h2{font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:1.35rem;font-weight:700;letter-spacing:-.025em;color:#163348}.panel h3{color:#183d4c}.section-kicker{font-size:.66rem;letter-spacing:.13em;color:#008579}
+    .analyst-view{border-top:3px solid #12a996;background:linear-gradient(135deg,#fff 62%,#f0faf8)}.analyst-view h2{font-size:1.55rem}.analyst-view article h3{color:#087b74}.analyst-view article p:not(.muted){font-size:1rem;line-height:1.72}
+    .scqr{gap:.7rem;border:0;margin:0 0 1rem}.scqr article,.scqr article:nth-child(even){border:1px solid var(--line);border-top:3px solid #98d9cc;border-radius:7px;background:#fff;padding:1rem 1.15rem;box-shadow:0 3px 14px #183c4c08}.scqr h2{color:#087b74}.outlook-summary{background:#eef9f6;border:1px solid #cdeae2;border-left:3px solid #0eaa95;border-radius:5px;padding:.85rem 1rem;margin:1rem 0 1.4rem}.outlook-block+.outlook-block,.panel article+article{border-color:#e2eaed}
+    .chart-card{border:1px solid #dce9ed;border-radius:7px;padding:.9rem;background:linear-gradient(145deg,#fbfefe,#f6fafb)}.chart-card h3{margin:.1rem 0 .5rem}.chart-insight{color:#1c5154}.bar-prior{fill:#9fb9c4}.bar-current{fill:#079b8b}.bar-label,.bar-zero{fill:#536e78}.chart-card th,.chart-card td{border-color:#dfebed}.chart-card th{color:#526974}.charts{align-items:start}
+    .metrics-grid>div{border:1px solid #d8e8e9;border-radius:6px;background:#f2f9f8}.locked-rec{background:#eaf7f3;border-color:#0b9c88}.slider-row input{accent-color:#078e82}.data-issues{border-left:3px solid #d7a05c;background:#fffcf6}.footer{color:#647987}.source-list a{overflow-wrap:anywhere}
+    .financial-analysis{border-top:3px solid #12a996}.financial-analysis h4{color:#174953}.financial-table{overflow-x:auto}.financial-table table{border-collapse:collapse;min-width:680px;width:100%;font-size:.82rem}.financial-table th,.financial-table td{padding:.65rem;border-bottom:1px solid #dbe5ed;text-align:left;vertical-align:top;overflow-wrap:anywhere}.financial-table th:nth-child(2),.financial-table td:nth-child(2){white-space:nowrap}
+    @media(max-width:780px){header .masthead{gap:1rem}header .heading-row{padding:1.1rem 0 1.8rem}.wrap{padding:0 1rem 2rem}.summary-strip{margin-top:-.8rem}.summary-strip>div{padding:.8rem 1rem;border-right:1px solid #e6eef1}.report-layout{grid-template-columns:1fr;gap:.5rem}.report-nav{position:static;border:0;border-bottom:1px solid #d9e8e8;padding:0 0 .35rem;display:flex;overflow:auto;white-space:nowrap}.report-nav a{flex:none}.panel{padding:1.15rem}.scqr article,.scqr article:nth-child(even){padding:.9rem 1rem}.charts,.scqr,.scenario-controls{grid-template-columns:1fr}}
+    @media print{body{background:white}.report-nav{display:none}.report-layout{display:block}.panel,.scqr article{box-shadow:none;break-inside:avoid}header{padding:1rem 0}.wrap{padding:1rem 0}.panel{margin-bottom:.6rem}}
+    '''
 
 def _brief_html(report: 'str', report_path: 'Path', kind: 'str', directories: 'list[Path]') -> 'str':
     issues: list[str] = []
@@ -827,10 +1063,14 @@ def _brief_html(report: 'str', report_path: 'Path', kind: 'str', directories: 'l
     if not resolution:
         _add_data_issue(issues, 'Resolution summary', 'the saved report did not provide an extractable conclusion.')
 
+    evidence_groups = {}
+    for heading, body in evidence:
+        evidence_groups.setdefault(heading or 'Saved evidence', []).append(body)
     evidence_html = ''.join(
-        '<details class="evidence"><summary>' + html.escape(heading or 'Saved evidence') + '</summary>'
-        + _render_markdown(body) + '</details>'
-        for heading, body in evidence
+        '<section class="evidence-group"><h3>' + html.escape(heading) + '</h3><ul>'
+        + ''.join('<li>' + _render_markdown(body) + '</li>' for body in entries)
+        + '</ul></section>'
+        for heading, entries in evidence_groups.items()
     )
     if not evidence_html:
         _add_data_issue(issues, 'Key evidence section', 'the saved report did not contain extractable source-backed evidence.')
@@ -898,36 +1138,61 @@ const renderCredit=()=>{const s=data.creditScenario;if(!s)return;const cashSlide
     identity = (company_name + (f' ({ticker})' if ticker else '')) if company_name else ticker
     h1 = identity or type_label
     date_html = '<p>Analysis date: ' + html.escape(analysis_date) + '</p>' if analysis_date else ''
-    rec_html = '<p><span class="pill">Saved recommendation: ' + html.escape(recommendation) + '</span></p>' if has_recommendation else ''
+    rec_html = '<span class="pill">AI analyst rating: ' + html.escape(recommendation) + '</span>' if has_recommendation else ''
     header = (
-        '<header><div class="eyebrow">' + html.escape(type_label) + '</div><h1>' + html.escape(h1) + '</h1>'
-        + date_html + rec_html + '<p><a href="' + appendix
-        + '" target="_blank" rel="noopener noreferrer">Open the full Markdown appendix in a new tab</a></p></header>'
+        '<header><div class="masthead"><span class="brand">Research Desk <span aria-hidden="true"> / </span> AI Insights</span>'
+        '<span class="eyebrow">' + html.escape(type_label) + '</span></div>'
+        '<div class="heading-row"><div><div class="eyebrow">Company research</div><h1>' + html.escape(h1) + '</h1>'
+        + date_html + '<a class="header-link" href="' + appendix
+        + '" target="_blank" rel="noopener noreferrer">Read the full research report ↗</a></div>' + rec_html + '</div></header>'
     )
+    strip = []
+    if has_recommendation:
+        strip.append('<div><span>AI analyst rating</span><strong>' + html.escape(recommendation) + '</strong></div>')
+    if analysis_date:
+        strip.append('<div><span>Analysis date</span><strong>' + html.escape(analysis_date) + '</strong></div>')
+    if price_data:
+        strip.append('<div><span>Saved share price · ' + html.escape(price_data['price_date']) + '</span><strong>'
+                     + html.escape(_money(price_data['baseline_price_usd'])) + '</strong></div>')
+        strip.append('<div><span>Worksheet low-case value / share</span><strong>'
+                     + html.escape(_money(price_data['low_case_value_per_share_usd'])) + '</strong></div>')
+    strip_html = '<div class="summary-strip">' + ''.join(strip) + '</div>' if strip else ''
     cards = []
     for label, content in (('Company and report', situation), ('Main concern', complication), ('Question', question), ('What the report concludes', resolution)):
         if content:
             cards.append('<article><h2>' + label + '</h2><p>' + html.escape(content) + '</p></article>')
     scqr_html = '<section class="scqr" aria-label="Situation, Complication, Question, Resolution">' + ''.join(cards) + '</section>' if cards else ''
-    summary_html = '<section class="panel"><h2>Brief summary</h2><p>' + html.escape(resolution) + '</p></section>' if resolution else ''
     analyst_html = _analyst_views(report, kind, issues)
+    outlook_html = _analyst_outlook(report)
     scenario_html = ''
     if kind in {'equity', 'one-desk'} and price_data:
         scenario_html += _price_section(price_data, recommendation, issues)
     if kind in {'credit', 'one-desk'} and stress_data:
         scenario_html += _credit_section(stress_data, issues)
     charts_html = _chart_cards(charts)
+    financial_analysis_html = _financial_analyst_analysis(report, kind, issues)
     evidence_section = '<section class="panel"><h2>Key evidence</h2>' + evidence_html + '</section>' if evidence_html else ''
     model_match = re.search(r'(?im)^(?:\*\*Model:\*\*|Model:)[ \t]*(\S.*?)[ \t]*$', report)
     model_note = (' Model: ' + html.escape(model_match.group(1)) + '.') if model_match else ''
     footer = '<p class="footer">This brief summarizes the saved report. Read the Markdown appendix for verification tables, source logs, and unresolved evidence.' + model_note + '</p>'
+    nav = '<nav class="report-nav" aria-label="Report contents"><strong>In this report</strong>'
+    if analyst_html:
+        nav += '<a href="#analyst">AI analyst view</a>'
+    nav += '<a href="#overview">SCQR</a>'
+    if outlook_html:
+        nav += '<a href="#outlook">Outlook</a>'
+    nav += '<a href="#financials">Financial evidence</a></nav>'
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
         '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; img-src \'none\'; connect-src \'none\'; object-src \'none\'; base-uri \'none\'">'
         '<title>' + html.escape(h1 + ' investor brief') + '</title><style>' + css + '</style></head><body>'
-        + header + '<main class="wrap">' + scqr_html + summary_html + analyst_html + scenario_html + charts_html
-        + evidence_section + risk_html + calc_html + source_html
-        + _data_issue_appendix(issues) + footer
+        + header + '<main class="wrap">' + strip_html + '<div class="report-layout">' + nav
+        + '<div class="report-main">' + analyst_html
+        + '<section id="overview" aria-labelledby="scqr-title"><div class="panel"><div class="section-kicker">FRAMEWORK</div><h2 id="scqr-title">SCQR</h2></div>' + scqr_html + '</section>'
+        + outlook_html
+        + '<section id="financials" aria-labelledby="financial-evidence-title"><div class="panel"><div class="section-kicker">SUPPORTING DETAIL</div><h2 id="financial-evidence-title">Financial evidence</h2></div>'
+        + financial_analysis_html + scenario_html + charts_html + evidence_section + risk_html + calc_html + source_html + '</section>'
+        + _data_issue_appendix(issues) + footer + '</div></div>'
         + '</main><script id="brief-data" type="application/json">' + script_data
         + '</script><script>' + js + '</script></body></html>\n'
     )

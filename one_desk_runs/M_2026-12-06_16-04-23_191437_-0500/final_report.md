@@ -13,7 +13,7 @@ Analysis date: 2026-12-06
 
 ## Market Positioning and Growth Outlook
 
-- Unsupported claim removed; see the verification table for all affected report lines and reasons.
+
 - Comparable‑sales growth for the go‑forward business was positive on an owned‑plus‑licensed‑plus‑marketplace basis. — 10-K line 521: Macy's, Inc. go-forward business comparable sales, inclusive of go-forward locations and digital across nameplates, were up 1.7% on an owned-plus-licensed-plus-marketplace basis.
 - Bloomingdale’s posted its strongest comparable‑sales momentum in more than a decade, signaling a resurgence of the luxury platform. — 10-K line 513: Bloomingdale's achieved its highest owned-plus-licensed-plus-marketplace comparable sales growth in 14 quarters, sequential improvement in its net promoter score and its best holiday on record.
 Insight: The opening of the China Grove fulfillment center is intended to boost supply‑chain accuracy and lower delivery costs — 10-K line 274: opened new state-of-the-art fulfillment and store replenishment center, China Grove, helping to modernize our supply chain and providing the opportunity to increase accuracy and timeliness of deliveries, reduce delivery costs, invest in growth ambitions and simplify our business model.
@@ -50,7 +50,7 @@ Evidence unavailable for this section.
 
 Peer periods may differ; compare their fiscal year ends and business models. The share price is a user input without an independently verified date or source.
 
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 Financial Datasets cross-check: detailed source values, periods and differences are saved in financialdatasets_comparison.json. Both datasets use SEC filings.
 Exact numeric matches: total_revenue (current), operating_income (current), net_income (current), diluted_eps (current), stockholders_equity (current), cash_from_operations (current).
 Not comparable or unavailable: total_revenue (prior), operating_income (prior), net_income (prior), diluted_eps (prior), stockholders_equity (prior), cash_and_cash_equivalents (current), cash_and_cash_equivalents (prior), long_term_debt_noncurrent (current), long_term_debt_noncurrent (prior), long_term_debt_current (current), long_term_debt_current (prior), cash_from_operations (prior), additions_to_property_and_equipment (current), additions_to_property_and_equipment (prior).
@@ -85,7 +85,7 @@ Insight: unavailable; no supported investment insight was supplied.
 - Forward‑looking comparable‑sales guidance beyond the fiscal‑year outlook is limited to the earnings‑release outlook; detailed multi‑year growth forecasts are not disclosed.
 - The 10‑K provides total revenue but does not break out the contribution of each nameplate (Macy’s, Bloomingdale’s, Bluemercury) or of “other revenue” components, limiting insight into segment drivers of the modest revenue decline.
 - Operating‑income drivers are only partially disclosed: the filing lists impairment and restructuring costs and gains on real‑estate sales, but does not quantify the net effect of store‑closure savings versus ongoing expense initiatives, leaving the precise source of the operating‑income increase ambiguous.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - Cash‑flow details identify net cash from operations and capital expenditures, yet the filing does not reconcile free cash flow (e.g., no separate line for capital‑expenditure cash outflows other than PPE purchases), preventing a clear view of discretionary cash generation.
 - The quarter release cites comparable‑sales growth and specific revenue‑item increases, but does not disclose the impact of inventory changes or freight‑cost fluctuations on gross margin, which are relevant to future profitability.
 

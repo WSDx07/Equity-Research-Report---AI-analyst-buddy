@@ -40,7 +40,7 @@ Annual net income for FY2025 was $7,130 million — 10‑K line 959: Net incom
 Third‑quarter FY2026 revenue was $6.76 billion — EX‑99.1 line 25: •Adobe achieved record revenue of $6.76 billion in its third quarter of FY2026, which represents 13% year‑over‑year growth, or 12% in constant currency. Diluted earnings per share was $4.62 on a GAAP basis and $6.13 on a non‑GAAP basis.
 Third‑quarter FY2026 GAAP operating income was $2.35 billion — EX‑99.1 line 27: GAAP operating income in the third quarter was $2.35 billion and non‑GAAP operating income was $2.97 billion. GAAP net income was $1.83 billion and non‑GAAP net income was $2.42 billion.
 Third‑quarter FY2026 cash flow from operations was $2.52 billion — EX‑99.1 line 28: Record Q3 cash flows from operations were $2.52 billion.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 
 Operating margin was 36.63% for the fiscal year ended 2025-11-28: operating income divided by total revenue. The inputs and formula are in the table below. <!-- METRIC_COMMENTARY {"key":"operating_margin_percent"} -->
 
@@ -107,14 +107,14 @@ Insight: unsupported numeric claim removed; review the saved filings.
 - Risk section provides qualitative statements about market dynamics and regulatory uncertainty but no quantitative probability or impact assessments.
 - MD&A section contains no specific data points; most commentary is management‑forward‑looking without external corroboration.
 - Financial statements present historical results but do not break out segment‑level growth rates or provide forward‑looking operating metrics beyond guidance.
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - The filing does not quantify how the AI‑first ARR growth will affect future revenue or operating income; future‑period impact is missing.
 - No market price, price date, or source is supplied; valuation multiples (e.g., P/E) cannot be calculated or discussed.
 - Peer financial data are not provided; peer‑company comparisons are not possible.
 
 ## Audit appendix
 
-- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.
+
 - No Insight line was supplied for any of the five required sections, violating the completeness requirement.
 - The first release paragraph is unavailable, preventing headline verification for all roles.
 - research Insight: The first release paragraph could not be identified; the Insight cannot pass the headline check.
