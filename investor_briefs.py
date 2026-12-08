@@ -884,7 +884,9 @@ const renderCredit=()=>{const s=data.creditScenario;if(!s)return;const cashSlide
         scenario_html += _credit_section(stress_data, issues)
     charts_html = _chart_cards(charts)
     evidence_section = '<section class="panel"><h2>Key evidence</h2>' + evidence_html + '</section>' if evidence_html else ''
-    footer = '<p class="footer">This brief summarizes the saved report. Read the Markdown appendix for verification tables, source logs, and unresolved evidence.</p>'
+    model_match = re.search(r'(?im)^(?:\*\*Model:\*\*|Model:)[ \t]*(\S.*?)[ \t]*$', report)
+    model_note = (' Model: ' + html.escape(model_match.group(1)) + '.') if model_match else ''
+    footer = '<p class="footer">This brief summarizes the saved report. Read the Markdown appendix for verification tables, source logs, and unresolved evidence.' + model_note + '</p>'
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
         '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; img-src \'none\'; connect-src \'none\'; object-src \'none\'; base-uri \'none\'">'

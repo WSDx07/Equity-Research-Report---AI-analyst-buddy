@@ -231,7 +231,7 @@ def run(ticker, as_of=None, run_dir=None, rating_file=None, competitor=None):
         raise ValueError('Analysis date cannot be in the future')
     folder = Path(run_dir) if run_dir else ROOT / 'one_desk_runs' / f'CREDIT_{ticker}_{datetime.now().astimezone().strftime("%Y-%m-%d_%H-%M-%S_%f_%z")}'
     folder.mkdir(parents=True, exist_ok=False)
-    bond._json(folder / 'run.json', {'ticker': ticker, 'as_of': str(cutoff), 'status': 'running'})
+    bond._json(folder / 'run.json', {'ticker': ticker, 'as_of': str(cutoff), 'status': 'running', 'model': model_in_use(), 'model_provider': 'Purdue GenAI Studio'})
     try:
         print(f'Credit desk: resolving {ticker} and finding SEC filings...', flush=True)
         client = SecClient()
@@ -315,7 +315,7 @@ def run(ticker, as_of=None, run_dir=None, rating_file=None, competitor=None):
         append_perspectives(folder, report)
         from investor_briefs import generate_investor_brief
         brief = generate_investor_brief(folder / 'credit_report.md', kind='credit', data_dirs=[folder])
-        bond._json(folder / 'run.json', {'ticker': ticker, 'as_of': str(cutoff), 'status': 'complete_with_review_gaps', 'perspectives_status': perspective_status, 'report': 'credit_report.md'})
+        bond._json(folder / 'run.json', {'ticker': ticker, 'as_of': str(cutoff), 'status': 'complete_with_review_gaps', 'perspectives_status': perspective_status, 'report': 'credit_report.md', 'model': model_in_use(), 'model_provider': 'Purdue GenAI Studio'})
         print(f'Credit brief: {brief}.', flush=True)
         print(f'Credit review: {"some source references need review" if perspective_status != "complete" else "citation text found; claims need review"}; included in {folder / "credit_report.md"}.', flush=True)
         return folder / 'credit_report.md'
@@ -400,9 +400,16 @@ def search_distress_history(client, company, cutoff, folder):
     return result
 
 
+def model_in_use() -> str:
+    """The model the credit perspectives use: PURDUE_MODEL in .env, or the desk default."""
+    from dotenv import dotenv_values
+    return (dotenv_values(ROOT / '.env').get('PURDUE_MODEL') or '').strip() or 'gpt-oss:120b'
+
+
 def render(company, cutoff, filings, metrics, calculations, flags, review, ratings=None, distress=None, search=None):
     lines = [f'# Credit Challenge Desk: {company["name"]} ({company["ticker"]})', '',
         f'**Analysis date:** {cutoff}', '',
+        f'**Model:** {model_in_use()} (Purdue GenAI Studio)', '',
         '> **The question:** What do the available filings suggest about this company’s financial cushion and potential pressure on its ability to meet obligations?', '',
         '## A quick guide', '',
         '- **Cash** is money the company reported holding at a particular date.',
