@@ -13,6 +13,8 @@ SEEKER = ROOT / '.agents' / 'skills' / 'us-spinoff-seeker' / 'scripts'
 sys.path.insert(0, str(SEEKER))
 import seeker  # noqa: E402
 import closes_reader  # noqa: E402
+sys.path.insert(0, str(ROOT))
+from equity_desk.yahoo_bars import fetch_yahoo_bars  # noqa: E402
 
 
 def read_env(path):
@@ -105,5 +107,27 @@ def main():
     print(f'Output: {output}')
 
 
+def main_with_fallback():
+    try:
+        main()
+    except Exception as exc:
+        parser = argparse.ArgumentParser()
+        for name in ('env', 'evidence', 'start', 'end', 'output'):
+            parser.add_argument('--' + name, required=True)
+        args = parser.parse_args()
+        output = Path(args.output).resolve()
+        if output.is_relative_to(ROOT):
+            raise ValueError('Keep price history outside the repository') from exc
+        evidence = select_evidence(args.evidence)
+        bars = fetch_yahoo_bars(str(evidence['ticker']), args.start, args.end)
+        result = {'ticker': str(evidence['ticker']).upper(), 'cik': str(evidence['cik']).zfill(10),
+                  'basis': 'yahoo_close_fallback', 'session': 'regular', 'when_issued': False,
+                  'source': 'Yahoo Finance via yfinance; fallback; not exchange-verified; historical values may reflect splits',
+                  'requested_start': args.start, 'requested_end': args.end, 'bars': bars}
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+        print(f'Yahoo Finance fallback; not exchange-verified (LSEG: {type(exc).__name__}). Output: {output}')
+
+
 if __name__ == '__main__':
-    main()
+    main_with_fallback()

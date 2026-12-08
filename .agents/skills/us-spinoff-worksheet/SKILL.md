@@ -5,6 +5,8 @@ description: "Build a sourced Lab 07 investment worksheet from a saved agent-tea
 
 # U.S. Spinoff Worksheet
 
+The direct bar readers can fall back to Yahoo Finance when LSEG fails. Preserve the Yahoo fallback label and the limitations in `docs/price-data.md`; a Yahoo close is not an independently verified official exchange close. The hit-rate table identifies Yahoo-based reactions.
+
 Use this skill to prepare a Lab 07 worksheet from a saved company run. Keep the selected ticker generic. Do not put a company name in code or assume that an example company is the selected ticker.
 
 ## Automated command

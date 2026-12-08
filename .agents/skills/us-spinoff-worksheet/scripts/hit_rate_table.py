@@ -26,7 +26,7 @@ def as_moment(value, label):
     return parsed.astimezone(EASTERN)
 
 
-def load_bars(path, ticker):
+def load_bars(path, ticker, *, include_source=False):
     path = Path(path)
     if path.suffix.casefold() == '.csv':
         with path.open(encoding='utf-8-sig', newline='') as stream:
@@ -43,7 +43,7 @@ def load_bars(path, ticker):
     for row in rows:
         if str(row.get('ticker', ticker)).strip().upper() != ticker.upper():
             continue
-        if row.get('basis') != 'official_unadjusted' or row.get('session') != 'regular' or row.get('when_issued') is True:
+        if row.get('basis') not in {'official_unadjusted', 'yahoo_close_fallback'} or row.get('session') != 'regular' or row.get('when_issued') is True:
             continue
         day = date.fromisoformat(str(row.get('date', '')))
         if day in seen:
@@ -55,7 +55,7 @@ def load_bars(path, ticker):
         if not close.is_finite() or close <= 0:
             raise ValueError(f'Invalid reader close for {day.isoformat()}')
         seen.add(day)
-        result.append((day, close))
+        result.append((day, close, row['basis']) if include_source else (day, close))
     return sorted(result)
 
 
@@ -82,10 +82,10 @@ def calculate_reaction(view, worksheet_path):
     bars_path = Path(bars_ref)
     if not bars_path.is_absolute():
         bars_path = (Path(worksheet_path).parent / bars_path).resolve()
-    bars = load_bars(bars_path, ticker)
-    stamped = [(datetime.combine(day, time(16, 0), EASTERN), close) for day, close in bars]
-    before = [(moment, close) for moment, close in stamped if moment < filing]
-    after = [(moment, close) for moment, close in stamped if moment > filing]
+    bars = load_bars(bars_path, ticker, include_source=True)
+    stamped = [(datetime.combine(day, time(16, 0), EASTERN), close, basis) for day, close, basis in bars]
+    before = [(moment, close, basis) for moment, close, basis in stamped if moment < filing]
+    after = [(moment, close, basis) for moment, close, basis in stamped if moment > filing]
     first_after = after[0] if after else None
     previous = before[-1] if before else None
     direction = str(view.get('direction') or '').strip().casefold()
@@ -104,6 +104,11 @@ def calculate_reaction(view, worksheet_path):
     if not first_after or not previous:
         output.setdefault('reason', 'The reader does not supply both a close before filing and a close after filing.')
         return output
+    if first_after[2] != previous[2]:
+        output['reason'] = 'The before and after closes use different sources; reaction not computed.'
+        return output
+    output['price_source'] = ('Yahoo Finance fallback; not exchange-verified; historical values may reflect splits'
+                              if first_after[2] == 'yahoo_close_fallback' else 'Official-labeled reader')
     reaction = (first_after[1] - previous[1]) / previous[1] * Decimal('100')
     output['reaction_percent'] = str(reaction)
     output['reaction_from_close'] = str(previous[1])
@@ -191,7 +196,8 @@ def print_table(rows):
         reaction = f"{Decimal(row['reaction_percent']):.2f}%" if row.get('reaction_percent') is not None else 'not computed'
         print(' | '.join(str(value or '') for value in (
             row.get('member', 'not known'), row.get('ticker', 'unknown'), row.get('spinoff', 'not known'), row.get('filing_time', 'not known'), row.get('view_time', 'not known'),
-            row.get('direction', 'not computed'), reaction, row.get('agreement', 'not computed'), row.get('reason', ''))))
+            row.get('direction', 'not computed'), reaction, row.get('agreement', 'not computed'),
+            '; '.join(filter(None, (row.get('price_source'), row.get('reason')))))))
     print(f'Agreements: {agreements}/{len(scored)} runs with a reaction; excluded after rows and views not computed.')
 
 

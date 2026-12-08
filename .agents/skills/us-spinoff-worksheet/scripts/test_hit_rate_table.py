@@ -7,6 +7,19 @@ import hit_rate_table as table
 
 
 class HitRateTableTests(unittest.TestCase):
+    def test_yahoo_reaction_is_labeled(self):
+        import json
+        from pathlib import Path
+        data = json.loads(self.bars.read_text(encoding='utf-8'))
+        for bar in data['bars']:
+            bar.update(basis='yahoo_close_fallback', when_issued=False)
+        self.bars.write_text(json.dumps(data), encoding='utf-8')
+        view = {'ticker': 'XYZ', 'filing_time': '2025-01-02T16:30:00-05:00',
+                'view_time': '2025-01-03T12:00:00-05:00', 'direction': 'more than price',
+                'reader_file': str(self.bars)}
+        result = table.calculate_reaction(view, self.root / 'worksheet.json')
+        self.assertEqual(result['agreement'], 'agree')
+        self.assertIn('Yahoo', result['price_source'])
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)

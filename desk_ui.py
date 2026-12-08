@@ -39,7 +39,20 @@ lock = threading.Lock()
 def render_report(text: str, report_path: Path) -> str:
     """Route relative evidence links through the local run-file endpoint."""
     text = BRIEF_ANCHOR.sub(lambda match: f"[Open interactive investor brief]({match.group(1)})", text)
+    text = re.sub(r'<!--\s*METRIC_COMMENTARY\b.*?-->', '', text, flags=re.DOTALL)
+    text = re.sub(r'(?im)^\s*(?:[-*]\s*)?(?:Insight:\s*)?Unsupported (?:numeric )?claim removed;[^\r\n]*(?:\r?\n|$)', '', text)
     tokens = renderer.parse(text)
+    for index, token in enumerate(tokens):
+        if token.type != 'table_open':
+            continue
+        headers = []
+        for following in tokens[index + 1:]:
+            if following.type == 'thead_close':
+                break
+            if following.type == 'inline':
+                headers.append(following.content.strip().casefold())
+        if headers == ['measure', 'result', 'inputs, source and calculation']:
+            token.attrSet('class', 'valuation-table')
     for token in tokens:
         for child in token.children or []:
             if child.type != 'link_open':

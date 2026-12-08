@@ -5,6 +5,8 @@ description: Find and screen U.S. corporate spinoffs using SEC filings, a start 
 
 # U.S. spinoff seeker
 
+When LSEG prices cannot be obtained, the screen can use Yahoo Finance daily closes through yfinance. Preserve the fallback label, split-adjustment and exchange-verification limitations, and the fact that the first returned close may not be the first actual trading close. See `docs/price-data.md`.
+
 Run the seeker with the start date, the user's factor file and `.env`. The default command reads SEC indexes and filing folders, searches parent filings, saves a provenance registry, fetches LSEG closes when Workspace is available, and writes a dated report. The user chose to use `TR.CLOSEPRICE(Adjusted=0)` and a primary regular-way RIC without further verification. Preserve the report's statement that regular-way identity, exchange-close semantics and completeness are based on those user-supplied assumptions. Do not substitute guessed values when data or symbol mapping is unavailable.
 
 The current filing extractors cover limited formats and can miss names and facts. The default search starts with the year before the requested distribution start, so the report names the earlier registration history not searched. Set `--index-from 1994` to search available earlier indexed registrations, accepting the longer runtime. Filing read failures, absent facts, missing prices and missing active factor inputs must remain explicit; do not claim exhaustive discovery. The analyst factor is disabled in the user's configuration. Preserve the exact final line `screens, not recommendations`.

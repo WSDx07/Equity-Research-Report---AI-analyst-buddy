@@ -210,7 +210,7 @@ def _chart_series(label: 'str', unit: 'str', observations: 'list[dict]') -> 'dic
     for row in observations:
         value = _decimal(row.get('value'))
         date = str(row.get('date') or '')
-        if value is None or not re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}', date) or not row.get('filed') or not row.get('source_url'):
+        if value is None or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', date) or not row.get('filed') or not row.get('source_url'):
             continue
         valid.append({**row, 'date': date, 'value': str(value)})
     if len(valid) < 2:
@@ -423,10 +423,43 @@ def _evidence(report: 'str') -> 'list[tuple[str, str]]':
                 continue
             if not re.search('(?:10-K|10-Q|8-K|EX-99\\.1|SEC|FRED|accession|\\]\\(https?://|https?://)', row, re.I):
                 continue
-            if re.search('unsupported claim removed|no verifiable filing-line source', row, re.I):
+            if re.search('unsupported (numeric )?claim removed|no verifiable filing-line source', row, re.I):
                 continue
             result.append((heading, row[2:].strip()))
     return result[:6]
+
+def _analyst_views(report: 'str', kind: 'str', issues: 'list[str]') -> 'str':
+    sections = _sections(report)
+    cards = []
+    if kind in {'equity', 'one-desk'}:
+        equity = next((body for _, heading, body in sections if re.search(r'^Investment Recommendation\s*$', heading, re.I)), '')
+        lines = equity.splitlines()
+        thesis = next((line.strip() for line in lines if re.match(r'^\s*\*\*(?:Buy|Hold|Sell)\*\*', line, re.I)), '')
+        if thesis:
+            cards.append('<article><h3>Equity analyst’s view</h3>'
+                         '<p class="muted">This is the advisor’s judgment. Its thesis is not independently checked by the verifier.</p>'
+                         + _render_markdown(thesis) + '</article>')
+        else:
+            _add_data_issue(issues, 'Equity analyst view', 'the saved report did not contain an extractable advisor thesis.')
+    if kind in {'credit', 'one-desk'}:
+        judge_index = next((i for i, (_, heading, _) in enumerate(sections) if re.search(r'^Credit Review Judge\s*$', heading, re.I)), None)
+        if judge_index is not None:
+            level, _, introduction = sections[judge_index]
+            parts = []
+            if re.search(r'source checks|unverified|failed', introduction, re.I):
+                parts.append('<p><strong>Source-check warning:</strong> Some claims in this assessment need review. Claims marked as unverified have not passed their source checks.</p>')
+            for child_level, heading, body in sections[judge_index + 1:]:
+                if child_level <= level:
+                    break
+                if re.search(r'^(In plain English|What supports this view|What this view questions|What could change|What we still need to know)$', heading, re.I) and body.strip():
+                    parts.append('<h4>' + html.escape(heading) + '</h4>' + _render_markdown(body))
+            if not parts and introduction.strip():
+                parts.append(_render_markdown(introduction))
+            if parts:
+                cards.append('<article><h3>Credit analyst’s view</h3><p class="muted">This is the simulated Credit Review Judge’s assessment, including its uncertainties and source-check results.</p>' + ''.join(parts) + '</article>')
+        if not any('Credit analyst’s view' in card for card in cards):
+            _add_data_issue(issues, 'Credit analyst view', 'the saved report did not contain an extractable Credit Review Judge assessment.')
+    return '<section class="panel"><h2>Our AI analysts’ views</h2>' + ''.join(cards) + '</section>' if cards else ''
 
 def _source_links(report: 'str') -> 'list[tuple[str, str]]':
     result, seen = [], set()
@@ -877,6 +910,7 @@ const renderCredit=()=>{const s=data.creditScenario;if(!s)return;const cashSlide
             cards.append('<article><h2>' + label + '</h2><p>' + html.escape(content) + '</p></article>')
     scqr_html = '<section class="scqr" aria-label="Situation, Complication, Question, Resolution">' + ''.join(cards) + '</section>' if cards else ''
     summary_html = '<section class="panel"><h2>Brief summary</h2><p>' + html.escape(resolution) + '</p></section>' if resolution else ''
+    analyst_html = _analyst_views(report, kind, issues)
     scenario_html = ''
     if kind in {'equity', 'one-desk'} and price_data:
         scenario_html += _price_section(price_data, recommendation, issues)
@@ -891,7 +925,7 @@ const renderCredit=()=>{const s=data.creditScenario;if(!s)return;const cashSlide
         '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
         '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; img-src \'none\'; connect-src \'none\'; object-src \'none\'; base-uri \'none\'">'
         '<title>' + html.escape(h1 + ' investor brief') + '</title><style>' + css + '</style></head><body>'
-        + header + '<main class="wrap">' + scqr_html + summary_html + scenario_html + charts_html
+        + header + '<main class="wrap">' + scqr_html + summary_html + analyst_html + scenario_html + charts_html
         + evidence_section + risk_html + calc_html + source_html
         + _data_issue_appendix(issues) + footer
         + '</main><script id="brief-data" type="application/json">' + script_data

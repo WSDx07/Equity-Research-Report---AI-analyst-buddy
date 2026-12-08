@@ -30,7 +30,7 @@ def get_bars(root: Path, ticker: str, cik: str, as_of: str, *, lseg_evidence: st
                 data = json.loads(output.read_text(encoding='utf-8'))
                 if (str(data.get('ticker', '')).upper() == ticker.upper()
                         and str(data.get('cik', '')).zfill(10) == str(cik).zfill(10)
-                        and data.get('bars')):
+                        and data.get('basis') == 'official_unadjusted' and data.get('bars')):
                     print('Price source: verified LSEG official closes.', flush=True)
                     return output
             print('LSEG official-close reader unavailable or returned no matching data; trying Yahoo Finance.', flush=True)

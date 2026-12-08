@@ -536,9 +536,6 @@ def verify(folder: Path, output_folder: Path, client, model: str) -> Path:
                 marks.append({"report_line": index, "number": "—", "mark": "unsupported", "reason": "Quoted text does not match the cited filing line"})
                 if line.startswith("Insight:"):
                     output.append("Insight: unavailable; the cited quotation could not be verified.")
-                elif section not in removal_notices:
-                    output.append("- Unsupported claim removed; see the verification table for all affected report lines and reasons.")
-                    removal_notices.add(section)
                 continue
             output.append(line)
             continue
@@ -574,11 +571,10 @@ def verify(folder: Path, output_folder: Path, client, model: str) -> Path:
                     # as if it answered the original statement.
             marks.append({"report_line": index, "number": value, "mark": status, "reason": reason})
         if bad and line.startswith("Insight:"):
-            output.append("Insight: unsupported numeric claim removed; review the saved filings." + (" " + replacement if replacement else ""))
+            if replacement:
+                output.append(replacement)
         elif bad and not replacement:
-            if section not in removal_notices:
-                output.append("- Unsupported numeric claim removed; see the verification table for all affected report lines and reasons.")
-                removal_notices.add(section)
+            pass
         else:
             output.append(replacement if bad else line)
     # The table goes at the end, as an appendix, so the report opens with the company.

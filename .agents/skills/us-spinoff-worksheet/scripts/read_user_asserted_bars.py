@@ -7,6 +7,8 @@ import sys
 from read_workspace_bars import ROOT, read_env
 sys.path.insert(0, str(ROOT / '.agents' / 'skills' / 'us-spinoff-seeker' / 'scripts'))
 import closes_reader
+sys.path.insert(0, str(ROOT))
+from equity_desk.yahoo_bars import fetch_yahoo_bars
 
 
 def main():
@@ -47,5 +49,26 @@ def main():
     print(f'{a.ticker.upper()}: {len(bars)} bars written to {output}')
 
 
+def main_with_fallback():
+    try:
+        main()
+    except Exception as exc:
+        parser = argparse.ArgumentParser()
+        for name in ('env', 'ticker', 'cik', 'ric', 'exchange', 'start', 'end', 'output'):
+            parser.add_argument('--' + name, required=True)
+        args = parser.parse_args()
+        output = Path(args.output).resolve()
+        if output.is_relative_to(ROOT) or not args.cik.isdigit():
+            raise ValueError('Output must be outside the repository and CIK must be numeric') from exc
+        bars = fetch_yahoo_bars(args.ticker, args.start, args.end)
+        result = {'ticker': args.ticker.upper(), 'cik': args.cik.zfill(10),
+                  'basis': 'yahoo_close_fallback', 'session': 'regular', 'when_issued': False,
+                  'source': 'Yahoo Finance via yfinance; fallback; not exchange-verified; historical values may reflect splits',
+                  'requested_start': args.start, 'requested_end': args.end, 'bars': bars}
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+        print(f'Yahoo Finance fallback; not exchange-verified (LSEG: {type(exc).__name__}). Output: {output}')
+
+
 if __name__ == '__main__':
-    main()
+    main_with_fallback()

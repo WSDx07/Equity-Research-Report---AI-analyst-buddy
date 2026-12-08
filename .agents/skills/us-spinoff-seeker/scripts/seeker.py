@@ -1,9 +1,10 @@
 ﻿from __future__ import annotations
-import argparse, copy, gzip, hashlib, http.client, json, math, os, re, ssl, tempfile, time, urllib.request, uuid
+import argparse, copy, gzip, hashlib, http.client, json, math, os, re, ssl, sys, tempfile, time, urllib.request, uuid
 from datetime import date, datetime, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
 from decimal import Decimal, InvalidOperation
+sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
 
 def decode_sec_text(data,charset=None):
     if charset:
@@ -964,6 +965,47 @@ class WorkspaceLiveProvider:
                 if getattr(exc,'code',None) in (403,429): raise
         return snapshot
 
+class YahooFallbackProvider:
+    """Use SEC ticker mapping and label Yahoo closes as unverified estimates."""
+    def __init__(self, sec_client, ticker_data):
+        self.sec_client, self.ticker_data = sec_client, ticker_data
+
+    def __call__(self, record, today):
+        from equity_desk.yahoo_bars import fetch_yahoo_bars
+        cik = str(record.get('cik', ''))
+        if not cik.isdigit(): raise ValueError('Registrant CIK unavailable')
+        symbols = {str(row.get('ticker', '')).strip().upper() for row in self.ticker_data.values()
+                   if str(row.get('cik_str', '')).isdigit() and int(row['cik_str']) == int(cik)}
+        if len(symbols) != 1: raise ValueError('SEC ticker mapping missing or ambiguous')
+        distribution = value(record, 'distribution_date')
+        if not distribution: raise ValueError('Distribution date unavailable')
+        start = date.fromisoformat(distribution) + timedelta(days=1)
+        if start > today: raise ValueError('No post-distribution date available')
+        rows = fetch_yahoo_bars(next(iter(symbols)), start.isoformat(), today.isoformat())
+        source = 'Yahoo Finance fallback; not exchange-verified; historical values may reflect splits; first returned close may not be the first trading close'
+        def priced(row):
+            return {'date': row['date'], 'close': row['close'], 'when_issued': False,
+                    'basis': 'yahoo_close_fallback', 'source': source}
+        result = {'first': dict(priced(rows[0]), verified_first=True), 'last': priced(rows[-1])}
+        if self.sec_client is not None:
+            try: result['shares'] = shares_from_companyfacts(fetch_companyfacts(self.sec_client, cik), cik, result['last']['date'])
+            except (OSError, ValueError, KeyError) as exc:
+                if getattr(exc, 'code', None) in (403, 429): raise
+        return result
+
+
+class FallbackProvider:
+    def __init__(self, primary, fallback): self.primary, self.fallback = primary, fallback
+    def __call__(self, record, today):
+        if self.primary:
+            try:
+                result = self.primary(record, today)
+                if result and result.get('last') and result.get('first'): return result
+            except Exception as exc:
+                if getattr(exc, 'code', None) in (403, 429): raise
+        return self.fallback(record, today)
+
+
 class WorkspaceOfficialProvider:
     """Connect independently checked Workspace official closes to the score snapshot."""
     def __init__(self,workspace,sec_client,evidence_by_cik):
@@ -999,16 +1041,17 @@ def factor_inputs(distribution,first,last,shares,insiders):
     except (TypeError,ValueError): return factors,explanations
     def price(item):
         try:
-            if not item or item.get('when_issued') is not False or item.get('basis')!='official_unadjusted' or not item.get('source'): return None
+            if not item or item.get('when_issued') is not False or item.get('basis') not in {'official_unadjusted','yahoo_close_fallback'} or not item.get('source'): return None
             day=date.fromisoformat(item['date']); number=Decimal(str(item['close']))
             if day<=distribution_day or not number.is_finite() or number<=0: return None
             return day,number
         except (KeyError,ValueError,InvalidOperation,TypeError): return None
     first_value=price(first); last_value=price(last)
-    if first_value and last_value and first.get('verified_first') is True and first_value[0]<=last_value[0]:
+    if first_value and last_value and first.get('verified_first') is True and first.get('basis') == last.get('basis') and first_value[0]<=last_value[0]:
         decline=(first_value[1]-last_value[1])*100/first_value[1]
         factors['weakness']=float(decline)
         explanations['weakness']=f"(first regular close after distribution − close on {last_value[0]}) / first regular close × 100 = {decline}% (first close retained only in code)."
+        if first.get('basis') == 'yahoo_close_fallback': explanations['weakness'] += ' ' + first['source'] + '.'
     def sourced(item):
         try:
             if not item or not item.get('filing') or not item.get('section'): return None
@@ -1021,6 +1064,7 @@ def factor_inputs(distribution,first,last,shares,insiders):
         capitalization=share_value[1]*last_value[1]
         factors['size']=float(capitalization)
         explanations['size']=f"{share_value[1]} shares as of {share_value[0]} × USD {last_value[1]} per share on {last_value[0]} = USD {capitalization}; shares: {shares['filing']} ({shares['section']})."
+        if last.get('basis') == 'yahoo_close_fallback': explanations['size'] += ' ' + last['source'] + '.'
     insider_value=sourced(insiders)
     if last_value and insider_value and insider_value[0]<=last_value[0] and 0<=insider_value[1]<=100:
         factors['insiders']=float(insider_value[1])
@@ -1058,8 +1102,8 @@ def enrich_factor_inputs(record,snapshot,today):
     result['factor_explanations']=explanations
     try:
         day=date.fromisoformat(last['date']); n=Decimal(str(last['close']))
-        if day>date.fromisoformat(distribution) and n.is_finite() and n>0 and last.get('when_issued') is False and last.get('basis')=='official_unadjusted' and last.get('source'):
-            result['latest_close']={'date':day.isoformat(),'close':str(n)}
+        if day>date.fromisoformat(distribution) and n.is_finite() and n>0 and last.get('when_issued') is False and last.get('basis') in {'official_unadjusted','yahoo_close_fallback'} and last.get('source'):
+            result['latest_close']={'date':day.isoformat(),'close':str(n),'source':last['source'],'basis':last['basis']}
     except (TypeError,ValueError,KeyError,InvalidOperation): pass
     return result
 
@@ -1229,7 +1273,7 @@ def report(run_date,price_date,index_date,ranked,watch,dropped,limitations,compa
                 filed=f" | filed {evidence['filing_date']}" if evidence.get('filing_date') else ''
                 lines.append(f"   {label}: {evidence['filing']} ({evidence['section']}){filed}")
         p=r.get('latest_close')
-        lines.append(f"   close: {p['close']} on {p['date']}" if p else '   close: unavailable')
+        lines.append(f"   close: {p['close']} on {p['date']} | source: {p.get('source', 'not recorded')}" if p else '   close: unavailable')
         for factor,explanation in r.get('factor_explanations',{}).items():
             if factor in r['points']: lines.append(f'   {factor}: {explanation}')
     lines+=['','## Watch list']
@@ -1299,7 +1343,14 @@ def main():
                     options['factor_provider']=WorkspaceLiveProvider(ld,client,fetch_company_tickers(client))
             except Exception as exc:
                 if getattr(exc,'code',None) in (403,429): raise
-                price_issue='LSEG prices unavailable ('+type(exc).__name__+'); affected names remain unranked.'
+                price_issue='LSEG prices unavailable ('+type(exc).__name__+'); Yahoo Finance fallback will be attempted.'
+        if not args.partial or args.lseg_evidence:
+            try:
+                yahoo = YahooFallbackProvider(client, fetch_company_tickers(client))
+                options['factor_provider'] = FallbackProvider(options.get('factor_provider'), yahoo)
+            except Exception as exc:
+                if getattr(exc, 'code', None) in (403, 429): raise
+                price_issue = (price_issue or '') + ' Yahoo fallback ticker mapping unavailable (' + type(exc).__name__ + ').'
         registry_path=new_registry_path(args.output)
         registry=Registry(registry_path,autosave=False)
         result=run_screen(client,registry,args.start.isoformat(),today,config,first_year,**options)

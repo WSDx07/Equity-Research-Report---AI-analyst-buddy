@@ -12,7 +12,7 @@ class PriceFallbackTest(unittest.TestCase):
     def test_lseg_is_preferred_when_verified_reader_succeeds(self):
         def run(args, **kwargs):
             output = Path(args[args.index('--output') + 1])
-            output.write_text(json.dumps({'ticker': 'M', 'cik': '794367', 'bars': [{'close': '20'}]}), encoding='utf-8')
+            output.write_text(json.dumps({'ticker': 'M', 'cik': '794367', 'basis': 'official_unadjusted', 'bars': [{'close': '20'}]}), encoding='utf-8')
             return types.SimpleNamespace(returncode=0)
         with patch('equity_desk.price_fallback.subprocess.run', side_effect=run):
             path = get_bars(Path.cwd(), 'M', '794367', '2025-01-03', lseg_evidence='listing.json')
