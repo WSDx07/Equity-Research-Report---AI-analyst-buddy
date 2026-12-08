@@ -1,0 +1,35 @@
+{
+  "research_issues": [
+    "Claim 7 includes a number that is not present in its quoted line.",
+    "Claim 8 includes a number that is not present in its quoted line.",
+    "Claim 9 has an invalid or non‑verbatim document line and quote.",
+    "Claim 15 has an invalid or non‑verbatim document line and quote.",
+    "Claim 16 includes a number that is not present in its quoted line.",
+    "Claim 18 includes a number that is not present in its quoted line.",
+    "Claim 20 includes a number that is not present in its quoted line.",
+    "Claim 29 includes a number that is not present in its quoted line.",
+    "Insight needs a filing reference, line number, and exact verbatim quote from that line."
+  ],
+  "financial_issues": [
+    "Insight is missing a verbatim quote and complete citation (filing, line number)."
+  ],
+  "advisor_issues": [
+    "No Insight line was supplied for the Advisor role."
+  ],
+  "overall_issues": [
+    "Valuation cannot be performed because share price, price date, and price source are missing.",
+    "Peer‑comparison analysis is not possible due to lack of peer financial data."
+  ],
+  "research_insight": {
+    "status": "fail",
+    "reason": "Missing required citation details (exact quote) despite containing a claim."
+  },
+  "financial_insight": {
+    "status": "fail",
+    "reason": "Citation incomplete – no exact quote provided."
+  },
+  "advisor_insight": {
+    "status": "fail",
+    "reason": "Insight not supplied."
+  }
+}

@@ -228,6 +228,21 @@ def empty_screen_hook(report: Path, seeker_report: Path, filings_read: list[str]
             raise ValueError(f"Empty-screen report does not mark {stage} as not applicable")
 
 
+def write_report_card(run_dir: Path, metadata: dict) -> Path:
+    """Render the saved-run visual summary beside the run's reports."""
+    from equity_desk.report_card import generate_report_card
+
+    output = (run_dir / "report_card.png").resolve()
+    metadata["report_card"] = str(output)
+    metadata["report_card_html"] = str((run_dir / "report_card.html").resolve())
+    metadata.pop("report_card_error", None)
+    try:
+        return generate_report_card(run_dir, metadata)
+    except Exception as exc:
+        metadata["report_card_error"] = f"{type(exc).__name__}: {exc}"
+        raise
+
+
 def finish_empty_screen_run(run_dir: Path, metadata: dict | None = None) -> Path:
     """Finish a saved empty screen from local files, without calling the seeker."""
     run_dir = run_dir.resolve()
@@ -296,6 +311,11 @@ def finish_empty_screen_run(run_dir: Path, metadata: dict | None = None) -> Path
     )
     for key in ("error", "failed_part", "failed_part_seconds", "traceback"):
         metadata.pop(key, None)
+    try:
+        write_report_card(run_dir, metadata)
+    except Exception:
+        run_json.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+        raise
     run_json.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
     print("Hook: passed on saved seeker output and final report", flush=True)
     print(f"Final report: {final_report.resolve()}", flush=True)
@@ -549,6 +569,7 @@ def run(ticker_arg: str, screen_start: str | None, include_credit: bool = False,
         metadata.update(ticker=ticker, report=str(report_path.resolve()), verified_report=str(verified), worksheet=str(worksheet),
                         seeker_report=str(seeker_report) if seeker_report else None, filings_read=filing_list,
                         investor_brief=str(brief.resolve()))
+        write_report_card(run_dir, metadata)
         (run_dir / "run.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
         return report_path
     except Exception as exc:
@@ -557,6 +578,11 @@ def run(ticker_arg: str, screen_start: str | None, include_credit: bool = False,
         metadata["failed_part_seconds"] = round(time.perf_counter() - part_started, 2)
         metadata["traceback"] = traceback.format_exc()
         metadata["run_dir"] = str(run_dir.resolve())
+        if not metadata.get("report_card_error"):
+            try:
+                write_report_card(run_dir, metadata)
+            except Exception:
+                pass
         (run_dir / "run.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
         if not isinstance(exc, PartFailure):
             elapsed = time.perf_counter() - part_started

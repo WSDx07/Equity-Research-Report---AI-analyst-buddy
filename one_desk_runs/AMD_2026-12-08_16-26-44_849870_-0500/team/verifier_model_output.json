@@ -1,0 +1,334 @@
+{
+  "marks": [
+    {
+      "line": 16,
+      "value": "34%",
+      "supported": true,
+      "reason": "10‑K line 619 states net revenue grew 34% in 2025"
+    },
+    {
+      "line": 16,
+      "value": "$34.6 billion",
+      "supported": true,
+      "reason": "10‑K line 619 reports net revenue $34.6 billion (rounded from $34.639 billion in XBRL fact us‑gaap:RevenueFromContractWithCustomerExcludingAssessedTax)"
+    },
+    {
+      "line": 16,
+      "value": "$25.8 billion",
+      "supported": true,
+      "reason": "10‑K line 619 reports net revenue $25.8 billion (rounded from $25.785 billion in XBRL fact)"
+    },
+    {
+      "line": 17,
+      "value": "$16.6 billion",
+      "supported": false,
+      "reason": "No XBRL fact for Data Center net revenue; 10‑K excerpt does not contain the $16.6 billion figure."
+    },
+    {
+      "line": 17,
+      "value": "32%",
+      "supported": false,
+      "reason": "No source in filing for a 32% increase; claim cannot be verified."
+    },
+    {
+      "line": 17,
+      "value": "$12.6 billion",
+      "supported": false,
+      "reason": "No XBRL fact for $12.6 billion Data Center revenue; not verifiable."
+    },
+    {
+      "line": 18,
+      "value": "50%",
+      "supported": false,
+      "reason": "No XBRL fact for gross margin; 10‑K excerpt does not give a 50% figure."
+    },
+    {
+      "line": 18,
+      "value": "1‑percentage‑point",
+      "supported": false,
+      "reason": "Claim of a 1‑percentage‑point increase is not supported by any cited filing line."
+    },
+    {
+      "line": 18,
+      "value": "49%",
+      "supported": false,
+      "reason": "No XBRL fact for prior‑year gross margin of 49%; not cited in filing."
+    },
+    {
+      "line": 19,
+      "value": "$10.6 billion",
+      "supported": false,
+      "reason": "Cash and short‑term investments $10.6 billion is not present in the XBRL cash‑and‑cash‑equivalents fact (which is $5.539 billion). No filing line verifies $10.6 billion."
+    },
+    {
+      "line": 19,
+      "value": "$5.1 billion",
+      "supported": false,
+      "reason": "Prior‑year cash $5.1 billion not found in XBRL fact (which is $3.787 billion) and not cited in filing."
+    },
+    {
+      "line": 20,
+      "value": "$6.493 billion",
+      "supported": true,
+      "reason": "10‑K line 755 presents operating cash flow of $6.493 billion for 2025, matching the claim."
+    },
+    {
+      "line": 20,
+      "value": "$3.041 billion",
+      "supported": true,
+      "reason": "10‑K line 755 presents operating cash flow of $3.041 billion for 2024, matching the claim."
+    },
+    {
+      "line": 21,
+      "value": "$8.5 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 43 states Data Center segment revenue $8.5 billion, up 97% YoY."
+    },
+    {
+      "line": 21,
+      "value": "97%",
+      "supported": true,
+      "reason": "EX‑99.1 line 43 states a 97% YoY increase for Data Center revenue."
+    },
+    {
+      "line": 25,
+      "value": "$34.639 billion",
+      "supported": true,
+      "reason": "10‑K line 806 lists net revenue $34.639 billion for FY 2025, matching the claim."
+    },
+    {
+      "line": 26,
+      "value": "$3.694 billion",
+      "supported": true,
+      "reason": "10‑K line 816 lists operating income $3.694 billion for FY 2025, matching the claim."
+    },
+    {
+      "line": 27,
+      "value": "$4.335 billion",
+      "supported": true,
+      "reason": "10‑K line 824 lists net income $4.335 billion for FY 2025, matching the claim."
+    },
+    {
+      "line": 28,
+      "value": "$2.65",
+      "supported": true,
+      "reason": "10‑K line 831 lists diluted EPS $2.65 for FY 2025, matching the claim."
+    },
+    {
+      "line": 29,
+      "value": "$5.539 billion",
+      "supported": true,
+      "reason": "10‑K line 861 lists cash and cash equivalents $5.539 billion at year‑end 2025, matching the claim."
+    },
+    {
+      "line": 30,
+      "value": "$62.999 billion",
+      "supported": true,
+      "reason": "10‑K line 892 lists total stockholders’ equity $62.999 billion as of 27 Dec 2025, matching the claim."
+    },
+    {
+      "line": 31,
+      "value": "$2.348 billion",
+      "supported": true,
+      "reason": "10‑K line 880 lists long‑term debt, net of current portion $2.348 billion as of year‑end 2025, matching the claim."
+    },
+    {
+      "line": 32,
+      "value": "$13.377 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 24 (and 25) reports Q3 2026 revenue $13.377 billion, matching the claim."
+    },
+    {
+      "line": 34,
+      "value": "10.66%",
+      "supported": true,
+      "reason": "Operating margin of 10.66 % is computed from operating income $3.694 billion and total revenue $34.639 billion (facts), and matches the reported value."
+    },
+    {
+      "line": 38,
+      "value": "34639000000",
+      "supported": true,
+      "reason": "DESK_METRIC line 38: total revenue current is 34 639 000 000 USD, taken directly from XBRL fact us‑gaap:RevenueFromContractWithCustomerExcludingAssessedTax (current period)."
+    },
+    {
+      "line": 39,
+      "value": "25785000000",
+      "supported": true,
+      "reason": "DESK_METRIC line 39: total revenue prior is 25 785 000 000 USD, from XBRL prior‑period fact."
+    },
+    {
+      "line": 40,
+      "value": "3694000000",
+      "supported": true,
+      "reason": "DESK_METRIC line 40: operating income current is 3 694 000 000 USD, from XBRL fact us‑gaap:OperatingIncomeLoss (current)."
+    },
+    {
+      "line": 41,
+      "value": "1900000000",
+      "supported": true,
+      "reason": "DESK_METRIC line 41: operating income prior is 1 900 000 000 USD, from XBRL prior‑period fact."
+    },
+    {
+      "line": 42,
+      "value": "4335000000",
+      "supported": true,
+      "reason": "DESK_METRIC line 42: net income current is 4 335 000 000 USD, from XBRL fact us‑gaap:NetIncomeLoss (current)."
+    },
+    {
+      "line": 43,
+      "value": "1641000000",
+      "supported": true,
+      "reason": "DESK_METRIC line 43: net income prior is 1 641 000 000 USD, from XBRL prior‑period fact."
+    },
+    {
+      "line": 44,
+      "value": "2.65",
+      "supported": true,
+      "reason": "DESK_METRIC line 44: diluted EPS current is 2.65 USD/share, from XBRL fact us‑gaap:EarningsPerShareDiluted (current)."
+    },
+    {
+      "line": 45,
+      "value": "1.00",
+      "supported": true,
+      "reason": "DESK_METRIC line 45: diluted EPS prior is 1.00 USD/share, from XBRL prior‑period fact."
+    },
+    {
+      "line": 46,
+      "value": "62999000000",
+      "supported": true,
+      "reason": "DESK_METRIC line 46: stockholders’ equity current is 62 999 000 000 USD, from XBRL fact us‑gaap:StockholdersEquity (current)."
+    },
+    {
+      "line": 47,
+      "value": "57568000000",
+      "supported": true,
+      "reason": "DESK_METRIC line 47: stockholders’ equity prior is 57 568 000 000 USD, from XBRL prior‑period fact."
+    },
+    {
+      "line": 48,
+      "value": "2348000000",
+      "supported": true,
+      "reason": "DESK_METRIC line 48: long‑term debt noncurrent current is 2 348 000 000 USD, from XBRL fact."
+    },
+    {
+      "line": 49,
+      "value": "1721000000",
+      "supported": true,
+      "reason": "DESK_METRIC line 49: long‑term debt noncurrent prior is 1 721 000 000 USD, from XBRL fact."
+    },
+    {
+      "line": 50,
+      "value": "874000000",
+      "supported": true,
+      "reason": "DESK_METRIC line 50: long‑term debt current current is 874 000 000 USD, from XBRL fact."
+    },
+    {
+      "line": 51,
+      "value": "0",
+      "supported": true,
+      "reason": "DESK_METRIC line 51: long‑term debt current prior is 0 USD, from XBRL fact."
+    },
+    {
+      "line": 52,
+      "value": "7709000000",
+      "supported": true,
+      "reason": "DESK_METRIC line 52: cash from operations current is 7 709 000 000 USD, from XBRL fact us‑gaap:NetCashProvidedByUsedInOperatingActivities (current)."
+    },
+    {
+      "line": 53,
+      "value": "3041000000",
+      "supported": true,
+      "reason": "DESK_METRIC line 53: cash from operations prior is 3 041 000 000 USD, from XBRL prior‑period fact."
+    },
+    {
+      "line": 54,
+      "value": "974000000",
+      "supported": true,
+      "reason": "DESK_METRIC line 54: additions to property & equipment current is 974 000 000 USD, from XBRL fact us‑gaap:PaymentsToAcquirePropertyPlantAndEquipment (current)."
+    },
+    {
+      "line": 55,
+      "value": "636000000",
+      "supported": true,
+      "reason": "DESK_METRIC line 55: additions to property & equipment prior is 636 000 000 USD, from XBRL prior‑period fact."
+    },
+    {
+      "line": 56,
+      "value": "34.34 %",
+      "supported": true,
+      "reason": "Revenue growth 34.34 % is computed from total revenue current and prior facts (34 639 M vs 25 785 M)."
+    },
+    {
+      "line": 57,
+      "value": "10.66 %",
+      "supported": true,
+      "reason": "Operating margin 10.66 % is computed from operating income current (3 694 M) ÷ total revenue current (34 639 M)."
+    },
+    {
+      "line": 58,
+      "value": "7.19 %",
+      "supported": true,
+      "reason": "Return on average equity 7.19 % is computed from net income current (4 335 M) ÷ average equity ((62 999 M + 57 568 M)/2)."
+    },
+    {
+      "line": 59,
+      "value": "0.0511 ratio",
+      "supported": true,
+      "reason": "Debt‑to‑equity 0.0511 ratio is computed from total debt (2 348 M + 874 M) ÷ stockholders’ equity current (62 999 M)."
+    },
+    {
+      "line": 60,
+      "value": "6735000000 USD",
+      "supported": true,
+      "reason": "Free cash flow 6 735 000 000 USD is cash from operations current (7 709 M) minus additions to PPE current (974 M)."
+    },
+    {
+      "line": 64,
+      "value": "$13.4 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 18 reports Q3 2026 revenue $13.4 billion, matching the claim."
+    },
+    {
+      "line": 64,
+      "value": "54%",
+      "supported": true,
+      "reason": "EX‑99.1 line 18 reports gross margin 54% for Q3 2026, matching the claim."
+    },
+    {
+      "line": 64,
+      "value": "$2.8 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 18 reports operating income $2.8 billion for Q3 2026, matching the claim."
+    },
+    {
+      "line": 64,
+      "value": "$2.4 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 18 reports net income $2.4 billion for Q3 2026, matching the claim."
+    },
+    {
+      "line": 64,
+      "value": "$1.46",
+      "supported": true,
+      "reason": "EX‑99.1 line 18 reports diluted EPS $1.46 for Q3 2026, matching the claim."
+    },
+    {
+      "line": 68,
+      "value": "$8.5 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 43 states Data Center segment revenue $8.5 billion for Q3 2026."
+    },
+    {
+      "line": 68,
+      "value": "97%",
+      "supported": true,
+      "reason": "EX‑99.1 line 43 states a 97 % YoY increase for Data Center revenue."
+    },
+    {
+      "line": 79,
+      "value": "67%",
+      "supported": true,
+      "reason": "10‑K line 543 reports international sales as 67 % of net revenue for FY 2025."
+    }
+  ]
+}

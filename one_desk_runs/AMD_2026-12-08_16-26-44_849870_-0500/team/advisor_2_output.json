@@ -1,0 +1,15 @@
+{
+  "recommendation": "Buy",
+  "thesis": "The operating margin is robust, reflecting strong cash generation that supports continued investment in high‑growth data centre products. This margin strength complements the rapid revenue expansion seen in the data centre segment and the very low leverage, indicating that the company can fund its growth initiatives without financial strain. While the revenue surge showcases market demand, the solid operating profitability and cash balance provide a cushion against the concentration risk of relying on a single foundry for advanced nodes. The combination of healthy profitability, ample liquidity, and modest debt makes a positive outlook compelling, though the reliance on TSMC and foreign‑currency exposure temper optimism.",
+  "deciding_metric": "operating_margin_percent",
+  "risks": [
+    "Reliance on a single wafer supplier for advanced nodes creates supply concentration risk — 10-K line 402: We rely on Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of all wafers for microprocessor and GPU products at 7 nanometer (nm) or smaller nodes."
+  ],
+  "insight": "",
+  "why_this_rating": "Buy is chosen because the company demonstrates a strong operating margin, accelerating data centre revenue, and a low debt‑to‑equity profile, all underpinned by a sizable cash position and free cash flow. A Hold rating would be warranted if profitability weakened, but the current profitability and liquidity exceed that threshold. A Sell rating would require deteriorating cash generation or a surge in leverage, which are not evident at present.",
+  "rating_triggers": [
+    "Downgrade to Hold if operating margin turns negative while revenue growth remains robust — operating_margin_percent",
+    "Downgrade to Sell if free cash flow becomes negative and debt_to_equity rises sharply — free_cash_flow_usd",
+    "Upgrade to Hold if revenue_growth_percent slows markedly and the data centre segment growth stalls — revenue_growth_percent"
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "task": "Synthesize the specialist evidence into an investment view.",
+  "context": {
+    "research": {
+      "claims": [
+        {
+          "section": "Overview",
+          "claim": "Management statement – company positions itself as an AI‑computing innovator.",
+          "document": "10-K",
+          "line": 136,
+          "quote": "AMD drives innovation in high performance and AI computing to solve the world’s most important challenges."
+        },
+        {
+          "section": "Overview",
+          "claim": "Fact – Data Center segment includes AI accelerators, CPUs, GPUs, APUs, DPUs, AI NICs, FPGAs and SoC products for data centers.",
+          "document": "10-K",
+          "line": 149,
+          "quote": "the Data Center segment, which primarily includes AI accelerators, CPUs for servers, GPUs, APUs, DPUs, AI NICs, FPGAs and SoC products for data centers;"
+        },
+        {
+          "section": "Overview",
+          "claim": "Fact – Embedded segment includes embedded CPUs, APUs, FPGAs, SOMs and adaptive SoC products.",
+          "document": "10-K",
+          "line": 151,
+          "quote": "the Embedded segment, which primarily includes embedded CPUs, APUs, FPGAs, SOMs, and adaptive SoC products."
+        },
+        {
+          "section": "Overview",
+          "claim": "Fact – Data Center segment revenue grew 97% YoY to a record $8.5 billion.",
+          "document": "EX-99.1",
+          "line": 43,
+          "quote": "Data Center segment revenue was a record $8.5 billion, up 97% year-over-year, driven by strong demand for AMD EPYC™ processors and the launch of AMD Instinct™ MI450 Series GPUs."
+        },
+        {
+          "section": "Overview",
+          "claim": "Management statement – quarterly revenue exceeded guidance as Data Center sales nearly doubled.",
+          "document": "EX-99.1",
+          "line": 19,
+          "quote": "We delivered a record quarter with revenue exceeding the high end of our guidance as Data Center segment sales nearly doubled year-over-year"
+        },
+        {
+          "section": "Overview",
+          "claim": "Management statement – operating leverage is strong as Data Center drives scale.",
+          "document": "EX-99.1",
+          "line": 20,
+          "quote": "Our fourth-quarter outlook reflects accelerating revenue and earnings growth, driven by strong demand across our Data Center portfolio"
+        },
+        {
+          "section": "Overview",
+          "claim": "Fact – FY 2025 total net revenue was $34,639 million.",
+          "document": "10-K",
+          "line": 806,
+          "quote": "Net revenue | $ | 34,639"
+        },
+        {
+          "section": "Overview",
+          "claim": "Fact – FY 2025 Data Center net revenue was $16,635 million.",
+          "document": "10-K",
+          "line": 1150,
+          "quote": "Data Center | $ | 16,635"
+        },
+        {
+          "section": "Overview",
+          "claim": "Fact – FY 2025 operating income was $3,694 million.",
+          "document": "10-K",
+          "line": 816,
+          "quote": "Operating income | $ | 3,694"
+        },
+        {
+          "section": "Overview",
+          "claim": "Risk – AMD relies on TSMC for 7 nm‑plus wafer production.",
+          "document": "10-K",
+          "line": 402,
+          "quote": "We rely on Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of all wafers for microprocessor and GPU products at 7 nanometer (nm) or smaller nodes"
+        },
+        {
+          "section": "Overview",
+          "claim": "Risk – AMD relies primarily on GLOBALFOUNDRIES for wafers larger than 7 nm.",
+          "document": "10-K",
+          "line": 402,
+          "quote": "we rely primarily on GLOBALFOUNDRIES Inc. (GF) for wafers for microprocessor and GPU products manufactured at process nodes larger than 7 nm."
+        },
+        {
+          "section": "Overview",
+          "claim": "Risk – The semiconductor industry is highly cyclical and past downturns have materially hurt the business.",
+          "document": "10-K",
+          "line": 370,
+          "quote": "The semiconductor industry is highly cyclical and has experienced severe downturns that have materially adversely affected, and may continue to materially adversely affect, our business in the future."
+        },
+        {
+          "section": "Overview",
+          "claim": "Risk – Revenue is concentrated among a small number of customers.",
+          "document": "10-K",
+          "line": 388,
+          "quote": "We depend on a small number of customers for a substantial portion of our business and we expect that a small number of customers will continue to account for a significant part of our revenue and receivables in the future."
+        },
+        {
+          "section": "Overview",
+          "claim": "Risk – International sales represented 67% of net revenue for FY 2025.",
+          "document": "10-K",
+          "line": 543,
+          "quote": "International sales, as a percent of net revenue, were 67% for the year ended December 27, 2025."
+        },
+        {
+          "section": "Overview",
+          "claim": "Risk – $9.4 billion of the $14 billion authorized stock repurchase program remained available as of Dec 27 2025.",
+          "document": "10-K",
+          "line": 555,
+          "quote": "As of December 27, 2025, $9.4 billion remained available for future stock repurchases under this program."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Fact – Data Center net revenue grew 32% YoY to $16.6 billion in 2025.",
+          "document": "10-K",
+          "line": 619,
+          "quote": "Data Center net revenue of $16.6 billion increased by 32% compared to $12.6 billion in 2024"
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Fact – Client and Gaming net revenue grew 51% YoY to $14.6 billion in 2025.",
+          "document": "10-K",
+          "line": 619,
+          "quote": "Client and Gaming segment net revenue of $14.6 billion in 2025 increased by 51% compared to $9.6 billion in 2024"
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Fact – Embedded net revenue fell 3% YoY to $3.5 billion in 2025.",
+          "document": "10-K",
+          "line": 619,
+          "quote": "Embedded net revenue of $3.5 billion decreased by 3% compared to net revenue of $3.6 billion in 2024"
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Management statement – CEO expects growth acceleration as Helios and “Venice” production scales.",
+          "document": "EX-99.1",
+          "line": 19,
+          "quote": "Demand for our Instinct and EPYC products continued to strengthen, and we expect growth to accelerate further in the fourth quarter as we scale Helios and ‘Venice’ production."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Management statement – CFO expects accelerating revenue and earnings in Q4 2026.",
+          "document": "EX-99.1",
+          "line": 20,
+          "quote": "Our fourth-quarter outlook reflects accelerating revenue and earnings growth, driven by strong demand across our Data Center portfolio."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Guidance – AMD projects Q4 2026 revenue of approximately $17 billion, ±3%.",
+          "document": "EX-99.1",
+          "line": 70,
+          "quote": "For the fourth quarter of 2026, AMD expects revenue to be approximately $17 billion, plus or minus 3%."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Management statement – AMD will acquire World Labs to add model‑research expertise.",
+          "document": "EX-99.1",
+          "line": 57,
+          "quote": "AMD announced an agreement to acquire World Labs, bringing leading model research expertise to AMD to help shape superintelligence infrastructure and strengthen the open ecosystem."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Management statement – AMD will acquire Taalas to add inference silicon technology.",
+          "document": "EX-99.1",
+          "line": 58,
+          "quote": "AMD announced an agreement to acquire Taalas, adding specialized inference silicon technology to further differentiate AMD system-level solutions and deliver breakthrough inference performance and efficiency."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Fact – Leading cloud providers are running workloads on AMD Helios rackscale solutions.",
+          "document": "EX-99.1",
+          "line": 48,
+          "quote": "Anthropic, Meta, Microsoft, OpenAI and Oracle Cloud Infrastructure are running models and workloads on the first AMD Helios™ rackscale solutions, powered by AMD Instinct MI450 Series GPUs and 6th Gen AMD EPYC CPUs."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Fact – Oracle Cloud announced OCI Compute E7 instances powered by 6th‑Gen EPYC CPUs.",
+          "document": "EX-99.1",
+          "line": 50,
+          "quote": "Oracle Cloud Infrastructure announced its OCI Compute E7 cloud compute instances will be powered by 6th Gen AMD EPYC CPUs, supporting enterprise applications and the CPU services surrounding models."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Fact – EuroHPC selected AMD Instinct MI430X GPUs and 6th‑Gen EPYC to power LUMI‑AI supercomputer.",
+          "document": "EX-99.1",
+          "line": 54,
+          "quote": "The EuroHPC JU selected AMD Instinct MI430X GPUs and 6th Gen AMD EPYC processors to power the LUMI-AI supercomputer."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Fact – AMD introduced the Helion reference architecture for flexible rack‑scale configurations.",
+          "document": "EX-99.1",
+          "line": 52,
+          "quote": "AMD introduced the AMD Helion reference architecture, an open, flexible blueprint for building rack-scale agentic systems that lets customers configure the mix of CPUs and GPUs based on their workloads."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Fact – AMD launched AMD Ross™ to accelerate embedded system design.",
+          "document": "EX-99.1",
+          "line": 62,
+          "quote": "AMD introduced AMD Ross™, an agentic tool for embedded system design that helps customers accelerate time to market and improve performance for AMD embedded solutions."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Judgment – AMD should prioritize scaling Helios production to capture AI‑demand growth; hypothesis: increased Helios shipments will raise Q4 2026 revenue beyond the midpoint of the $17 billion guidance; evidence to test: actual Q4 2026 revenue and Helios unit shipments disclosed in the next quarterly filing.",
+          "document": "EX-99.1",
+          "line": 19,
+          "quote": "Demand for our Instinct and EPYC products continued to strengthen, and we expect growth to accelerate further in the fourth quarter as we scale Helios and ‘Venice’ production."
+        }
+      ],
+      "gaps": [
+        "Business (Item 1) – forward‑looking statements about cash sufficiency, financing availability, dividend policy, and AI‑technology trends are not supported by verifiable data (see lines 130‑131). Management assertions about market leadership and competitive positioning lack third‑party verification (e.g., lines 135‑136, 139, 144‑146).",
+        "Risk Factors (Item 1A) – many bullet points (e.g., lines 313‑321, 322‑333) are management forward‑looking statements without quantitative backing. Climate‑change risk (lines 467‑470) is speculative and lacks concrete numbers. Litigation details (lines 497‑498) are absent.",
+        "Management Discussion (Item 7) – the filing mentions an expected 15% U.S. government revenue share from licensed MI308 sales (line 631) but provides no external regulation; the OBBBA tax impact discussion (line 740) lacks quantified effect.",
+        "Financial Statements (Item 8) – the composition of “All Other” expenses is not broken out (gap noted). Fair‑value methodology for the $332 million Sanmina earn‑out receivable is qualitative only. Effective tax rate for FY 2025 is described narratively, not presented as a numeric line.",
+        "10-K Item 1: Forward‑looking statements about cash sufficiency, financing availability, expected legal liability, AI technology trends, dividend policy, and stock repurchase funding (lines 130‑131) are not supported by verifiable evidence within the provided excerpt.",
+        "10-K Item 1: Management assertions about market leadership, competitive positioning, and expectations of future growth (e.g., lines 135‑136, 139, 144, 146, 170‑172, 186‑189, 240‑244) lack accompanying data or third‑party verification in this section.",
+        "10-K Item 1: 10 source line numbers corrected using unique exact quotations in this item; claim meaning still requires review.",
+        "10-K Item 1: 17 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 1A: Many risk‑factor bullet points (e.g., lines 313‑321, 322‑333) assert that markets are competitive, that economic uncertainty may impact results, etc.; these are management’s forward‑looking statements and the filing does not provide external evidence to verify their accuracy.",
+        "10-K Item 1A: Statements about potential future impacts of climate‑change‑related events (lines 467‑470) are speculative; no specific data are supplied to confirm the magnitude of such risks.",
+        "10-K Item 1A: Lines 370‑371 discuss historical industry downturns and their impact on the company, but the filing does not disclose quantitative financial results to substantiate the magnitude of past impacts.",
+        "10-K Item 1A: Lines 520‑521 outline potential reputational and regulatory risks related to AI; no concrete incidents or regulatory actions are cited to establish that such risks have materialized.",
+        "10-K Item 1A: Lines 497‑498 reference ongoing litigation, but no details of case outcomes or exposure amounts are provided, leaving the actual financial impact uncertain.",
+        "10-K Item 1A: 3 source line numbers corrected using unique exact quotations in this item; claim meaning still requires review.",
+        "10-K Item 1A: 20 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 7: Line 631: The filing states “U.S. government officials have expressed an expectation that the U.S. government will receive 15% of the revenue generated from licensed MI308 sales to China; however, to date, the U.S. government has not published a regulation establishing such requirement.” – No external regulation is cited, so the 15% figure is unverified outside the filing.",
+        "10-K Item 7: Line 740: The discussion of the One Big Beautiful Bill Act (OBBBA) describes “accelerated expensing of domestic R&D activities which decreased our income eligible for FDII, reduced our deferred tax assets, and reduced our current income tax liability,” but no quantitative impact is provided, leaving the exact effect on tax provision uncertain.",
+        "10-K Item 7: 14 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 8: The exact composition of “All Other” expenses (e.g., amortization of acquisition‑related intangibles) is disclosed only in aggregate; detailed line‑item amounts for each sub‑category beyond the summary in Note 4 are not provided in this excerpt.",
+        "10-K Item 8: The precise fair‑value methodology and key assumptions for the valuation of the $332 million Sanmina Earn‑out receivable are described qualitatively, but quantitative inputs (discount rates, cash‑flow estimates) are not disclosed in the provided lines.",
+        "10-K Item 8: The resulting effective tax rate for FY 2025 is given only through narrative discussion (e.g., a –2.5% effective rate) without presenting an explicit percentage figure in the numbered lines.",
+        "10-K Item 8: While the filing mentions that the Company’s management believes certain estimates (e.g., inventory reserves, goodwill impairment) are reasonable, the underlying data used to support those beliefs (forecasted demand, discount rates, etc.) are not provided.",
+        "10-K Item 8: 3 source line numbers corrected using unique exact quotations in this item; claim meaning still requires review.",
+        "10-K Item 8: 4 claims omitted because their source line or quotation did not match this item."
+      ],
+      "insight": "Insight: Data Center segment revenue was a record $8.5 billion, up 97% year‑over‑year — EX-99.1 line 43"
+    },
+    "financial": {
+      "observations": [
+        "FY 2025 total revenue was $34,639 million — 10-K line 806: Net revenue | $ | 34,639 | | | $ | 25,785 | | | $ | 22,680",
+        "FY 2025 operating income was $3,694 million — 10-K line 816: Operating income | 3,694 | | | 1,900 | | | 401",
+        "FY 2025 net income was $4,335 million — 10-K line 824: Net income | $ | 4,335 | | | $ | 1,641 | | | $ | 854",
+        "FY 2025 diluted earnings per share were $2.65 — 10-K line 831: Diluted earnings per share | $ | 2.65 | | | $ | 1.00 | | | $ | 0.53",
+        "FY 2025 total stockholders’ equity was $62,999 million — 10-K line 892: Total stockholders’ equity | 62,999 | | | 57,568",
+        "FY 2025 cash and cash equivalents were $5,539 million — 10-K line 861: Cash and cash equivalents | $ | 5,539 | | | $ | 3,787",
+        "FY 2025 net long‑term debt (net of current portion) was $2,348 million — 10-K line 880: Long-term debt, net of current portion | 2,348 | | | 1,721",
+        "Q3 2026 revenue was $13,377 million — EX-99.1 line 24: Revenue ($M) | $13,377 | $9,246 | Up 45% | $11,536 | Up 16%",
+        "Q3 2026 operating income was $2,832 million — EX-99.1 line 28: Operating income ($M) | $2,832 | $1,270 | Up 123% | $1,990 | Up 42%",
+        "Q3 2026 net income was $2,428 million — EX-99.1 line 30: Net income ($M) | $2,428 | $1,243 | Up 95% | $2,297 | Up 6%",
+        "Q3 2026 diluted earnings per share was $1.46 — EX-99.1 line 31: Diluted earnings per share | $1.46 | $0.75 | Up 95% | $1.38 | Up 6%",
+        "Q3 2026 Data Center segment revenue was $8.5 billion — EX-99.1 line 43: •Data Center segment revenue was a record $8.5 billion, up 97% year-over-year, driven by strong demand for AMD EPYC™ processors and the launch of AMD Instinct™ MI450 Series GPUs.",
+        "Q3 2026 Client and Gaming segment revenue was $3.7 billion — EX-99.1 line 44: •Client and Gaming segment revenue was $3.7 billion, down 8% year-over-year. Client business revenue was $2.9 billion, up 7% year-over-year, driven by sales of AMD Ryzen™ mobile processors. Gaming business revenue was $773 million, down 40% year-over-year, due to lower semi‑custom and graphics revenue.",
+        "Q3 2026 Embedded segment revenue was $1.1 billion — EX-99.1 line 45: •Embedded segment revenue was $1.1 billion, up 29% year-over-year, led by growth in aerospace and defense, automotive, communications and industrial end markets.",
+        "AMD projects Q4 2026 revenue of approximately $17 billion — EX-99.1 line 70: For the fourth quarter of 2026, AMD expects revenue to be approximately $17 billion, plus or minus 3%."
+      ],
+      "gaps": [
+        "Valuation cannot be performed because no share price, price date, or price source is provided in the filings.",
+        "Peer comparison is not possible because no peer financial data for matching periods are supplied."
+      ],
+      "insight": "Insight: Data Center segment revenue surged 97% YoY to a record $8.5 billion, highlighting it as the primary driver of the strong Q3 2026 performance — EX-99.1 line 43: •Data Center segment revenue was a record $8.5 billion, up 97% year-over-year, driven by strong demand for AMD EPYC™ processors and the launch of AMD Instinct™ MI450 Series GPUs.",
+      "calculator_results": {
+        "revenue_growth_percent": "34.33779329067287182470428544",
+        "operating_margin_percent": "10.66428014665550391177574410",
+        "return_on_average_equity_percent": "7.191022419069894747318918112",
+        "debt_to_equity": "0.05114366894712614485944221337",
+        "free_cash_flow_usd": "6735000000",
+        "price_to_earnings": null,
+        "inputs": {
+          "price_usd_per_share": null,
+          "price_date": null,
+          "price_source": null,
+          "debt_tag": "us-gaap:LongTermDebtNoncurrent"
+        }
+      }
+    },
+    "cited_filing_excerpts": {
+      "10-K": "[Cited filing excerpts; other lines omitted.]\n133: Table of Contents\n134: References in this Annual Report on Form 10-K to “AMD,” “we,” “us,” “management,” “our” or the “Company” mean Advanced Micro Devices, Inc. and our consolidated subsidiaries.\n135: Overview\n136: AMD drives innovation in high performance and AI computing to solve the world’s most important challenges. AMD technology powers billions of experiences across cloud and AI infrastructure, embedded systems, AI PCs and gaming. With a broad portfolio of AI-optimized CPUs, GPUs, networking and software, AMD delivers full-stack solutions that help customers turn data into breakthroughs, with the speed and scale needed for a new era of intelligent computing. Our high-performance product portfolios provide differentiated solutions, including semi-custom System-on-Chip (SoCs), adaptive SoCs and accelerated processing units (APUs). For data centers, we offer AI accelerators, microprocessors (CPUs), graphic processing units (GPUs), data processing units (DPUs), AI Network Interface Cards (AI NICs) and field programmable gate arrays (FPGAs). We offer ultra-low latency networking solutions. We also offer data center rack-scale platform designs that incorporate AMD data center products to meet the growing performance demands of AI supercomputers and machine learning workloads. In client computing, our CPUs, APUs and chipsets for desktops and notebooks deliver performance, efficiency, AI capabilities and modern security features for gamers, creators, consumers and enterprises. AMD was the first company to integrate a dedicated neural processing unit (NPU) on the same SoC as an x86 CPU for AI PCs. By bringing NPU‑accelerated AI capabilities directly into mainstream x86 platforms, we established a differentiated technology footprint that supports a growing ecosystem of AI‑enabled applications and lays the groundwork for the multi‑generation Ryzen™ AI roadmap that continues to expand our leadership. Our GPUs, including discrete GPUs and semi-custom SoCs, are combined with software to power immersive gaming experiences across PCs, game consoles and cloud gaming services. Our embedded computing portfolio delivers high-performance, scalable solutions across CPUs, APUs, FPGAs, System-on-Modules (SOMs) and adaptive SoCs for markets such as automotive, industrial, healthcare, storage and networking with integrated AI processing capabilities.\n137: We develop comprehensive software stacks that include development tools, compilers and drivers to enable our high-performance CPUs, APUs, GPUs and FPGAs. We have a comprehensive and open AI software stack to support the diverse set of AI ecosystems across frameworks, large and small language models and applications. By working closely with customers, we deliver customized solutions that meet their evolving needs, leveraging our broad IP portfolio and leadership in design, integration and advanced packaging. Our investments in technologies such as our custom-ready chiplet platform and AMD Infinity Fabric™ switch position us to maintain our leadership as a custom-design silicon provider of choice.\n138: Our Strategy\n139: We believe AI is shaping the next era of computing and its full potential will be realized when it becomes pervasive across cloud, edge and endpoint devices. With our compute engines, intellectual property, software enablement and deep expertise, AMD is positioned to lead in this next computing era. Our broad portfolio spans supercomputing, cloud, edge, embedded and end devices, providing the unique opportunity to make AMD the end-to-end AI leader.\n146: Our Business\n147: Beginning in the first quarter of fiscal year 2025, we combined the Client and Gaming segments into one reportable segment to align with how we manage our business. All prior period segment data were retrospectively adjusted.\n148: Our three reportable segments are:\n149: •the Data Center segment, which primarily includes AI accelerators, CPUs for servers, GPUs, APUs, DPUs, AI NICs, FPGAs and SoC products for data centers;\n150: •the Client and Gaming segment, which primarily includes CPUs, APUs, chipsets for desktops and notebooks, discrete GPUs, and semi-custom SoC products and development services; and\n151: •the Embedded segment, which primarily includes embedded CPUs, APUs, FPGAs, SOMs, and adaptive SoC products.\n152: From time to time, the Company may also sell or license portions of its IP portfolio.\n153: In addition to these reportable segments, we have an All Other category, which is not a reportable segment.\n154: Data Center Segment\n367: Competition is expected to remain intense, driven by rapid technological change, evolving standards, shifting customer preferences, product obsolescence, and frequent product launches from both established and new competitors. Some of our competitors may possess stronger market positions, larger customer bases, more design wins, and greater financial, sales, marketing, and distribution resources than us. As a result, they may be able to acquire market share or limit our ability to do so, more effectively capitalize on new market opportunities, and transition their products more efficiently than we can. Some competitors are pursuing alternative computing architectures, such as Arm, which could grow the Arm ecosystem and increase competition in consumer, commercial and data center, reducing demand for our products. Additionally, we may encounter competition from customers who internally develop products to support similar AI workloads to those supported by ours.\n368: Our competitors may use their market position and financial resources to market and price their products in a way to dissuade customers from purchasing from us. For example, Intel Corporation (Intel) uses its microprocessor market position to price its products aggressively and target our customers and channel partners with special incentives. These aggressive activities have reduced and may reduce our unit sales and average selling prices for many of our products, adversely affecting our business. Similarly, Nvidia Corporation (Nvidia) leverages its market position in data center GPU, financial resources, and proprietary software ecosystem to promote its systems and influences customers who do business with us. Our competitors’ business practices, including allocation strategies, pricing actions, product mix and introduction schedules, licensing terms, marketing arrangements, product bundling strategies, lack of software inoperability and business acquisitions can limit customers’ ability to choose alternative products, including ours. This may limit our market share and decrease our margins and profitability, which may have a material adverse effect on our business.\n369: In addition, strategic partnerships, acquisitions and business collaborations by and between our competitors may increase competition and adversely affect our business. For example, in September 2025, Nvidia announced a partnership and investment in Intel to partner on new data center and client platform products. This partnership may result in increased competition and pricing pressure for our products or could prevent us from participating in other opportunities, which could materially adversely impact our business, financial condition and margins.\n370: The semiconductor industry is highly cyclical and has experienced severe downturns that have materially adversely affected, and may continue to materially adversely affect, our business in the future.\n371: The semiconductor industry is highly cyclical and has experienced significant downturns, often alongside constant and rapid technological change, wide fluctuations in supply and demand, continuous new product introductions, price erosion and declines in general economic conditions. The growth of AI is further creating pressure on the semiconductor industry to timely design, manufacture and deliver semiconductor products and solutions to meet customer demand for computing power and AI infrastructure. We have incurred substantial losses in previous downturns, due to substantial declines in average selling prices; the cyclical nature of supply and demand imbalances in the semiconductor industry; a decline in demand for end-user products that incorporate our products; and excess inventory levels and periods of inventory adjustment. Such industry-wide fluctuations may materially adversely affect us in the future. Global economic uncertainty and weakness have in the past impacted the semiconductor market as consumers and businesses have deferred purchases, which negatively impacted demand for our products. Our financial performance has been, and may in the future be, negatively affected by these downturns.\n372: The growth of our business is also dependent on continued demand for our products from high-growth adjacent emerging global markets. Our ability to be successful in such markets depends in part on our ability to establish adequate local infrastructure, as well as our ability to cultivate and maintain local relationships in these markets. If demand from these markets is below our expectations, sales of our products may decrease, which would have a material adverse effect on us.\n373: 17\n385: 19\n386: Table of Contents\n387: The loss of a significant customer may have a material adverse effect on us.\n388: We depend on a small number of customers for a substantial portion of our business and we expect that a small number of customers will continue to account for a significant part of our revenue and receivables in the future. If one of our key customers decides to stop buying our products, materially reduces its operations or its demand for our products, or has operations that are materially impaired for a significant period of time such that it is unable to receive or utilize our products, or pay its liabilities, our business would be materially adversely affected.\n389: Economic and market uncertainty may adversely impact our business and operating results.\n390: Uncertain global or regional economic conditions have and may in the future adversely impact our business. Uncertainty in the economic environment or other unfavorable changes in economic conditions, such as inflation, fluctuating interest rates, recession, slowing growth, increased unemployment, tighter credit markets, changes or uncertainty in fiscal monetary or trade policy, implementation of new or increased tariffs, retaliatory tariffs by other countries or other trade restrictions, or currency fluctuations, may negatively impact consumer confidence and spending causing our customers to stop or postpone purchases. During challenging economic times, our current or potential future customers may experience cash flow problems and as a result may modify, delay or cancel plans to purchase our products. Additionally, if our customers are not successful in generating sufficient revenue or are unable to secure financing, they may not be able to pay, or may delay payment of, accounts receivable that they owe us. If current or prospective customers default on or delay payments to us, our earnings and cash flow could be adversely impacted. This risk is heightened as we expect that a small number of customers will continue to account for a substantial part of our revenue. Moreover, our key suppliers may reduce their output or become insolvent, thereby adversely impacting our ability to manufacture our products. Adverse changes in economic conditions could increase costs of memory, equipment, materials or substrates and other supply chain expenses. For example, there is currently an industry-wide memory shortage as the demand for such components has outpaced supply. The price of memory has also increased as a result of the shortage. If we are not able to procure a stable supply of materials, including memory, on an ongoing basis and at reasonable costs to meet our production requirements, we could experience a supply shortage or an increase in production costs, which could negatively impact our gross margin and materially adversely affect our business. Our ability to forecast our operating results, make business decisions and execute our business strategy could be adversely impacted by challenging macroeconomic conditions. In addition, uncertain economic conditions could lead to higher borrowing costs and reduced availability of capital and credit markets, making it more difficult for us to raise funds through borrowings or private or public sales of debt or equity securities. An economic downturn or increased uncertainty could also lead to failures of counterparties including financial institutions and insurers, asset impairments and declines in the value of our financial instruments. If a banking institution in which we hold funds fails or is subject to significant adverse conditions in the financial or credit markets, we could be subject to a risk of loss of all or a portion of such uninsured funds or be subject to a delay in accessing all or a portion of such uninsured funds, which in turn could adversely impact our short-term liquidity and ability to meet our operating expense obligations.\n391: Our operating results are subject to quarterly and seasonal sales patterns.\n399: We have costs, assets and liabilities that are denominated in foreign currencies. As a consequence, movements in exchange rates could cause our foreign currency denominated expenses to increase as a percentage of revenue, affecting our profitability and cash flows. Whenever we believe appropriate, we hedge a portion of our foreign currency exposure to protect against fluctuations in currency exchange rates. We determine our total foreign currency exposure using projections of long-term expenditures for items such as payroll. We cannot assure you that these activities will be effective in reducing foreign exchange rate exposure. Failure to do so could have an adverse effect on our business, financial condition, results of operations and cash flow. In addition, the majority of our product sales are denominated in U.S. dollars. Fluctuations in the exchange rate between the U.S. dollar and the local currency may impact the cost of our products in the local currency for international customers. An appreciation of the U.S. dollar relative to the local currency could reduce sales of our products.\n400: Operational and Technology Risks\n401: We rely on third parties to manufacture our products, and if they are unable to do so on a timely basis in sufficient quantities and using competitive technologies, our business could be materially adversely affected.\n402: We utilize third-party wafer foundries to fabricate the silicon wafers for all of our products. We rely on Taiwan Semiconductor Manufacturing Company Limited (TSMC) for the production of all wafers for microprocessor and GPU products at 7 nanometer (nm) or smaller nodes, and we rely primarily on GLOBALFOUNDRIES Inc. (GF) for wafers for microprocessor and GPU products manufactured at process nodes larger than 7 nm. We also utilize TSMC, United Microelectronics Corporation (UMC) and Samsung Electronics Co., Ltd. for our integrated circuits (IC) in the form of programmable logic devices. We also rely on third-party manufacturers to assemble, test, mark and pack (ATMP) our products. Our third-party package assembly partners are responsible for packaging technology used to fabricate our products. It is important to have reliable relationships with all of these third-party manufacturing suppliers to ensure adequate product supply to respond to customer demand.\n404: 21\n405: Table of Contents\n540: Table of Contents\n541: General Risks\n543: We maintain operations around the world, including in the United States, Canada, Europe, Australia, Latin America and Asia. We rely on third-party wafer foundries in the United States, Europe and Asia. Nearly all product assembly and final testing of our products is performed at third-party operated manufacturing facilities, in China, Malaysia and Taiwan. Our shipping services are provided by third-party subcontractors. We also have international sales operations. International sales, as a percent of net revenue, were 67% for the year ended December 27, 2025. We expect that international sales will continue to be a significant portion of total sales in the foreseeable future. The political, legal and economic risks associated with our worldwide operations include, without limitation: expropriation; changes in a specific country’s or region’s political or economic conditions; changes in tax laws, trade protection measures and import or export licensing requirements and restrictions; imposition of new and increased tariffs; worsening trade relationship between the United States and China (or other countries); volatile global economic conditions, including downturns or recessions in which some competitors may become more aggressive in their pricing practices; difficulties in protecting our intellectual property; difficulties in managing staffing and exposure to different employment practices and labor laws; changes in immigration law and regulations; changes in foreign currency exchange rates; restrictions on transfers of funds and other assets of our subsidiaries between jurisdictions; changes in freight rates; changes to macroeconomic conditions, including interest rates, inflation and recession; transportation restrictions or disruptions; loss or modification of exemptions for taxes and tariffs; and compliance with U.S. laws and regulations related to international operations, including export control and economic sanctions laws and regulations and the Foreign Corrupt Practices Act. Changes in the public perception of the U.S. government in the regions where we operate or plan to operate could also negatively impact our business and results of operations. Geopolitical tensions, such as the Ukraine-Russia, Israel-Hamas and Venezuela conflicts, could escalate and expand, which in turn could have negative impacts on the global economy and financial markets. Also, in addition to restrictions imposed by the United States or China on exports or imports from one another, geopolitical changes between China and Taiwan could disrupt the operations of our Taiwan-based third-party wafer foundries, manufacturing facilities and subcontractors, and materially adversely affect delivery of products and our business, financial condition and/or operating results.\n546: 41\n618: Overview\n619: In 2025, we delivered strong annual revenue growth with net revenue increasing 34% to $34.6 billion, compared to $25.8 billion in 2024. This growth was driven by the performance of our Data Center and Client and Gaming segments. Data Center net revenue of $16.6 billion increased by 32% compared to $12.6 billion in 2024, primarily driven by strong demand for our 5th generation AMD EPYC™ processors and AMD Instinct™ MI350 Series GPUs. Client and Gaming segment net revenue of $14.6 billion in 2025 increased by 51% compared to $9.6 billion in 2024, primarily driven by strong demand for our AMD Ryzen™ processors, semi-custom game consoles SoCs and Radeon™ gaming GPUs. The increase in annual net revenue was partially offset by a decrease in net revenue in our Embedded segment. Embedded net revenue of $3.5 billion decreased by 3% compared to net revenue of $3.6 billion in 2024, as certain end market demand remained mixed.\n803: 2024 | | December 30,\n804: 2023\n805: (In millions, except per share amounts)\n806: Net revenue | $ | 34,639 | | | $ | 25,785 | | | $ | 22,680\n816: Operating income | 3,694 | | | 1,900 | | | 401\n824: Net income | $ | 4,335 | | | $ | 1,641 | | | $ | 854\n825: Earnings per share\n831: Diluted earnings per share | $ | 2.65 | | | $ | 1.00 | | | $ | 0.53\n859: ASSETS\n861: Cash and cash equivalents | $ | 5,539 | | | $ | 3,787\n880: Long-term debt, net of current portion | 2,348 | | | 1,721\n892: Total stockholders’ equity | 62,999 | | | 57,568\n1150: Data Center | $ | 16,635 | | | $ | 12,579 | | | $ | 6,496",
+      "EX-99.1": "[Cited filing excerpts; other lines omitted.]\n16: AMD Reports Third Quarter 2026 Financial Results\n17: AMD delivers record quarter as Data Center segment revenue grows 97% year-over-year, driven by record sales of AMD Instinct GPUs and AMD EPYC CPUs\n18: SANTA CLARA, Calif. ― November 3, 2026 ― AMD (NASDAQ:AMD) today announced financial results for the third quarter of 2026. Third quarter revenue was $13.4 billion, gross margin was 54%, operating income was $2.8 billion, net income was $2.4 billion and diluted earnings per share was $1.46. On a non-GAAP(*) basis, gross margin was 56%, operating income was $3.9 billion, net income was $3.5 billion and diluted earnings per share was $2.09.\n19: “We delivered a record quarter with revenue exceeding the high end of our guidance as Data Center segment sales nearly doubled year-over-year,” said Dr. Lisa Su, AMD chair and CEO. “Demand for our Instinct and EPYC products continued to strengthen, and we expect growth to accelerate further in the fourth quarter as we scale Helios and ‘Venice’ production. With our leadership product portfolio and deep customer and supply chain relationships, we are confident in our ability to sustain very strong revenue growth and expanding profitability over the coming years.”\n20: “Third quarter revenue grew 45% year-over-year to a record $13.4 billion, while non-GAAP earnings per share grew 74%, demonstrating the significant operating leverage in our business model as our Data Center business drives scale,” said Jean Hu, AMD executive vice president, chief financial officer and treasurer. “Our fourth-quarter outlook reflects accelerating revenue and earnings growth, driven by strong demand across our Data Center portfolio.”\n21: 1\n22: GAAP Quarterly Financial Results\n23: Q3'26 | Q3'25 | Y/Y | Q2'26 | Q/Q\n24: Revenue ($M) | $13,377 | $9,246 | Up 45% | $11,536 | Up 16%\n25: Gross profit ($M) | $7,210 | $4,780 | Up 51% | $6,203 | Up 16%\n26: Gross margin | 54% | 52% | Up 2 ppts | 54% | Flat\n27: Operating expenses ($M) | $4,378 | $3,510 | Up 25% | $4,213 | Up 4%\n28: Operating income ($M) | $2,832 | $1,270 | Up 123% | $1,990 | Up 42%\n29: Operating margin | 21% | 14% | Up 7 ppts | 17% | Up 4 ppts\n30: Net income ($M) | $2,428 | $1,243 | Up 95% | $2,297 | Up 6%\n31: Diluted earnings per share | $1.46 | $0.75 | Up 95% | $1.38 | Up 6%\n32: Non-GAAP(*) Quarterly Financial Results\n33: Q3'26 | Q3'25 | Y/Y | Q2'26 | Q/Q\n34: Revenue ($M) | $13,377 | $9,246 | Up 45% | $11,536 | Up 16%\n40: Net income ($M) | $3,471 | $1,965 | Up 77% | $2,760 | Up 26%\n41: Diluted earnings per share | $2.09 | $1.20 | Up 74% | $1.66 | Up 26%\n42: Segment Summary\n43: •Data Center segment revenue was a record $8.5 billion, up 97% year-over-year, driven by strong demand for AMD EPYC™ processors and the launch of AMD Instinct™ MI450 Series GPUs.\n44: •Client and Gaming segment revenue was $3.7 billion, down 8% year-over-year. Client business revenue was $2.9 billion, up 7% year-over-year, driven by sales of AMD Ryzen™ mobile processors. Gaming business revenue was $773 million, down 40% year-over-year, due to lower semi-custom and graphics revenue.\n45: •Embedded segment revenue was $1.1 billion, up 29% year-over-year, led by growth in aerospace and defense, automotive, communications and industrial end markets.\n46: Recent Highlights\n47: •AMD solutions and software are powering superintelligence infrastructure at scale:\n48: ◦Anthropic, Meta, Microsoft, OpenAI and Oracle Cloud Infrastructure are running models and workloads on the first AMD Helios™ rackscale solutions, powered by AMD Instinct MI450 Series GPUs and 6th Gen AMD EPYC CPUs.\n49: ◦HPE announced that Vultr will deploy the first AMD Helios by HPE systems.\n50: ◦Oracle Cloud Infrastructure announced its OCI Compute E7 cloud compute instances will be powered by 6th Gen AMD EPYC CPUs, supporting enterprise applications and the CPU services surrounding models.\n51: 2\n52: ◦AMD introduced the AMD Helion reference architecture, an open, flexible blueprint for building rack-scale agentic systems that lets customers configure the mix of CPUs and GPUs based on their workloads.\n53: ◦AMD ROCm™ 10 was released, bringing AI-native developer experiences to AMD platforms with ROCm.AI, along with performance improvements and updated libraries, compilers, frameworks, tools and model support.\n54: ◦The EuroHPC JU selected AMD Instinct MI430X GPUs and 6th Gen AMD EPYC processors to power the LUMI-AI supercomputer.\n55: ◦Google Cloud and Microsoft announced general availability of storage-optimized cloud instances powered by 5th Gen AMD EPYC CPUs.\n56: •AMD is expanding its capabilities across the full superintelligence stack through strategic acquisitions:\n57: ◦AMD announced an agreement to acquire World Labs, bringing leading model research expertise to AMD to help shape superintelligence infrastructure and strengthen the open ecosystem.\n58: ◦AMD announced an agreement to acquire Taalas, adding specialized inference silicon technology to further differentiate AMD system-level solutions and deliver breakthrough inference performance and efficiency.\n59: •AMD advanced its adaptive and embedded portfolio and expanded its role in physical AI systems:\n60: ◦AMD began sampling the AMD Versal™ AI Core XQRVC1902 space-grade adaptive SoC designed to support missions lasting up to 15 years.\n61: ◦Kodiak AI announced that its next generation autonomous truck platform is powered by AMD EPYC processors.\n62: ◦AMD introduced AMD Ross™, an agentic tool for embedded system design that helps customers accelerate time to market and improve performance for AMD embedded solutions.\n63: •AMD expanded its PC offerings for local agentic superintelligence and gaming:\n64: ◦The AMD Ryzen™ AI Halo platform powered by Ryzen™ AI Max PRO 400 Series processors is now available, bringing the performance, memory and software ecosystem developers and creators need to build and run models locally.\n65: ◦HP, Lenovo, Framework and GMKtec expanded availability of systems powered by AMD Ryzen™ AI Max PRO 400 Series processors.\n67: Current Outlook\n68: AMD’s outlook statements are based on current expectations. The following statements are forward-looking and actual results could differ materially depending on market conditions and the factors set forth under “Cautionary Statement” below.\n69: 3\n70: For the fourth quarter of 2026, AMD expects revenue to be approximately $17 billion, plus or minus 3%. The mid-point of the revenue range represents year-over-year growth of approximately 66% and a sequential increase of approximately 27%. Non-GAAP gross margin is expected to be approximately 55%.\n71: AMD Teleconference\n72: AMD will hold a conference call at 2:00 p.m. PT (5:00 p.m. ET) today to discuss its third quarter 2026 financial results. AMD will provide a real-time audio broadcast of the teleconference on the Investor Relations page of its website at www.amd.com.\n73: 4"
+    }
+  },
+  "expected_output": "Return a recommendation, a thesis without digits that weighs the evidence on both sides, one calculator key and risks. A risk that states a number must end with \" — 10-K line 913: <exact text of that line>\" (document 10-K, 10-Q or EX-99.1, no brackets). The Insight may contain a sourced number. Also return why_this_rating: why this recommendation and not the neighbouring ones (for Hold, why not Buy and why not Sell; for Buy or Sell, why not Hold), and rating_triggers: two to four conditions, each beginning \"Upgrade to\" or \"Downgrade to\" and naming a calculator result or analyst finding, that would change the recommendation. Use words, not digits, in both. End with an insight field containing exactly one line: \"Insight: <one supported claim> — <10-K, 10-Q, 8-K or EX-99.1> line <number>: <exact quote>\". The claim must add more than a figure repeated from the release first paragraph. If no evidence supports such a claim, use an empty insight field and explain the gap."
+}
