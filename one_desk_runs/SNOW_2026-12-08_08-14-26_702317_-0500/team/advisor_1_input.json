@@ -1,0 +1,234 @@
+{
+  "task": "Synthesize the specialist evidence into an investment view.",
+  "context": {
+    "research": {
+      "claims": [
+        {
+          "section": "Overview",
+          "claim": "Overview – Business model: Snowflake positions its platform as a cloud‑based AI Data Cloud that enables customers to consolidate data and apply AI, with revenue generated from consumption of compute, storage and data‑transfer resources.",
+          "document": "10-K",
+          "line": 171,
+          "quote": "We believe that a cloud computing platform that puts data and artificial intelligence (AI) at its core will offer great benefits to organizations by allowing them to realize the value of the data that powers their businesses."
+        },
+        {
+          "section": "Overview",
+          "claim": "Management describes the platform’s three‑layer architecture that provides dedicated compute resources, secure AI services, and a globally interconnected experience.",
+          "document": "10-K",
+          "line": 174,
+          "quote": "The compute layer provides dedicated resources to enable users to simultaneously access common data sets for many use cases with minimal latency."
+        },
+        {
+          "section": "Overview",
+          "claim": "The cloud services layer enables secure use of AI within applications, tools, and processes.",
+          "document": "10-K",
+          "line": 174,
+          "quote": "The cloud services layer enables users to securely use AI within applications, tools, and processes."
+        },
+        {
+          "section": "Overview",
+          "claim": "Snowflake’s platform is deployed across three major public clouds and 53 regional locations worldwide.",
+          "document": "10-K",
+          "line": 195,
+          "quote": "Our platform is available on three major public clouds across 53 regional deployments around the world."
+        },
+        {
+          "section": "Overview",
+          "claim": "As of January 31 2026, Snowflake served 13,328 customers, up from 10,996 a year earlier.",
+          "document": "10-K",
+          "line": 180,
+          "quote": "As of January 31, 2026, we had 13,328 total customers, increasing from 10,996 customers as of January 31, 2025."
+        },
+        {
+          "section": "Overview",
+          "claim": "The company holds more than 1,050 U.S. patents and 320 pending U.S. applications, plus over 150 foreign patents.",
+          "document": "10-K",
+          "line": 359,
+          "quote": "As of January 31, 2026, we held more than 1,050 issued U.S. patents and had more than 320 U.S. patent applications pending. We also held more than 150 issued patents in foreign jurisdictions."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Market Positioning – Product revenue grew 45% YoY to $1.68 billion in Q3 FY2027.",
+          "document": "EX-99.1",
+          "line": 9,
+          "quote": "Product revenue of $1.68 billion in the third quarter, representing 45% year-over-year growth"
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Net revenue retention reached 129% in the quarter, indicating expansion within existing accounts.",
+          "document": "EX-99.1",
+          "line": 12,
+          "quote": "Net revenue retention rate of 129%"
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "The number of customers with >$1 M trailing 12‑month product revenue rose 32% YoY to 906.",
+          "document": "EX-99.1",
+          "line": 13,
+          "quote": "906 customers with trailing 12-month product revenue greater than $1 million, representing 32% year-over-year growth"
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Forbes Global 2000 customer count increased to 841, underscoring penetration of large enterprises.",
+          "document": "EX-99.1",
+          "line": 14,
+          "quote": "841 Forbes Global 2000 customers"
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Remaining performance obligations rose 21% YoY to $9.57 billion, reflecting future contract revenue.",
+          "document": "EX-99.1",
+          "line": 15,
+          "quote": "Remaining performance obligations of $9.57 billion, representing 21% year-over-year growth"
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Management attributes growth to AI momentum, citing CoWork expansion to over 8,500 accounts and new enterprise use cases.",
+          "document": "EX-99.1",
+          "line": 19,
+          "quote": "AI Momentum: CoWork expanded to over 8,500 accounts(1), adding more than 2,700 accounts(1) in the quarter. Customers like AMC Global Media and Chipotle are putting Snowflake AI to work across their businesses."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Strategic partnerships expanded: a multi‑billion‑dollar Azure commitment, $3 billion AWS Marketplace volume, and Oracle becoming the first hyperscaler to offer Snowflake as a service.",
+          "document": "EX-99.1",
+          "line": 20,
+          "quote": "Announced an expanded collaboration with Microsoft, including a multi-billion dollar commitment in Azure spend over approximately five years, reflecting the accelerating customer demand for data and AI on Snowflake running on Azure. Surpassed $3 billion in annual AWS Marketplace transactions with a lifetime total contract value of more than $8.6 billion. Oracle will become the first hyperscaler to offer Snowflake as a first-party service on OCI, complementing Snowflake’s existing cloud provider offerings."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Product velocity: over 480 new capabilities launched in the first three quarters of FY2027, a 32% YoY increase.",
+          "document": "EX-99.1",
+          "line": 21,
+          "quote": "Launched over 480 product capabilities to general availability in the first three quarters of fiscal 2027, up 32% year-over-year, including Postgres Data Mirroring and Snowflake App Runtime."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Total revenue for FY2026 was $4.7 billion, with the majority recognized under capacity arrangements.",
+          "document": "10-K",
+          "line": 1236,
+          "quote": "The Company’s total revenue for the year ended January 31, 2026 was $4.7 billion, of which a significant portion is recognized under capacity arrangements."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Net revenue retention reported as 125% for FY2026, 126% for FY2025, and 133% for FY2024.",
+          "document": "10-K",
+          "line": 859,
+          "quote": "Net revenue retention rate(4) | 125 | % | | 126 | % | | 133 | %"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Future Developments – Guidance projects product revenue of $1.719‑$1.724 billion for Q4 FY2027 (40‑41% YoY growth).",
+          "document": "EX-99.1",
+          "line": 28,
+          "quote": "Product revenue of $1,719 million to $1,724 million, representing 40% to 41% year-over-year growth"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Management expects non‑GAAP product gross margin of 73.5% and non‑GAAP operating margin of 15.0% for FY2027.",
+          "document": "EX-99.1",
+          "line": 33,
+          "quote": "Non-GAAP product gross margin(2) of 73.5%"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Risk disclosure highlights reliance on AWS, Azure, and GCP infrastructure, exposing Snowflake to multi‑cloud operational risk.",
+          "document": "10-K",
+          "line": 380,
+          "quote": "our platform currently operates on public cloud infrastructure provided by Amazon Web Services (AWS), Microsoft Azure (Azure), and Google Cloud Platform (GCP)"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Risks include potential security incidents, competitive pressure, and uncertainty around AI adoption rates.",
+          "document": "10-K",
+          "line": 86,
+          "quote": "our ability to compete effectively in a continually evolving market in which enterprises are increasingly adopting AI to perform core functions and significant disruption is being driven by AI"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Judgment – Recommendation: deepen integration with Microsoft Azure to leverage the multi‑billion‑dollar spend commitment and accelerate consumption on Azure‑hosted Snowflake workloads. Hypothesis: stronger Azure integration will increase Azure‑hosted consumption and boost product revenue; testing would require tracking Azure‑specific consumption growth versus other cloud providers.",
+          "document": "EX-99.1",
+          "line": 20,
+          "quote": "Announced an expanded collaboration with Microsoft, including a multi-billion dollar commitment in Azure spend over approximately five years"
+        }
+      ],
+      "gaps": [
+        "The filing does not provide third‑party verification for the net‑revenue‑retention figure of 125 % (line 859).",
+        "No independent data is supplied to substantiate the claim that the platform “requires near‑zero infrastructure maintenance” (line 173).",
+        "The statement that the AI Data Cloud will continue to grow because of network effects (line 179) is a forward‑looking belief with no supporting market data in this section.",
+        "No external evidence is given for the performance or adoption of product launches such as Snowpark Container Services, Snowflake Intelligence or Snowflake Postgres (lines 175, 208‑210).",
+        "The description of “high availability” (line 261) and “ACID‑compliant transactional integrity” (line 264) are technical claims without accompanying metrics or audit results.",
+        "Lines 809‑810 reference the ‘Key Business Metrics’ tables and a GAAP‑to‑non‑GAAP reconciliation that are not included in the excerpt; full verification cannot be performed.",
+        "Line 819 states that “deferred revenue is not a meaningful indicator of future revenue,” which is a management belief without supporting quantitative evidence.",
+        "Lines 820‑822 cite a net revenue retention rate as evidence of customer growth, but underlying raw usage data are not provided.",
+        "Lines 925‑928 report operating loss and loss before income taxes, but the underlying drivers are not fully broken out.",
+        "Lines 382‑390 enumerate competitive pressures and new product features but provide no market‑share data or performance metrics.",
+        "10-K Item 1: The filing does not provide third‑party verification for the net‑revenue‑retention figure of 125 % (line 180).",
+        "10-K Item 1: No independent data is supplied to substantiate the claim that the platform “requires near‑zero infrastructure maintenance” (line 173).",
+        "10-K Item 1: The statement that the AI Data Cloud will continue to grow because of network effects (line 179) is a forward‑looking belief with no supporting market data in this section.",
+        "10-K Item 1: No external evidence is given for the performance or adoption of product launches such as Snowpark Container Services, Snowflake Intelligence or Snowflake Postgres (lines 175, 208‑210).",
+        "10-K Item 1: The description of “high availability” (line 261) and “ACID‑compliant transactional integrity” (line 264) are technical claims without accompanying metrics or audit results.",
+        "10-K Item 1: 15 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 1A: Lines 378‑379 discuss limited visibility into future financial position; the filing does not provide quantitative measures of that limitation – gap in evidence of the magnitude of uncertainty.",
+        "10-K Item 1A: Lines 380‑381 state expectations that costs and expenses will continue to increase; no supporting schedule or forecast is presented – gap in forward‑looking cost projections.",
+        "10-K Item 1A: Lines 382‑390 enumerate competitive pressures and new product features (e.g., AI Technology) but provide no market‑share data or performance metrics – gap in evidence of competitive impact.",
+        "10-K Item 1A: Lines 397‑401 discuss the need to continue innovating on AI, data formats, and platform capabilities; the filing does not include concrete R&D milestones or timelines – gap in verification of innovation plan.",
+        "10-K Item 1A: Lines 425‑429 describe potential service‑level commitment failures and related financial impacts, but no specific penalty clauses or historical frequency are disclosed – gap in quantifying exposure.",
+        "10-K Item 1A: Lines 531‑548 list numerous international regulatory risks (data localization, AI regulations, etc.) without indicating which jurisdictions currently impose binding obligations – gap in concrete regulatory exposure.",
+        "10-K Item 1A: 7 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 7: Lines 809‑810 reference the ‘Key Business Metrics’ tables and a GAAP‑to‑non‑GAAP reconciliation that are not included in the excerpt; the actual tables are missing, so full verification of the non‑GAAP discussion cannot be performed.",
+        "10-K Item 7: Line 819 states that “deferred revenue is not a meaningful indicator of future revenue,” which is a management belief without supporting quantitative evidence in the provided text.",
+        "10-K Item 7: Lines 820‑822 cite a net revenue retention rate as evidence of customer growth, but the calculation methodology is described in a later “Net Revenue Retention Rate” section (lines 874‑875) which is present; however, any underlying raw usage data are not provided.",
+        "10-K Item 7: Line 822 mentions “for the fiscal year ended January 31, 2026 compared to the fiscal year ended January 31, 2025” – the comparative detail for FY 2025 is present, but the FY 2024 context is only partially provided (tables include FY 2024 data but narrative comparison is absent).",
+        "10-K Item 7: Lines 870‑874 discuss the conceptual basis for net revenue retention; while the definition is provided, actual customer‑level data that underpin the rate are not included.",
+        "10-K Item 7: Lines 925‑928 outline cost of revenue components (e.g., third‑party cloud infrastructure expenses, personnel), but specific dollar amounts for each component are not enumerated in the excerpt.",
+        "10-K Item 7: Lines 952‑956 report operating loss and loss before income taxes, but the underlying drivers (e.g., specific expense line items) are not fully broken out beyond what is shown in later expense tables.",
+        "10-K Item 7: 27 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 8: Lines 1236‑1237 contain management’s description of revenue recognition; independent verification of the underlying consumption data is not provided in this excerpt.",
+        "10-K Item 8: Lines 1235‑1239 describe the auditor’s critical‑audit‑matter determination; the underlying audit work‑papers are not included, so the basis for the judgment cannot be independently confirmed from the text.",
+        "10-K Item 8: Lines 1660‑1663 outline the company’s revenue‑recognition policy for capacity and on‑demand arrangements; the actual contract terms or consumption metrics are not disclosed, leaving a gap in evidentiary support for the policy description.",
+        "10-K Item 8: 8 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 8: The item exceeded the input limit; later lines were not analyzed."
+      ],
+      "insight": "Insight: Snowflake’s AI‑focused CoWork product expanded to over 8,500 accounts in the quarter, directly adding new users and workloads to the platform — EX-99.1 line 19: AI Momentum: CoWork expanded to over 8,500 accounts(1), adding more than 2,700 accounts(1) in the quarter."
+    },
+    "financial": {
+      "observations": [
+        "Total revenue for FY 2026 was $4.7 billion — 10-K line 1236: The Company’s total revenue for the year ended January 31, 2026 was $4.7 billion",
+        "Cash and cash equivalents at January 31, 2026 were $2,828,163 (in thousands) — 10-K line 1251: Cash and cash equivalents | $ | 2,828,163",
+        "Total Snowflake Inc. stockholders’ equity at January 31, 2026 was $1,924,102 (in thousands) — 10-K line 1285: Total Snowflake Inc. stockholders’ equity | 1,924,102",
+        "Net revenue retention rate for FY 2026 was 125 % — 10-K line 859: Net revenue retention rate(4) | 125 | % | | 126 | % | | 133 | %",
+        "Remaining performance obligations as of January 31, 2026 were approximately $9.8 billion — 10-K line 1798: As of January 31, 2026, the Company’s RPO was approximately $9.8 billion, of which the Company expects approximately 46% to be recognized as revenue in the 12 months ending January 31, 2027 based on historical customer consumption patterns.",
+        "Product revenue for the third quarter of fiscal 2027 was $1,681.7 million — EX-99.1 line 49: Product revenue | $1,681.7 | 45 | %",
+        "Net revenue retention rate in the third quarter of fiscal 2027 was 129 % — EX-99.1 line 12: •Net revenue retention rate of 129%"
+      ],
+      "gaps": [
+        "The filing does not break out the specific expense items (e.g., stock‑based compensation, cloud‑infrastructure costs) that contributed to the GAAP operating loss of $1.435 billion reported in the 10‑K; the driver narrative is missing.",
+        "No quantitative evidence is provided for the forward‑looking statement that AI product momentum will sustain growth; adoption rates for CoCo and CoWork are described qualitatively only.",
+        "The net‑revenue‑retention figures (125 % FY 2026, 129 % Q3 FY 2027) lack third‑party verification or raw usage data to substantiate the calculation.",
+        "The impact of the multi‑billion‑dollar Azure spend commitment on future revenue or cash flow is mentioned but no schedule or forecast is disclosed.",
+        "Deferred revenue and RPO amounts are presented, but the filing does not explain the timing assumptions that convert RPO to recognized revenue, leaving an evidentiary gap for future revenue visibility.",
+        "The release cites product‑revenue growth percentages (45 % YoY) without providing the underlying prior‑period absolute numbers in the same excerpt."
+      ],
+      "insight": "The quarter‑over‑quarter increase in net revenue retention to 129 % indicates that existing customers are expanding their consumption, a sign of durable growth beyond the headline product‑revenue figure — EX-99.1 line 12: •Net revenue retention rate of 129%",
+      "calculator_results": {
+        "revenue_growth_percent": "29.16256250006893896860684823",
+        "operating_margin_percent": "-30.64008423666711785319472086",
+        "return_on_average_equity_percent": "-54.08641822116879442879218266",
+        "debt_to_equity": null,
+        "free_cash_flow_usd": "1120314000",
+        "price_to_earnings": null,
+        "inputs": {
+          "price_usd_per_share": null,
+          "price_date": null,
+          "price_source": null,
+          "debt_tag": null
+        }
+      }
+    },
+    "cited_filing_excerpts": {
+      "10-K": "[Cited filing excerpts; other lines omitted.]\n168: Table of Contents\n169: PART I\n170: ITEM 1. BUSINESS\n171: We believe that a cloud computing platform that puts data and artificial intelligence (AI) at its core will offer great benefits to organizations by allowing them to realize the value of the data that powers their businesses. By offering rich primitives for data and applications, we believe that we can create a data connected world where organizations have seamless access to explore, share, and unlock the value of data. Our vision is a world where data and AI turn possibilities into reality. To realize this vision, we deliver the AI Data Cloud, a network where Snowflake customers, partners, developers, data providers, and data consumers can break down data silos and derive value from a growing number of data sets in secure, governed, and compliant ways.\n172: Our platform is the innovative technology that powers the AI Data Cloud, enabling customers to consolidate data into a single source of truth to drive meaningful insights, apply AI to solve business problems, build data applications, and share data and data products. We provide our platform through a customer-centric, consumption-based business model.\n173: Snowflake solves the decades-old problem of data silos and data governance. Leveraging the elasticity and performance of the public cloud, our platform enables customers to unify and query data to support a wide variety of use cases. It also provides frictionless and governed data access so users can securely share data inside and outside of their organizations, generally without copying or moving the underlying data. As a result, customers can blend existing data with new data for broader context, augment data science efforts, and create new monetization streams. Delivered as a service, our platform requires near-zero infrastructure maintenance, enabling customers to focus on deriving value from their data rather than managing infrastructure.\n174: Our cloud-native architecture includes three independently scalable but logically integrated layers across storage, compute, and cloud services. The storage layer ingests massive amounts and varieties of structured, semi-structured, and unstructured data. The compute layer provides dedicated resources to enable users to simultaneously access common data sets for many use cases with minimal latency. Within the compute layer, users can clean and prepare their data, including any required metadata and business semantics, to create governed, unified data records that are AI ready and are written back to the storage layer. The cloud services layer enables users to securely use AI within applications, tools, and processes. This architecture is built on three major public clouds across 53 regional deployments around the world. These deployments are generally interconnected to deliver the AI Data Cloud, enabling a consistent, global user experience.\n175: Our platform supports a wide range of product categories that enable our customers’ most important business objectives, including analytics, data engineering, AI, and applications and collaboration. We are committed to expanding our platform’s product features and use cases and supporting developers in building their applications and businesses. Many of our product features help power multiple product categories. In 2021, we launched Snowpark for Java and Scala to allow developers to build in the language of their choice, and in 2022 we added support for Python. Snowpark brings the power of Python and Java to our platform and complements many use cases for our customers across several product categories, including data engineering and AI. In 2023, we launched Snowpark Container Services, a fully managed container platform designed to facilitate the deployment, management, and scaling of containerized applications and AI models within our ecosystem. Snowpark Container Services are used in several of our product categories, including AI and applications. In 2024 and 2025, we announced and then launched Snowflake Intelligence within our AI product category, to enable our customers to create data agents, empowering business users to take actions on structured and unstructured data without the need for technical knowledge or coding skills. In 2025 and 2026, we announced and then launched Snowflake Postgres within our new transactions product category, a fully managed Postgres offering that enables customers to consolidate application and analytical data onto a single platform and build context-aware AI agents, deliver rich personalization and run powerful low latency analytics. We continue to invest in our Native Application program to help companies build, operate, and market applications in the AI Data Cloud by supporting developers across all stages of the application journey.\n176: We have an industry-vertical focus, which allows us to go to market with tailored business solutions. For example, we have launched the AI Data Cloud for Financial Services, Advertising, Media and Entertainment, Retail & Consumer Goods, Healthcare & Life Sciences, Manufacturing, Technology, Telecom, Travel & Hospitality, and the Public Sector. Each of these brings together Snowflake’s platform capabilities with industry-specific partner solutions and datasets to drive business growth and deliver improved experiences and insights.\n177: 7\n178: Table of Contents\n179: Our business benefits from powerful network effects. The AI Data Cloud will continue to grow as organizations move their siloed data from cloud-based repositories and on-premises data centers to the AI Data Cloud. The more customers adopt our platform, the more data can be exchanged with other Snowflake customers, partners, data providers, and data consumers, enhancing the value of our platform for all users. We believe this network effect will help us drive our vision of the AI Data Cloud.\n180: Our platform is used globally by organizations of all sizes across a broad range of industries. As of January 31, 2026, we had 13,328 total customers, increasing from 10,996 customers as of January 31, 2025. As of January 31, 2026, our customers included 790 of the Forbes Global 2000, based on the 2025 Forbes Global 2000 list, and those customers contributed approximately 43% of our revenue for the fiscal year ended January 31, 2026. Our Forbes Global 2000 customer count is subject to adjustments for annual updates to the Global 2000 list by Forbes, as well as acquisitions, consolidations, spin-offs, and other market activity with respect to such customers, and we present our Forbes Global 2000 customer count for historical periods reflecting these adjustments. As our customers experience the benefits of our platform, they typically expand their usage significantly, as evidenced by our net revenue retention rate, which was 125% as of January 31, 2026. The number of customers that contributed more than $1 million in trailing 12-month product revenue increased from 576 to 733 as of January 31, 2025 and 2026, respectively. See the section titled “Management’s Discussion and Analysis of Financial Condition and Results of Operations” for how we determine our customer count.\n181: For the fiscal years ended January 31, 2026, 2025, and 2024, our revenue was $4.7 billion, $3.6 billion, and $2.8 billion, respectively, representing year-over-year growth of 29% in each period. Our net loss was $1.3 billion, $1.3 billion, and $838.0 million for the fiscal years ended January 31, 2026, 2025, and 2024, respectively.\n182: The Rise of the AI Data Cloud\n183: Data exists everywhere, but is often held hostage in silos by machines, applications, networks, and clouds. To access the value of this data, organizations are undergoing massive digital transformation initiatives, and data is driving operations for many modern enterprises. In an effort to mobilize data, companies have invested billions of dollars in disparate on-premises systems, infrastructure clouds, and application clouds. Yet, there are a myriad of challenges associated with legacy data solutions and the data silo problem persists.\n192: •Optimized price-performance. Our platform uses advanced optimizations to efficiently access only the data required to deliver the desired results. It delivers speed without the need for tuning or the expense of manually organizing data prior to use. Organizations can adjust their consumption to precisely match their needs, always optimizing for price-performance.\n193: •Easy to use. Our platform can be up and running in seconds and is priced based on a consumption-based business model, reducing hidden costs and helping ensure that customers pay only for what they use. Snowpark, our developer framework, allows developers to interact with Snowflake through various popular programming languages, including Python. This, combined with our familiar SQL-based programming model and query language, provides choice for organizations without governance tradeoffs and saves time and costs to learn new skills or hire specialized analysts or data scientists.\n194: •Delivered as a service with no overhead. Our platform is delivered as a service, eliminating the cost, time, and resources associated with managing underlying infrastructure. We deliver automated platform updates regularly with minimal planned downtime, eliminating expensive and time-consuming version and patch management. This gives customers the ability to consume more data at a lower total cost of ownership compared with other solutions.\n195: •Multi-cloud and multi-region. Our platform is available on three major public clouds across 53 regional deployments around the world. These deployments are generally interconnected to provide a global and consistent user experience.\n196: •Seamless and secure collaboration. Our platform enables governed and secure sharing of live data within an organization and externally across customers and partners, generally without copying or moving the underlying data. When sharing data across regions and public clouds, our platform allows customers to easily replicate data and maintain a single source of truth. Our platform also enables organizations to securely share and monetize data products.\n197: Key Benefits to Our Customers\n198: Our platform enables customers to:\n356: •Global Benefits & Development: We provide comprehensive benefits tailored to local markets that meet or exceed statutory requirements. Beyond financial rewards, we invest in our human capital through structured career development and growth opportunities.\n357: Intellectual Property\n358: Intellectual property rights are important to the success of our business. We rely on a combination of patent, copyright, trademark, and trade secret laws in the United States and other jurisdictions, as well as license agreements, confidentiality procedures, non-disclosure agreements with third parties, and other contractual protections, to protect our intellectual property rights, including our proprietary technology, software, know-how, and brand. We use open-source software in our platform.\n359: As of January 31, 2026, we held more than 1,050 issued U.S. patents and had more than 320 U.S. patent applications pending. We also held more than 150 issued patents in foreign jurisdictions. As of January 31, 2026, we held more than 45 registered trademarks in the United States, and also held more than 800 registered or protected trademarks in foreign jurisdictions. We continually review our development efforts to assess the existence and patentability of new intellectual property.\n360: Although we rely on intellectual property rights, including patents, copyrights, trademarks, and trade secrets, as well as contractual protections to establish and protect our proprietary rights, we believe that factors such as the technological and creative skills of our personnel, creation of new services, features and functionality, and frequent enhancements to our platform are more essential to establishing and maintaining our technology leadership position.\n361: We control access to and use of our proprietary technology and other confidential information through the use of internal and external controls, including technical controls and contractual protections with employees, contractors, customers, and partners. We require our employees, consultants, and other third parties to enter into confidentiality and proprietary rights agreements, and we control and monitor access to our software, documentation, proprietary technology, and other confidential information. Our policy is to require all employees and independent contractors to sign agreements assigning to us any inventions, trade secrets, works of authorship, developments, processes, and other intellectual property generated by them on our behalf and under which they agree to protect our confidential information. In addition, we generally enter into confidentiality agreements with our customers and partners. See the section titled “Risk Factors” for a more comprehensive description of risks related to our intellectual property.\n362: Government Regulation\n377: We may not have visibility into our future financial position and results of operations.\n378: Customers generally consume our platform by using compute, storage, and/or data transfer resources. Unlike a subscription-based business model, in which revenue is recognized ratably over the term of the subscription, we generally recognize revenue on consumption. Because our customers have flexibility in the timing of their consumption, we do not have the visibility into the timing of revenue recognition that a typical subscription-based software company has. Customer consumption fluctuates from time to time, and there is a risk that customers will consume our platform at lower levels than we expect, including in response to new software releases or hardware improvements that may make our platform more efficient, adverse macroeconomic conditions, or holidays. Unexpected fluctuations in customer consumption may cause actual results to differ from our forecasts. As a result, our results of operations in a given period should not be relied upon as indicative of future performance.\n379: We have a history of operating losses and may not achieve or sustain profitability in the future.\n380: We have experienced net losses in each period since inception. We generated net losses of $1.3 billion, $1.3 billion and $838.0 million for the fiscal years ended January 31, 2026, 2025 and 2024, respectively. As of January 31, 2026 and 2025, we had an accumulated deficit of $9.5 billion and $7.3 billion, respectively. We expect our costs and expenses to continue to increase in future periods. In particular, we intend to continue to invest significant resources to further develop our platform, expand our research and development teams, retain our employees, and acquire other businesses, including in the areas of data science, AI, and machine learning. We have also entered and may in the future enter into new customer consumption arrangements, and have invested and may continue to invest in new product areas, that are complex and costly and whose adoption and usage are unpredictable. These activities may lead to increased fluctuations in our revenue and lower profit margins. In addition, our platform currently operates on public cloud infrastructure provided by Amazon Web Services (AWS), Microsoft Azure (Azure), and Google Cloud Platform (GCP), and our costs and gross margins are significantly influenced by the prices we are able to negotiate with these public cloud providers, which in certain cases are also our competitors. If we fail to meet any minimum commitments under our third-party cloud infrastructure agreements, we may be required to pay the difference, and our results of operations could be negatively impacted. We will also incur increased general and administrative expenses associated with our growth, including costs related to internal systems, operating as a public company, and targeting regulated industries or markets. Our efforts to grow our business have been and may continue to be costlier than we expect, or our revenue growth rate may be slower than we expect, and we may not be able to increase our revenue enough to offset the increase in operating expenses resulting from these investments. If we are unable to achieve and sustain profitability, or if we are unable to achieve the revenue growth that we expect from these investments, the value of our business and common stock may significantly decrease.\n381: The markets in which we operate are highly competitive, and if we do not compete effectively, our business, financial condition, and results of operations could be harmed.\n382: The markets in which we operate are rapidly evolving and highly competitive. In recent years, we have adopted open data formats like Apache Iceberg tables to allow customers to use our platform to process data stored in external customer-controlled environments outside of Snowflake, and we have introduced a significant number of new features and expanded into new product categories like AI and transactions. These changes are driving increased competition, both because there is less customer “lock in” when our products are used in external environments, and also because we are competing across more product categories, each of which is subject to distinct customer requirements and preferences. Our success depends on our ability to continue to effectively innovate in response to changing market dynamics.\n383: Our current competitors include:\n856: Net cash provided by operating activities (in millions)(1) | $ | 1,221.9 | | | $ | 959.8 | | | $ | 848.1\n857: Free cash flow (non-GAAP) (in millions)(2)(3) | $ | 1,120.3 | | | $ | 884.1 | | | $ | 778.9\n858: January 31, 2026 | | January 31, 2025 | | January 31, 2024\n859: Net revenue retention rate(4) | 125 | % | | 126 | % | | 133 | %\n860: Customers with trailing 12-month product revenue greater than $1 million(4) | 733 | | | 576 | | | 449\n861: Forbes Global 2000 customers(4) | 790 | | | 750 | | | 716\n862: Remaining performance obligations (in millions)(5) | $ | 9,771.5 | | | $ | 6,867.5 | | | $ | 5,174.7\n1233: Critical Audit Matters\n1235: Revenue Recognition - Capacity Arrangements\n1236: As described in Note 2 to the consolidated financial statements, the Company delivers its platform over the internet as a service. The Company’s customers consume the platform typically under capacity arrangements, in which customers commit to a certain amount of consumption at specified prices. Management recognizes revenue as customers consume compute, storage, and data transfer resources. The Company’s total revenue for the year ended January 31, 2026 was $4.7 billion, of which a significant portion is recognized under capacity arrangements.\n1237: The principal considerations for our determination that performing procedures relating to revenue recognition - capacity arrangements is a critical audit matter are the significant audit effort in performing procedures and evaluating audit evidence related to revenue recognized under capacity arrangements.\n1239: /s/ PricewaterhouseCoopers LLP\n1249: Assets\n1251: Cash and cash equivalents | $ | 2,828,163 | | | $ | 2,628,798\n1285: Total Snowflake Inc. stockholders’ equity | 1,924,102 | | | 2,999,929\n1798: As of January 31, 2026, the Company’s RPO was approximately $9.8 billion, of which the Company expects approximately 46% to be recognized as revenue in the 12 months ending January 31, 2027 based on historical customer consumption patterns. However, the amount and timing of revenue recognition are generally dependent upon customers’ future consumption, which is inherently variable at customers’ discretion and can extend beyond the original contract term in cases where customers are permitted to roll over unused capacity to future periods, generally on the purchase of additional capacity at renewal.",
+      "EX-99.1": "[Cited filing excerpts; other lines omitted.]\n6: Copyright 2026 Workiva\n7: Document\n8: Snowflake Reports Financial Results for the Third Quarter of Fiscal 2027\n9: Product revenue of $1.68 billion in the third quarter, representing 45% year-over-year growth\n10: Financial Highlights:\n11: •Revenue of $1.74 billion in the third quarter, representing 43% year-over-year growth\n12: •Net revenue retention rate of 129%\n13: •906 customers with trailing 12-month product revenue greater than $1 million, representing 32% year-over-year growth\n14: •841 Forbes Global 2000 customers\n15: •Remaining performance obligations of $9.57 billion, representing 21% year-over-year growth\n16: MENLO PARK, Calif. - December 2, 2026 - Snowflake (NYSE: SNOW), the AI Data Cloud company, today announced financial results for its third quarter of fiscal 2027, ended October 31, 2026.\n17: “Snowflake accelerated for the fourth straight quarter, growing product revenue 45% year-over-year to $1.68 billion, up from 29% a year ago,” said Sridhar Ramaswamy, CEO of Snowflake. “Enterprises know their AI is only as good as their data, and they’re betting on Snowflake as their foundation. We’re landing new customers, ramping them faster, and expanding relationships with our existing customers. Our first-party AI products, CoCo and CoWork, are bringing entirely new users and workloads to the Snowflake platform, with CoWork now in over 8,500 accounts. The AI flywheel for the data platform is strong, and CoWork opens up big new opportunities to directly engage with business users and the applications that they need.”\n18: Snowflake Business Highlights:\n19: •AI Momentum: CoWork expanded to over 8,500 accounts(1), adding more than 2,700 accounts(1) in the quarter. Customers like AMC Global Media and Chipotle are putting Snowflake AI to work across their businesses. Chipotle's analysts use CoCo to build and ship faster, while its digital and operations teams use CoWork to get real-time answers.\n20: •Partnership Milestones: Announced an expanded collaboration with Microsoft, including a multi-billion dollar commitment in Azure spend over approximately five years, reflecting the accelerating customer demand for data and AI on Snowflake running on Azure. Surpassed $3 billion in annual AWS Marketplace transactions with a lifetime total contract value of more than $8.6 billion. Oracle will become the first hyperscaler to offer Snowflake as a first-party service on OCI, complementing Snowflake’s existing cloud provider offerings.\n21: •Accelerated Product Velocity: Launched over 480 product capabilities to general availability in the first three quarters of fiscal 2027, up 32% year-over-year, including Postgres Data Mirroring and Snowflake App Runtime. Introduced Business Ontology, which gives agents a shared understanding of business data, governed through Horizon.\n22: •Customer Growth and Expansion: Grew total customers 21% year-over-year, including 8 net new Forbes Global 2000 customers in the quarter. Net revenue retention rate increased to 129%, up from 126% last quarter. A record 78 customers crossed $1 million in trailing 12-month product revenue this quarter for a total of 906.\n23: See the section titled “Key Business Metrics” for definitions of product revenue, net revenue retention rate, customers with trailing 12-month product revenue greater than $1 million, Forbes Global 2000 customers, and remaining performance obligations.\n24: (1) The average of the last 4 weeks of the quarter ended October 31, 2026, counted based on capacity and on-demand accounts using the features on a weekly basis via our internal classification.\n25: Financial Outlook:\n26: Our guidance includes GAAP and non-GAAP financial measures.\n27: For the fourth quarter of fiscal 2027, the company expects:\n28: •Product revenue of $1,719 million to $1,724 million, representing 40% to 41% year-over-year growth\n29: •Non-GAAP operating margin(2) of 15.5%\n30: •Non-GAAP weighted-average shares used in computing non-GAAP net income per share attributable to common stockholders—diluted(2),(3) of 391 million\n31: For the full-year of fiscal 2027, the company expects:\n32: •Product revenue(4) of $6,232 million, representing 39% year-over-year growth, up from previous guidance of $6,070 million, or 36% year-over-year growth\n33: •Non-GAAP product gross margin(2) of 73.5%\n34: •Non-GAAP operating margin(2) of 15.0%, up from previous guidance of 14.5%\n35: •Non-GAAP adjusted free cash flow margin(2) of 23.0%\n36: •Non-GAAP weighted-average shares used in computing non-GAAP net income per share attributable to common stockholders—diluted(2),(3) of 383 million\n46: Non-GAAP Results(1)\n47: Amount\n48: (millions) | Year/Year Growth\n49: Product revenue | $1,681.7 | 45 | %\n50: Amount\n51: (millions) | Margin | | Amount\n52: (millions) | Margin"
+    }
+  },
+  "expected_output": "Return a recommendation, a thesis without digits that weighs the evidence on both sides, one calculator key and risks. A risk that states a number must end with \" — 10-K line 913: <exact text of that line>\" (document 10-K, 10-Q or EX-99.1, no brackets). The Insight may contain a sourced number. End with an insight field containing exactly one line: \"Insight: <one supported claim> — <10-K, 10-Q, 8-K or EX-99.1> line <number>: <exact quote>\". The claim must add more than a figure repeated from the release first paragraph. If no evidence supports such a claim, use an empty insight field and explain the gap."
+}

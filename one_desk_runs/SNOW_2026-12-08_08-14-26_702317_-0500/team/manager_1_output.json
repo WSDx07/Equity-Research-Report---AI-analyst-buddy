@@ -1,0 +1,24 @@
+{
+  "research_issues": [
+    "Claim 17 includes a number that is not present in its quoted line.",
+    "Claim 18 includes a number that is not present in its quoted line.",
+    "Claim 20 has an invalid or non‑verbatim document line and quote."
+  ],
+  "financial_issues": [
+    "Insight must be one line beginning exactly with \"Insight:\"."
+  ],
+  "advisor_issues": [],
+  "overall_issues": [],
+  "research_insight": {
+    "status": "pass",
+    "reason": "Insight is present, correctly prefixed, and provides information (CoWork account expansion) that is not contained in the release's first paragraph."
+  },
+  "financial_insight": {
+    "status": "fail",
+    "reason": "Insight does not begin with the required \"Insight:\" prefix, violating the formatting rule."
+  },
+  "advisor_insight": {
+    "status": "pass",
+    "reason": "Insight is correctly prefixed and adds novel information (CoWork account expansion) beyond the release's first paragraph."
+  }
+}

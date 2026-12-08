@@ -1,0 +1,899 @@
+{
+  "task": "Check all five sections for completeness and consistency; assign issues to each specialist. For each role independently inspect its Insight and the supplied release first paragraph. Fail if the Insight is missing or its claim only restates a figure from that paragraph; consider metric, period, and meaning, not just matching numbers. Use unassessed if the paragraph or evidence is insufficient.",
+  "context": {
+    "sections": [
+      "Overview",
+      "Market Positioning and Growth Outlook",
+      "Valuation Insights",
+      "Future Developments and Strategic Recommendations",
+      "Investment Recommendation"
+    ],
+    "research": {
+      "claims": [
+        {
+          "section": "Overview",
+          "claim": "Overview – Business model: Snowflake positions its platform as a cloud‑based AI Data Cloud that enables customers to consolidate data and apply AI, with revenue generated from consumption of compute, storage and data‑transfer resources.",
+          "document": "10-K",
+          "line": 171,
+          "quote": "We believe that a cloud computing platform that puts data and artificial intelligence (AI) at its core will offer great benefits to organizations by allowing them to realize the value of the data that powers their businesses."
+        },
+        {
+          "section": "Overview",
+          "claim": "Management describes the platform’s three‑layer architecture that provides dedicated compute resources, secure AI services, and a globally interconnected experience.",
+          "document": "10-K",
+          "line": 174,
+          "quote": "The compute layer provides dedicated resources to enable users to simultaneously access common data sets for many use cases with minimal latency."
+        },
+        {
+          "section": "Overview",
+          "claim": "The cloud services layer enables secure use of AI within applications, tools, and processes.",
+          "document": "10-K",
+          "line": 174,
+          "quote": "The cloud services layer enables users to securely use AI within applications, tools, and processes."
+        },
+        {
+          "section": "Overview",
+          "claim": "Snowflake’s platform is deployed across three major public clouds and 53 regional locations worldwide.",
+          "document": "10-K",
+          "line": 195,
+          "quote": "Our platform is available on three major public clouds across 53 regional deployments around the world."
+        },
+        {
+          "section": "Overview",
+          "claim": "As of January 31 2026, Snowflake served 13,328 customers, up from 10,996 a year earlier.",
+          "document": "10-K",
+          "line": 180,
+          "quote": "As of January 31, 2026, we had 13,328 total customers, increasing from 10,996 customers as of January 31, 2025."
+        },
+        {
+          "section": "Overview",
+          "claim": "The company holds more than 1,050 U.S. patents and 320 pending U.S. applications, plus over 150 foreign patents.",
+          "document": "10-K",
+          "line": 359,
+          "quote": "As of January 31, 2026, we held more than 1,050 issued U.S. patents and had more than 320 U.S. patent applications pending. We also held more than 150 issued patents in foreign jurisdictions."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Market Positioning – Product revenue grew 45% YoY to $1.68 billion in Q3 FY2027.",
+          "document": "EX-99.1",
+          "line": 9,
+          "quote": "Product revenue of $1.68 billion in the third quarter, representing 45% year-over-year growth"
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Net revenue retention reached 129% in the quarter, indicating expansion within existing accounts.",
+          "document": "EX-99.1",
+          "line": 12,
+          "quote": "Net revenue retention rate of 129%"
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "The number of customers with >$1 M trailing 12‑month product revenue rose 32% YoY to 906.",
+          "document": "EX-99.1",
+          "line": 13,
+          "quote": "906 customers with trailing 12-month product revenue greater than $1 million, representing 32% year-over-year growth"
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Forbes Global 2000 customer count increased to 841, underscoring penetration of large enterprises.",
+          "document": "EX-99.1",
+          "line": 14,
+          "quote": "841 Forbes Global 2000 customers"
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Remaining performance obligations rose 21% YoY to $9.57 billion, reflecting future contract revenue.",
+          "document": "EX-99.1",
+          "line": 15,
+          "quote": "Remaining performance obligations of $9.57 billion, representing 21% year-over-year growth"
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Management attributes growth to AI momentum, citing CoWork expansion to over 8,500 accounts and new enterprise use cases.",
+          "document": "EX-99.1",
+          "line": 19,
+          "quote": "AI Momentum: CoWork expanded to over 8,500 accounts(1), adding more than 2,700 accounts(1) in the quarter. Customers like AMC Global Media and Chipotle are putting Snowflake AI to work across their businesses."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Strategic partnerships expanded: a multi‑billion‑dollar Azure commitment, $3 billion AWS Marketplace volume, and Oracle becoming the first hyperscaler to offer Snowflake as a service.",
+          "document": "EX-99.1",
+          "line": 20,
+          "quote": "Announced an expanded collaboration with Microsoft, including a multi-billion dollar commitment in Azure spend over approximately five years, reflecting the accelerating customer demand for data and AI on Snowflake running on Azure. Surpassed $3 billion in annual AWS Marketplace transactions with a lifetime total contract value of more than $8.6 billion. Oracle will become the first hyperscaler to offer Snowflake as a first-party service on OCI, complementing Snowflake’s existing cloud provider offerings."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Product velocity: over 480 new capabilities launched in the first three quarters of FY2027, a 32% YoY increase.",
+          "document": "EX-99.1",
+          "line": 21,
+          "quote": "Launched over 480 product capabilities to general availability in the first three quarters of fiscal 2027, up 32% year-over-year, including Postgres Data Mirroring and Snowflake App Runtime."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Total revenue for FY2026 was $4.7 billion, with the majority recognized under capacity arrangements.",
+          "document": "10-K",
+          "line": 1236,
+          "quote": "The Company’s total revenue for the year ended January 31, 2026 was $4.7 billion, of which a significant portion is recognized under capacity arrangements."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Net revenue retention reported as 125% for FY2026, 126% for FY2025, and 133% for FY2024.",
+          "document": "10-K",
+          "line": 859,
+          "quote": "Net revenue retention rate(4) | 125 | % | | 126 | % | | 133 | %"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Future Developments – Guidance projects product revenue of $1.719‑$1.724 billion for Q4 FY2027 (40‑41% YoY growth).",
+          "document": "EX-99.1",
+          "line": 28,
+          "quote": "Product revenue of $1,719 million to $1,724 million, representing 40% to 41% year-over-year growth"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Management expects non‑GAAP product gross margin of 73.5% and non‑GAAP operating margin of 15.0% for FY2027.",
+          "document": "EX-99.1",
+          "line": 33,
+          "quote": "Non-GAAP product gross margin(2) of 73.5%"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Risk disclosure highlights reliance on AWS, Azure, and GCP infrastructure, exposing Snowflake to multi‑cloud operational risk.",
+          "document": "10-K",
+          "line": 380,
+          "quote": "our platform currently operates on public cloud infrastructure provided by Amazon Web Services (AWS), Microsoft Azure (Azure), and Google Cloud Platform (GCP)"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Risks include potential security incidents, competitive pressure, and uncertainty around AI adoption rates.",
+          "document": "10-K",
+          "line": 86,
+          "quote": "our ability to compete effectively in a continually evolving market in which enterprises are increasingly adopting AI to perform core functions and significant disruption is being driven by AI"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Judgment – Recommendation: deepen integration with Microsoft Azure to leverage the multi‑billion‑dollar spend commitment and accelerate consumption on Azure‑hosted Snowflake workloads. Hypothesis: stronger Azure integration will increase Azure‑hosted consumption and boost product revenue; testing would require tracking Azure‑specific consumption growth versus other cloud providers.",
+          "document": "EX-99.1",
+          "line": 20,
+          "quote": "Announced an expanded collaboration with Microsoft, including a multi-billion dollar commitment in Azure spend over approximately five years"
+        }
+      ],
+      "gaps": [
+        "The filing does not provide third‑party verification for the net‑revenue‑retention figure of 125 % (line 859).",
+        "No independent data is supplied to substantiate the claim that the platform “requires near‑zero infrastructure maintenance” (line 173).",
+        "The statement that the AI Data Cloud will continue to grow because of network effects (line 179) is a forward‑looking belief with no supporting market data in this section.",
+        "No external evidence is given for the performance or adoption of product launches such as Snowpark Container Services, Snowflake Intelligence or Snowflake Postgres (lines 175, 208‑210).",
+        "The description of “high availability” (line 261) and “ACID‑compliant transactional integrity” (line 264) are technical claims without accompanying metrics or audit results.",
+        "Lines 809‑810 reference the ‘Key Business Metrics’ tables and a GAAP‑to‑non‑GAAP reconciliation that are not included in the excerpt; full verification cannot be performed.",
+        "Line 819 states that “deferred revenue is not a meaningful indicator of future revenue,” which is a management belief without supporting quantitative evidence.",
+        "Lines 820‑822 cite a net revenue retention rate as evidence of customer growth, but underlying raw usage data are not provided.",
+        "Lines 925‑928 report operating loss and loss before income taxes, but the underlying drivers are not fully broken out.",
+        "Lines 382‑390 enumerate competitive pressures and new product features but provide no market‑share data or performance metrics.",
+        "10-K Item 1: The filing does not provide third‑party verification for the net‑revenue‑retention figure of 125 % (line 180).",
+        "10-K Item 1: No independent data is supplied to substantiate the claim that the platform “requires near‑zero infrastructure maintenance” (line 173).",
+        "10-K Item 1: The statement that the AI Data Cloud will continue to grow because of network effects (line 179) is a forward‑looking belief with no supporting market data in this section.",
+        "10-K Item 1: No external evidence is given for the performance or adoption of product launches such as Snowpark Container Services, Snowflake Intelligence or Snowflake Postgres (lines 175, 208‑210).",
+        "10-K Item 1: The description of “high availability” (line 261) and “ACID‑compliant transactional integrity” (line 264) are technical claims without accompanying metrics or audit results.",
+        "10-K Item 1: 15 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 1A: Lines 378‑379 discuss limited visibility into future financial position; the filing does not provide quantitative measures of that limitation – gap in evidence of the magnitude of uncertainty.",
+        "10-K Item 1A: Lines 380‑381 state expectations that costs and expenses will continue to increase; no supporting schedule or forecast is presented – gap in forward‑looking cost projections.",
+        "10-K Item 1A: Lines 382‑390 enumerate competitive pressures and new product features (e.g., AI Technology) but provide no market‑share data or performance metrics – gap in evidence of competitive impact.",
+        "10-K Item 1A: Lines 397‑401 discuss the need to continue innovating on AI, data formats, and platform capabilities; the filing does not include concrete R&D milestones or timelines – gap in verification of innovation plan.",
+        "10-K Item 1A: Lines 425‑429 describe potential service‑level commitment failures and related financial impacts, but no specific penalty clauses or historical frequency are disclosed – gap in quantifying exposure.",
+        "10-K Item 1A: Lines 531‑548 list numerous international regulatory risks (data localization, AI regulations, etc.) without indicating which jurisdictions currently impose binding obligations – gap in concrete regulatory exposure.",
+        "10-K Item 1A: 7 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 7: Lines 809‑810 reference the ‘Key Business Metrics’ tables and a GAAP‑to‑non‑GAAP reconciliation that are not included in the excerpt; the actual tables are missing, so full verification of the non‑GAAP discussion cannot be performed.",
+        "10-K Item 7: Line 819 states that “deferred revenue is not a meaningful indicator of future revenue,” which is a management belief without supporting quantitative evidence in the provided text.",
+        "10-K Item 7: Lines 820‑822 cite a net revenue retention rate as evidence of customer growth, but the calculation methodology is described in a later “Net Revenue Retention Rate” section (lines 874‑875) which is present; however, any underlying raw usage data are not provided.",
+        "10-K Item 7: Line 822 mentions “for the fiscal year ended January 31, 2026 compared to the fiscal year ended January 31, 2025” – the comparative detail for FY 2025 is present, but the FY 2024 context is only partially provided (tables include FY 2024 data but narrative comparison is absent).",
+        "10-K Item 7: Lines 870‑874 discuss the conceptual basis for net revenue retention; while the definition is provided, actual customer‑level data that underpin the rate are not included.",
+        "10-K Item 7: Lines 925‑928 outline cost of revenue components (e.g., third‑party cloud infrastructure expenses, personnel), but specific dollar amounts for each component are not enumerated in the excerpt.",
+        "10-K Item 7: Lines 952‑956 report operating loss and loss before income taxes, but the underlying drivers (e.g., specific expense line items) are not fully broken out beyond what is shown in later expense tables.",
+        "10-K Item 7: 27 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 8: Lines 1236‑1237 contain management’s description of revenue recognition; independent verification of the underlying consumption data is not provided in this excerpt.",
+        "10-K Item 8: Lines 1235‑1239 describe the auditor’s critical‑audit‑matter determination; the underlying audit work‑papers are not included, so the basis for the judgment cannot be independently confirmed from the text.",
+        "10-K Item 8: Lines 1660‑1663 outline the company’s revenue‑recognition policy for capacity and on‑demand arrangements; the actual contract terms or consumption metrics are not disclosed, leaving a gap in evidentiary support for the policy description.",
+        "10-K Item 8: 8 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 8: The item exceeded the input limit; later lines were not analyzed."
+      ],
+      "insight": "Insight: Snowflake’s AI‑focused CoWork product expanded to over 8,500 accounts in the quarter, directly adding new users and workloads to the platform — EX-99.1 line 19: AI Momentum: CoWork expanded to over 8,500 accounts(1), adding more than 2,700 accounts(1) in the quarter."
+    },
+    "financial": {
+      "observations": [
+        "Total revenue for FY 2026 was $4.7 billion — 10-K line 1236: The Company’s total revenue for the year ended January 31, 2026 was $4.7 billion",
+        "Cash and cash equivalents at January 31, 2026 were $2,828,163 (in thousands) — 10-K line 1251: Cash and cash equivalents | $ | 2,828,163",
+        "Total Snowflake Inc. stockholders’ equity at January 31, 2026 was $1,924,102 (in thousands) — 10-K line 1285: Total Snowflake Inc. stockholders’ equity | 1,924,102",
+        "Net revenue retention rate for FY 2026 was 125 % — 10-K line 859: Net revenue retention rate(4) | 125 | % | | 126 | % | | 133 | %",
+        "Remaining performance obligations as of January 31, 2026 were approximately $9.8 billion — 10-K line 1798: As of January 31, 2026, the Company’s RPO was approximately $9.8 billion, of which the Company expects approximately 46% to be recognized as revenue in the 12 months ending January 31, 2027 based on historical customer consumption patterns.",
+        "Product revenue for the third quarter of fiscal 2027 was $1,681.7 million — EX-99.1 line 49: Product revenue | $1,681.7 | 45 | %",
+        "Net revenue retention rate in the third quarter of fiscal 2027 was 129 % — EX-99.1 line 12: •Net revenue retention rate of 129%"
+      ],
+      "gaps": [
+        "The filing does not break out the specific expense items (e.g., stock‑based compensation, cloud‑infrastructure costs) that contributed to the GAAP operating loss of $1.435 billion reported in the 10‑K; the driver narrative is missing.",
+        "No quantitative evidence is provided for the forward‑looking statement that AI product momentum will sustain growth; adoption rates for CoCo and CoWork are described qualitatively only.",
+        "The net‑revenue‑retention figures (125 % FY 2026, 129 % Q3 FY 2027) lack third‑party verification or raw usage data to substantiate the calculation.",
+        "The impact of the multi‑billion‑dollar Azure spend commitment on future revenue or cash flow is mentioned but no schedule or forecast is disclosed.",
+        "Deferred revenue and RPO amounts are presented, but the filing does not explain the timing assumptions that convert RPO to recognized revenue, leaving an evidentiary gap for future revenue visibility.",
+        "The release cites product‑revenue growth percentages (45 % YoY) without providing the underlying prior‑period absolute numbers in the same excerpt."
+      ],
+      "insight": "The quarter‑over‑quarter increase in net revenue retention to 129 % indicates that existing customers are expanding their consumption, a sign of durable growth beyond the headline product‑revenue figure — EX-99.1 line 12: •Net revenue retention rate of 129%"
+    },
+    "advisor": {
+      "recommendation": "Hold",
+      "thesis": "Snowflake’s platform is seeing robust top‑line growth and expanding customer usage, particularly through AI‑focused offerings that are adding new workloads and users. The company is generating meaningful free cash flow, which provides a cushion for continued investment in product velocity and strategic partnerships. However, operating margins remain deeply negative and historical net losses are sizable, indicating that profitability is still far off and cash burn could accelerate if growth slows or cost pressures increase. The balance of strong revenue expansion and cash generation against persistent loss and margin weakness leads to a neutral stance.",
+      "deciding_metric": "free_cash_flow_usd",
+      "risks": [
+        "High operating losses could limit financial flexibility — 10-K line 380: We generated net losses of $1.3 billion, $1.3 billion and $838.0 million for the fiscal years ended January 31, 2026, 2025 and 2024."
+      ],
+      "insight": "Insight: AI Momentum: CoWork expanded to over 8,500 accounts, adding more than 2,700 accounts in the quarter — EX-99.1 line 19: AI Momentum: CoWork expanded to over 8,500 accounts(1), adding more than 2,700 accounts(1) in the quarter."
+    },
+    "release_first_paragraph": {
+      "status": "candidate",
+      "document": "EX-99.1",
+      "line": 16,
+      "text": "MENLO PARK, Calif. - December 2, 2026 - Snowflake (NYSE: SNOW), the AI Data Cloud company, today announced financial results for its third quarter of fiscal 2027, ended October 31, 2026.",
+      "limitation": "Saved text has no original HTML paragraph boundaries; confirm this is the release's first paragraph."
+    },
+    "facts": {
+      "company": {
+        "ticker": "SNOW",
+        "name": "Snowflake Inc.",
+        "cik": 1640147,
+        "source": "https://www.sec.gov/files/company_tickers.json"
+      },
+      "as_of": "2026-12-08",
+      "retrieved_at": "2026-12-08T08:15:23.152222-05:00",
+      "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001640147.json",
+      "fiscal_year_end": "2026-01-31",
+      "prior_fiscal_year_end": "2025-01-31",
+      "preferred_10k_accession": "0001640147-26-000008",
+      "concepts": {
+        "total_revenue": {
+          "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "unit": "USD",
+          "current": {
+            "val": 4683946000,
+            "start": "2025-02-01",
+            "end": "2026-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 3626396000,
+            "start": "2024-02-01",
+            "end": "2025-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "operating_income": {
+          "tag": "us-gaap:OperatingIncomeLoss",
+          "unit": "USD",
+          "current": {
+            "val": -1435165000,
+            "start": "2025-02-01",
+            "end": "2026-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": -1456010000,
+            "start": "2024-02-01",
+            "end": "2025-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "net_income": {
+          "tag": "us-gaap:NetIncomeLoss",
+          "unit": "USD",
+          "current": {
+            "val": -1331616000,
+            "start": "2025-02-01",
+            "end": "2026-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": -1285640000,
+            "start": "2024-02-01",
+            "end": "2025-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "diluted_eps": {
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "unit": "USD/shares",
+          "current": {
+            "val": -3.95,
+            "start": "2025-02-01",
+            "end": "2026-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": -3.86,
+            "start": "2024-02-01",
+            "end": "2025-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "stockholders_equity": {
+          "tag": "us-gaap:StockholdersEquity",
+          "unit": "USD",
+          "current": {
+            "val": 1924102000,
+            "end": "2026-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 2999929000,
+            "end": "2025-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "cash_and_cash_equivalents": {
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "unit": "USD",
+          "current": {
+            "val": 2828163000,
+            "end": "2026-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 2628798000,
+            "end": "2025-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "long_term_debt_noncurrent": {
+          "tag": null,
+          "unit": "USD",
+          "current": null,
+          "prior": null
+        },
+        "long_term_debt_current": {
+          "tag": null,
+          "unit": "USD",
+          "current": null,
+          "prior": null
+        },
+        "cash_from_operations": {
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "unit": "USD",
+          "current": {
+            "val": 1221942000,
+            "start": "2025-02-01",
+            "end": "2026-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 959764000,
+            "start": "2024-02-01",
+            "end": "2025-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "additions_to_property_and_equipment": {
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "unit": "USD",
+          "current": {
+            "val": 101628000,
+            "start": "2025-02-01",
+            "end": "2026-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 46279000,
+            "start": "2024-02-01",
+            "end": "2025-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        }
+      }
+    },
+    "calculator_results": {
+      "revenue_growth_percent": "29.16256250006893896860684823",
+      "operating_margin_percent": "-30.64008423666711785319472086",
+      "return_on_average_equity_percent": "-54.08641822116879442879218266",
+      "debt_to_equity": null,
+      "free_cash_flow_usd": "1120314000",
+      "price_to_earnings": null,
+      "inputs": {
+        "price_usd_per_share": null,
+        "price_date": null,
+        "price_source": null,
+        "debt_tag": null
+      }
+    },
+    "financialdatasets_crosscheck": {
+      "source": "https://api.financialdatasets.ai/financials/",
+      "retrieved_at": "2026-12-08T08:15:24.066459-05:00",
+      "analysis_date": "2026-12-08",
+      "basis": "Both sources derive from SEC filings; numeric agreement does not independently establish correctness or definition equivalence.",
+      "rows": [
+        {
+          "concept": "total_revenue",
+          "period_label": "current",
+          "sec_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 4683946000,
+            "start": "2025-02-01",
+            "end": "2026-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "revenue",
+          "provider_fact": {
+            "ticker": "SNOW",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-20",
+            "accession_number": "0001640147-26-000008",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/0001640147-26-000008-index.htm",
+            "value": "4683946000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "total_revenue",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 3626396000,
+            "start": "2024-02-01",
+            "end": "2025-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "revenue"
+        },
+        {
+          "concept": "operating_income",
+          "period_label": "current",
+          "sec_tag": "us-gaap:OperatingIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": -1435165000,
+            "start": "2025-02-01",
+            "end": "2026-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "operating_income",
+          "provider_fact": {
+            "ticker": "SNOW",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-20",
+            "accession_number": "0001640147-26-000008",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/0001640147-26-000008-index.htm",
+            "value": "-1435165000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "operating_income",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:OperatingIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": -1456010000,
+            "start": "2024-02-01",
+            "end": "2025-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "operating_income"
+        },
+        {
+          "concept": "net_income",
+          "period_label": "current",
+          "sec_tag": "us-gaap:NetIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": -1331616000,
+            "start": "2025-02-01",
+            "end": "2026-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "net_income",
+          "provider_fact": {
+            "ticker": "SNOW",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-20",
+            "accession_number": "0001640147-26-000008",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/0001640147-26-000008-index.htm",
+            "value": "-1331616000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "net_income",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:NetIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": -1285640000,
+            "start": "2024-02-01",
+            "end": "2025-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "net_income"
+        },
+        {
+          "concept": "diluted_eps",
+          "period_label": "current",
+          "sec_tag": "us-gaap:EarningsPerShareDiluted",
+          "sec_unit": "USD/shares",
+          "sec_fact": {
+            "val": -3.95,
+            "start": "2025-02-01",
+            "end": "2026-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "earnings_per_share_diluted",
+          "provider_fact": {
+            "ticker": "SNOW",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-20",
+            "accession_number": "0001640147-26-000008",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/0001640147-26-000008-index.htm",
+            "value": "-3.95"
+          },
+          "difference_provider_minus_sec": "0.00"
+        },
+        {
+          "concept": "diluted_eps",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:EarningsPerShareDiluted",
+          "sec_unit": "USD/shares",
+          "sec_fact": {
+            "val": -3.86,
+            "start": "2024-02-01",
+            "end": "2025-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "earnings_per_share_diluted"
+        },
+        {
+          "concept": "stockholders_equity",
+          "period_label": "current",
+          "sec_tag": "us-gaap:StockholdersEquity",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 1924102000,
+            "end": "2026-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "balance_sheets",
+          "provider_field": "shareholders_equity",
+          "provider_fact": {
+            "ticker": "SNOW",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-20",
+            "accession_number": "0001640147-26-000008",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/0001640147-26-000008-index.htm",
+            "value": "1924102000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "stockholders_equity",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:StockholdersEquity",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 2999929000,
+            "end": "2025-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "balance_sheets",
+          "provider_field": "shareholders_equity"
+        },
+        {
+          "concept": "cash_and_cash_equivalents",
+          "period_label": "current",
+          "sec_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 2828163000,
+            "end": "2026-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "cash_and_cash_equivalents",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 2628798000,
+            "end": "2025-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_noncurrent",
+          "period_label": "current",
+          "sec_tag": null,
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "long_term_debt_noncurrent",
+          "period_label": "prior",
+          "sec_tag": null,
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "long_term_debt_current",
+          "period_label": "current",
+          "sec_tag": null,
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "long_term_debt_current",
+          "period_label": "prior",
+          "sec_tag": null,
+          "sec_unit": "USD",
+          "sec_fact": null,
+          "status": "not_comparable",
+          "reason": "SEC fact is unavailable."
+        },
+        {
+          "concept": "cash_from_operations",
+          "period_label": "current",
+          "sec_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 1221942000,
+            "start": "2025-02-01",
+            "end": "2026-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "cash_flow_statements",
+          "provider_field": "net_cash_flow_from_operations",
+          "provider_fact": {
+            "ticker": "SNOW",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-20",
+            "accession_number": "0001640147-26-000008",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/0001640147-26-000008-index.htm",
+            "value": "1221942000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "cash_from_operations",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 959764000,
+            "start": "2024-02-01",
+            "end": "2025-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "cash_flow_statements",
+          "provider_field": "net_cash_flow_from_operations"
+        },
+        {
+          "concept": "additions_to_property_and_equipment",
+          "period_label": "current",
+          "sec_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 101628000,
+            "start": "2025-02-01",
+            "end": "2026-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "additions_to_property_and_equipment",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 46279000,
+            "start": "2024-02-01",
+            "end": "2025-01-31",
+            "accn": "0001640147-26-000008",
+            "filed": "2026-03-20",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        }
+      ],
+      "status": "completed"
+    },
+    "automatic_checks": {
+      "research_issues": [
+        "Claim 17 includes a number that is not present in its quoted line.",
+        "Claim 18 includes a number that is not present in its quoted line.",
+        "Claim 20 has an invalid or non-verbatim document line and quote."
+      ],
+      "financial_issues": [
+        "Insight must be one line beginning exactly with \"Insight:\"."
+      ],
+      "advisor_issues": []
+    }
+  },
+  "expected_output": "Return issue lists by role and unresolved overall issues. Set research_insight, financial_insight and advisor_insight to objects with status pass, fail or unassessed and a reason."
+}
