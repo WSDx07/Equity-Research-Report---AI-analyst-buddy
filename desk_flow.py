@@ -15,7 +15,7 @@ from typing import Literal
 from crewai.flow import Flow, listen, start
 from dotenv import dotenv_values
 from google.genai import types
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from equity_research_data_desk import Desk
 from equity_desk.equity_research_roles import Advice, Financial, ProviderRouter, Research, Review, SECTIONS, numbered, research_errors
@@ -93,8 +93,31 @@ class SectionEvidence(BaseModel):
 class FinancialWithInsight(Financial):
     insight: str = ""
 
+def rating_reason_issues(advice: dict) -> list[str]:
+    """Review issues when the Advisor does not justify the rating against its neighbours or name what would change it."""
+    issues = []
+    why = str(advice.get("why_this_rating", "")).strip()
+    triggers = [str(t).strip() for t in advice.get("rating_triggers", []) if str(t).strip()]
+    if advice.get("recommendation") in ("Buy", "Hold", "Sell"):
+        if not why:
+            issues.append("Explain in why_this_rating why this recommendation and not the neighbouring ones.")
+        if not triggers:
+            issues.append("List in rating_triggers the conditions that would change the recommendation.")
+    if re.search(r"\d", " ".join([why] + triggers)):
+        issues.append("The rating reasons or triggers contain digits; the Verifier does not check them, so name the evidence in words.")
+    return issues
+
+
+def _require_rating_fields(schema: dict) -> None:
+    schema["required"] = sorted(set(schema.get("required", [])) | {"why_this_rating", "rating_triggers"})
+
+
 class AdviceWithInsight(Advice):
+    # The schema sent to the Advisor lists both rating fields as required; a reply or saved run without them still loads, and the Manager asks again.
+    model_config = ConfigDict(json_schema_extra=_require_rating_fields)
     insight: str = ""
+    why_this_rating: str = ""
+    rating_triggers: list[str] = Field(default_factory=list)
 
 class InsightDecision(BaseModel):
     status: Literal["pass", "fail", "unassessed"] = "unassessed"
@@ -350,7 +373,7 @@ class EquityDeskFlow(Flow[DeskState]):
                    "cited_filing_excerpts": cited_excerpts('\n'.join(anchors), self.desk.filing_text, only_cited=True)}
         if feedback:
             context["revision_feedback"] = feedback
-        self.state.advice = self.role("advisor", "investment_advisor.txt", "Synthesize the specialist evidence into an investment view.", context, "Return a recommendation, a thesis without digits that weighs the evidence on both sides, one calculator key and risks. A risk that states a number must end with \" — 10-K line 913: <exact text of that line>\" (document 10-K, 10-Q or EX-99.1, no brackets). The Insight may contain a sourced number." + INSIGHT_OUTPUT, AdviceWithInsight)
+        self.state.advice = self.role("advisor", "investment_advisor.txt", "Synthesize the specialist evidence into an investment view.", context, "Return a recommendation, a thesis without digits that weighs the evidence on both sides, one calculator key and risks. A risk that states a number must end with \" — 10-K line 913: <exact text of that line>\" (document 10-K, 10-Q or EX-99.1, no brackets). The Insight may contain a sourced number. Also return why_this_rating: why this recommendation and not the neighbouring ones (for Hold, why not Buy and why not Sell; for Buy or Sell, why not Hold), and rating_triggers: two to four conditions, each beginning \"Upgrade to\" or \"Downgrade to\" and naming a calculator result or analyst finding, that would change the recommendation. Use words, not digits, in both." + INSIGHT_OUTPUT, AdviceWithInsight)
         self.state.advice["deciding_metric"] = metric_key(self.state.advice.get("deciding_metric"), self.contexts["financial"]["calculator_results"])
 
     @listen(steps)
@@ -385,6 +408,7 @@ class EquityDeskFlow(Flow[DeskState]):
             automatic["advisor_issues"].append("Select one available calculator result as the deciding metric and explain why it drives the recommendation.")
         if re.search(r"\d", self.state.advice["thesis"]):
             automatic["advisor_issues"].append("The thesis contains digits; the Verifier does not check the thesis, so name the evidence in words.")
+        automatic["advisor_issues"].extend(rating_reason_issues(self.state.advice))
         for index, risk in enumerate(self.state.advice["risks"], 1):
             for problem in cited_number_errors(risk, self.desk.filing_text):
                 automatic["advisor_issues"].append(f"Risk {index}: {problem}.")
