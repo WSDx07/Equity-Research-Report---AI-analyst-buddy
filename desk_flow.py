@@ -129,6 +129,23 @@ class ManagerReview(Review):
     advisor_insight: InsightDecision = Field(default_factory=InsightDecision)
 
 
+RATING_ALTERNATIVES = {"Hold": "Buy or Sell", "Buy": "Hold", "Sell": "Hold"}
+
+
+def rating_reasons(advice: dict, part: str) -> list[str]:
+    """Report lines for the Advisor's reasons against the neighbouring ratings, or for what would change the rating."""
+    rating = advice.get("recommendation")
+    if part == "why":
+        why = str(advice.get("why_this_rating", "")).strip()
+        if not why or rating not in RATING_ALTERNATIVES:
+            return []
+        return ["", f"### Why {rating}, not {RATING_ALTERNATIVES[rating]}", "", why]
+    triggers = [str(t).strip() for t in advice.get("rating_triggers", []) if str(t).strip()]
+    if not triggers:
+        return []
+    return ["", "### What would change the rating", ""] + [f"- {t}" for t in triggers] + ["", "*The reasons and conditions above are the advisor's judgment; the Verifier does not check them.*"]
+
+
 def purdue_client(settings):
     key = (settings.get("PURDUE_API_KEY") or "").strip()
     if not key:
@@ -498,6 +515,7 @@ class EquityDeskFlow(Flow[DeskState]):
                 lines.append(sourced_insight(self.state.financial.get("insight"), 'financial'))
             if section == SECTIONS[4]:
                 lines.append(f"**{self.state.advice['recommendation']}** — {self.state.advice['thesis']}")
+                lines.extend(rating_reasons(self.state.advice, 'why'))
                 chosen = self.state.advice.get('deciding_metric')
                 rows = metrics(facts, self.contexts['financial'].get('peer_facts', {}), self.state.price)
                 if chosen in rows:
@@ -506,6 +524,7 @@ class EquityDeskFlow(Flow[DeskState]):
                     lines.append('Deciding metric unavailable; the recommendation cannot be assessed against its selected calculation.')
                 lines.extend(f"- Risk: {risk}" for risk in self.state.advice["risks"] if not false_debt_absence(risk, facts))
                 lines.append(sourced_insight(self.state.advice.get("insight"), 'investment'))
+                lines.extend(rating_reasons(self.state.advice, 'triggers'))
             lines.append("")
         present = {section for section in SECTIONS if any(c["section"] == section and not false_debt_absence(c['claim'], facts) for c in self.state.research["claims"])}
         if self.state.financial["observations"] or metrics(facts, self.contexts['financial'].get('peer_facts', {}), self.state.price):
