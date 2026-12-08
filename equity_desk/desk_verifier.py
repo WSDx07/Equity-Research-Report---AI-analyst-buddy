@@ -66,6 +66,9 @@ _LINES = r"lines?\s+\d+(?:\s*(?:[-‐-―]|to|and|,)\s*\d+)*"
 # "(line 145)" or "10-K line 145" points to the source; it is not a number the report claims.
 CITATION = re.compile(r"\(\s*(?:" + _FILING + r"\s+)?" + _LINES + r"\s*\)|\b" + _FILING + r"\s+" + _LINES, re.I)
 FILING_NAME = re.compile(r"\b" + _FILING + r"(?!\w|\.\d)", re.I)
+# "Item 1A" or "Items 1 and 7" names a filing section, and a bare "line 209" or "lines 372-376" points to the source; neither is a quantity.
+ITEM_LABEL = re.compile(r"\bItems?\s+\d+[A-C]?(?:\.\d+)?(?:\s*(?:,|and|or|&)\s*\d+[A-C]?(?:\.\d+)?)*(?![\d.])", re.I)
+BARE_LINE = re.compile(r"\b" + _LINES, re.I)
 _MONTH = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?"
 _YEAR = r"(?:19|20)\d{2}"
 # A year that names a period ("fiscal 2026", "fiscal years 2026 and 2025", "December 31, 2025") is a label, not a quantity.
@@ -76,9 +79,11 @@ YEAR_LABEL = re.compile(
 
 
 def claim_numbers_text(claim_text: str) -> str:
-    """Remove source citations, filing names and period-label years before numbers are extracted."""
+    """Remove source citations, filing names, filing item labels and period-label years before numbers are extracted."""
     text = CITATION.sub("[citation]", claim_text)
     text = FILING_NAME.sub("[filing]", text)
+    text = ITEM_LABEL.sub("[item]", text)
+    text = BARE_LINE.sub("[citation]", text)
     return YEAR_LABEL.sub("[period]", text)
 
 
@@ -391,7 +396,8 @@ def verify(folder: Path, output_folder: Path, client, model: str) -> Path:
         previous_start = len(output)
         if line.startswith("## "):
             section = line[3:]
-        if index == 1 or line.startswith(("#", "Analysis date:")):
+        # "Model: gpt-oss:120b" names the model that wrote the report; its digits are not a claim.
+        if index == 1 or line.startswith(("#", "Analysis date:", "Model:")):
             output.append(line)
             continue
         # The recommendation's first line contains the advisor's thesis.

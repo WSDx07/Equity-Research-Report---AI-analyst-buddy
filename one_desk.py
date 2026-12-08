@@ -340,6 +340,12 @@ def run_command(label: str, command: list[str], *, cwd: Path = ROOT, env: dict |
         raise PartFailure(f"{label}: {type(exc).__name__}: {exc}") from exc
 
 
+def model_in_use() -> str:
+    """The model every Purdue call in this run uses: PURDUE_MODEL in .env, or the desk default."""
+    from dotenv import dotenv_values
+    return (dotenv_values(ROOT / ".env").get("PURDUE_MODEL") or "").strip() or "gpt-oss:120b"
+
+
 def run(ticker_arg: str, screen_start: str | None, include_credit: bool = False, credit_rating_file: str | None = None, competitor: str | None = None) -> Path:
     started_at = datetime.now().astimezone()
     stamp = started_at.strftime(STAMP)
@@ -347,7 +353,8 @@ def run(ticker_arg: str, screen_start: str | None, include_credit: bool = False,
     folder_name = f"SCREEN_{stamp}" if screen else f"{ticker_arg.upper()}_{stamp}"
     run_dir = RUNS / folder_name
     run_dir.mkdir(parents=True, exist_ok=False)
-    metadata = {"started_at": started_at.isoformat(), "input": ticker_arg, "parts": [], "run_dir": str(run_dir.resolve())}
+    metadata = {"started_at": started_at.isoformat(), "input": ticker_arg, "parts": [], "run_dir": str(run_dir.resolve()),
+                "model": model_in_use(), "model_provider": "Purdue GenAI Studio"}
     registry = None
     seeker_report = None
     seeker_read_log = None

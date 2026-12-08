@@ -15,7 +15,7 @@ from typing import Literal
 from crewai.flow import Flow, listen, start
 from dotenv import dotenv_values
 from google.genai import types
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from equity_research_data_desk import Desk
 from equity_desk.equity_research_roles import Advice, Financial, ProviderRouter, Research, Review, SECTIONS, numbered, research_errors
@@ -93,8 +93,31 @@ class SectionEvidence(BaseModel):
 class FinancialWithInsight(Financial):
     insight: str = ""
 
+def rating_reason_issues(advice: dict) -> list[str]:
+    """Review issues when the Advisor does not justify the rating against its neighbours or name what would change it."""
+    issues = []
+    why = str(advice.get("why_this_rating", "")).strip()
+    triggers = [str(t).strip() for t in advice.get("rating_triggers", []) if str(t).strip()]
+    if advice.get("recommendation") in ("Buy", "Hold", "Sell"):
+        if not why:
+            issues.append("Explain in why_this_rating why this recommendation and not the neighbouring ones.")
+        if not triggers:
+            issues.append("List in rating_triggers the conditions that would change the recommendation.")
+    if re.search(r"\d", " ".join([why] + triggers)):
+        issues.append("The rating reasons or triggers contain digits; the Verifier does not check them, so name the evidence in words.")
+    return issues
+
+
+def _require_rating_fields(schema: dict) -> None:
+    schema["required"] = sorted(set(schema.get("required", [])) | {"why_this_rating", "rating_triggers"})
+
+
 class AdviceWithInsight(Advice):
+    # The schema sent to the Advisor lists both rating fields as required; a reply or saved run without them still loads, and the Manager asks again.
+    model_config = ConfigDict(json_schema_extra=_require_rating_fields)
     insight: str = ""
+    why_this_rating: str = ""
+    rating_triggers: list[str] = Field(default_factory=list)
 
 class InsightDecision(BaseModel):
     status: Literal["pass", "fail", "unassessed"] = "unassessed"
@@ -104,6 +127,23 @@ class ManagerReview(Review):
     research_insight: InsightDecision = Field(default_factory=InsightDecision)
     financial_insight: InsightDecision = Field(default_factory=InsightDecision)
     advisor_insight: InsightDecision = Field(default_factory=InsightDecision)
+
+
+RATING_ALTERNATIVES = {"Hold": "Buy or Sell", "Buy": "Hold", "Sell": "Hold"}
+
+
+def rating_reasons(advice: dict, part: str) -> list[str]:
+    """Report lines for the Advisor's reasons against the neighbouring ratings, or for what would change the rating."""
+    rating = advice.get("recommendation")
+    if part == "why":
+        why = str(advice.get("why_this_rating", "")).strip()
+        if not why or rating not in RATING_ALTERNATIVES:
+            return []
+        return ["", f"### Why {rating}, not {RATING_ALTERNATIVES[rating]}", "", why]
+    triggers = [str(t).strip() for t in advice.get("rating_triggers", []) if str(t).strip()]
+    if not triggers:
+        return []
+    return ["", "### What would change the rating", ""] + [f"- {t}" for t in triggers] + ["", "*The reasons and conditions above are the advisor's judgment; the Verifier does not check them.*"]
 
 
 def purdue_client(settings):
@@ -350,7 +390,7 @@ class EquityDeskFlow(Flow[DeskState]):
                    "cited_filing_excerpts": cited_excerpts('\n'.join(anchors), self.desk.filing_text, only_cited=True)}
         if feedback:
             context["revision_feedback"] = feedback
-        self.state.advice = self.role("advisor", "investment_advisor.txt", "Synthesize the specialist evidence into an investment view.", context, "Return a recommendation, a thesis without digits that weighs the evidence on both sides, one calculator key and risks. A risk that states a number must end with \" — 10-K line 913: <exact text of that line>\" (document 10-K, 10-Q or EX-99.1, no brackets). The Insight may contain a sourced number." + INSIGHT_OUTPUT, AdviceWithInsight)
+        self.state.advice = self.role("advisor", "investment_advisor.txt", "Synthesize the specialist evidence into an investment view.", context, "Return a recommendation, a thesis without digits that weighs the evidence on both sides, one calculator key and risks. A risk that states a number must end with \" — 10-K line 913: <exact text of that line>\" (document 10-K, 10-Q or EX-99.1, no brackets). The Insight may contain a sourced number. Also return why_this_rating: why this recommendation and not the neighbouring ones (for Hold, why not Buy and why not Sell; for Buy or Sell, why not Hold), and rating_triggers: two to four conditions, each beginning \"Upgrade to\" or \"Downgrade to\" and naming a calculator result or analyst finding, that would change the recommendation. Use words, not digits, in both." + INSIGHT_OUTPUT, AdviceWithInsight)
         self.state.advice["deciding_metric"] = metric_key(self.state.advice.get("deciding_metric"), self.contexts["financial"]["calculator_results"])
 
     @listen(steps)
@@ -385,6 +425,7 @@ class EquityDeskFlow(Flow[DeskState]):
             automatic["advisor_issues"].append("Select one available calculator result as the deciding metric and explain why it drives the recommendation.")
         if re.search(r"\d", self.state.advice["thesis"]):
             automatic["advisor_issues"].append("The thesis contains digits; the Verifier does not check the thesis, so name the evidence in words.")
+        automatic["advisor_issues"].extend(rating_reason_issues(self.state.advice))
         for index, risk in enumerate(self.state.advice["risks"], 1):
             for problem in cited_number_errors(risk, self.desk.filing_text):
                 automatic["advisor_issues"].append(f"Risk {index}: {problem}.")
@@ -430,7 +471,7 @@ class EquityDeskFlow(Flow[DeskState]):
         filings = desk.choose_filings()
         facts = desk.fact_data()
         forms = ('10-K' if '10-K' in filings else 'Form 10', '10-Q', '8-K')
-        lines = ["Filings: " + "; ".join(f"{k} {filings[k]['accessionNumber']} filed {filings[k]['filingDate']} {filings[k]['index_url']}" for k in forms), f"# {desk.company_info()['name']} ({desk.ticker})", f"Analysis date: {facts['as_of']}", ""]
+        lines = ["Filings: " + "; ".join(f"{k} {filings[k]['accessionNumber']} filed {filings[k]['filingDate']} {filings[k]['index_url']}" for k in forms), f"# {desk.company_info()['name']} ({desk.ticker})", f"Analysis date: {facts['as_of']}", f"Model: {getattr(self, 'model', None) or 'gpt-oss:120b'} (Purdue GenAI Studio)", ""]
         actual_exhibit = filings['8-K'].get('selected_earnings_exhibit_type', 'EX-99.1')
         if actual_exhibit != 'EX-99.1':
             lines.extend([f"Release source note: the actual exhibit type is {actual_exhibit}; EX-99.1 in saved file labels is an internal alias.", ""])
@@ -474,6 +515,7 @@ class EquityDeskFlow(Flow[DeskState]):
                 lines.append(sourced_insight(self.state.financial.get("insight"), 'financial'))
             if section == SECTIONS[4]:
                 lines.append(f"**{self.state.advice['recommendation']}** — {self.state.advice['thesis']}")
+                lines.extend(rating_reasons(self.state.advice, 'why'))
                 chosen = self.state.advice.get('deciding_metric')
                 rows = metrics(facts, self.contexts['financial'].get('peer_facts', {}), self.state.price)
                 if chosen in rows:
@@ -482,6 +524,7 @@ class EquityDeskFlow(Flow[DeskState]):
                     lines.append('Deciding metric unavailable; the recommendation cannot be assessed against its selected calculation.')
                 lines.extend(f"- Risk: {risk}" for risk in self.state.advice["risks"] if not false_debt_absence(risk, facts))
                 lines.append(sourced_insight(self.state.advice.get("insight"), 'investment'))
+                lines.extend(rating_reasons(self.state.advice, 'triggers'))
             lines.append("")
         present = {section for section in SECTIONS if any(c["section"] == section and not false_debt_absence(c['claim'], facts) for c in self.state.research["claims"])}
         if self.state.financial["observations"] or metrics(facts, self.contexts['financial'].get('peer_facts', {}), self.state.price):
