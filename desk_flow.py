@@ -129,6 +129,25 @@ class ManagerReview(Review):
     advisor_insight: InsightDecision = Field(default_factory=InsightDecision)
 
 
+MEASURE_TAILS = {"margin", "growth", "equity", "retention", "rate", "flow", "return", "income", "revenue", "debt", "earnings"}
+
+
+def plain_measures(text: str) -> str:
+    """Write calculator keys and unit words in rating reasons as plain measure names, and drop bare line references."""
+    text = re.sub(r"\s*[—–-]\s*[a-z]+(?:_[a-z]+)+\s*\.?\s*$", "", text)
+    text = re.sub(r"\b[a-z]+(?:_[a-z]+)+\b", lambda m: re.sub(r"_(?:percent|usd|ratio)$", "", m.group(0)).replace("_", " "), text)
+
+    def unit(match):
+        phrase = match.group(1)
+        if re.split(r"[-‐‑]", phrase)[-1].lower() not in MEASURE_TAILS:
+            return match.group(0)
+        return re.sub(r"[-‐‑]", " ", phrase)
+
+    text = re.sub(r"\b([A-Za-z]+(?:[-‐‑][A-Za-z]+)*)\s+(?:percent|usd|ratio)\b", unit, text)
+    text = re.sub(r"\s*\(?\b(?:(?:10-K|10-Q|EX-99\.1)\s+)?line\s+\d+\)?", "", text)
+    return re.sub(r"\s{2,}", " ", text).strip()
+
+
 RATING_ALTERNATIVES = {"Hold": "Buy or Sell", "Buy": "Hold", "Sell": "Hold"}
 
 
@@ -136,11 +155,11 @@ def rating_reasons(advice: dict, part: str) -> list[str]:
     """Report lines for the Advisor's reasons against the neighbouring ratings, or for what would change the rating."""
     rating = advice.get("recommendation")
     if part == "why":
-        why = str(advice.get("why_this_rating", "")).strip()
+        why = plain_measures(str(advice.get("why_this_rating", "")))
         if not why or rating not in RATING_ALTERNATIVES:
             return []
         return ["", f"### Why {rating}, not {RATING_ALTERNATIVES[rating]}", "", why]
-    triggers = [str(t).strip() for t in advice.get("rating_triggers", []) if str(t).strip()]
+    triggers = [plain_measures(str(t)) for t in advice.get("rating_triggers", []) if str(t).strip()]
     if not triggers:
         return []
     return ["", "### What would change the rating", ""] + [f"- {t}" for t in triggers] + ["", "*The reasons and conditions above are the advisor's judgment; the Verifier does not check them.*"]
