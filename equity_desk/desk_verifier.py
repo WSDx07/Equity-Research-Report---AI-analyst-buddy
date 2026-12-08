@@ -71,9 +71,9 @@ ITEM_LABEL = re.compile(r"\bItems?\s+\d+[A-C]?(?:\.\d+)?(?:\s*(?:,|and|or|&)\s*\
 BARE_LINE = re.compile(r"\b" + _LINES, re.I)
 _MONTH = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?"
 _YEAR = r"(?:19|20)\d{2}"
-# A year that names a period ("fiscal 2026", "fiscal years 2026 and 2025", "December 31, 2025") is a label, not a quantity.
+# A year that names a period ("fiscal 2026", "year-end 2026", "fiscal years 2026 and 2025", "December 31, 2025") is a label, not a quantity.
 YEAR_LABEL = re.compile(
-    r"\b(?:(?:fiscal|calendar)(?:\s+years?)?|FY|years?|quarters?|Q[1-4]|first|second|third|fourth|full)\s*'?" + _YEAR
+    r"\b(?:year[-‐-―\s]?end(?:ed|ing)?|(?:fiscal|calendar)(?:\s+years?)?|FY|years?|quarters?|Q[1-4]|first|second|third|fourth|full)\s*'?" + _YEAR
     + r"(?:\s*(?:,|and|or|to|through|versus|vs\.?|[-‐-―])\s*(?:(?:fiscal|FY)\s*)?" + _YEAR + r")*\b"
     + r"|\b" + _MONTH + r"\s+(?:\d{1,2},?\s+)?" + _YEAR + r"\b", re.I)
 
