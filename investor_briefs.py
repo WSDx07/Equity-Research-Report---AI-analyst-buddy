@@ -465,6 +465,29 @@ def _recommendation(report: 'str') -> 'tuple[str, str]':
         return match.group(1).title(), _plain(match.group(2))
     return ('Unavailable in this report', '')
 
+def at_a_glance(report: 'str') -> 'list[tuple[str, str]]':
+    """The rating, the reason in one sentence, the deciding metric and what would change it, from the saved report."""
+    recommendation, _ = _recommendation(report)
+    if recommendation == 'Unavailable in this report':
+        return []
+    sections = _sections(report)
+    rows = [('Rating', recommendation)]
+    why = _section_text(sections, r'^Why (?:Buy|Hold|Sell)\b')
+    reason = next((line.strip() for line in why.splitlines()
+                   if line.strip() and not line.lstrip().startswith(('|', 'Deciding metric', '-', '*', '<'))), '')
+    if reason:
+        rows.append(('Why', re.split(r'(?<=[.!?])\s+', _plain(reason))[0]))
+    metric = re.search(r'Deciding metric selected by the advisor:\s*\n(?:\s*\n)?\|[^\n]*\n\|[^\n]*\n\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|', report)
+    if metric:
+        rows.append(('Deciding metric', f'{metric.group(1)}: {metric.group(2)}'))
+    triggers = [_plain(line) for line in _section_text(sections, r'^What would change the rating').splitlines()
+                if line.strip().startswith(('- ', '* '))]
+    picked = [next((x for x in triggers if x.startswith(word)), '') for word in ('Upgrade', 'Downgrade')]
+    if any(picked):
+        rows.append(('What would change it', ' '.join(x for x in picked if x)))
+    return rows
+
+
 def _question(report: 'str', worksheet: 'str', kind: 'str', recommendation: 'str') -> 'str':
     match = re.search('(?im)^\\s*>?\\s*\\*\\*The question:\\*\\*\\s*(.+)$', report)
     if match and kind == 'credit':
@@ -1260,6 +1283,11 @@ const renderCredit=()=>{const s=data.creditScenario;if(!s)return;const cashSlide
         if content:
             cards.append('<article><h2>' + label + '</h2><p>' + html.escape(content) + '</p></article>')
     scqr_html = '<section class="scqr" aria-label="Situation, Complication, Question, Resolution">' + ''.join(cards) + '</section>' if cards else ''
+    glance = at_a_glance(report) if kind in {'equity', 'one-desk'} else []
+    # The answer first: the rating and the reason, then the detail below.
+    glance_html = ('<section class="panel at-a-glance"><h2>At a glance</h2><ul>'
+                   + ''.join('<li><strong>' + html.escape(k) + ':</strong> ' + html.escape(v) + '</li>' for k, v in glance)
+                   + '</ul></section>') if len(glance) > 1 else ''
     analyst_html = _analyst_views(report, kind, issues)
     outlook_html = _analyst_outlook(report)
     scenario_html = ''
@@ -1284,7 +1312,7 @@ const renderCredit=()=>{const s=data.creditScenario;if(!s)return;const cashSlide
         '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
         '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; img-src \'none\'; connect-src \'none\'; object-src \'none\'; base-uri \'none\'">'
         '<title>' + html.escape(h1 + ' investor brief') + '</title><style>' + css + '</style></head><body>'
-        + header + '<main class="wrap">' + strip_html + '<div class="report-layout">' + nav
+        + header + '<main class="wrap">' + strip_html + glance_html + '<div class="report-layout">' + nav
         + '<div class="report-main">' + analyst_html
         + '<section id="overview" aria-labelledby="scqr-title"><div class="panel"><div class="section-kicker">FRAMEWORK</div><h2 id="scqr-title">SCQR</h2></div>' + scqr_html + '</section>'
         + outlook_html
