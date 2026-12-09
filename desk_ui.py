@@ -16,6 +16,7 @@ from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 
 from markdown_it import MarkdownIt
+from equity_desk.plain_errors import explain
 
 ROOT = Path(__file__).resolve().parent
 RUNS = (ROOT / "one_desk_runs").resolve()
@@ -162,7 +163,7 @@ def execute_spinoff(job_id: str, start: str) -> None:
             jobs[job_id].update(status="complete", report_html=renderer.render(report), report_path=str(path))
     except (OSError, RuntimeError, UnicodeError) as exc:
         with lock:
-            jobs[job_id].update(status="error", error=str(exc))
+            jobs[job_id].update(status="error", error=explain(str(exc)))
 
 
 def validate(payload: dict) -> tuple[str, list[str], str | None, str]:
@@ -231,7 +232,7 @@ def execute(job_id: str, ticker: str, peers: list[str], price: str | None, mode:
             jobs[job_id].update(status="complete", report_html=render_report(report, path), report_path=str(path))
     except (OSError, RuntimeError, UnicodeError) as exc:
         with lock:
-            jobs[job_id].update(status="error", error=str(exc))
+            jobs[job_id].update(status="error", error=explain(str(exc)))
 
 
 def saved_credit_reports() -> list[dict]:
