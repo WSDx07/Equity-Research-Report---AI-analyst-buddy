@@ -509,7 +509,8 @@ class EquityDeskFlow(Flow[DeskState]):
                 if outlook:
                     lines.append(render_release_outlook(outlook))
                 research_insight = sourced_insight(self.state.research.get("insight"), 'research')
-                if not outlook or not research_insight.startswith('Insight: unavailable;'):
+                # A placeholder such as "Insight: unavailable; ..." is not shown to the client.
+                if not research_insight.startswith('Insight: unavailable;'):
                     lines.append(research_insight)
             if section == SECTIONS[2]:
                 lines.extend(self.state.financial["observations"] or ["Qualitative financial observations were not established."])
@@ -532,7 +533,9 @@ class EquityDeskFlow(Flow[DeskState]):
                         if 1 <= line_number <= len(release_lines) and match.group(2) in release_lines[line_number - 1]:
                             lines.append(f"- {match.group(2)} — EX-99.1 line {line_number}: {release_lines[line_number - 1]}")
                 lines.extend(crosscheck_lines(self.contexts["financial"]["financialdatasets_crosscheck"]))
-                lines.append(sourced_insight(self.state.financial.get("insight"), 'financial'))
+                financial_insight = sourced_insight(self.state.financial.get("insight"), 'financial')
+                if not financial_insight.startswith('Insight: unavailable;'):
+                    lines.append(financial_insight)
             if section == SECTIONS[4]:
                 lines.append(f"**{self.state.advice['recommendation']}** — {self.state.advice['thesis']}")
                 lines.extend(rating_reasons(self.state.advice, 'why'))
@@ -543,7 +546,9 @@ class EquityDeskFlow(Flow[DeskState]):
                 else:
                     lines.append('Deciding metric unavailable; the recommendation cannot be assessed against its selected calculation.')
                 lines.extend(f"- Risk: {risk}" for risk in self.state.advice["risks"] if not false_debt_absence(risk, facts))
-                lines.append(sourced_insight(self.state.advice.get("insight"), 'investment'))
+                investment_insight = sourced_insight(self.state.advice.get("insight"), 'investment')
+                if not investment_insight.startswith('Insight: unavailable;'):
+                    lines.append(investment_insight)
                 lines.extend(rating_reasons(self.state.advice, 'triggers'))
             lines.append("")
         present = {section for section in SECTIONS if any(c["section"] == section and not false_debt_absence(c['claim'], facts) for c in self.state.research["claims"])}

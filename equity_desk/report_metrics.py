@@ -56,6 +56,12 @@ def metrics(facts, peers, price=None):
 
 def render_metric(key, row, price=None):
     label, value, unit, detail = row
+    if unit == 'USD':
+        # Group whole-dollar amounts so a reader can see the scale: 1,057,000,000 USD.
+        try:
+            value = f"{int(Decimal(str(value))):,}" if Decimal(str(value)) == Decimal(str(value)).to_integral_value() else value
+        except InvalidOperation:
+            pass
     meta = {'key': key}
     if key == 'price_to_earnings':
         meta['price'] = str(price)
