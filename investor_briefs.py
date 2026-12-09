@@ -186,6 +186,38 @@ def price_scenario(price, low_case_value, liquidity_supported: 'bool | None', no
     conviction = 'low' if False in states else 'high' if all((state is True for state in states)) else 'not computed'
     return {'margin_of_safety_percent': str(margin) if margin is not None else None, 'view': view, 'conviction': conviction, 'conditions': {'price_at_or_below_low_case_threshold': _status(price_pass), 'purchase_size_within_liquidity_limit': _status(liquidity_supported), 'no_material_unknowns': _status(no_material_unknowns)}}
 
+def credit_bottom_line(calculations: 'dict | None', flags: 'dict | None') -> 'str':
+    """One plain sentence a reader sees first. Built by code from saved calculations and flags; not a rating."""
+    annual = (calculations or {}).get('10-K') or {}
+    strengths, watch, unknown = [], [], []
+    coverage = _decimal(annual.get('interest_coverage_x'))
+    if coverage is not None and coverage > 1:
+        strengths.append(f'operating income covered interest expense {coverage:.1f} times')
+    surplus = _decimal(annual.get('operating_cash_flow_less_capex_usd'))
+    if surplus is not None and surplus > 0:
+        strengths.append(f'operating cash flow exceeded capital spending by ${surplus / 1000000:,.0f} million')
+    elif surplus is not None and surplus < 0:
+        watch.append(f'capital spending exceeded operating cash flow by ${-surplus / 1000000:,.0f} million')
+    for flag in (flags or {}).get('flags', []):
+        label = re.sub(r'\s*\((?:latest 10-Q, )?defined coverage\)|\s*\(latest 10-Q\)', '', str(flag.get('label', ''))).strip()
+        if not label:
+            continue
+        if flag.get('status') == 'triggered':
+            watch.append(label[0].lower() + label[1:])
+        elif flag.get('status') == 'insufficient_evidence':
+            unknown.append(label[0].lower() + label[1:])
+    if not (strengths or watch or unknown):
+        return ''
+    parts = []
+    if strengths:
+        parts.append('Strengths: ' + '; '.join(strengths) + '.')
+    if watch:
+        parts.append('Watch: ' + '; '.join(dict.fromkeys(watch)) + '.')
+    if unknown:
+        parts.append('Not established from the filings: ' + '; '.join(dict.fromkeys(unknown)) + '.')
+    return 'Credit bottom line (not a rating): ' + ' '.join(parts)
+
+
 def credit_scenario(cash, defined_debt, cash_decline_percent, debt_increase_percent) -> 'dict':
     '''Calculate stress balances; no credit rating or distress threshold is applied.'''
 
@@ -974,6 +1006,9 @@ def _legacy_brief_html(report: 'str', report_path: 'Path', kind: 'str', director
     recommendation, thesis = _recommendation(report)
     sections = _sections(report)
     resolution = _resolution(report, kind, recommendation, thesis)
+    bottom_line = credit_bottom_line(credit_calculations, credit_flags) if kind == 'credit' else ''
+    if bottom_line:
+        resolution = bottom_line
     question = _question(report, worksheet, kind, recommendation)
     risks, evidence = _risks(report), _evidence(report)
     charts = _equity_charts(facts) + _credit_charts(credit_facts, credit_calculations)
@@ -1095,6 +1130,9 @@ def _brief_html(report: 'str', report_path: 'Path', kind: 'str', directories: 'l
     if kind in {'equity', 'one-desk'} and not has_recommendation:
         _add_data_issue(issues, 'Saved equity recommendation', 'the report did not contain a Buy, Hold, or Sell conclusion.')
     resolution = _resolution(report, kind, recommendation, thesis)
+    bottom_line = credit_bottom_line(credit_calculations, credit_flags) if kind == 'credit' else ''
+    if bottom_line:
+        resolution = bottom_line
     question = _question(report, worksheet, kind, recommendation)
     risks, evidence = _risks(report), _evidence(report)
     charts = _equity_charts(facts) + _credit_charts(credit_facts, credit_calculations)
@@ -1213,6 +1251,10 @@ const renderCredit=()=>{const s=data.creditScenario;if(!s)return;const cashSlide
         strip.append('<div><span>Worksheet low-case value / share</span><strong>'
                      + html.escape(_money(price_data['low_case_value_per_share_usd'])) + '</strong></div>')
     strip_html = '<div class="summary-strip">' + ''.join(strip) + '</div>' if strip else ''
+    if kind == 'credit' and bottom_line:
+        # The answer first: a reader sees the credit bottom line before any detail.
+        strip_html += ('<section class="panel bottom-line"><h2>Bottom line · not a rating</h2><p>'
+                       + html.escape(bottom_line.removeprefix('Credit bottom line (not a rating): ')) + '</p></section>')
     cards = []
     for label, content in (('Company and report', situation), ('Main concern', complication), ('Question', question), ('What the report concludes', resolution)):
         if content:
