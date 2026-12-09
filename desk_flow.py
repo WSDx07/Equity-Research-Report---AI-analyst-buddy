@@ -496,7 +496,8 @@ class EquityDeskFlow(Flow[DeskState]):
             lines.extend([f"Release source note: the actual exhibit type is {actual_exhibit}; EX-99.1 in saved file labels is an internal alias.", ""])
         if facts.get('limitation'):
             lines.extend([f"Data limitation: {facts['limitation']}", ""])
-        for section in SECTIONS:
+        # The recommendation and its reasons come first; the analysis that supports them follows.
+        for section in (SECTIONS[4], *SECTIONS[:4], *SECTIONS[5:]):
             lines.extend([f"## {section}", ""])
             claims = [c for c in self.state.research["claims"] if c["section"] == section and not false_debt_absence(c['claim'], facts)]
             for claim in claims:

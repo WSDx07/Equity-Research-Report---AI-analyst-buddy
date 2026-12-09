@@ -133,6 +133,10 @@ class FlowTest(unittest.TestCase):
             self.assertTrue((folder / "research_2_input.json").exists())
             self.assertTrue((folder / "equity_research_report.md").exists())
             self.assertEqual(sum(line.startswith("Insight:") for line in (folder / "equity_research_report.md").read_text(encoding="utf-8").splitlines()), 3)
+            # The recommendation comes before the analysis, so a reader sees the answer first.
+            report = (folder / "equity_research_report.md").read_text(encoding="utf-8")
+            self.assertLess(report.index("## Investment Recommendation"), report.index("## Overview"))
+            self.assertLess(report.index("**Hold**"), report.index("## Overview"))
             self.assertEqual(json.loads((folder / "financialdatasets_comparison.json").read_text())["status"], "completed")
             financial_input = json.loads((folder / "financial_1_input.json").read_text())
             self.assertIn("financialdatasets_crosscheck", financial_input["context"])
