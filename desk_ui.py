@@ -275,6 +275,14 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Cache-Control", "no-store")
             self.end_headers()
             self.wfile.write(data)
+        elif path in {"/desk-running.gif", "/desk-spiderman.gif", "/desk-cat.gif"}:
+            filename = {"/desk-running.gif": "claude-claude-code.gif", "/desk-spiderman.gif": "spider-man-spider-man-2.gif", "/desk-cat.gif": "cat-clapping-ai-cat-clapping.gif"}[path]
+            data = (ROOT / filename).read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "image/gif")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
         elif path == "/api/saved-worksheets":
             self.send_json(200, {"runs": saved_worksheets()})
         elif path == "/api/saved-credit-reports":

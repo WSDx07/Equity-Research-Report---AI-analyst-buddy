@@ -1,0 +1,220 @@
+{
+  "task": "Synthesize the specialist evidence into an investment view.",
+  "context": {
+    "research": {
+      "claims": [
+        {
+          "section": "Overview",
+          "claim": "The Company designs, manufactures and markets smartphones, personal computers, tablets, wearables and accessories, and sells a variety of related services.",
+          "document": "10-K",
+          "line": 143,
+          "quote": "The Company designs, manufactures and markets smartphones, personal computers, tablets, wearables and accessories, and sells a variety of related services. The Company’s fiscal year is the 52- or 53-week period that ends on the last Saturday of September."
+        },
+        {
+          "section": "Overview",
+          "claim": "iPhone® is the Company’s line of smartphones based on its iOS operating system and includes multiple models such as iPhone Duo™ and iPhone 18 Pro.",
+          "document": "10-K",
+          "line": 146,
+          "quote": "iPhone® is the Company’s line of smartphones based on its iOS operating system. The iPhone line includes iPhone Duo™, iPhone 18 Pro, iPhone Air®, iPhone 17, iPhone 17e and iPhone 16."
+        },
+        {
+          "section": "Overview",
+          "claim": "Mac® is the Company’s line of personal computers based on its macOS® operating system and includes MacBook Neo®, MacBook Air®, MacBook Pro® and desktops such as iMac®.",
+          "document": "10-K",
+          "line": 148,
+          "quote": "Mac® is the Company’s line of personal computers based on its macOS® operating system. The Mac line includes laptops MacBook Neo®, MacBook Air® and MacBook Pro®, including MacBook Pro with PROLED XDR Display and Touch, as well as desktops iMac®, Mac mini® and Mac Studio®."
+        },
+        {
+          "section": "Overview",
+          "claim": "Wearables includes smartwatches, wireless headphones and spatial computers, with the Apple Vision Pro® as the spatial computer.",
+          "document": "10-K",
+          "line": 152,
+          "quote": "Wearables includes smartwatches, wireless headphones and spatial computers. The Company’s line of smartwatches, based on its watchOS® operating system, includes Apple Watch® Series 12, Apple Watch Ultra® 4 and Apple Watch SE® 3. The Company’s line of wireless headphones includes AirPods®, AirPods Pro®, AirPods Max® and Beats® products. Apple Vision Pro® is the Company’s spatial computer based on its visionOS® operating system."
+        },
+        {
+          "section": "Overview",
+          "claim": "The Company operates various platforms, including the App Store®, that allow customers to discover and download applications and digital content.",
+          "document": "10-K",
+          "line": 164,
+          "quote": "The Company operates various platforms, including the App Store®, that allow customers to discover and download applications and digital content, such as books, music, video, games and podcasts."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "During 2026, the Company’s net sales through its indirect distribution channels accounted for approximately 60% of total net sales.",
+          "document": "10-K",
+          "line": 171,
+          "quote": "During 2026, the Company’s net sales through its indirect distribution channels accounted for approximately 60% of total net sales."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "The Company’s ability to compete successfully depends heavily on ensuring the continuing and timely introduction of innovative new products, services and technologies.",
+          "document": "10-K",
+          "line": 175,
+          "quote": "The Company’s ability to compete successfully depends heavily on ensuring the continuing and timely introduction of innovative new products, services and technologies."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "The Company has a minority market share in the global smartphone, personal computer, tablet and wearables markets, and some of the markets in which the Company competes have from time to time experienced little to no growth or contracted overall.",
+          "document": "10-K",
+          "line": 176,
+          "quote": "The Company has a minority market share in the global smartphone, personal computer, tablet and wearables markets, and some of the markets in which the Company competes have from time to time experienced little to no growth or contracted overall."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Although most components essential to the Company’s business are generally available from multiple sources, certain components are currently obtained from single or limited sources.",
+          "document": "10-K",
+          "line": 178,
+          "quote": "Although most components essential to the Company’s business are generally available from multiple sources, certain components are currently obtained from single or limited sources."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "The Company expects these trends to intensify for memory and storage components.",
+          "document": "10-K",
+          "line": 178,
+          "quote": "The Company expects these trends to intensify for memory and storage components."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "The Company’s business, including its artificial intelligence and machine learning offerings, also depends on access to sufficient compute capacity and storage resources.",
+          "document": "10-K",
+          "line": 181,
+          "quote": "The Company’s business, including its artificial intelligence and machine learning offerings, also depends on access to sufficient compute capacity and storage resources."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Macroeconomic conditions, including inflation, interest rates, component pricing, supply constraints and currency fluctuations, have directly and indirectly impacted, and could in the future materially impact, the Company’s business, revenue, costs, gross margin, results of operations and financial condition.",
+          "document": "10-K",
+          "line": 416,
+          "quote": "Macroeconomic conditions, including inflation, interest rates, component pricing, supply constraints and currency fluctuations, have directly and indirectly impacted, and could in the future materially impact, the Company’s business, revenue, costs, gross margin, results of operations and financial condition."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Products gross margin and gross margin percentage increased during 2026 compared to 2025 primarily due to product mix and tariff refunds, partially offset by higher costs, including memory.",
+          "document": "10-K",
+          "line": 474,
+          "quote": "Products gross margin and gross margin percentage increased during 2026 compared to 2025 primarily due to product mix and tariff refunds, partially offset by higher costs, including memory."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Services gross margin increased during 2026 compared to 2025 primarily due to higher Services net sales and a different mix of services, partially offset by higher costs.",
+          "document": "10-K",
+          "line": 476,
+          "quote": "Services gross margin increased during 2026 compared to 2025 primarily due to higher Services net sales and a different mix of services, partially offset by higher costs."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Selling, general and administrative expense increased during 2026 compared to 2025. The increase was driven by various factors, none of which were significant individually or in the aggregate.",
+          "document": "10-K",
+          "line": 491,
+          "quote": "Selling, general and administrative expense increased during 2026 compared to 2025. The increase was driven by various factors, none of which were significant individually or in the aggregate."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "The Company has applied for a refund of tariffs paid and recognizes any refunds received as a reduction of product cost of sales.",
+          "document": "10-K",
+          "line": 420,
+          "quote": "The Company has applied for a refund of tariffs paid, following the processes established by U.S. Customs and Border Protection, and has recognized any refunds received as a reduction of products cost of sales."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Beginning in the second quarter of 2025, new tariffs were announced on imports to the U.S., including additional tariffs on imports from China mainland, India, Japan, South Korea, Taiwan, Vietnam and the EU, among others.",
+          "document": "10-K",
+          "line": 420,
+          "quote": "Beginning in the second quarter of 2025, new tariffs were announced on imports to the U.S., including additional tariffs on imports from China mainland, India, Japan, South Korea, Taiwan, Vietnam and the EU, among others."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "On January 14, 2026, initial results were published of the U.S. Department of Commerce investigation under Section 232 into imports of semiconductors and related products; the announcement did not impose any additional tariffs affecting the Company’s products.",
+          "document": "10-K",
+          "line": 420,
+          "quote": "On January 14, 2026, initial results were published of the previously announced U.S. Department of Commerce investigation under Section 232 of the Trade Expansion Act of 1962, as amended, into imports of semiconductors, semiconductor manufacturing equipment, and their derivative products, including downstream products that contain semiconductors. The announcement of the initial results of the investigation did not impose any additional tariffs affecting the Company’s products."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Resolution of legal matters in a manner inconsistent with management’s expectations could have a material impact on the Company’s results of operations and financial condition.",
+          "document": "10-K",
+          "line": 525,
+          "quote": "Resolution of legal matters in a manner inconsistent with management’s expectations could have a material impact on the Company’s results of operations and financial condition."
+        }
+      ],
+      "gaps": [
+        "Business section – line 171 provides a percentage (60%) for indirect‑channel net sales but no supporting schedule or external verification is included in this excerpt.",
+        "Business section – line 176 states the Company has a \"minority market share\" without quantitative backing or a cited source; the exact share percentage is uncertain.",
+        "Business section – lines 178‑179 discuss supply constraints and rising costs; the filing does not include specific component shortage metrics or cost‑increase figures, leaving the magnitude of the issue unquantified.",
+        "Business section – lines 181‑182 forecast intensifying compute‑capacity constraints; no concrete capacity numbers or timelines are supplied, so the extent of the projected shortfall is uncertain.",
+        "Risk Factors – lines 205, 230 refer to “majority” or “significant majority” of sales/manufacturing outside the U.S. but no specific percentages are provided.",
+        "Risk Factors – line 212 notes tariff announcements but the actual tariff rates or expected financial impact are not disclosed.",
+        "Risk Factors – line 223 repeats the “minority market share” claim without quantifying the share in each market.",
+        "Risk Factors – line 233 describes supply‑constraint and cost‑increase impacts yet the magnitude of the constraints or cost differentials is not quantified.",
+        "Risk Factors – lines 242‑243 describe inventory‑write‑down policy but actual write‑down amounts for the period are not given.",
+        "Risk Factors – lines 272‑275 discuss heightened cyber‑risk and insurance adequacy but no data on incident frequency, loss amounts, or coverage limits are provided.",
+        "MD&A – line 416 states macro‑economic impacts will affect the business but provides no quantifiable evidence within this excerpt.",
+        "MD&A – line 417 forecasts intensifying memory and storage component trends without supporting data.",
+        "MD&A – lines 420‑422 discuss potential future tariff impacts as speculative; no quantitative estimate is given.",
+        "MD&A – line 500 (not quoted) mentions belief that cash balances and debt access will be sufficient, but no stress‑testing results are disclosed.",
+        "10-K Item 1: Line 171 provides a percentage (60%) for indirect‑channel net sales but no supporting schedule or external verification is included in this excerpt.",
+        "10-K Item 1: Line 176 states the Company has a \"minority market share\" without quantitative backing or a cited source; the exact share percentage is uncertain.",
+        "10-K Item 1: Lines 178‑179 discuss supply constraints and rising costs; the filing does not include specific component shortage metrics or cost increase figures, leaving the magnitude of the issue unquantified.",
+        "10-K Item 1: Lines 181‑182 forecast intensifying compute‑capacity constraints; no concrete capacity numbers or timelines are supplied, so the extent of the projected shortfall is uncertain.",
+        "10-K Item 1: 10 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 1A: Lines 205, 230: The statements refer to “majority” or “significant majority” of sales/manufacturing outside the U.S. but no specific percentages are provided.",
+        "10-K Item 1A: Line 212: Tariff announcements are noted, but the actual tariff rates or the expected financial impact are not disclosed.",
+        "10-K Item 1A: Line 223: The company’s “minority market share” is mentioned without quantifying the share in each market.",
+        "10-K Item 1A: Line 233: Supply‑constraint and cost‑increase impacts are described, yet the magnitude of the constraints or cost differentials is not quantified.",
+        "10-K Item 1A: Lines 242‑243: Inventory write‑down policy is described, but actual write‑down amounts for the reporting period are not given.",
+        "10-K Item 1A: Lines 272‑275: Statements about heightened cyber‑risk and insurance adequacy are made, but no data on incident frequency, loss amounts, or insurance coverage limits are provided.",
+        "10-K Item 1A: 20 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 7: Management statements about future macro‑economic impact (line 416) and supply‑constraint trends (line 417) lack quantifiable evidence within this filing section.",
+        "10-K Item 7: The expected intensification of memory and storage component trends (line 417) is forward‑looking with no supporting data provided here.",
+        "10-K Item 7: Potential future tariff impacts described in lines 420–422 are speculative; the ultimate impact “remains uncertain” and no quantitative estimate is given.",
+        "10-K Item 7: Management’s belief that cash balances and access to debt markets “will be sufficient” (line 500) is a projection without disclosed stress‑testing results in this excerpt.",
+        "10-K Item 7: 23 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 8: No line number provided for the statement that “The Company’s proportion of net sales by disaggregated revenue source was generally consistent for each reportable segment …” – the concept is described in line 786 but no explicit numeric claim is attached.",
+        "10-K Item 8: The precise dollar amount of “total other current liabilities” for 2026 is given (line 644‑647) but a rhetorical statement about future expectations for those liabilities is absent; thus any forward‑looking claim would be a gap.",
+        "10-K Item 8: 38 claims omitted because their source line or quotation did not match this item."
+      ],
+      "insight": ""
+    },
+    "financial": {
+      "observations": [
+        "Total revenue for FY 2026 was $478.834 billion — 10-K line 44: Total net sales (1) | $ | 478,834 | | | $ | 416,161",
+        "Operating income for FY 2026 was $158.063 billion — 10-K line 54: Operating income | 35,631 | | | 32,427 | | | 158,063 | | | 133,050",
+        "Net income for FY 2026 was $132.175 billion — 10-K line 58: Net income | $ | 30,711 | | | $ | 132,175 | | | $ | 112,010",
+        "Diluted earnings per share for FY 2026 was $8.98 — 10-K line 61: Diluted | $ | 2.10 | | | $ | 8.98 | | | $ | 7.46",
+        "Total shareholders’ equity as of September 26 2026 was $112.093 billion — 10-K line 119: Total shareholders’ equity | 112,093",
+        "Cash and cash equivalents at period end were $36.305 billion — 10-K line 87: Cash and cash equivalents | $ | 36,305",
+        "Non‑current long‑term debt at period end was $68.208 billion — 10-K line 110: Term debt | 68,208",
+        "Current portion of long‑term debt at period end was $9.906 billion — 10-K line 107: Term debt | 9,906",
+        "Net cash provided by operating activities for FY 2026 was $145.097 billion — 10-K line 142: Cash generated by operating activities | 145,097",
+        "Payments to acquire property, plant and equipment for FY 2026 were $9.041 billion — 10-K line 147: Payments for acquisition of property, plant and equipment | (9,041)"
+      ],
+      "gaps": [
+        "The filing does not disclose a specific cause for the overall revenue increase; the only qualitative drivers mentioned are product mix and tariff refunds for gross margin (line 474), leaving the revenue driver unquantified.",
+        "No share price, price date, or price source is provided; therefore a price‑based valuation (e.g., P/E multiple) cannot be calculated.",
+        "Peer financial metrics for comparable companies are absent, preventing any peer‑comparison analysis.",
+        "Forward‑looking statements about future macro‑economic effects (e.g., memory component trends, line 417) lack quantitative estimates, so the impact on future periods cannot be measured.",
+        "The release first paragraph (EX‑99.1 line 12) provides quarterly revenue and EPS but no detail on the underlying drivers of the quarterly increase beyond tariff refunds.",
+        "The filing’s discussion of tariff refunds (line 474) mentions a “favorable impact of approximately 1 percentage point” on gross margin (EX‑99.1 line 12) but does not quantify the dollar effect on net income, leaving that impact unverified."
+      ],
+      "insight": "",
+      "calculator_results": {
+        "revenue_growth_percent": "15.05979656911627951682161471",
+        "operating_margin_percent": "33.00997840587761103012735102",
+        "return_on_average_equity_percent": "142.2567347949156738023742641",
+        "debt_to_equity": "0.6968677794331492599894730269",
+        "free_cash_flow_usd": "136056000000",
+        "price_to_earnings": null,
+        "inputs": {
+          "price_usd_per_share": null,
+          "price_date": null,
+          "price_source": null,
+          "debt_tag": "us-gaap:LongTermDebtNoncurrent"
+        }
+      }
+    },
+    "cited_filing_excerpts": {
+      "10-K": "[Cited filing excerpts; other lines omitted.]\n140: PART I\n141: Item 1. Business\n142: Company Background\n143: The Company designs, manufactures and markets smartphones, personal computers, tablets, wearables and accessories, and sells a variety of related services. The Company’s fiscal year is the 52- or 53-week period that ends on the last Saturday of September.\n144: Products\n145: iPhone\n146: iPhone® is the Company’s line of smartphones based on its iOS operating system. The iPhone line includes iPhone Duo™, iPhone 18 Pro, iPhone Air®, iPhone 17, iPhone 17e and iPhone 16.\n147: Mac\n148: Mac® is the Company’s line of personal computers based on its macOS® operating system. The Mac line includes laptops MacBook Neo®, MacBook Air® and MacBook Pro®, including MacBook Pro with PROLED XDR Display and Touch, as well as desktops iMac®, Mac mini® and Mac Studio®.\n149: iPad\n150: iPad® is the Company’s line of multipurpose tablets based on its iPadOS® operating system. The iPad line includes iPad Pro®, iPad Air®, iPad and iPad mini®.\n151: Wearables, Home and Accessories\n152: Wearables includes smartwatches, wireless headphones and spatial computers. The Company’s line of smartwatches, based on its watchOS® operating system, includes Apple Watch® Series 12, Apple Watch Ultra® 4 and Apple Watch SE® 3. The Company’s line of wireless headphones includes AirPods®, AirPods Pro®, AirPods Max® and Beats® products. Apple Vision Pro® is the Company’s spatial computer based on its visionOS® operating system.\n153: Home includes Apple TV 4K®, the Company’s media streaming and gaming device based on its tvOS® operating system, HomePod® and HomePod mini®, high-fidelity wireless smart speakers, and Apple HomeView™, the Company’s smart home display for home control, communication and entertainment.\n154: Accessories includes Apple-branded and third-party accessories.\n155: Apple Inc. | 2026 Form 10-K | 1\n161: Cloud Services\n162: The Company’s cloud services store and keep customers’ content up-to-date and available across multiple Apple devices and Windows personal computers, and will provide expanded access to Apple Intelligence™ and Siri® AI features.\n163: Digital Content\n164: The Company operates various platforms, including the App Store®, that allow customers to discover and download applications and digital content, such as books, music, video, games and podcasts.\n165: The Company also offers digital content through subscription-based services, including Apple Arcade®, a game service; Apple Fitness+®, a personalized fitness service; Apple Music®, which offers users a curated listening experience with on-demand radio stations; Apple News+®, a news and magazine service; and Apple TV®, which offers exclusive original content and live sports.\n166: Payment Services\n167: The Company offers payment services, including Apple Card®, a co-branded credit card, and Apple Pay®, a cashless payment service.\n168: Segments\n169: The Company manages its business primarily on a geographic basis. The Company’s reportable segments consist of the Americas, Europe, Greater China, Japan and Rest of Asia Pacific. Americas includes both North and South America. Europe includes European countries, as well as India, the Middle East and Africa. Greater China includes China mainland, Hong Kong and Taiwan. Rest of Asia Pacific includes Australia, New Zealand and those Asian countries not included in the Company’s other reportable segments. Although the reportable segments provide similar hardware and software products and similar services, each one is managed separately to better align with the location of the Company’s customers and distribution partners and the unique market dynamics of each geographic region.\n170: Markets and Distribution\n171: The Company’s customers are primarily in the consumer, small and mid-sized business, education, enterprise and government markets. The Company sells its products and resells third-party products in most of its major markets directly to customers through its retail and online stores and its direct sales force. The Company sells its services in the same markets through its various service platforms. The Company also employs a variety of indirect distribution channels, such as third-party cellular network carriers and other resellers, for the sale of its products and certain of its services. During 2026, the Company’s net sales through its indirect distribution channels accounted for approximately 60% of total net sales.\n172: Competition\n173: The markets for the Company’s products and services are highly competitive and are characterized by aggressive price competition, downward pressure on gross margins, continual improvement in product performance, and price sensitivity on the part of consumers and businesses. The markets in which the Company competes are further defined by frequent introduction of new products, services and technologies, including artificial intelligence technologies, short product life cycles, evolving industry standards, and rapid adoption of technological advancements. Many of the Company’s competitors seek to compete primarily through aggressive pricing and very low cost structures, and by imitating the Company’s products and infringing on its intellectual property.\n174: Apple Inc. | 2026 Form 10-K | 2\n175: The Company’s ability to compete successfully depends heavily on ensuring the continuing and timely introduction of innovative new products, services and technologies. The Company designs and develops nearly the entire solution for its products, including the hardware, operating system, numerous software applications and related services. Principal competitive factors important to the Company include price, product and service features, including security features, relative price and performance, product and service quality and reliability, design and technology innovation, a strong third-party software and accessories ecosystem, marketing and distribution capability, service and support, corporate reputation, and the ability to effectively protect and enforce the Company’s intellectual property rights.\n176: The Company is focused on expanding its market opportunities related to smartphones, personal computers, tablets, wearables and accessories, and services. The Company’s products, services and technologies face substantial competition from companies that have significant technical, marketing, distribution and other resources, as well as established hardware, software, and service offerings with large customer bases. In addition, the Company faces significant competition as competitors imitate the Company’s product features and applications to offer more competitive solutions. The Company also expects competition to intensify as competitors imitate the Company’s approach to providing components seamlessly within their offerings or work collaboratively to offer integrated solutions. Some of the Company’s competitors have broad product lines, low-priced products, large installed bases of active devices, and large customer bases. Competition has been particularly intense as competitors have aggressively cut prices and lowered product margins. Certain competitors have the resources, experience or cost structures to provide products and services at little or no profit or even at a loss. The Company has a minority market share in the global smartphone, personal computer, tablet and wearables markets, and some of the markets in which the Company competes have from time to time experienced little to no growth or contracted overall. The Company also competes with a number of companies in the development and deployment of artificial intelligence and has made significant investments in building artificial intelligence features and related infrastructure across its products and services.\n177: Supply of Components and Computing Resources\n178: Although most components essential to the Company’s business are generally available from multiple sources, certain components are currently obtained from single or limited sources. The Company also competes for various components with other participants in the markets for smartphones, personal computers, tablets, wearables and accessories. Therefore, many components used by the Company, including those that are available from multiple sources, are at times subject to industry-wide shortages and significant commodity pricing fluctuations. For example, the Company is experiencing supply constraints and rising costs driven by industry-wide supply-demand imbalances for key components, including advanced semiconductors, memory and storage. These constraints adversely affect the Company’s ability to obtain sufficient quantities of components and products on commercially reasonable terms, or at all. The Company expects these trends to intensify for memory and storage components. Restrictions on international trade can increase the cost or limit the availability of the Company’s products and the components and rare earths and other raw materials that go into them.\n179: The Company uses some custom components that are not commonly used by its competitors, and new products introduced by the Company often utilize custom components available from only one source. When a component or product uses new technologies, initial capacity constraints may exist until the suppliers’ yields have matured or their manufacturing capacities have increased. The Company has entered into agreements for the supply of many components; however, the Company may not be able to extend or renew agreements for the supply of components on similar terms, or at all, and may not be successful in obtaining sufficient quantities from its suppliers or in a timely manner, or in identifying and obtaining sufficient quantities from an alternative source. In addition, component suppliers may fail, be subject to consolidation within a particular industry, or decide to concentrate on the production of common components instead of components customized to meet the Company’s requirements, further limiting the Company’s ability to obtain sufficient quantities of components on commercially reasonable terms, or at all.\n180: Apple Inc. | 2026 Form 10-K | 3\n181: The Company’s business, including its artificial intelligence and machine learning offerings, also depends on access to sufficient compute capacity and storage resources. Demand for cloud compute and storage services and other artificial intelligence infrastructure has increased substantially across the technology industry, resulting in constrained supply, extended lead times, and increasing costs. In addition to its own data center infrastructure, the Company relies on third-party cloud service providers to meet these compute and storage needs. There are limited third-party providers that can reliably meet such demand, and the Company may be unable to secure sufficient capacity on commercially reasonable terms, or at all, to meet customer demand. Investment in data center capacity involves significant expenditures and long-term commitments, including for components and equipment, which increase the Company’s capital expenditures, liabilities and obligations. The ability of the Company and its third-party providers to timely build, expand and operate data centers is subject to operational challenges and other external factors, including restrictions on international trade, supply chain constraints, access to financing, construction delays, the availability of power, water and land, labor shortages, public sentiment, as well as existing and evolving laws governing the permitting, zoning, operation and taxation of data centers. In addition, new or expanding environmental regulations could increase the costs associated with operating and expanding the Company’s or its third-party providers’ data center infrastructure or limit the ability to expand in certain jurisdictions. Data center operations are also subject to risks related to power transmission and other utility outages, telecommunications and network failures, cybersecurity attacks, and other interruptions outside the Company’s control. If the Company is unable to obtain and maintain adequate compute capacity and storage resources in a timely manner or at commercially reasonable rates, this can limit the functionality and availability of the Company’s products, services and features, delay the deployment of new features or offerings, or cause the Company to incur significantly higher costs to operate its business, any of which could materially adversely affect the Company’s business, revenue, costs, gross margin, results of operations, financial condition and stock price. In addition, the Company may overestimate or underestimate requirements, which could result in higher-than-expected costs for the Company or an inability to fully satisfy customer demand or expectations.\n182: Research and Development\n183: Because the industries in which the Company competes are characterized by rapid technological advances, the Company’s ability to compete successfully depends heavily upon its ability to successfully manage frequent introductions and transitions of competitive products, services and technologies, including artificial intelligence technologies, to the marketplace. The Company continues to develop new technologies to enhance existing hardware, software and services, and to expand the range of its offerings through research and development (“R&D”), licensing of intellectual property and technology, and acquisition of third-party businesses and technology.\n184: Intellectual Property\n413: •Apple Watch Series 12 and Apple Watch Ultra 4\n414: •AirPods 5\n415: Macroeconomic Conditions\n416: Macroeconomic conditions, including inflation, interest rates, component pricing, supply constraints and currency fluctuations, have directly and indirectly impacted, and could in the future materially impact, the Company’s business, revenue, costs, gross margin, results of operations and financial condition.\n417: The Company is experiencing supply constraints and rising costs driven by industry-wide supply-demand imbalances for key components, including advanced semiconductors, memory and storage. The Company expects these trends to intensify for memory and storage components. Actions, such as price increases, that have been and may in the future be taken by the Company may not effectively mitigate these negative impacts, and may also reduce demand for the Company’s products.\n418: Apple Inc. | 2026 Form 10-K | 24\n419: Tariffs and Other Measures\n420: Beginning in the second quarter of 2025, new tariffs were announced on imports to the U.S., including additional tariffs on imports from China mainland, India, Japan, South Korea, Taiwan, Vietnam and the EU, among others. In response, several countries have imposed, or threatened to impose, reciprocal tariffs on imports from the U.S. and other retaliatory measures. On January 14, 2026, initial results were published of the previously announced U.S. Department of Commerce investigation under Section 232 of the Trade Expansion Act of 1962, as amended, into imports of semiconductors, semiconductor manufacturing equipment, and their derivative products, including downstream products that contain semiconductors. The announcement of the initial results of the investigation did not impose any additional tariffs affecting the Company’s products. Separately, on February 20, 2026, the Supreme Court issued a ruling striking down certain tariffs previously imposed under the International Emergency Economic Powers Act of 1977. The Company has applied for a refund of tariffs paid, following the processes established by U.S. Customs and Border Protection, and has recognized any refunds received as a reduction of products cost of sales. Various modifications to U.S. tariffs have been announced, including the recent imposition of tariffs under Section 301 of the Trade Act of 1974, and further changes could be made in the future, which may include additional measures under the Section 232 semiconductor sector investigation, additional sector-based tariffs, further actions under Section 301, or other measures. Tariffs and other measures that are applied to the Company’s products or their components can have a material adverse impact on the Company’s business, results of operations and financial condition, including impacting the Company’s supply chain, the availability of rare earths and other raw materials and components, pricing and gross margin. The ultimate impact remains uncertain and will depend on several factors, including whether additional or incremental U.S. tariffs or other measures are announced or imposed, to what extent other countries implement tariffs or other retaliatory measures in response, and the overall magnitude and duration of these measures. Trade and other international disputes can have an adverse impact on the overall macroeconomic environment and result in shifts and reductions in consumer spending and negative consumer sentiment for the Company’s products and services, all of which can further adversely affect the Company’s business, results of operations and financial condition.\n421: Segment Operating Performance\n422: The following table shows net sales by reportable segment for 2026, 2025 and 2024 (dollars in millions):\n423: 2026 | | Change | | 2025 | | Change | | 2024\n471: Services | 76.2 | % | | 75.4 | % | | 73.9 | %\n472: Total gross margin percentage | 48.8 | % | | 46.9 | % | | 46.2 | %\n473: Products Gross Margin\n474: Products gross margin and gross margin percentage increased during 2026 compared to 2025 primarily due to product mix and tariff refunds, partially offset by higher costs, including memory.\n475: Services Gross Margin\n476: Services gross margin increased during 2026 compared to 2025 primarily due to higher Services net sales and a different mix of services, partially offset by higher costs.\n477: Services gross margin percentage increased during 2026 compared to 2025 primarily due to a different mix of services, partially offset by higher costs.\n478: The Company’s future gross margins can be impacted by a variety of factors, as discussed in Part I, Item 1A of this Form 10-K under the heading “Risk Factors.” As a result, the Company believes, in general, gross margins will be subject to volatility and downward pressure.\n479: Operating Expenses\n488: Research and Development\n489: R&D expense increased during 2026 compared to 2025 primarily due to higher infrastructure-related costs, including investments in artificial intelligence, and headcount-related expenses.\n490: Selling, General and Administrative\n491: Selling, general and administrative expense increased during 2026 compared to 2025. The increase was driven by various factors, none of which were significant individually or in the aggregate.\n492: Apple Inc. | 2026 Form 10-K | 27\n493: Provision for Income Taxes\n494: Provision for income taxes and effective tax rate for 2026, 2025 and 2024 were as follows (dollars in millions):\n522: Uncertain Tax Positions\n524: Legal and Other Contingencies\n525: The Company is subject to various legal proceedings and claims that arise in the ordinary course of business, the outcomes of which are inherently uncertain. The Company records a liability when it is probable a loss has been incurred and the amount is reasonably estimable, the determination of which requires significant judgment. Resolution of legal matters in a manner inconsistent with management’s expectations could have a material impact on the Company’s results of operations and financial condition.\n526: Apple Inc. | 2026 Form 10-K | 29\n527: Item 7A. Quantitative and Qualitative Disclosures About Market Risk\n528: The Company is exposed to economic risk from interest rates and foreign exchange rates. The Company uses various strategies to manage these risks; however, they may still impact the Company’s consolidated financial statements."
+    }
+  },
+  "expected_output": "Return a recommendation, a thesis without digits that weighs the evidence on both sides, one calculator key and risks. A risk that states a number must end with \" — 10-K line 913: <exact text of that line>\" (document 10-K, 10-Q or EX-99.1, no brackets). The Insight may contain a sourced number. Also return why_this_rating: why this recommendation and not the neighbouring ones (for Hold, why not Buy and why not Sell; for Buy or Sell, why not Hold), and rating_triggers: two to four conditions, each beginning \"Upgrade to\" or \"Downgrade to\" and naming a calculator result or analyst finding, that would change the recommendation. Use words, not digits, in both. End with an insight field containing exactly one line: \"Insight: <one supported claim> — <10-K, 10-Q, 8-K or EX-99.1> line <number>: <exact quote>\". The claim must add more than a figure repeated from the release first paragraph. If no evidence supports such a claim, use an empty insight field and explain the gap."
+}

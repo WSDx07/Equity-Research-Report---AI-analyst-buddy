@@ -1,0 +1,965 @@
+{
+  "task": "Check all five sections for completeness and consistency; assign issues to each specialist. For each role independently inspect its Insight and the supplied release first paragraph. Fail if the Insight is missing or its claim only restates a figure from that paragraph; consider metric, period, and meaning, not just matching numbers. Use unassessed if the paragraph or evidence is insufficient.",
+  "context": {
+    "sections": [
+      "Overview",
+      "Market Positioning and Growth Outlook",
+      "Valuation Insights",
+      "Future Developments and Strategic Recommendations",
+      "Investment Recommendation"
+    ],
+    "research": {
+      "claims": [
+        {
+          "section": "Overview",
+          "claim": "The Company designs, manufactures and markets smartphones, personal computers, tablets, wearables and accessories, and sells a variety of related services.",
+          "document": "10-K",
+          "line": 143,
+          "quote": "The Company designs, manufactures and markets smartphones, personal computers, tablets, wearables and accessories, and sells a variety of related services. The Company’s fiscal year is the 52- or 53-week period that ends on the last Saturday of September."
+        },
+        {
+          "section": "Overview",
+          "claim": "iPhone® is the Company’s line of smartphones based on its iOS operating system and includes multiple models such as iPhone Duo™ and iPhone 18 Pro.",
+          "document": "10-K",
+          "line": 146,
+          "quote": "iPhone® is the Company’s line of smartphones based on its iOS operating system. The iPhone line includes iPhone Duo™, iPhone 18 Pro, iPhone Air®, iPhone 17, iPhone 17e and iPhone 16."
+        },
+        {
+          "section": "Overview",
+          "claim": "Mac® is the Company’s line of personal computers based on its macOS® operating system and includes MacBook Neo®, MacBook Air®, MacBook Pro® and desktops such as iMac®.",
+          "document": "10-K",
+          "line": 148,
+          "quote": "Mac® is the Company’s line of personal computers based on its macOS® operating system. The Mac line includes laptops MacBook Neo®, MacBook Air® and MacBook Pro®, including MacBook Pro with PROLED XDR Display and Touch, as well as desktops iMac®, Mac mini® and Mac Studio®."
+        },
+        {
+          "section": "Overview",
+          "claim": "Wearables includes smartwatches, wireless headphones and spatial computers, with the Apple Vision Pro® as the spatial computer.",
+          "document": "10-K",
+          "line": 152,
+          "quote": "Wearables includes smartwatches, wireless headphones and spatial computers. The Company’s line of smartwatches, based on its watchOS® operating system, includes Apple Watch® Series 12, Apple Watch Ultra® 4 and Apple Watch SE® 3. The Company’s line of wireless headphones includes AirPods®, AirPods Pro®, AirPods Max® and Beats® products. Apple Vision Pro® is the Company’s spatial computer based on its visionOS® operating system."
+        },
+        {
+          "section": "Overview",
+          "claim": "The Company operates various platforms, including the App Store®, that allow customers to discover and download applications and digital content.",
+          "document": "10-K",
+          "line": 164,
+          "quote": "The Company operates various platforms, including the App Store®, that allow customers to discover and download applications and digital content, such as books, music, video, games and podcasts."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "During 2026, the Company’s net sales through its indirect distribution channels accounted for approximately 60% of total net sales.",
+          "document": "10-K",
+          "line": 171,
+          "quote": "During 2026, the Company’s net sales through its indirect distribution channels accounted for approximately 60% of total net sales."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "The Company’s ability to compete successfully depends heavily on ensuring the continuing and timely introduction of innovative new products, services and technologies.",
+          "document": "10-K",
+          "line": 175,
+          "quote": "The Company’s ability to compete successfully depends heavily on ensuring the continuing and timely introduction of innovative new products, services and technologies."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "The Company has a minority market share in the global smartphone, personal computer, tablet and wearables markets, and some of the markets in which the Company competes have from time to time experienced little to no growth or contracted overall.",
+          "document": "10-K",
+          "line": 176,
+          "quote": "The Company has a minority market share in the global smartphone, personal computer, tablet and wearables markets, and some of the markets in which the Company competes have from time to time experienced little to no growth or contracted overall."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Although most components essential to the Company’s business are generally available from multiple sources, certain components are currently obtained from single or limited sources.",
+          "document": "10-K",
+          "line": 178,
+          "quote": "Although most components essential to the Company’s business are generally available from multiple sources, certain components are currently obtained from single or limited sources."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "The Company expects these trends to intensify for memory and storage components.",
+          "document": "10-K",
+          "line": 178,
+          "quote": "The Company expects these trends to intensify for memory and storage components."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "The Company’s business, including its artificial intelligence and machine learning offerings, also depends on access to sufficient compute capacity and storage resources.",
+          "document": "10-K",
+          "line": 181,
+          "quote": "The Company’s business, including its artificial intelligence and machine learning offerings, also depends on access to sufficient compute capacity and storage resources."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Macroeconomic conditions, including inflation, interest rates, component pricing, supply constraints and currency fluctuations, have directly and indirectly impacted, and could in the future materially impact, the Company’s business, revenue, costs, gross margin, results of operations and financial condition.",
+          "document": "10-K",
+          "line": 416,
+          "quote": "Macroeconomic conditions, including inflation, interest rates, component pricing, supply constraints and currency fluctuations, have directly and indirectly impacted, and could in the future materially impact, the Company’s business, revenue, costs, gross margin, results of operations and financial condition."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Products gross margin and gross margin percentage increased during 2026 compared to 2025 primarily due to product mix and tariff refunds, partially offset by higher costs, including memory.",
+          "document": "10-K",
+          "line": 474,
+          "quote": "Products gross margin and gross margin percentage increased during 2026 compared to 2025 primarily due to product mix and tariff refunds, partially offset by higher costs, including memory."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Services gross margin increased during 2026 compared to 2025 primarily due to higher Services net sales and a different mix of services, partially offset by higher costs.",
+          "document": "10-K",
+          "line": 476,
+          "quote": "Services gross margin increased during 2026 compared to 2025 primarily due to higher Services net sales and a different mix of services, partially offset by higher costs."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Selling, general and administrative expense increased during 2026 compared to 2025. The increase was driven by various factors, none of which were significant individually or in the aggregate.",
+          "document": "10-K",
+          "line": 491,
+          "quote": "Selling, general and administrative expense increased during 2026 compared to 2025. The increase was driven by various factors, none of which were significant individually or in the aggregate."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "The Company has applied for a refund of tariffs paid and recognizes any refunds received as a reduction of product cost of sales.",
+          "document": "10-K",
+          "line": 420,
+          "quote": "The Company has applied for a refund of tariffs paid, following the processes established by U.S. Customs and Border Protection, and has recognized any refunds received as a reduction of products cost of sales."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Beginning in the second quarter of 2025, new tariffs were announced on imports to the U.S., including additional tariffs on imports from China mainland, India, Japan, South Korea, Taiwan, Vietnam and the EU, among others.",
+          "document": "10-K",
+          "line": 420,
+          "quote": "Beginning in the second quarter of 2025, new tariffs were announced on imports to the U.S., including additional tariffs on imports from China mainland, India, Japan, South Korea, Taiwan, Vietnam and the EU, among others."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "On January 14, 2026, initial results were published of the U.S. Department of Commerce investigation under Section 232 into imports of semiconductors and related products; the announcement did not impose any additional tariffs affecting the Company’s products.",
+          "document": "10-K",
+          "line": 420,
+          "quote": "On January 14, 2026, initial results were published of the previously announced U.S. Department of Commerce investigation under Section 232 of the Trade Expansion Act of 1962, as amended, into imports of semiconductors, semiconductor manufacturing equipment, and their derivative products, including downstream products that contain semiconductors. The announcement of the initial results of the investigation did not impose any additional tariffs affecting the Company’s products."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Resolution of legal matters in a manner inconsistent with management’s expectations could have a material impact on the Company’s results of operations and financial condition.",
+          "document": "10-K",
+          "line": 525,
+          "quote": "Resolution of legal matters in a manner inconsistent with management’s expectations could have a material impact on the Company’s results of operations and financial condition."
+        }
+      ],
+      "gaps": [
+        "Business section – line 171 provides a percentage (60%) for indirect‑channel net sales but no supporting schedule or external verification is included in this excerpt.",
+        "Business section – line 176 states the Company has a \"minority market share\" without quantitative backing or a cited source; the exact share percentage is uncertain.",
+        "Business section – lines 178‑179 discuss supply constraints and rising costs; the filing does not include specific component shortage metrics or cost‑increase figures, leaving the magnitude of the issue unquantified.",
+        "Business section – lines 181‑182 forecast intensifying compute‑capacity constraints; no concrete capacity numbers or timelines are supplied, so the extent of the projected shortfall is uncertain.",
+        "Risk Factors – lines 205, 230 refer to “majority” or “significant majority” of sales/manufacturing outside the U.S. but no specific percentages are provided.",
+        "Risk Factors – line 212 notes tariff announcements but the actual tariff rates or expected financial impact are not disclosed.",
+        "Risk Factors – line 223 repeats the “minority market share” claim without quantifying the share in each market.",
+        "Risk Factors – line 233 describes supply‑constraint and cost‑increase impacts yet the magnitude of the constraints or cost differentials is not quantified.",
+        "Risk Factors – lines 242‑243 describe inventory‑write‑down policy but actual write‑down amounts for the period are not given.",
+        "Risk Factors – lines 272‑275 discuss heightened cyber‑risk and insurance adequacy but no data on incident frequency, loss amounts, or coverage limits are provided.",
+        "MD&A – line 416 states macro‑economic impacts will affect the business but provides no quantifiable evidence within this excerpt.",
+        "MD&A – line 417 forecasts intensifying memory and storage component trends without supporting data.",
+        "MD&A – lines 420‑422 discuss potential future tariff impacts as speculative; no quantitative estimate is given.",
+        "MD&A – line 500 (not quoted) mentions belief that cash balances and debt access will be sufficient, but no stress‑testing results are disclosed.",
+        "10-K Item 1: Line 171 provides a percentage (60%) for indirect‑channel net sales but no supporting schedule or external verification is included in this excerpt.",
+        "10-K Item 1: Line 176 states the Company has a \"minority market share\" without quantitative backing or a cited source; the exact share percentage is uncertain.",
+        "10-K Item 1: Lines 178‑179 discuss supply constraints and rising costs; the filing does not include specific component shortage metrics or cost increase figures, leaving the magnitude of the issue unquantified.",
+        "10-K Item 1: Lines 181‑182 forecast intensifying compute‑capacity constraints; no concrete capacity numbers or timelines are supplied, so the extent of the projected shortfall is uncertain.",
+        "10-K Item 1: 10 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 1A: Lines 205, 230: The statements refer to “majority” or “significant majority” of sales/manufacturing outside the U.S. but no specific percentages are provided.",
+        "10-K Item 1A: Line 212: Tariff announcements are noted, but the actual tariff rates or the expected financial impact are not disclosed.",
+        "10-K Item 1A: Line 223: The company’s “minority market share” is mentioned without quantifying the share in each market.",
+        "10-K Item 1A: Line 233: Supply‑constraint and cost‑increase impacts are described, yet the magnitude of the constraints or cost differentials is not quantified.",
+        "10-K Item 1A: Lines 242‑243: Inventory write‑down policy is described, but actual write‑down amounts for the reporting period are not given.",
+        "10-K Item 1A: Lines 272‑275: Statements about heightened cyber‑risk and insurance adequacy are made, but no data on incident frequency, loss amounts, or insurance coverage limits are provided.",
+        "10-K Item 1A: 20 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 7: Management statements about future macro‑economic impact (line 416) and supply‑constraint trends (line 417) lack quantifiable evidence within this filing section.",
+        "10-K Item 7: The expected intensification of memory and storage component trends (line 417) is forward‑looking with no supporting data provided here.",
+        "10-K Item 7: Potential future tariff impacts described in lines 420–422 are speculative; the ultimate impact “remains uncertain” and no quantitative estimate is given.",
+        "10-K Item 7: Management’s belief that cash balances and access to debt markets “will be sufficient” (line 500) is a projection without disclosed stress‑testing results in this excerpt.",
+        "10-K Item 7: 23 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 8: No line number provided for the statement that “The Company’s proportion of net sales by disaggregated revenue source was generally consistent for each reportable segment …” – the concept is described in line 786 but no explicit numeric claim is attached.",
+        "10-K Item 8: The precise dollar amount of “total other current liabilities” for 2026 is given (line 644‑647) but a rhetorical statement about future expectations for those liabilities is absent; thus any forward‑looking claim would be a gap.",
+        "10-K Item 8: 38 claims omitted because their source line or quotation did not match this item."
+      ],
+      "insight": ""
+    },
+    "financial": {
+      "observations": [
+        "Total revenue for FY 2026 was $478.834 billion — 10-K line 44: Total net sales (1) | $ | 478,834 | | | $ | 416,161",
+        "Operating income for FY 2026 was $158.063 billion — 10-K line 54: Operating income | 35,631 | | | 32,427 | | | 158,063 | | | 133,050",
+        "Net income for FY 2026 was $132.175 billion — 10-K line 58: Net income | $ | 30,711 | | | $ | 132,175 | | | $ | 112,010",
+        "Diluted earnings per share for FY 2026 was $8.98 — 10-K line 61: Diluted | $ | 2.10 | | | $ | 8.98 | | | $ | 7.46",
+        "Total shareholders’ equity as of September 26 2026 was $112.093 billion — 10-K line 119: Total shareholders’ equity | 112,093",
+        "Cash and cash equivalents at period end were $36.305 billion — 10-K line 87: Cash and cash equivalents | $ | 36,305",
+        "Non‑current long‑term debt at period end was $68.208 billion — 10-K line 110: Term debt | 68,208",
+        "Current portion of long‑term debt at period end was $9.906 billion — 10-K line 107: Term debt | 9,906",
+        "Net cash provided by operating activities for FY 2026 was $145.097 billion — 10-K line 142: Cash generated by operating activities | 145,097",
+        "Payments to acquire property, plant and equipment for FY 2026 were $9.041 billion — 10-K line 147: Payments for acquisition of property, plant and equipment | (9,041)"
+      ],
+      "gaps": [
+        "The filing does not disclose a specific cause for the overall revenue increase; the only qualitative drivers mentioned are product mix and tariff refunds for gross margin (line 474), leaving the revenue driver unquantified.",
+        "No share price, price date, or price source is provided; therefore a price‑based valuation (e.g., P/E multiple) cannot be calculated.",
+        "Peer financial metrics for comparable companies are absent, preventing any peer‑comparison analysis.",
+        "Forward‑looking statements about future macro‑economic effects (e.g., memory component trends, line 417) lack quantitative estimates, so the impact on future periods cannot be measured.",
+        "The release first paragraph (EX‑99.1 line 12) provides quarterly revenue and EPS but no detail on the underlying drivers of the quarterly increase beyond tariff refunds.",
+        "The filing’s discussion of tariff refunds (line 474) mentions a “favorable impact of approximately 1 percentage point” on gross margin (EX‑99.1 line 12) but does not quantify the dollar effect on net income, leaving that impact unverified."
+      ],
+      "insight": ""
+    },
+    "advisor": {
+      "recommendation": "Hold",
+      "thesis": "The operating margin metric drives the recommendation because it reflects the company’s ability to convert revenue into profit despite competitive pressures. This high margin aligns with a strong return on equity, indicating efficient capital use, and is reinforced by sizable free cash flow that supports ongoing investment and shareholder returns. However, the minority market share in key product categories and the highlighted supply‑chain and macroeconomic risks provide counterweight, suggesting that while profitability is solid, growth prospects are uncertain. If operating margin were to decline or debt levels rose, the view would shift lower; conversely, if market share expanded or margins accelerated, the view would tilt higher.",
+      "deciding_metric": "operating_margin_percent",
+      "risks": [
+        "The company relies heavily on indirect distribution channels, which account for roughly sixty percent of net sales — 10-K line 171: During 2026, the Company’s net sales through its indirect distribution channels accounted for approximately 60% of total net sales."
+      ],
+      "insight": "Insight: The company’s indirect distribution channels represent a majority of its net sales, indicating reliance on third‑party partners for revenue generation — 10-K line 171: During 2026, the Company’s net sales through its indirect distribution channels accounted for approximately 60% of total net sales.",
+      "why_this_rating": "A hold is appropriate because the company generates strong operating margins and robust free cash flow, supporting its ability to invest and return capital, yet concerns remain around its minority market share, supply‑chain constraints, and macroeconomic headwinds that could pressure future profitability. The upside from high margins does not fully offset the downside risks, while the downside is mitigated by solid cash generation and a healthy balance sheet, making a neutral stance prudent.",
+      "rating_triggers": [
+        "Upgrade to Buy if operating_margin_percent improves while revenue_growth_percent remains strong",
+        "Upgrade to Buy if the company secures a larger share of its core markets, reducing the minority market share concern",
+        "Downgrade to Sell if debt_to_equity rises markedly and operating_margin_percent compresses",
+        "Downgrade to Sell if supply constraints and component cost pressures intensify, leading to lower gross margins"
+      ]
+    },
+    "release_first_paragraph": {
+      "status": "candidate",
+      "document": "EX-99.1",
+      "line": 12,
+      "text": "CUPERTINO, CALIFORNIA — Apple® today announced financial results for its fiscal 2026 fourth quarter ended September 26, 2026. The Company posted quarterly revenue of $114.5 billion, up 12 percent year over year. Company gross margin was 47.9 percent, including a favorable impact of approximately 1 percentage point from tariff refunds. Diluted earnings per share was $2.10, up 14 percent year over year, and included a favorable impact of $0.05 from tariff refunds.",
+      "limitation": "Saved text has no original HTML paragraph boundaries; confirm this is the release's first paragraph."
+    },
+    "facts": {
+      "company": {
+        "ticker": "AAPL",
+        "name": "Apple Inc.",
+        "cik": 320193,
+        "source": "https://www.sec.gov/files/company_tickers.json"
+      },
+      "as_of": "2026-12-08",
+      "retrieved_at": "2026-12-08T19:37:11.209742-05:00",
+      "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+      "fiscal_year_end": "2026-09-26",
+      "prior_fiscal_year_end": "2025-09-27",
+      "preferred_10k_accession": "0000320193-26-000026",
+      "concepts": {
+        "total_revenue": {
+          "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "unit": "USD",
+          "current": {
+            "val": 478834000000,
+            "start": "2025-09-28",
+            "end": "2026-09-26",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 416161000000,
+            "start": "2024-09-29",
+            "end": "2025-09-27",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "operating_income": {
+          "tag": "us-gaap:OperatingIncomeLoss",
+          "unit": "USD",
+          "current": {
+            "val": 158063000000,
+            "start": "2025-09-28",
+            "end": "2026-09-26",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 133050000000,
+            "start": "2024-09-29",
+            "end": "2025-09-27",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "net_income": {
+          "tag": "us-gaap:NetIncomeLoss",
+          "unit": "USD",
+          "current": {
+            "val": 132175000000,
+            "start": "2025-09-28",
+            "end": "2026-09-26",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 112010000000,
+            "start": "2024-09-29",
+            "end": "2025-09-27",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "diluted_eps": {
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "unit": "USD/shares",
+          "current": {
+            "val": 8.98,
+            "start": "2025-09-28",
+            "end": "2026-09-26",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 7.46,
+            "start": "2024-09-29",
+            "end": "2025-09-27",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "stockholders_equity": {
+          "tag": "us-gaap:StockholdersEquity",
+          "unit": "USD",
+          "current": {
+            "val": 112093000000,
+            "end": "2026-09-26",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 73733000000,
+            "end": "2025-09-27",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "cash_and_cash_equivalents": {
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "unit": "USD",
+          "current": {
+            "val": 36305000000,
+            "end": "2026-09-26",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 35934000000,
+            "end": "2025-09-27",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "long_term_debt_noncurrent": {
+          "tag": "us-gaap:LongTermDebtNoncurrent",
+          "unit": "USD",
+          "current": {
+            "val": 68208000000,
+            "end": "2026-09-26",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 78328000000,
+            "end": "2025-09-27",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "long_term_debt_current": {
+          "tag": "us-gaap:LongTermDebtCurrent",
+          "unit": "USD",
+          "current": {
+            "val": 9906000000,
+            "end": "2026-09-26",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 12350000000,
+            "end": "2025-09-27",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "cash_from_operations": {
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "unit": "USD",
+          "current": {
+            "val": 145097000000,
+            "start": "2025-09-28",
+            "end": "2026-09-26",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 111482000000,
+            "start": "2024-09-29",
+            "end": "2025-09-27",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        },
+        "additions_to_property_and_equipment": {
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "unit": "USD",
+          "current": {
+            "val": 9041000000,
+            "start": "2025-09-28",
+            "end": "2026-09-26",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 12715000000,
+            "start": "2024-09-29",
+            "end": "2025-09-27",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          }
+        }
+      }
+    },
+    "calculator_results": {
+      "revenue_growth_percent": "15.05979656911627951682161471",
+      "operating_margin_percent": "33.00997840587761103012735102",
+      "return_on_average_equity_percent": "142.2567347949156738023742641",
+      "debt_to_equity": "0.6968677794331492599894730269",
+      "free_cash_flow_usd": "136056000000",
+      "price_to_earnings": null,
+      "inputs": {
+        "price_usd_per_share": null,
+        "price_date": null,
+        "price_source": null,
+        "debt_tag": "us-gaap:LongTermDebtNoncurrent"
+      }
+    },
+    "financialdatasets_crosscheck": {
+      "source": "https://api.financialdatasets.ai/financials/",
+      "retrieved_at": "2026-12-08T19:37:12.093278-05:00",
+      "analysis_date": "2026-12-08",
+      "basis": "Both sources derive from SEC filings; numeric agreement does not independently establish correctness or definition equivalence.",
+      "rows": [
+        {
+          "concept": "total_revenue",
+          "period_label": "current",
+          "sec_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 478834000000,
+            "start": "2025-09-28",
+            "end": "2026-09-26",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "revenue",
+          "provider_fact": {
+            "ticker": "AAPL",
+            "report_period": "2026-09-26",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-11-03",
+            "accession_number": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm",
+            "value": "478834000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "total_revenue",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 416161000000,
+            "start": "2024-09-29",
+            "end": "2025-09-27",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "revenue"
+        },
+        {
+          "concept": "operating_income",
+          "period_label": "current",
+          "sec_tag": "us-gaap:OperatingIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 158063000000,
+            "start": "2025-09-28",
+            "end": "2026-09-26",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "operating_income",
+          "provider_fact": {
+            "ticker": "AAPL",
+            "report_period": "2026-09-26",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-11-03",
+            "accession_number": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm",
+            "value": "158063000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "operating_income",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:OperatingIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 133050000000,
+            "start": "2024-09-29",
+            "end": "2025-09-27",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "operating_income"
+        },
+        {
+          "concept": "net_income",
+          "period_label": "current",
+          "sec_tag": "us-gaap:NetIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 132175000000,
+            "start": "2025-09-28",
+            "end": "2026-09-26",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "net_income",
+          "provider_fact": {
+            "ticker": "AAPL",
+            "report_period": "2026-09-26",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-11-03",
+            "accession_number": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm",
+            "value": "132175000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "net_income",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:NetIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 112010000000,
+            "start": "2024-09-29",
+            "end": "2025-09-27",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "net_income"
+        },
+        {
+          "concept": "diluted_eps",
+          "period_label": "current",
+          "sec_tag": "us-gaap:EarningsPerShareDiluted",
+          "sec_unit": "USD/shares",
+          "sec_fact": {
+            "val": 8.98,
+            "start": "2025-09-28",
+            "end": "2026-09-26",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "earnings_per_share_diluted",
+          "provider_fact": {
+            "ticker": "AAPL",
+            "report_period": "2026-09-26",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-11-03",
+            "accession_number": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm",
+            "value": "8.98"
+          },
+          "difference_provider_minus_sec": "0.00"
+        },
+        {
+          "concept": "diluted_eps",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:EarningsPerShareDiluted",
+          "sec_unit": "USD/shares",
+          "sec_fact": {
+            "val": 7.46,
+            "start": "2024-09-29",
+            "end": "2025-09-27",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "earnings_per_share_diluted"
+        },
+        {
+          "concept": "stockholders_equity",
+          "period_label": "current",
+          "sec_tag": "us-gaap:StockholdersEquity",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 112093000000,
+            "end": "2026-09-26",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "balance_sheets",
+          "provider_field": "shareholders_equity",
+          "provider_fact": {
+            "ticker": "AAPL",
+            "report_period": "2026-09-26",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-11-03",
+            "accession_number": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm",
+            "value": "112093000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "stockholders_equity",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:StockholdersEquity",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 73733000000,
+            "end": "2025-09-27",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "balance_sheets",
+          "provider_field": "shareholders_equity"
+        },
+        {
+          "concept": "cash_and_cash_equivalents",
+          "period_label": "current",
+          "sec_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 36305000000,
+            "end": "2026-09-26",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "cash_and_cash_equivalents",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 35934000000,
+            "end": "2025-09-27",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_noncurrent",
+          "period_label": "current",
+          "sec_tag": "us-gaap:LongTermDebtNoncurrent",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 68208000000,
+            "end": "2026-09-26",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_noncurrent",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:LongTermDebtNoncurrent",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 78328000000,
+            "end": "2025-09-27",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_current",
+          "period_label": "current",
+          "sec_tag": "us-gaap:LongTermDebtCurrent",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 9906000000,
+            "end": "2026-09-26",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_current",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:LongTermDebtCurrent",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 12350000000,
+            "end": "2025-09-27",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "cash_from_operations",
+          "period_label": "current",
+          "sec_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 145097000000,
+            "start": "2025-09-28",
+            "end": "2026-09-26",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "cash_flow_statements",
+          "provider_field": "net_cash_flow_from_operations",
+          "provider_fact": {
+            "ticker": "AAPL",
+            "report_period": "2026-09-26",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-11-03",
+            "accession_number": "0000320193-26-000026",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm",
+            "value": "145097000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "cash_from_operations",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 111482000000,
+            "start": "2024-09-29",
+            "end": "2025-09-27",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "cash_flow_statements",
+          "provider_field": "net_cash_flow_from_operations"
+        },
+        {
+          "concept": "additions_to_property_and_equipment",
+          "period_label": "current",
+          "sec_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 9041000000,
+            "start": "2025-09-28",
+            "end": "2026-09-26",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "additions_to_property_and_equipment",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 12715000000,
+            "start": "2024-09-29",
+            "end": "2025-09-27",
+            "accn": "0000320193-26-000026",
+            "filed": "2026-11-03",
+            "form": "10-K",
+            "fy": 2026,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        }
+      ],
+      "status": "completed"
+    },
+    "automatic_checks": {
+      "research_issues": [
+        "No Insight line was supplied."
+      ],
+      "financial_issues": [
+        "No Insight line was supplied.",
+        "Observation 1: 478.834: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+        "Observation 2: 158.063: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+        "Observation 3: 132.175: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+        "Observation 4: 8.98: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+        "Observation 5: 112.093: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+        "Observation 6: 36.305: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+        "Observation 7: 68.208: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+        "Observation 8: 9.906: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+        "Observation 9: 145.097: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+        "Observation 10: 9.041: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation."
+      ],
+      "advisor_issues": []
+    }
+  },
+  "expected_output": "Return issue lists by role and unresolved overall issues. Set research_insight, financial_insight and advisor_insight to objects with status pass, fail or unassessed and a reason."
+}

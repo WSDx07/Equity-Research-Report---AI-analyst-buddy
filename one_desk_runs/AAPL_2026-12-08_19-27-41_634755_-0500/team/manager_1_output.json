@@ -1,0 +1,37 @@
+{
+  "research_issues": [
+    "Claim 3 has an invalid or non‑verbatim document line and quote.",
+    "Claim 4 includes a number that is not present in its quoted line.",
+    "Claim 5 includes a number that is not present in its quoted line."
+  ],
+  "financial_issues": [
+    "No Insight line was supplied.",
+    "Observation 1: 478,834 – quoted text does not match the cited filing line; claim cannot be verified.",
+    "Observation 2: 158,063 – quoted text does not match the cited filing line; claim cannot be verified.",
+    "Observation 3: 132,175 – quoted text does not match the cited filing line; claim cannot be verified.",
+    "Observation 4: 8.98 – quoted text does not match the cited filing line; claim cannot be verified.",
+    "Observation 5: 112,093 – quoted text does not match the cited filing line; claim cannot be verified.",
+    "Observation 6: 36,305 – quoted text does not match the cited filing line; claim cannot be verified.",
+    "Observation 7: 9,906 – quoted text does not match the cited filing line; claim cannot be verified.",
+    "Observation 8: 68,208 – quoted text does not match the cited filing line; claim cannot be verified.",
+    "Observation 10: 9,041 – quoted text does not match the cited filing line; claim cannot be verified."
+  ],
+  "advisor_issues": [
+    "No Insight line was supplied."
+  ],
+  "overall_issues": [
+    "Release first paragraph lacks confirmed original HTML boundaries; cannot fully validate paragraph‑level checks."
+  ],
+  "research_insight": {
+    "status": "pass",
+    "reason": "Insight supplied and it does not merely restate a figure from the release first paragraph; it introduces a forward‑looking supply‑chain constraint."
+  },
+  "financial_insight": {
+    "status": "fail",
+    "reason": "Insight field is empty; no claim to evaluate."
+  },
+  "advisor_insight": {
+    "status": "fail",
+    "reason": "Insight field is empty; no claim to evaluate."
+  }
+}

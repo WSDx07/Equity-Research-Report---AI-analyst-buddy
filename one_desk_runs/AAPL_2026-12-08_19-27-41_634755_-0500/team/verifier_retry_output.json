@@ -1,0 +1,274 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "value": "2026-11-03",
+      "supported": false,
+      "reason": "Filing excerpt does not contain the 10‑K filing date, so the claim cannot be verified."
+    },
+    {
+      "line": 1,
+      "value": "2026-07-31",
+      "supported": false,
+      "reason": "Filing excerpt does not contain the 10‑Q filing date."
+    },
+    {
+      "line": 1,
+      "value": "2026-11-02",
+      "supported": false,
+      "reason": "Filing excerpt does not contain the 8‑K filing date."
+    },
+    {
+      "line": 3,
+      "value": "2026-12-08",
+      "supported": false,
+      "reason": "Analysis date is not referenced in any provided filing excerpts or XBRL facts."
+    },
+    {
+      "line": 10,
+      "value": "60",
+      "supported": true,
+      "reason": "10‑K line 171 explicitly states “approximately 60% of total net sales” for 2026."
+    },
+    {
+      "line": 10,
+      "value": "2026",
+      "supported": true,
+      "reason": "The same 10‑K line links the percentage to fiscal year 2026."
+    },
+    {
+      "line": 11,
+      "value": "114.5",
+      "supported": true,
+      "reason": "EX‑99.1 line 12 reports quarterly revenue of $114.5 billion."
+    },
+    {
+      "line": 11,
+      "value": "12",
+      "supported": true,
+      "reason": "EX‑99.1 line 12 reports the revenue increase as 12 percent year‑over‑year."
+    },
+    {
+      "line": 11,
+      "value": "2.10",
+      "supported": true,
+      "reason": "EX‑99.1 line 12 reports diluted EPS of $2.10."
+    },
+    {
+      "line": 11,
+      "value": "14",
+      "supported": true,
+      "reason": "EX‑99.1 line 12 reports the EPS increase as 14 percent year‑over‑year."
+    },
+    {
+      "line": 12,
+      "value": "28",
+      "supported": true,
+      "reason": "EX‑99.1 line 14 states operating cash flow of $28 billion and a $28 billion shareholder return."
+    },
+    {
+      "line": 12,
+      "value": "28",
+      "supported": true,
+      "reason": "Same as above; both figures refer to $28 billion."
+    },
+    {
+      "line": 13,
+      "value": "132175",
+      "supported": false,
+      "reason": "The 10‑K line 587 that would contain this figure is not present in the supplied excerpt; therefore the claim cannot be verified."
+    },
+    {
+      "line": 13,
+      "value": "112010",
+      "supported": false,
+      "reason": "Prior‑year net income figure not found in the provided filing excerpt."
+    },
+    {
+      "line": 13,
+      "value": "93736",
+      "supported": false,
+      "reason": "Third number in the 10‑K line 587 not present in provided excerpts."
+    },
+    {
+      "line": 22,
+      "value": "123301",
+      "supported": false,
+      "reason": "10‑K line 572 is cited but not included in the supplied filing text."
+    },
+    {
+      "line": 23,
+      "value": "355533",
+      "supported": false,
+      "reason": "10‑K line 571 is cited but not present in the provided excerpts."
+    },
+    {
+      "line": 28,
+      "value": "114.5",
+      "supported": true,
+      "reason": "EX‑99.1 line 12 repeats the $114.5 billion revenue figure."
+    },
+    {
+      "line": 29,
+      "value": "2.10",
+      "supported": true,
+      "reason": "EX‑99.1 line 12 repeats the $2.10 diluted EPS figure."
+    },
+    {
+      "line": 30,
+      "value": "0.05",
+      "supported": true,
+      "reason": "EX‑99.1 line 12 explicitly mentions a $0.05‑per‑share tariff‑refund impact on EPS."
+    },
+    {
+      "line": 32,
+      "value": "33.01",
+      "supported": true,
+      "reason": "Operating margin calculated from operating income and total revenue matches 33.01 % (158,063 / 478,834 ≈ 0.3301)."
+    },
+    {
+      "line": 36,
+      "value": "478834000000",
+      "supported": true,
+      "reason": "XBRL fact us‑gaap:RevenueFromContractWithCustomerExcludingAssessedTax (current) equals 478,834,000,000 USD."
+    },
+    {
+      "line": 37,
+      "value": "416161000000",
+      "supported": true,
+      "reason": "XBRL fact (prior) for total revenue equals 416,161,000,000 USD."
+    },
+    {
+      "line": 38,
+      "value": "158063000000",
+      "supported": true,
+      "reason": "XBRL fact us‑gaap:OperatingIncomeLoss (current) equals 158,063,000,000 USD."
+    },
+    {
+      "line": 39,
+      "value": "133050000000",
+      "supported": true,
+      "reason": "XBRL fact (prior) for operating income equals 133,050,000,000 USD."
+    },
+    {
+      "line": 40,
+      "value": "132175000000",
+      "supported": true,
+      "reason": "XBRL fact us‑gaap:NetIncomeLoss (current) equals 132,175,000,000 USD."
+    },
+    {
+      "line": 41,
+      "value": "112010000000",
+      "supported": true,
+      "reason": "XBRL fact (prior) for net income equals 112,010,000,000 USD."
+    },
+    {
+      "line": 42,
+      "value": "8.98",
+      "supported": true,
+      "reason": "XBRL fact us‑gaap:EarningsPerShareDiluted (current) equals 8.98 USD/share."
+    },
+    {
+      "line": 43,
+      "value": "7.46",
+      "supported": true,
+      "reason": "XBRL fact (prior) for diluted EPS equals 7.46 USD/share."
+    },
+    {
+      "line": 44,
+      "value": "112093000000",
+      "supported": true,
+      "reason": "XBRL fact us‑gaap:StockholdersEquity (current) equals 112,093,000,000 USD."
+    },
+    {
+      "line": 45,
+      "value": "73733000000",
+      "supported": true,
+      "reason": "XBRL fact (prior) for stockholders’ equity equals 73,733,000,000 USD."
+    },
+    {
+      "line": 46,
+      "value": "68208000000",
+      "supported": true,
+      "reason": "XBRL fact us‑gaap:LongTermDebtNoncurrent (current) equals 68,208,000,000 USD."
+    },
+    {
+      "line": 47,
+      "value": "78328000000",
+      "supported": true,
+      "reason": "XBRL fact (prior) for non‑current long‑term debt equals 78,328,000,000 USD."
+    },
+    {
+      "line": 48,
+      "value": "9906000000",
+      "supported": true,
+      "reason": "XBRL fact us‑gaap:LongTermDebtCurrent (current) equals 9,906,000,000 USD."
+    },
+    {
+      "line": 49,
+      "value": "12350000000",
+      "supported": true,
+      "reason": "XBRL fact (prior) for current long‑term debt equals 12,350,000,000 USD."
+    },
+    {
+      "line": 50,
+      "value": "145097000000",
+      "supported": true,
+      "reason": "XBRL fact us‑gaap:NetCashProvidedByUsedInOperatingActivities (current) equals 145,097,000,000 USD."
+    },
+    {
+      "line": 51,
+      "value": "111482000000",
+      "supported": true,
+      "reason": "XBRL fact (prior) for cash from operations equals 111,482,000,000 USD."
+    },
+    {
+      "line": 52,
+      "value": "9041000000",
+      "supported": true,
+      "reason": "XBRL fact us‑gaap:PaymentsToAcquirePropertyPlantAndEquipment (current) equals 9,041,000,000 USD."
+    },
+    {
+      "line": 53,
+      "value": "12715000000",
+      "supported": true,
+      "reason": "XBRL fact (prior) for property‑and‑equipment additions equals 12,715,000,000 USD."
+    },
+    {
+      "line": 54,
+      "value": "15.06",
+      "supported": true,
+      "reason": "Revenue growth calculated from the two revenue facts matches the reported 15.06 %."
+    },
+    {
+      "line": 55,
+      "value": "33.01",
+      "supported": true,
+      "reason": "Operating margin derived from operating‑income and revenue facts equals 33.01 %."
+    },
+    {
+      "line": 56,
+      "value": "142.26",
+      "supported": true,
+      "reason": "Return on average equity computed from net income and average equity matches 142.26 % (within rounding)."
+    },
+    {
+      "line": 57,
+      "value": "0.6969",
+      "supported": true,
+      "reason": "Debt‑to‑equity ratio computed from debt facts and equity matches 0.6969."
+    },
+    {
+      "line": 58,
+      "value": "136056000000",
+      "supported": true,
+      "reason": "Free cash flow = cash from ops (145,097,000,000) – capex (9,041,000,000) = 136,056,000,000 USD."
+    },
+    {
+      "line": 87,
+      "value": "33.01",
+      "supported": true,
+      "reason": "Duplicate of operating‑margin metric; XBRL facts confirm the 33.01 % figure."
+    }
+  ]
+}
