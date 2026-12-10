@@ -1,0 +1,20 @@
+{
+  "started_at": "2026-12-10T08:22:56.251234-05:00",
+  "input": "NVDA",
+  "parts": [
+    {
+      "part": "pick",
+      "seconds": 0.0,
+      "ticker": "NVDA"
+    }
+  ],
+  "run_dir": "C:\\Users\\Shlok Bairagi\\Desktop\\Fin Master AI\\FIN 671\\one_desk_runs\\NVDA_2026-12-10_08-22-56_251234_-0500",
+  "model": "gpt-oss:120b",
+  "model_provider": "Purdue GenAI Studio",
+  "error": "PartFailure: agent team: RuntimeError: exit code 1; ValueError: Purdue API request failed: ReadTimeout. Check the key, model and connection.",
+  "failed_part": "agent team",
+  "failed_part_seconds": 590.49,
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Shlok Bairagi\\Desktop\\Fin Master AI\\FIN 671\\one_desk.py\", line 351, in run_command\n    raise RuntimeError(f\"exit code {proc.returncode}; {output.strip().splitlines()[-1] if output.strip() else 'no error output'}\")\nRuntimeError: exit code 1; ValueError: Purdue API request failed: ReadTimeout. Check the key, model and connection.\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"C:\\Users\\Shlok Bairagi\\Desktop\\Fin Master AI\\FIN 671\\one_desk.py\", line 479, in run\n    team_output, elapsed = run_command(\"agent team\", team_args, env=env)\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Shlok Bairagi\\Desktop\\Fin Master AI\\FIN 671\\one_desk.py\", line 360, in run_command\n    raise PartFailure(f\"{label}: {type(exc).__name__}: {exc}\") from exc\nPartFailure: agent team: RuntimeError: exit code 1; ValueError: Purdue API request failed: ReadTimeout. Check the key, model and connection.\n",
+  "report_card": "C:\\Users\\Shlok Bairagi\\Desktop\\Fin Master AI\\FIN 671\\one_desk_runs\\NVDA_2026-12-10_08-22-56_251234_-0500\\report_card.png",
+  "report_card_html": "C:\\Users\\Shlok Bairagi\\Desktop\\Fin Master AI\\FIN 671\\one_desk_runs\\NVDA_2026-12-10_08-22-56_251234_-0500\\report_card.html"
+}

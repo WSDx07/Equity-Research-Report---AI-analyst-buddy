@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=1536, initial-scale=1"><title>NVIDIA CORP — One Desk</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:1536px;height:1024px;overflow:hidden}
+body{font-family:Arial,Helvetica,sans-serif;color:#17191d;background:#fff}
+.top{height:58px;padding:0 44px;display:flex;align-items:center;gap:22px;color:#fff;background:linear-gradient(105deg,#0737bb,#001fac)}
+.brand{font-size:36px;font-weight:900;letter-spacing:1px}.divider{height:36px;border-left:2px solid white}.desk{font-size:22px;font-weight:800}
+.tag{margin-left:auto;border:1px solid white;padding:8px 14px;font-size:14px;font-weight:800}
+main{height:966px;padding:0 24px;display:grid;grid-template-rows:52px 46px 142px 94px 350px 178px 32px;gap:8px}
+.title{display:flex;align-items:center;justify-content:space-between}h1{font-size:30px;margin:0;font-weight:900}
+.ticker{color:#555;font-size:22px}.date{background:#0b38c7;color:white;padding:9px 16px;font-size:15px;font-weight:900}
+nav{display:flex;align-items:stretch;gap:8px;border-bottom:3px solid #183fd3}nav span{min-width:172px;padding:12px 20px 9px;text-align:center;background:#e7e8eb;font-weight:900;font-size:15px}nav .active{background:#153bd0;color:#fff}
+.hero{display:grid;grid-template-columns:34% 1fr;padding:10px 0;border-bottom:2px solid #1740da}.decision{background:#27292d;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.decision strong{font-size:42px;line-height:1;font-weight:900}.decision small{margin-top:8px;padding:0 12px;font-size:14px}
+.thesis{padding:2px 20px;border-left:2px solid #aeb2b8;margin-left:20px;overflow:hidden}.thesis h2{font-size:27px;line-height:1.1;margin:0 0 7px}.thesis p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;font-size:18px;line-height:1.34;margin:0;max-height:73px;overflow:hidden}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid #1740da;overflow:hidden}.metrics article{padding:4px 20px;border-right:1px solid #c7c9cc;overflow:hidden}.metrics article:last-child{border:0}
+.metrics b{display:block;font-size:13px;color:#444;font-weight:900}.metrics strong{display:block;margin:2px 0;color:#0b35bb;font-size:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.metrics small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;color:#555;font-size:10px;line-height:1.15;max-height:23px;overflow:hidden}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:24px;overflow:hidden}.left{display:grid;grid-template-rows:212px 128px;gap:10px;min-width:0}
+.panel{background:#f3f4f5;min-width:0;overflow:hidden}.heading{height:34px;padding:7px 15px;background:#696a6b;color:#fff;font-size:18px;line-height:20px;font-weight:900}
+.rows{padding:4px 10px}.row{min-height:53px;display:flex;align-items:center;gap:12px;padding:4px 8px;border-bottom:1px solid #dedfe1;overflow:hidden}.row:last-child{border:0}
+.row i{display:flex;flex:0 0 35px;width:35px;height:29px;justify-content:center;align-items:center;background:#123bd2;color:#fff;font-size:14px;font-style:normal;font-weight:900}
+.row>div{min-width:0;flex:1}.row-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;line-height:1.23}.row b{font-weight:900}
+.row small{display:block;margin-top:2px;color:#3653a3;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.empty{padding:14px 12px;color:#555;font-size:14px;line-height:1.35}
+.left>.panel:first-child .row{min-height:51px;padding:3px 8px}.left>.panel:first-child .row-text{font-size:13px;line-height:1.2}
+.left>.panel:last-child .row{min-height:38px;padding:3px 8px}.left>.panel:last-child .row-text{-webkit-line-clamp:2;font-size:12px;line-height:1.16}.left>.panel:last-child .row small{display:none}
+.right{height:350px}.right .row{min-height:77px;align-items:flex-start;padding-top:11px}.right .row-text{-webkit-line-clamp:3;font-size:15px}
+.bottom{overflow:hidden}.bottom-heading{height:34px;padding:7px 16px;background:#696a6b;color:#fff;font-size:18px;font-weight:900}
+.bottom-grid{height:144px;padding-top:7px;display:grid;grid-template-columns:1.72fr 1fr;gap:20px}.flags{overflow:hidden}
+.flag{min-height:39px;display:grid;grid-template-columns:210px 172px 1fr;align-items:center;gap:10px;padding:4px 10px;border-bottom:1px solid #dfe0e1;background:#f3f4f5}
+.flag b{font-size:13px;line-height:1.15}.status{display:inline-block;max-width:100%;padding:3px 7px;background:#dce5ff;color:#0b37bc;font-size:10px;line-height:1.15;font-weight:900;text-align:center}.flag small{font-size:10px;line-height:1.2;max-height:27px;overflow:hidden}
+.risks{padding:10px 15px;background:#e4eaff;border-left:2px solid #aeb2b8;overflow:hidden}.risks .heading{height:auto;padding:0 0 7px;color:#1339bd;background:transparent}
+.risks .row{min-height:29px;padding:3px 0;gap:8px;background:transparent;border-color:#cad4f2}.risks .row i{flex-basis:25px;width:25px;height:22px;font-size:11px}.risks .row-text{-webkit-line-clamp:2;font-size:11px;line-height:1.18}.risks small{display:none}
+footer{display:flex;align-items:center;padding:0 10px;border-top:2px solid #1740da;color:#4c4e52;font-size:10px;white-space:nowrap;overflow:hidden}
+</style></head><body>
+<header class="top"><span class="brand">ONE DESK</span><span class="divider"></span><span class="desk">EQUITY RESEARCH</span><span class="tag">VISUAL SUMMARY • SAVED RUN</span></header><main>
+<section class="title"><h1>NVIDIA CORP <span class="ticker">| NVDA</span></h1><span class="date">RUN INCOMPLETE • 2026-12-10</span></section>
+<nav><span class="active">SUMMARY</span><span>FINANCIALS &amp; RISKS</span><span>SOURCES &amp; VERIFICATION</span><span>FULL REPORT</span></nav>
+<section class="hero"><div class="decision"><strong>RUN INCOMPLETE</strong><small>Run stopped during agent team</small></div><div class="thesis"><h2>Investment view from the saved report.</h2><p>PartFailure: agent team: RuntimeError: exit code 1; ValueError: Purdue API request failed: ReadTimeout. Check the key, model and connection.</p></div></section>
+<section class="metrics"><article><b>REVENUE</b><strong>$215.938B</strong><small>Reported USD • FY ended 2026-01-25 • 10-K filed 2026-02-25</small></article><article><b>REVENUE GROWTH</b><strong>65.47%</strong><small>Calc: ($215.938B − $130.497B) ÷ $130.497B • USD • FY ended 2026-01-25 • 10-K filed 2026-02-25</small></article><article><b>OPERATING MARGIN</b><strong>60.38%</strong><small>Calc: $130.387B ÷ $215.938B • USD • FY ended 2026-01-25 • 10-K filed 2026-02-25</small></article><article><b>FREE CASH FLOW</b><strong>Unavailable</strong><small>Missing in saved facts</small></article></section>
+<section class="grid"><div class="left"><section class="panel"><div class="heading">REPORT EVIDENCE</div><div class="rows"><article class="row "><i>01</i><div><div class="row-text">No cited report highlights were available in the saved verified report.</div><small>team/verified_report.md</small></div></article></div></section>
+<section class="panel"><div class="heading">OPEN ITEMS</div><div class="rows"><article class="row "><i>01</i><div><div class="row-text">See the saved report for evidence gaps and valuation limits.</div><small>verified_report.md</small></div></article></div></section></div>
+<section class="panel right"><div class="heading">COMPANY DEVELOPMENTS</div><div class="rows"><div class="empty">No company-development items were saved in the final report.</div></div></section></section>
+<section class="bottom"><div class="bottom-heading">KEY RISKS &amp; FINANCIAL FLAGS</div><div class="bottom-grid"><div class="flags"><div class="empty">No financial flags were saved for this run.</div></div>
+<aside class="risks"><div class="heading">REPORTED RISKS</div><div class="rows"><article class="row risk"><i>01</i><div><div class="row-text">No explicit advisor risk bullets were saved in the recommendation.</div><small>Investment Recommendation</small></div></article></div></aside></div></section>
+<footer>Summary generated from saved run artifacts. See report files for sources and verification status. &nbsp; • &nbsp; Artifacts: team/facts.json</footer></main></body></html>

@@ -407,14 +407,12 @@ def model_in_use() -> str:
 
 
 def render(company, cutoff, filings, metrics, calculations, flags, review, ratings=None, distress=None, search=None):
-    from investor_briefs import credit_bottom_line
-    assessment = credit_bottom_line(calculations, flags)
+    from investor_briefs import credit_bottom_line, report_opening
+    assessment = credit_bottom_line(calculations, flags).removeprefix('Credit bottom line (not a rating): ')
     lines = [f'# Credit Challenge Desk: {company["name"]} ({company["ticker"]})', '',
         f'**Analysis date:** {cutoff}', '',
         f'**Model:** {model_in_use()} (Purdue GenAI Studio)', '',
-        '## Credit assessment', '',
-        (assessment.removeprefix('Credit bottom line (not a rating): ') if assessment else 'The available evidence does not support a concise credit assessment.'),
-        'This is a desk interpretation, not an agency rating or a prediction of default. See the filing measures and evidence gaps below.', '',
+        report_opening('', 'credit', credit_assessment=assessment, target='credit-interpretation').rstrip(), '',
         'When the automatic review cannot establish a debt figure, that is a limitation of the review. It does not establish that the company omitted the information from its filings.', '',
         '> **The question:** What do the available filings suggest about this company’s financial cushion and potential pressure on its ability to meet obligations?', '',
         '## A quick guide', '',

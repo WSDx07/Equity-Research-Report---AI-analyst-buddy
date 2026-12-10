@@ -23,7 +23,7 @@ def resolve_report(runs: Path, relative: str) -> Path:
     run = (root / parts[0]).resolve()
     target = (root / relative).resolve()
     if (not run.is_relative_to(root) or not target.is_relative_to(run)
-            or target.name not in {'final_report.md', 'credit_report.md', 'verified_report.md'}
+            or target.name not in {'final_report.md', 'credit_report.md', 'verified_report.md', 'equity_report.md'}
             or not target.is_file()):
         raise ValueError('Report not found.')
     if target.stat().st_size > MAX_REPORT_BYTES:

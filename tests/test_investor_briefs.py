@@ -1,4 +1,5 @@
 import json
+import re
 import tempfile
 import unittest
 from decimal import Decimal
@@ -25,7 +26,7 @@ class InvestorBriefTests(unittest.TestCase):
                   '### In plain English\nDebt is manageable. **Source check failed; unverified.** Amount not found. [Source E1](https://example.com/source)\n'
                   '### What supports this view\n- Cash is high. **Source check failed; unverified.** Amount not supported. [Source E2](https://example.com/cash)\n')
         page = briefs._brief_html(report, Path('credit_report.md'), 'credit', [])
-        main, appendix = page.split('<h2 id="source-check-title">', 1)
+        main, appendix = page.split('<h2 id="source-check-title" tabindex="-1">', 1)
         self.assertNotIn('Source-check warning:', main)
         self.assertNotIn('Source check failed; unverified.', main)
         self.assertNotIn('Debt is manageable.', main)
@@ -311,6 +312,17 @@ The report does not assign a rating or predict default.
             self.assertLess(equity_page.index('id="analyst"'), equity_page.index('id="overview"'))
             self.assertLess(equity_page.index('id="overview"'), equity_page.index('id="financials"'))
             self.assertIn('Financial evidence</h2>', equity_page)
+            equity_contents = equity_page.split('<nav class="report-nav"', 1)[1].split('</nav>', 1)[0]
+            equity_targets = re.findall(r'href="#([^"]+)"', equity_contents)
+            self.assertEqual(equity_targets[:3], ['at-a-glance', 'investment-recommendation', 'overview'])
+            self.assertIn('price-title', equity_targets)
+            self.assertIn('charts-title', equity_targets)
+            self.assertIn('worksheet-calculations', equity_targets)
+            self.assertIn('report-sources', equity_targets)
+            self.assertNotIn('credit-title', equity_targets)
+            self.assertNotIn('>SCQR<', equity_contents)
+            for target in equity_targets:
+                self.assertEqual(equity_page.count(f'id="{target}" tabindex="-1"'), 1)
             self.assertIn("&lt;script&gt;window.compromised=true&lt;/script&gt;", equity_page)
             self.assertNotIn("<script>window.compromised=true</script>", equity_page)
 
@@ -326,6 +338,10 @@ The report does not assign a rating or predict default.
             self.assertIn("triggered: stressed cash is below the prior reported balance", credit_page)
             self.assertNotIn('<input id="share-price"', credit_page)
             self.assertIn("Comparable dated values", credit_page)
+            credit_contents = credit_page.split('<nav class="report-nav"', 1)[1].split('</nav>', 1)[0]
+            self.assertIn('href="#credit-title"', credit_contents)
+            self.assertNotIn('href="#investment-recommendation"', credit_contents)
+            self.assertNotIn('href="#price-title"', credit_contents)
 
             combined_report = root / "final_report.md"
             team_appendix = briefs.prefix_brief_link(briefs._brief_anchor("# Team report\n"), "team")

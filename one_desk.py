@@ -288,7 +288,8 @@ def finish_empty_screen_run(run_dir: Path, metadata: dict | None = None) -> Path
         "## Worksheet\n\nNot applicable. No agent-team run exists without a selected ticker.\n\n"
         "## Seeker report\n\n" + report.read_text(encoding="utf-8")
     )
-    final_report.write_text(final_text, encoding="utf-8")
+    from investor_briefs import with_equity_opening
+    final_report.write_text(with_equity_opening(final_text), encoding="utf-8")
 
     started = time.perf_counter()
     empty_screen_hook(final_report, report, filings_read)
@@ -542,20 +543,16 @@ def run(ticker_arg: str, screen_start: str | None, include_credit: bool = False,
             credit_report = run_credit(ticker, run_dir=run_dir / "credit", **credit_options)
             metadata["parts"].append({"part": "credit desk", "seconds": round(time.perf_counter() - part_started, 2)})
             credit_text = credit_report.read_text(encoding="utf-8")
-            credit_text = re.sub(r'\]\((<?)(?!https?://)([^)>]+)(>?)\)', r'](\1credit/\2\3)', credit_text)
+            credit_text = re.sub(r'\]\((<?)(?!https?://|#)([^)>]+)(>?)\)', r'](\1credit/\2\3)', credit_text)
             credit_text = prefix_brief_link(credit_text, "credit")
             credit_section = "\n## Credit Challenge Desk\n\n" + credit_text + "\n"
         verified_text = prefix_brief_link(verified.read_text(encoding="utf-8"), "team")
-        from investor_briefs import at_a_glance, _price_inputs, _worksheet_rules
-        overview = at_a_glance(baseline)
-        decision_summary = ("## Investment decision at a glance\n\n" +
-                            "\n".join(f"- **{label}:** {value}" for label, value in overview) +
-                            "\n\nThe recommendation and reasons are the advisor's judgment. See the verified report and evidence below.\n\n") if overview else ""
+        from investor_briefs import with_equity_opening, _price_inputs, _worksheet_rules
         worksheet_text = worksheet.read_text(encoding="utf-8")
         price_data = _price_inputs(worksheet_text, _worksheet_rules()) or {}
         worksheet_notice = ("\n## Worksheet valuation needs review\n\nThe worksheet judgment says a low-case value was not computed, but the calculations show an estimate. The estimate uses a historical share-count proxy. Review this conflict before relying on the value.\n" if price_data.get('judgment_conflict') else "")
-        final_text = first_line + "\n\n" + decision_summary + "# Verified agent-team report\n\n" + verified_text.rstrip() + "\n\n" + render_financial_flags(financial_flags) + "\n" + macro_section + credit_section + worksheet_notice + "\n## Worksheet view\n\n" + worksheet_text
-        report_path.write_text(final_text, encoding="utf-8")
+        final_text = first_line + "\n\n# Verified agent-team report\n\n" + verified_text.rstrip() + "\n\n" + render_financial_flags(financial_flags) + "\n" + macro_section + credit_section + worksheet_notice + "\n## Worksheet view\n\n" + worksheet_text
+        report_path.write_text(with_equity_opening(final_text), encoding="utf-8")
         current_part = "hook"
         hook_started = time.perf_counter()
         part_started = hook_started

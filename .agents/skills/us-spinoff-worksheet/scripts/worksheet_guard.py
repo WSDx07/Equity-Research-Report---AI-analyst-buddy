@@ -470,6 +470,11 @@ def validate_worksheet(worksheet_path, *, run=None, rules_path=None, reader_path
     worksheet_path = Path(worksheet_path).resolve()
     text = worksheet_path.read_text(encoding='utf-8')
     meta = metadata(text, worksheet_path)
+    live_run = meta.get('live_run')
+    if run and live_run and live_run == meta.get('run') and not live_run.is_dir():
+        # The saved worksheet declares the target and live release use the same run.
+        # Apply the caller's local run path to both when that archive has moved.
+        live_run = Path(run).resolve()
     run = Path(run or meta.get('run') or worksheet_path.parent).resolve()
     selected_rules = rules_path or meta.get('rules')
     if selected_rules:
@@ -522,7 +527,7 @@ def validate_worksheet(worksheet_path, *, run=None, rules_path=None, reader_path
             continue
         issue = validate_marker(kind, fields, claimed, line=line_number, line_text=line, text=text,
                                 run=run, rules=rules, reader_path=reader_path,
-                                live_reader_path=live_reader_path, live_run=meta.get('live_run'))
+                                live_reader_path=live_reader_path, live_run=live_run)
         if issue:
             failures.append((issue if issue.startswith('line ') else f'line {line_number}: {issue}') + f' | {line.strip()}')
     return failures

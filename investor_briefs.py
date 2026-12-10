@@ -86,7 +86,7 @@ def _source_check_appendix(checks: 'list[dict]') -> 'str':
                        + html.escape(item['claim']) + '<br><span>Source check: '
                        + html.escape(item['reason']) + '</span>' + refs + '</li>')
     return ('<section class="panel data-issues" aria-labelledby="source-check-title">'
-            '<h2 id="source-check-title">Appendix: Source checks</h2>'
+            '<h2 id="source-check-title" tabindex="-1">Appendix: Source checks</h2>'
             '<p>Numbered claims in the brief did not pass their source checks. The details below explain why.</p><ol>'
             + ''.join(entries) + '</ol></section>')
 
@@ -460,34 +460,143 @@ def _analysis_date(report: 'str', facts: 'dict | None', credit_facts: 'dict | No
         return match.group(1) or match.group(2)
     return str((facts or {}).get('as_of') or (credit_facts or {}).get('as_of') or 'Unavailable')
 
+def recommendation_section(report: str) -> slice | None:
+    """Find the complete advisor section, including subheadings and tables."""
+    headings = list(re.finditer(r'(?m)^(#{1,6})[ \t]+(.+?)[ \t]*$', report))
+    candidates = [i for i, heading in enumerate(headings)
+                  if heading[2].casefold() == 'investment recommendation']
+    if len(candidates) != 1:
+        return None
+    index = candidates[0]
+    level = len(headings[index][1])
+    end = next((heading.start() for heading in headings[index + 1:] if len(heading[1]) <= level), len(report))
+    return slice(headings[index].start(), end)
+
+
 def _recommendation(report: 'str') -> 'tuple[str, str]':
-    section = _section_text(_sections(report), 'Investment Recommendation')
-    match = re.search('(?im)^\\s*\\*\\*(Buy|Hold|Sell)\\*\\*\\s*(?:[—–-]\\s*)?(.*)$', section)
-    if match:
-        return match.group(1).title(), _plain(match.group(2))
+    section = recommendation_section(report)
+    body = _sections(report[section])[0][2] if section else ''
+    matches = re.findall(r'(?im)^[ \t]*\*\*(Buy|Hold|Sell)\*\*[ \t]*(?:[—–-][ \t]*)?(.*)$', body)
+    if len(matches) == 1:
+        return matches[0][0].title(), _plain(matches[0][1])
     return ('Unavailable in this report', '')
 
 def at_a_glance(report: 'str') -> 'list[tuple[str, str]]':
     """The rating, the reason in one sentence, the deciding metric and what would change it, from the saved report."""
-    recommendation, _ = _recommendation(report)
+    recommendation, thesis = _recommendation(report)
     if recommendation == 'Unavailable in this report':
         return []
-    sections = _sections(report)
+    section = report[recommendation_section(report)]
+    sections = _sections(section)
     rows = [('Rating', recommendation)]
-    why = _section_text(sections, r'^Why (?:Buy|Hold|Sell)\b')
+    why = _section_text(sections, rf'^Why {recommendation}\b|^Investment (?:thesis|rationale)$')
     reason = next((line.strip() for line in why.splitlines()
                    if line.strip() and not line.lstrip().startswith(('|', 'Deciding metric', '-', '*', '<'))), '')
+    sentences = re.split(r'(?<=[.!?])\s+(?=[A-Z])', thesis) if thesis else []
     if reason:
-        rows.append(('Why', re.split(r'(?<=[.!?])\s+', _plain(reason))[0]))
-    metric = re.search(r'Deciding metric selected by the advisor:\s*\n(?:\s*\n)?\|[^\n]*\n\|[^\n]*\n\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|', report)
+        rows.append(('Why', re.split(r'(?<=[.!?])\s+(?=[A-Z])', _plain(reason))[0]))
+    elif sentences:
+        rows.append(('Why', sentences[0]))
+        support = next((sentence for sentence in sentences[1:]
+                        if re.match(r'Management (?:highlights|expects|identifies|points to)\b', sentence)), '')
+        if support:
+            rows.append(('Another factor', support))
+    metric = re.search(r'Deciding metric selected by the advisor:\s*\n(?:\s*\n)?\|[^\n]*\n\|[^\n]*\n\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|', section)
     if metric:
         rows.append(('Deciding metric', f'{metric.group(1)}: {metric.group(2)}'))
-    triggers = [_plain(line) for line in _section_text(sections, r'^What would change the rating').splitlines()
+    risk = re.search(r'(?im)^[-*] +Risk:\s*(.+)$', section)
+    if risk:
+        rows.append(('Main risk', _plain(risk[1])))
+    triggers = [_plain(line) for line in _section_text(sections, r'^What (?:would|could) change').splitlines()
                 if line.strip().startswith(('- ', '* '))]
     picked = [next((x for x in triggers if x.startswith(word)), '') for word in ('Upgrade', 'Downgrade')]
     if any(picked):
         rows.append(('What would change it', ' '.join(x for x in picked if x)))
+    elif triggers:
+        rows.append(('What would change it', triggers[0]))
+    elif sentences:
+        pending = re.search(r'\bpending (.+)$', sentences[-1], re.I)
+        if pending:
+            rows.append(('What would change it', 'The advisor is waiting for ' + pending[1]))
     return rows
+
+
+OPENING_LINK = 'Explore the full analysis'
+OPENING_BLOCK = re.compile(
+    rf'(?ms)^## (?:Investment decision|Credit assessment) at a glance\n\n(?:(?!^#).)*?'
+    rf'^(?:\[{re.escape(OPENING_LINK)}(?: ↓)?\]\(#[\w-]+\)|'
+    r"The recommendation and reasons are the advisor's judgment\. See the verified report and evidence below\.|"
+    r"A clear Buy, Hold, or Sell recommendation is unavailable in the saved report\.(?=\n\n(?:#|\Z)))[ \t]*\n*"
+)
+
+
+def credit_assessment_text(report: str, calculations: dict | None, flags: dict | None) -> str:
+    saved = _section_text(_sections(report), r'^Credit assessment(?: at a glance)?$')
+    return (_plain(saved.split('\n', 1)[0]) or
+            credit_bottom_line(calculations, flags).removeprefix('Credit bottom line (not a rating): '))
+
+
+def report_opening(report: str, kind: str, *, credit_assessment: str = '', target: str = '') -> str:
+    """Build the same client summary for Markdown, the brief, and the desk UI."""
+    headings = {heading.casefold() for _, heading, _ in _sections(report)}
+    if kind == 'credit':
+        title = 'Credit assessment'
+        assessment = credit_assessment or credit_assessment_text(report, None, None)
+        if not assessment:
+            assessment = 'The saved evidence does not support a concise credit assessment.'
+        body = assessment + '\n\nThis is the desk’s assessment. Dated agency ratings and source-check limits are in the detailed report.'
+        target = target or ('credit-interpretation' if 'credit interpretation' in headings else
+                            'what-the-filings-show' if 'what the filings show' in headings else '')
+    else:
+        title = 'Investment decision'
+        rows = dict(at_a_glance(report))
+        if rows:
+            body = f"**Analyst recommendation:** {rows['Rating']}\n\n"
+            body += '\n\n'.join(f'**{label}:** {_client_language(rows[label])}' for label in
+                                ('Why', 'Another factor', 'Main risk', 'What would change it') if rows.get(label))
+            if 'Why' not in rows:
+                body += '\n\nThe saved report does not give a clear reason for this recommendation.'
+            body += '\n\nThis is the advisor’s judgment. The detailed report shows the financial evidence and its limits.'
+        else:
+            body = 'A clear Buy, Hold, or Sell recommendation is unavailable in the saved report.'
+        target = target or next((heading for heading in ('investment-recommendation', 'verified-agent-team-report',
+                                                        'evidence-gaps', 'one-desk-report')
+                                 if heading.replace('-', ' ') in headings), '')
+    link = f'\n\n[{OPENING_LINK}](#{target})' if target else ''
+    return f'## {title} at a glance\n\n{body}{link}\n\n'
+
+
+def _client_language(text: str) -> str:
+    return (text.replace('top‑line growth', 'revenue growth')
+            .replace('top-line growth', 'revenue growth')
+            .replace('growth catalysts', 'sources of growth')
+            .replace('margin sustainability', 'whether margins can hold up'))
+
+
+def with_equity_opening(report: str) -> str:
+    """Insert the overview outside the checked contents of a One Desk report."""
+    report = strip_leading_brief_link(report)
+    first_line, _, body = report.partition('\n\n')
+    body = OPENING_BLOCK.sub('', body, count=1)
+    return first_line + '\n\n' + report_opening(body, 'one-desk') + body
+
+
+def equity_reading_order(report: str, evidence_heading: str = '') -> str:
+    """Move the full section in a reading copy without editing evidence text."""
+    section = recommendation_section(report)
+    if not section:
+        return report
+    return report[section].rstrip() + '\n\n' + evidence_heading + report[:section.start] + report[section.stop:]
+
+
+def generate_equity_report(verified_path: Path, data_dirs: list[Path]) -> Path:
+    """Export a reading copy of the verified report for the standalone desk."""
+    report = strip_leading_brief_link(verified_path.read_text(encoding='utf-8'))
+    output = verified_path.with_name('equity_report.md')
+    output.write_text(report_opening(report, 'equity') + equity_reading_order(report, '## Supporting research\n\n'),
+                      encoding='utf-8', newline='\n')
+    generate_investor_brief(output, kind='equity', data_dirs=data_dirs)
+    return output
 
 
 def _question(report: 'str', worksheet: 'str', kind: 'str', recommendation: 'str') -> 'str':
@@ -551,30 +660,14 @@ def _analyst_views(report: 'str', kind: 'str', issues: 'list[str]') -> 'str':
     sections = _sections(report)
     cards = []
     if kind in {'equity', 'one-desk'}:
-        equity_index = next((i for i, (_, heading, _) in enumerate(sections) if re.search(r'^Investment Recommendation\s*$', heading, re.I)), None)
-        equity = sections[equity_index][2] if equity_index is not None else ''
-        lines = equity.splitlines()
-        thesis = next((line.strip() for line in lines if re.match(r'^\s*\*\*(?:Buy|Hold|Sell)\*\*', line, re.I)), '')
-        if thesis:
-            details = []
-            level = sections[equity_index][0]
-            for child_level, heading, body in sections[equity_index + 1:]:
-                if child_level <= level:
-                    break
-                if not re.search(r'^(?:Why\b|What would change|What could change|Reasons? for|Investment (?:thesis|rationale)|Key (?:risks|drivers))', heading, re.I):
-                    continue
-                # Keep the advisor's reasoning and conditions; the financial table stays in the report.
-                cleaned = []
-                for line in body.splitlines():
-                    if line.lstrip().startswith('|') or re.search(r'<!--|unsupported (?:numeric )?claim removed|deciding metric selected', line, re.I):
-                        continue
-                    cleaned.append(line)
-                text = '\n'.join(cleaned).strip()
-                if text:
-                    details.append('<h4>' + html.escape(heading) + '</h4>' + _render_markdown(text))
-            cards.append('<article><h3>Equity analyst’s view</h3>'
+        section = recommendation_section(report)
+        if section:
+            content = report[section]
+            content = re.sub(r'^#{1,6}[ \t]+', '### ', content, count=1)
+            content = re.sub(r'(?m)^#{3,6} (?!(?:Investment Recommendation)[ \t]*$)', '#### ', content)
+            cards.append('<article class="recommendation-detail" id="investment-recommendation" tabindex="-1" aria-label="Investment recommendation">'
                          '<p class="muted">This is the advisor’s judgment. Its thesis is not independently checked by the verifier.</p>'
-                         + _render_markdown(thesis) + ''.join(details) + '</article>')
+                         + _render_markdown(content) + '</article>')
         else:
             _add_data_issue(issues, 'Equity analyst view', 'the saved report did not contain an extractable advisor thesis.')
     if kind in {'credit', 'one-desk'}:
@@ -593,16 +686,16 @@ def _analyst_views(report: 'str', kind: 'str', issues: 'list[str]') -> 'str':
             if not parts and introduction.strip():
                 parts.append(_render_markdown(introduction))
             if parts:
-                cards.append('<article><h3>Credit analyst’s view</h3><p class="muted">This is the simulated Credit Review Judge’s assessment, including its uncertainties and source-check results.</p>' + ''.join(parts) + '</article>')
+                cards.append('<article><h3 id="credit-assessment" tabindex="-1">Credit analyst’s view</h3><p class="muted">This is the simulated Credit Review Judge’s assessment, including its uncertainties and source-check results.</p>' + ''.join(parts) + '</article>')
         if not any('Credit analyst’s view' in card for card in cards):
             _add_data_issue(issues, 'Credit analyst view', 'the saved report did not contain an extractable Credit Review Judge assessment.')
-    return '<section class="panel analyst-view" id="analyst"><div class="section-kicker">DESK RESEARCH</div><h2>Our AI analysts’ views</h2>' + ''.join(cards) + '</section>' if cards else ''
+    return '<section class="panel analyst-view" id="analyst" tabindex="-1" aria-labelledby="analyst-title"><div class="section-kicker">DESK RESEARCH</div><h2 id="analyst-title">Our AI analysts’ views</h2>' + ''.join(cards) + '</section>' if cards else ''
 
-def _financial_analyst_analysis(report: 'str', kind: 'str', issues: 'list[str]') -> 'str':
+def _financial_analyst_analysis(report: 'str', kind: 'str', issues: 'list[str]', *, include_equity: bool = True) -> 'str':
     """Present saved financial interpretations without creating new claims."""
     sections = _sections(report)
     cards = []
-    if kind in {'equity', 'one-desk'}:
+    if include_equity and kind in {'equity', 'one-desk'}:
         index = next((i for i, (_, heading, _) in enumerate(sections)
                       if re.fullmatch(r'Investment Recommendation', heading, re.I)), None)
         if index is not None:
@@ -654,7 +747,7 @@ def _financial_analyst_analysis(report: 'str', kind: 'str', issues: 'list[str]')
     if not cards:
         _add_data_issue(issues, 'Financial analyst interpretation', 'the saved report did not contain an extractable financial interpretation.')
         return ''
-    return ('<section class="panel financial-analysis"><div class="section-kicker">ANALYST INTERPRETATION</div>'
+    return ('<section class="panel financial-analysis" id="financial-analysis" tabindex="-1" aria-label="Financial interpretation"><div class="section-kicker">ANALYST INTERPRETATION</div>'
             '<h2>AI analysis of the financial evidence</h2>' + ''.join(cards) + '</section>')
 
 def _analyst_outlook(report: 'str') -> 'str':
@@ -738,8 +831,8 @@ def _analyst_outlook(report: 'str') -> 'str':
                     + _render_markdown(summary)
                     + ''.join('<h4>' + html.escape(label) + '</h4>' + _render_markdown('\n'.join(bullets))
                               for label, bullets in selected.values()) + '</div>') if summary else ''
-    return ('<section class="panel outlook" id="outlook"><div class="section-kicker">FORWARD VIEW</div>'
-            '<h2>Outlook &amp; developments</h2>'
+    return ('<section class="panel outlook" id="outlook" tabindex="-1" aria-labelledby="outlook-title"><div class="section-kicker">FORWARD VIEW</div>'
+            '<h2 id="outlook-title">Outlook &amp; developments</h2>'
             '<p class="muted">Analysis and evidence saved by the desk. Macro and news interpretations are AI judgments; source references were checked, but individual claims and their decision impact were not independently verified. Future outcomes are uncertain.</p>'
             + summary_html + ''.join(blocks) + '</section>')
 
@@ -846,7 +939,7 @@ def _chart_cards(charts: 'list[dict]') -> 'str':
             rows.append('<tr><th scope="row">' + html.escape(row['period']) + '</th><td>' + html.escape(exact_value) + ' ' + html.escape(series['unit']) + '</td><td>' + source + '</td></tr>')
         cards.append('<article class="chart-card"><h3>' + html.escape(series['label']) + '</h3><p class="chart-insight">' + html.escape(_chart_change(series)) + '</p>' + _chart_svg(series) + '<table><caption>Reported values and filing sources</caption><thead><tr><th>Period</th><th>Exact value</th><th>Source</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></article>')
         continue
-    return '<section class="panel" aria-labelledby="charts-title"><h2 id="charts-title">Comparable dated values</h2><p>Compare two reported periods. Bars share a zero baseline within each chart; charts use separate scales. Percentage change is (latest − earlier) ÷ earlier × 100. The tables show the exact dates, values and filing sources.</p><div class="charts">' + ''.join(cards) + '</div></section>'
+    return '<section class="panel" aria-labelledby="charts-title"><h2 id="charts-title" tabindex="-1">Comparable dated values</h2><p>Compare two reported periods. Bars share a zero baseline within each chart; charts use separate scales. Percentage change is (latest − earlier) ÷ earlier × 100. The tables show the exact dates, values and filing sources.</p><div class="charts">' + ''.join(cards) + '</div></section>'
 
 def _add_data_issue(issues: 'list[str]', label: 'str', reason: 'str') -> 'None':
     item = f'{label}: {reason}'
@@ -859,7 +952,7 @@ def _data_issue_appendix(issues: 'list[str]') -> 'str':
     items = ''.join(f'<li>{html.escape(item)}</li>' for item in issues)
     return (
         '<section class="panel data-issues" aria-labelledby="data-issues-title">'
-        '<h2 id="data-issues-title">Appendix: Items not computed</h2>'
+        '<h2 id="data-issues-title" tabindex="-1">Appendix: Items not computed</h2>'
         '<p>The following items need more information or review before they can be shown reliably.</p>'
         f'<ul>{items}</ul></section>'
     )
@@ -907,7 +1000,7 @@ def _price_section(data: 'dict | None', recommendation: 'str', issues: 'list[str
     if recommendation != 'Unavailable in this report':
         locked = '<div class="locked-rec"><strong>Saved analyst recommendation:</strong> <span data-recommendation-locked="true">' + html.escape(recommendation) + '</span> <span>(unchanged)</span></div>'
     return (
-        '<section class="panel" aria-labelledby="price-title"><h2 id="price-title">Share price scenario</h2>'
+        '<section class="panel" aria-labelledby="price-title"><h2 id="price-title" tabindex="-1">Share price scenario</h2>'
         '<p><strong>Try a different share price:</strong> Move the slider to see how the worksheet’s low-case value compares with the price you choose. The low-case value stays fixed. The saved analyst recommendation does not change.</p>'
         '<p><strong>How to read the results:</strong> Margin of safety is the percentage difference between the low-case value and your chosen price, divided by your chosen price. A positive number means the low-case value is above that price; a negative number means it is below. Worksheet conviction applies the saved price, liquidity and uncertainty rules; it is not a prediction of returns.</p>'
         + ('<p>The valuation uses a historical weighted-average diluted share count as a proxy. It may omit securities and later share-count changes, so the result is an estimate.</p>' if data.get('share_proxy') else '')
@@ -994,7 +1087,7 @@ def _credit_section(data: 'dict | None', issues: 'list[str]') -> 'str':
         flags_html = '<h3>Related directional flags</h3><p>These checks use the report’s own direction rules and prior reported balances. They do not measure severity.</p><ul>' + ''.join(flags) + '</ul>'
     details_html = '<details><summary>Reported balances and scenario formulas</summary><ul>' + ''.join(detail_items) + '</ul></details>' if detail_items else ''
     return (
-        '<section class="panel" aria-labelledby="credit-title"><h2 id="credit-title">Credit stress scenarios</h2>'
+        '<section class="panel" aria-labelledby="credit-title"><h2 id="credit-title" tabindex="-1">Credit stress scenarios</h2>'
         '<p id="stress-note"><strong>Explore a what-if:</strong> Move a slider to see what the reported balances would look like if cash fell or defined debt rose by the percentage you choose. Start at 0% for the saved balance. For example, a 20% cash decline leaves 80% of reported cash. These are illustrations, not forecasts or credit ratings.</p>'
         '<p><strong>How to read the results:</strong> Defined debt is the limited debt measure used in the report; it may exclude other obligations. Defined net debt is defined debt minus cash. A negative number means cash exceeds this limited debt measure, not that the company has no debt. Directional flags compare the scenario with the prior reported balance; they do not measure how severe a change is.</p>'
         + baseline_line + source_line + previous_line
@@ -1117,12 +1210,104 @@ def _brief_css() -> 'str':
     .scqr{gap:.7rem;border:0;margin:0 0 1rem}.scqr article,.scqr article:nth-child(even){border:1px solid var(--line);border-top:3px solid #98d9cc;border-radius:7px;background:#fff;padding:1rem 1.15rem;box-shadow:0 3px 14px #183c4c08}.scqr h2{color:#087b74}.outlook-summary{background:#eef9f6;border:1px solid #cdeae2;border-left:3px solid #0eaa95;border-radius:5px;padding:.85rem 1rem;margin:1rem 0 1.4rem}.outlook-block+.outlook-block,.panel article+article{border-color:#e2eaed}
     .chart-card{border:1px solid #dce9ed;border-radius:7px;padding:.9rem;background:linear-gradient(145deg,#fbfefe,#f6fafb)}.chart-card h3{margin:.1rem 0 .5rem}.chart-insight{color:#1c5154}.bar-prior{fill:#9fb9c4}.bar-current{fill:#079b8b}.bar-label,.bar-zero{fill:#536e78}.chart-card th,.chart-card td{border-color:#dfebed}.chart-card th{color:#526974}.charts{align-items:start}
     .metrics-grid>div{border:1px solid #d8e8e9;border-radius:6px;background:#f2f9f8}.locked-rec{background:#eaf7f3;border-color:#0b9c88}.slider-row input{accent-color:#078e82}.data-issues{border-left:3px solid #d7a05c;background:#fffcf6}.footer{color:#647987}.source-list a{overflow-wrap:anywhere}
-    .financial-analysis{border-top:3px solid #12a996}.financial-analysis h4{color:#174953}.financial-table{overflow-x:auto}.financial-table table{border-collapse:collapse;min-width:680px;width:100%;font-size:.82rem}.financial-table th,.financial-table td{padding:.65rem;border-bottom:1px solid #dbe5ed;text-align:left;vertical-align:top;overflow-wrap:anywhere}.financial-table th:nth-child(2),.financial-table td:nth-child(2){white-space:nowrap}
+    .financial-analysis{border-top:3px solid #12a996}.financial-analysis h4{color:#174953}.financial-table,.recommendation-detail{overflow-x:auto}.financial-table table,.recommendation-detail table{border-collapse:collapse;width:100%;font-size:.82rem}.financial-table table{min-width:680px}.financial-table th,.financial-table td,.recommendation-detail th,.recommendation-detail td{padding:.65rem;border-bottom:1px solid #dbe5ed;text-align:left;vertical-align:top;overflow-wrap:anywhere}.financial-table th:nth-child(2),.financial-table td:nth-child(2){white-space:nowrap}
+    .opening-summary{position:relative;margin-top:-.75rem;border-top:3px solid #12a996}.opening-summary p{margin:0 0 .5rem;max-width:90ch}.opening-summary p:has(a){margin:.8rem 0 0}.opening-summary a[href^="#"]{display:inline-block;padding:.55rem .85rem;border-radius:5px;background:#12685f;color:white;font-weight:700;text-decoration:none}.opening-summary a[href^="#"]:hover{background:#0a514b}.opening-summary+.summary-strip{margin-top:0}.recommendation-detail table{min-width:540px}
+    .evidence-group{overflow-wrap:anywhere}#analyst,#financials{scroll-margin-top:1rem}#analyst:focus-visible,#financials:focus-visible{outline:3px solid #08787d;outline-offset:4px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
     @media(max-width:780px){header .masthead{gap:1rem}header .heading-row{padding:1.1rem 0 1.8rem}.wrap{padding:0 1rem 2rem}.summary-strip{margin-top:-.8rem}.summary-strip>div{padding:.8rem 1rem;border-right:1px solid #e6eef1}.report-layout{grid-template-columns:1fr;gap:.5rem}.report-nav{position:static;border:0;border-bottom:1px solid #d9e8e8;padding:0 0 .35rem;display:flex;overflow:auto;white-space:nowrap}.report-nav a{flex:none}.panel{padding:1.15rem}.scqr article,.scqr article:nth-child(even){padding:.9rem 1rem}.charts,.scqr,.scenario-controls{grid-template-columns:1fr}}
+    .report-layout{grid-template-columns:220px minmax(0,1fr)}
+    .report-nav{padding:0 0 0 .85rem}
+    .report-nav details{border:0;margin:0;padding:0}
+    .report-nav summary{padding:.45rem .5rem;color:#163348;font-size:.95rem}
+    .report-nav .contents-list{max-height:calc(100dvh - 5rem);overflow:auto;padding:.2rem .35rem .4rem}
+    .report-nav p{color:#45616c;font-weight:700;font-size:.73rem;margin:.65rem 0 .2rem}
+    .report-nav ul{list-style:none;margin:0;padding:0}
+    .report-nav a{padding:.42rem .5rem}
+    .report-nav a[aria-current="location"]{background:#dbece9;color:#104d49;font-weight:700}
+    .header-links{display:flex;flex-wrap:wrap;gap:.25rem 1rem}
+    .opening-summary:focus-visible,.report-main [tabindex="-1"]:focus-visible{outline:3px solid #08787d;outline-offset:3px}
+    .report-main [tabindex="-1"],.opening-summary{scroll-margin-top:1rem}
+    @media(max-width:780px){
+        html{scroll-padding-top:3.85rem}
+        .report-layout{grid-template-columns:minmax(0,1fr)}
+        .report-nav{display:block;position:sticky;top:0;z-index:5;overflow:visible;white-space:normal;padding:0;border:1px solid var(--line);border-radius:8px;background:#fff;box-shadow:0 3px 12px #173c4c16}
+        .report-nav summary{padding:.85rem 1rem}
+        .report-nav .contents-list{max-height:50dvh;padding:0 .75rem .75rem}
+        .report-nav a{padding:.6rem .5rem}
+    }
     @media print{body{background:white}.report-nav{display:none}.report-layout{display:block}.panel,.scqr article{box-shadow:none;break-inside:avoid}header{padding:1rem 0}.wrap{padding:1rem 0}.panel{margin-bottom:.6rem}}
     '''
 
+def _report_contents(content: str) -> str:
+    """List available jump targets in reading order."""
+    groups = (
+        ('Decision and outlook', (
+            ('at-a-glance', 'At a glance'),
+            ('investment-recommendation', 'Full investment recommendation'),
+            ('credit-assessment', 'Credit analyst’s assessment'),
+            ('overview', 'Report context'),
+            ('outlook', 'Outlook and company developments'),
+        )),
+        ('Financial evidence', (
+            ('agency-rating', 'Dated agency rating'),
+            ('financial-analysis', 'Financial interpretation'),
+            ('price-title', 'Share price scenario'),
+            ('credit-title', 'Credit stress scenarios'),
+            ('charts-title', 'Financial charts and results'),
+            ('key-evidence', 'Key findings'),
+            ('report-risks', 'Risks and evidence gaps'),
+            ('worksheet-calculations', 'Worksheet calculations'),
+            ('credit-calculations', 'Credit calculations and flags'),
+        )),
+        ('Sources and checks', (
+            ('report-sources', 'Source links'),
+            ('data-issues-title', 'Missing data and calculations'),
+            ('source-check-title', 'Source checks'),
+        )),
+    )
+    available = set(re.findall(r'<[a-z][^>]*?\sid="([^"]+)"', content))
+    items = []
+    for label, entries in groups:
+        links = ''.join(f'<li><a href="#{target}">{html.escape(title)}</a></li>'
+                        for target, title in entries if target in available)
+        if links:
+            items.append(f'<p>{html.escape(label)}</p><ul>{links}</ul>')
+    return ('<nav class="report-nav" aria-label="Report contents"><details open>'
+            '<summary id="report-contents">In this report</summary><div class="contents-list">' + ''.join(items)
+            + '</div></details></nav>')
+
+
+CONTENTS_SCRIPT = r'''(() => {
+    const nav = document.querySelector('.report-nav');
+    const menu = nav.querySelector('details');
+    const summary = menu.querySelector('summary');
+    const narrow = matchMedia('(max-width:780px)');
+    const syncMenu = () => { menu.open = !narrow.matches; };
+    const syncLocation = () => {
+        for (const link of nav.querySelectorAll('a')) {
+            if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+        }
+        const destination = document.getElementById(location.hash.slice(1));
+        if (destination === summary) menu.open = true;
+        if (destination instanceof HTMLDetailsElement) destination.open = true;
+    };
+    syncMenu();
+    syncLocation();
+    narrow.addEventListener('change', syncMenu);
+    window.addEventListener('hashchange', syncLocation);
+    document.querySelector('.header-links a[href="#report-contents"]').addEventListener('click', () => { menu.open = true; });
+    nav.addEventListener('click', event => {
+        const link = event.target.closest('a');
+        if (!link) return;
+        if (narrow.matches) menu.open = false;
+        const destination = document.getElementById(link.hash.slice(1));
+        if (destination instanceof HTMLDetailsElement) destination.open = true;
+    });
+})();'''
+
 def _brief_html(report: 'str', report_path: 'Path', kind: 'str', directories: 'list[Path]') -> 'str':
+    original_report = report
+    report = OPENING_BLOCK.sub('', report)
     issues: list[str] = []
     source_checks = []
     if kind in {'credit', 'one-desk'}:
@@ -1157,12 +1342,12 @@ def _brief_html(report: 'str', report_path: 'Path', kind: 'str', directories: 'l
     if not analysis_date:
         _add_data_issue(issues, 'Analysis date', 'the saved report did not provide one.')
 
-    recommendation, thesis = _recommendation(report)
+    recommendation, thesis = _recommendation(report) if kind != 'credit' else ('Unavailable in this report', '')
     has_recommendation = recommendation != 'Unavailable in this report'
     if kind in {'equity', 'one-desk'} and not has_recommendation:
         _add_data_issue(issues, 'Saved equity recommendation', 'the report did not contain a Buy, Hold, or Sell conclusion.')
     resolution = _resolution(report, kind, recommendation, thesis)
-    bottom_line = credit_bottom_line(credit_calculations, credit_flags) if kind == 'credit' else ''
+    bottom_line = credit_assessment_text(original_report, credit_calculations, credit_flags) if kind == 'credit' else ''
     if bottom_line:
         resolution = bottom_line
     question = _question(report, worksheet, kind, recommendation)
@@ -1201,7 +1386,7 @@ def _brief_html(report: 'str', report_path: 'Path', kind: 'str', directories: 'l
     if not evidence_html:
         _add_data_issue(issues, 'Key evidence section', 'the saved report did not contain extractable source-backed evidence.')
     risk_html = (
-        '<section class="panel"><h2>Risks and evidence gaps</h2><ul>'
+        '<section class="panel"><h2 id="report-risks" tabindex="-1">Risks and evidence gaps</h2><ul>'
         + ''.join('<li>' + html.escape(item) + '</li>' for item in risks)
         + '</ul></section>'
         if risks else ''
@@ -1214,7 +1399,7 @@ def _brief_html(report: 'str', report_path: 'Path', kind: 'str', directories: 'l
         for label, url in sources
     )
     source_html = (
-        '<section class="panel"><h2>Source links</h2><ul class="source-list">' + source_items + '</ul></section>'
+        '<section class="panel"><h2 id="report-sources" tabindex="-1">Source links</h2><ul class="source-list">' + source_items + '</ul></section>'
         if source_items else ''
     )
     if not source_items:
@@ -1228,14 +1413,14 @@ def _brief_html(report: 'str', report_path: 'Path', kind: 'str', directories: 'l
         )
         if calculation_text:
             calculation_details.append(
-                '<details><summary>Worksheet calculations and inputs</summary>'
+                '<details id="worksheet-calculations" tabindex="-1"><summary>Worksheet calculations and inputs</summary>'
                 + _render_markdown(calculation_text[:18000]) + '</details>'
             )
-    if credit_facts:
+    if kind in {'credit', 'one-desk'}:
         credit_text = _section_text(_sections(report), 'What the filings show|Financial flags|Credit interpretation')
         if credit_text:
             calculation_details.append(
-                '<details><summary>Credit calculations and reported flags</summary>'
+                '<details id="credit-calculations" tabindex="-1"><summary>Credit calculations and reported flags</summary>'
                 + _render_markdown(credit_text[:18000]) + '</details>'
             )
     calc_html = (
@@ -1268,17 +1453,15 @@ const renderCredit=()=>{const s=data.creditScenario;if(!s)return;const cashSlide
     identity = (company_name + (f' ({ticker})' if ticker else '')) if company_name else ticker
     h1 = identity or type_label
     date_html = '<p>Analysis date: ' + html.escape(analysis_date) + '</p>' if analysis_date else ''
-    rec_html = '<span class="pill">AI analyst rating: ' + html.escape(recommendation) + '</span>' if has_recommendation else ''
     header = (
         '<header><div class="masthead"><span class="brand">Research Desk <span aria-hidden="true"> / </span> AI Insights</span>'
         '<span class="eyebrow">' + html.escape(type_label) + '</span></div>'
         '<div class="heading-row"><div><div class="eyebrow">Company research</div><h1>' + html.escape(h1) + '</h1>'
-        + date_html + '<a class="header-link" href="' + appendix
-        + '" target="_blank" rel="noopener noreferrer">Read the full research report ↗</a></div>' + rec_html + '</div></header>'
+        + date_html + '<div class="header-links"><a class="header-link" href="' + appendix
+        + '" target="_blank" rel="noopener noreferrer">Read the full research report ↗</a>'
+        + '<a class="header-link" href="#report-contents">Browse contents</a></div></div></div></header>'
     )
     strip = []
-    if has_recommendation:
-        strip.append('<div><span>AI analyst rating</span><strong>' + html.escape(recommendation) + '</strong></div>')
     if analysis_date:
         strip.append('<div><span>Analysis date</span><strong>' + html.escape(analysis_date) + '</strong></div>')
     if price_data:
@@ -1291,28 +1474,23 @@ const renderCredit=()=>{const s=data.creditScenario;if(!s)return;const cashSlide
         else:
             _add_data_issue(issues, 'Worksheet valuation', 'the saved judgment conflicts with the calculated estimate. Review the worksheet before relying on it.')
     strip_html = '<div class="summary-strip">' + ''.join(strip) + '</div>' if strip else ''
-    if kind == 'credit' and bottom_line:
-        # The answer first: a reader sees the credit bottom line before any detail.
-        strip_html += ('<section class="panel bottom-line"><h2>Credit assessment</h2><p>'
-                       + html.escape(bottom_line.removeprefix('Credit bottom line (not a rating): ')) + '</p></section>')
+    agency_html = ''
     if kind == 'credit' and credit_dir:
         rating = _load_json(credit_dir, 'agency_ratings.json') or {}
         if rating.get('status') != 'unavailable' and all(rating.get(k) for k in ('agency', 'rating', 'rating_date')):
             description = f"{rating['agency']}: {rating['rating']} as of {rating['rating_date']}"
             if rating.get('outlook'):
                 description += f"; outlook {rating['outlook']}"
-            strip_html += '<section class="panel"><strong>Agency rating:</strong> ' + html.escape(description) + '. This is the agency’s dated rating; the desk does not assign a rating.</section>'
+            agency_html = '<section class="panel"><h3 id="agency-rating" tabindex="-1">Dated agency rating</h3><p>' + html.escape(description) + '. Current status is unconfirmed.</p></section>'
     cards = []
-    for label, content in (('Company and report', situation), ('Main concern', complication), ('Question', question), ('What the report concludes', resolution)):
+    for label, content in (('Company and report', situation), ('Main concern', complication), ('Question', question)):
         if content:
             cards.append('<article><h2>' + label + '</h2><p>' + html.escape(content) + '</p></article>')
     scqr_html = '<section class="scqr" aria-label="Situation, Complication, Question, Resolution">' + ''.join(cards) + '</section>' if cards else ''
-    glance = at_a_glance(report) if kind in {'equity', 'one-desk'} else []
-    # The answer first: the rating and the reason, then the detail below.
-    glance_html = ('<section class="panel at-a-glance"><h2>At a glance</h2><ul>'
-                   + ''.join('<li><strong>' + html.escape(k) + ':</strong> ' + html.escape(v) + '</li>' for k, v in glance)
-                   + '</ul></section>') if len(glance) > 1 else ''
     analyst_html = _analyst_views(report, kind, issues)
+    target = 'analyst' if analyst_html and (kind == 'credit' or recommendation_section(report)) else 'financials'
+    opening = report_opening(report, kind, target=target, credit_assessment=bottom_line)
+    glance_html = '<section class="panel opening-summary" id="at-a-glance" tabindex="-1" aria-label="At a glance">' + _render_markdown(opening) + '</section>'
     outlook_html = _analyst_outlook(report)
     scenario_html = ''
     if kind in {'equity', 'one-desk'} and price_data and not price_data.get('judgment_conflict'):
@@ -1320,18 +1498,21 @@ const renderCredit=()=>{const s=data.creditScenario;if(!s)return;const cashSlide
     if kind in {'credit', 'one-desk'} and stress_data:
         scenario_html += _credit_section(stress_data, issues)
     charts_html = _chart_cards(charts)
-    financial_analysis_html = _financial_analyst_analysis(report, kind, issues)
-    evidence_section = '<section class="panel"><h2>Key evidence</h2>' + evidence_html + '</section>' if evidence_html else ''
+    financial_analysis_html = (_financial_analyst_analysis(report, kind, issues, include_equity=False)
+                               if kind == 'credit' or credit_facts else '')
+    evidence_section = '<section class="panel"><h2 id="key-evidence" tabindex="-1">Key evidence</h2>' + evidence_html + '</section>' if evidence_html else ''
     model_match = re.search(r'(?im)^(?:\*\*Model:\*\*|Model:)[ \t]*(\S.*?)[ \t]*$', report)
     model_note = (' Model: ' + html.escape(model_match.group(1)) + '.') if model_match else ''
     footer = '<p class="footer">This brief summarizes the saved report. Read the Markdown appendix for verification tables, source logs, and unresolved evidence.' + model_note + '</p>'
-    nav = '<nav class="report-nav" aria-label="Report contents"><strong>In this report</strong>'
-    if analyst_html:
-        nav += '<a href="#analyst">AI analyst view</a>'
-    nav += '<a href="#overview">SCQR</a>'
-    if outlook_html:
-        nav += '<a href="#outlook">Outlook</a>'
-    nav += '<a href="#financials">Financial evidence</a></nav>'
+    main_sections = (
+        analyst_html
+        + '<section id="overview" tabindex="-1" aria-labelledby="scqr-title"><div class="panel"><h2 id="scqr-title">Report context</h2></div>' + scqr_html + '</section>'
+        + outlook_html
+        + '<section id="financials" tabindex="-1" aria-labelledby="financial-evidence-title"><div class="panel"><div class="section-kicker">SUPPORTING DETAIL</div><h2 id="financial-evidence-title">Financial evidence</h2></div>'
+        + agency_html + financial_analysis_html + scenario_html + charts_html + evidence_section + risk_html + calc_html + source_html + '</section>'
+        + _data_issue_appendix(issues) + _source_check_appendix(source_checks)
+    )
+    nav = _report_contents(glance_html + main_sections)
     chat = '''<button class="chat-launch" id="chat-open" type="button" aria-controls="report-chat" aria-expanded="false">Ask about this report</button>
     <aside class="chat-panel" id="report-chat" hidden aria-label="Report chat"><div class="chat-header"><strong>Ask about this report</strong><button id="chat-close" type="button" aria-label="Close chat">×</button></div>
     <div class="chat-messages" id="chat-messages" role="log" aria-live="polite"><div class="chat-message">Ask me to explain the recommendation, evidence, risks, or a calculation in this saved report.</div></div>
@@ -1344,15 +1525,10 @@ const renderCredit=()=>{const s=data.creditScenario;if(!s)return;const cashSlide
         '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
         '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; img-src \'none\'; connect-src \'self\'; object-src \'none\'; base-uri \'none\'">'
         '<title>' + html.escape(h1 + ' investor brief') + '</title><style>' + css + '</style></head><body>'
-        + header + '<main class="wrap">' + strip_html + glance_html + '<div class="report-layout">' + nav
-        + '<div class="report-main">' + analyst_html
-        + '<section id="overview" aria-labelledby="scqr-title"><div class="panel"><div class="section-kicker">FRAMEWORK</div><h2 id="scqr-title">SCQR</h2></div>' + scqr_html + '</section>'
-        + outlook_html
-        + '<section id="financials" aria-labelledby="financial-evidence-title"><div class="panel"><div class="section-kicker">SUPPORTING DETAIL</div><h2 id="financial-evidence-title">Financial evidence</h2></div>'
-        + financial_analysis_html + scenario_html + charts_html + evidence_section + risk_html + calc_html + source_html + '</section>'
-        + _data_issue_appendix(issues) + _source_check_appendix(source_checks) + footer + '</div></div>'
+        + header + '<main class="wrap">' + glance_html + strip_html + '<div class="report-layout">' + nav
+        + '<div class="report-main">' + main_sections + footer + '</div></div>'
         + '</main>' + chat + '<script id="brief-data" type="application/json">' + script_data
-        + '</script><script>' + js + '</script><script>' + chat_js + '</script></body></html>\n'
+        + '</script><script>' + js + '</script><script>' + CONTENTS_SCRIPT + '</script><script>' + chat_js + '</script></body></html>\n'
     )
 
 def generate_investor_brief(report_path: 'str | Path', *, kind: 'str', data_dirs: 'list[str | Path] | None'=None, html_path: 'str | Path | None'=None) -> 'Path':

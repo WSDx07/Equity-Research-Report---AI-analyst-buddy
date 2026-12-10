@@ -14,6 +14,20 @@ RULES = ROOT / 'docs' / 'lab07_worksheet_rules.md'
 
 
 class WorksheetGuardTests(unittest.TestCase):
+    def test_relocated_same_run_still_checks_live_filing_value(self):
+        with tempfile.TemporaryDirectory() as folder:
+            run = Path(folder)
+            (run / 'filing.txt').write_text('Debt 45\n', encoding='utf-8')
+            worksheet = run / 'worksheet.md'
+            claim = 'Debt: 45 [filing file=filing.txt line=1 section=Debt tag=historical period=FY2025 source_run=live]\n'
+            saved = claim + '<!-- lab07-worksheet-source\nrun=old/team\nlive_run=old/team\n-->\n'
+            worksheet.write_text(saved, encoding='utf-8')
+            self.assertEqual(worksheet_guard.validate_worksheet(worksheet, run=run, rules_path=RULES), [])
+            worksheet.write_text(saved.replace('Debt: 45', 'Debt: 46'), encoding='utf-8')
+            self.assertTrue(worksheet_guard.validate_worksheet(worksheet, run=run, rules_path=RULES))
+            worksheet.write_text(saved.replace('live_run=old/team', 'live_run=other/team'), encoding='utf-8')
+            self.assertTrue(worksheet_guard.validate_worksheet(worksheet, run=run, rules_path=RULES))
+
     def test_visible_link_label_is_checked(self):
         self.assertEqual(worksheet_guard.visible_numbers('[Revenue 123](https://example.test/456)'), ['123'])
         self.assertEqual(worksheet_guard.visible_numbers('123 USD is the amount'), ['123'])

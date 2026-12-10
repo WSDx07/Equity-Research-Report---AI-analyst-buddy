@@ -591,8 +591,8 @@ def main():
         result_dir.mkdir(exist_ok=False)
         path = verify(run, result_dir, client, model)
         if Path(path).is_file():
-            from investor_briefs import generate_investor_brief
-            generate_investor_brief(path, kind="equity", data_dirs=[run])
+            from investor_briefs import generate_equity_report
+            print(f"Equity report: {generate_equity_report(Path(path), [run])}", flush=True)
     else:
         if not args.ticker:
             parser.error("ticker is required unless --verify-only is used")
@@ -600,6 +600,9 @@ def main():
         flow.kickoff(inputs={"ticker": args.ticker.upper(), "peers": args.peers, "price": str(args.price) if args.price is not None else None,
                              "run_dir": str(args.run_dir.resolve()) if args.run_dir else ""})
         path = Path(flow.state.folder) / "verified_report.md"
+        if not args.run_dir and path.is_file():
+            from investor_briefs import generate_equity_report
+            print(f"Equity report: {generate_equity_report(path, [path.parent])}", flush=True)
     print(f"Verified report: {path}", flush=True)
 
 

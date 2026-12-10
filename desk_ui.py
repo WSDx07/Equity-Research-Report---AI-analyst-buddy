@@ -39,11 +39,31 @@ lock = threading.Lock()
 
 def render_report(text: str, report_path: Path) -> str:
     """Route relative evidence links through the local run-file endpoint."""
+    if report_path.name in {'final_report.md', 'verified_report.md', 'credit_report.md'}:
+        from investor_briefs import (OPENING_BLOCK, _load_json, credit_assessment_text,
+                                     equity_reading_order, report_opening)
+        body = OPENING_BLOCK.sub('', text, count=1)
+        if report_path.name == 'credit_report.md':
+            assessment = credit_assessment_text(text, _load_json(report_path.parent, 'calculations.json'),
+                                                _load_json(report_path.parent, 'financial_flags.json'))
+            opening = report_opening(body, 'credit', credit_assessment=assessment)
+        else:
+            opening = report_opening(body, 'equity')
+            body = equity_reading_order(body)
+        text = opening + body
     text = BRIEF_ANCHOR.sub(lambda match: f"[Open interactive investor brief]({match.group(1)})", text)
     text = re.sub(r'<!--\s*METRIC_COMMENTARY\b.*?-->', '', text, flags=re.DOTALL)
     text = re.sub(r'(?im)^\s*(?:[-*]\s*)?(?:Insight:\s*)?Unsupported (?:numeric )?claim removed;[^\r\n]*(?:\r?\n|$)', '', text)
     tokens = renderer.parse(text)
+    section_ids = {'investment-recommendation', 'verified-agent-team-report', 'evidence-gaps',
+                   'one-desk-report', 'credit-interpretation', 'what-the-filings-show'}
     for index, token in enumerate(tokens):
+        if token.type == 'heading_open':
+            slug = tokens[index + 1].content.casefold().replace(' ', '-')
+            if slug in section_ids:
+                token.attrSet('id', slug)
+                token.attrSet('tabindex', '-1')
+                section_ids.remove(slug)
         if token.type != 'table_open':
             continue
         headers = []
@@ -59,6 +79,10 @@ def render_report(text: str, report_path: Path) -> str:
             if child.type != 'link_open':
                 continue
             href = child.attrGet('href') or ''
+            if href.startswith('#'):
+                if child is token.children[0] and token.content.startswith('[Explore the full analysis'):
+                    child.attrSet('class', 'report-jump')
+                continue
             child.attrSet('target', '_blank')
             child.attrSet('rel', 'noopener noreferrer')
             parsed = urlsplit(href)

@@ -1,4 +1,22 @@
+<a href="investor_brief.html" target="_blank" rel="noopener noreferrer">Open interactive investor brief</a> <!-- INVESTOR_BRIEF_LINK -->
+
 Filings read: 10-K 000110852426000060, 10-Q 000110852426000190, 8-K 000110852426000258, SEC filing 000119312526129178, SEC filing 000119312526288697, SEC filing 000119312526352605, SEC filing 000119312526391356, SEC filing 000119312526396054, SEC filing 000119312526417083, SEC filing 000147793225007317
+
+## Investment decision at a glance
+
+**Analyst recommendation:** Hold
+
+**Why:** Salesforce positions itself as a global leader in CRM with a subscription‑driven model that continues to generate solid revenue growth.
+
+**Another factor:** Management highlights AI‑enabled Agentforce and the scaling of Data 360 as primary sources of growth, and recent acquisitions such as Informatica broaden its data foundation.
+
+**Main risk:** Execution risk in expanding and integrating new service offerings could slow revenue growth.
+
+**What would change it:** The advisor is waiting for clearer evidence on execution and whether margins can hold up.
+
+This is the advisor’s judgment. The detailed report shows the financial evidence and its limits.
+
+[Explore the full analysis](#investment-recommendation)
 
 # Verified agent-team report
 

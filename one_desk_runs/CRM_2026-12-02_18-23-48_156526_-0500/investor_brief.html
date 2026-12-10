@@ -1,0 +1,334 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'none'"><title>Salesforce, Inc. (CRM) investor brief</title><style>
+    :root{color-scheme:light;--ink:#172a35;--muted:#62737d;--line:#dce4e5;--accent:#1b685d;--paper:#fff;--bg:#f3f6f5;--gold:#c68342}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+    a{color:#176a60;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#123d38}h1,h2,h3,h4,p{margin-top:0}h1,h2,h3{letter-spacing:-.025em}h1{font-size:clamp(2rem,4.5vw,3.35rem);line-height:1.1;margin:.25rem 0}.eyebrow,.section-kicker{font-size:.7rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+    header{background:#fff;border-top:5px solid var(--accent);border-bottom:1px solid var(--line);padding:1.3rem max(1.25rem,calc((100vw - 1200px)/2)) 1.6rem}header .masthead{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-bottom:1px solid var(--line);padding-bottom:.85rem;margin-bottom:1.35rem}header .brand{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:#254c49}header .eyebrow{color:var(--muted)}header .heading-row{display:flex;justify-content:space-between;align-items:end;gap:2rem}header p{margin:.25rem 0;color:var(--muted)}header .header-link{font-size:.85rem;font-weight:650}header .pill{display:inline-flex;align-items:center;gap:.45rem;border:1px solid #b8d8cf;border-radius:5px;padding:.55rem .8rem;background:#eef7f4;color:#185548;font-size:.84rem;font-weight:700}
+    .wrap{max-width:1200px;margin:0 auto;padding:1.5rem 1.25rem 3rem}.summary-strip{display:flex;gap:0;border:1px solid var(--line);border-radius:8px;background:white;overflow:hidden;margin-bottom:1.5rem}.summary-strip>div{flex:1;min-width:0;padding:1rem 1.2rem;border-right:1px solid var(--line)}.summary-strip>div:last-child{border:0}.summary-strip span{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700}.summary-strip strong{display:block;font-size:1.15rem;margin-top:.2rem;overflow-wrap:anywhere}
+    .report-layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:2rem;align-items:start}.report-nav{position:sticky;top:1rem;padding:.5rem 0;color:var(--muted);font-size:.83rem}.report-nav strong{display:block;color:var(--ink);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.6rem}.report-nav a{display:block;padding:.4rem 0;color:#52716e;text-decoration:none}.report-nav a:hover{text-decoration:underline}.report-main{min-width:0}.panel,.scqr article{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:1.5rem 1.7rem;box-shadow:0 5px 24px #1f453b08}.panel{margin:0 0 1.15rem}.panel h2{font-size:1.45rem;line-height:1.25;margin:.2rem 0 .85rem}.panel h3{font-size:1.05rem;margin:1.25rem 0 .55rem}.panel h4{font-size:.92rem;margin:1rem 0 .35rem}.muted,small{color:var(--muted);font-size:.88rem}.panel p:last-child{margin-bottom:0}.panel li{margin:.45rem 0}.outlook-block+.outlook-block,.panel article+article{border-top:1px solid var(--line);margin-top:1.25rem;padding-top:.45rem}.outlook-block p,.outlook-block li{overflow-wrap:anywhere}
+    .scqr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:0 0 1.15rem}.scqr article{padding:1.1rem 1.25rem;border-top:3px solid #a9cec2}.scqr h2{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0 0 .45rem}.scqr p{font-size:.92rem;margin:0}.locked-rec{padding:.8rem 1rem;background:#eef7f4;border-left:3px solid var(--accent);margin:.9rem 0}label{display:block;font-weight:700;margin:.9rem 0 .3rem}.slider-row{display:flex;align-items:center;gap:1rem}.slider-row input{width:100%;accent-color:var(--accent)}output{font-variant-numeric:tabular-nums;font-weight:700;min-width:7rem;text-align:right}.metrics-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:1rem 0}.metrics-grid>div{background:#f4f8f7;border:1px solid var(--line);border-radius:6px;padding:.8rem}.metrics-grid span{display:block;font-size:.78rem;color:var(--muted)}.metrics-grid strong{display:block;margin-top:.2rem;overflow-wrap:anywhere}.scenario-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+    details{border-top:1px solid var(--line);padding:.7rem 0;margin-top:.55rem}summary{cursor:pointer;font-weight:700}summary:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e0a44c;outline-offset:3px}.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.chart-card{border:1px solid var(--line);border-radius:7px;padding:.8rem;min-width:0;overflow:auto}.spark{width:100%;height:auto;overflow:visible}.axis{stroke:#9eacb8;stroke-width:1}.trend{fill:none;stroke:var(--accent);stroke-width:3}.point{fill:var(--gold);stroke:#fff;stroke-width:2}.point:focus{stroke:#172534;stroke-width:4}.chart-card table{width:100%;border-collapse:collapse;font-size:.8rem}.chart-card caption{text-align:left;font-weight:700}.chart-card th,.chart-card td{border-bottom:1px solid var(--line);padding:.4rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}.source-list{columns:2;overflow-wrap:anywhere}.data-issues{border-left:3px solid #c99b63}.footer{font-size:.8rem;color:var(--muted);margin:1.5rem 0}ul{padding-left:1.3rem}blockquote{border-left:3px solid var(--line);padding-left:.8rem;color:var(--muted)}
+    @media(max-width:780px){.report-layout{grid-template-columns:1fr;gap:.5rem}.report-nav{position:static;display:flex;gap:1rem;overflow:auto;white-space:nowrap}.report-nav strong{display:none}.report-nav a{padding:.3rem 0}.summary-strip{flex-wrap:wrap}.summary-strip>div{flex:1 1 45%;border-bottom:1px solid var(--line)}header .heading-row{align-items:start;flex-direction:column;gap:.6rem}.scqr,.charts,.scenario-controls{grid-template-columns:1fr}.metrics-grid{grid-template-columns:1fr}.panel{padding:1.2rem}.slider-row{align-items:flex-start;flex-direction:column;gap:.3rem}.slider-row output{text-align:left}.source-list{columns:1}}
+    /* Editorial research layout: compact masthead, rules and a contents rail. */
+    :root{--ink:#171b1e;--muted:#596268;--line:#c8cece;--accent:#145e60;--paper:#fff;--bg:#fff}
+    body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.52;background:#fff;color:var(--ink)}
+    header{max-width:1200px;margin:0 auto;padding:0 1.25rem;border:0;background:#fff}
+    header .masthead{padding:.65rem 0 .45rem;margin:0;border-bottom:2px solid #202729;align-items:baseline}
+    header .brand{font-size:.69rem;letter-spacing:.04em;color:#1b2528}header .eyebrow{font-size:.69rem;letter-spacing:.04em}
+    header .heading-row{padding:1.05rem 0 .9rem;border-bottom:1px solid #202729;align-items:center}
+    header h1{font-family:Georgia,serif;font-size:clamp(1.9rem,3vw,2.55rem);font-weight:600;letter-spacing:-.03em}
+    header .heading-row .eyebrow{display:none}header p{font-size:.78rem;color:#49545a}
+    header .header-link{font-size:.75rem;font-weight:500}header .pill{background:none;border:0;border-radius:0;padding:0;color:#175b59;font-size:.85rem}
+    .wrap{max-width:1200px;margin:0 auto;padding:.3rem 1.25rem 3rem}.summary-strip{border:0;border-bottom:1px solid #333;border-radius:0;margin:0 0 1.45rem;background:white}
+    .summary-strip>div{padding:.65rem 1rem .65rem 0;border:0}.summary-strip span{font-size:.68rem;color:#414c50;letter-spacing:0;text-transform:none}.summary-strip strong{font-size:1.08rem;font-weight:600;margin-top:.1rem}
+    .report-layout{grid-template-columns:190px minmax(0,1fr);gap:2rem}.report-nav{font-size:.78rem;line-height:1.25;border-top:2px solid #242b2d;padding:0;top:1rem}.report-nav strong{font-size:.72rem;letter-spacing:0;margin:0;padding:.65rem 0;border-bottom:1px solid var(--line);text-transform:none}.report-nav a{padding:.55rem 0;border-bottom:1px solid #e1e4e3;color:#26383a}
+    .panel{border:0;border-top:1px solid #272e30;border-radius:0;padding:1rem 0 1.5rem;margin:0;background:#fff;box-shadow:none}.panel h2{font-family:Georgia,serif;font-size:1.55rem;line-height:1.25;font-weight:500;margin:.15rem 0 .9rem}.panel h3{font-size:1.02rem;margin:1rem 0 .45rem}.panel h4{font-size:.9rem}.panel article+article,.outlook-block+.outlook-block{border-top:1px solid var(--line)}
+    .section-kicker{font-size:.68rem;letter-spacing:.04em;color:#2b6862}.muted,small{font-size:.79rem;color:#58666a}.analyst-view{border-top:2px solid #222}.analyst-view h2{font-size:1.8rem}.analyst-view article p:not(.muted){font-size:1.02rem;line-height:1.7;max-width:70ch}.analyst-view article h3{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent)}
+    .scqr{gap:0;border-top:1px solid #222;margin:0 0 1rem}.scqr article{border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:.9rem 1rem .9rem 0}.scqr article:nth-child(even){padding-left:1rem}.scqr h2{font-size:.7rem;color:#285e5c}.scqr p{font-size:.87rem;line-height:1.5}
+    .chart-card,.metrics-grid>div{border-radius:0;box-shadow:none}.chart-card{border:0;border-top:1px solid var(--line);padding:.6rem 0}.metrics-grid>div{background:#f3f5f4}.data-issues{border-left:0}.locked-rec{border-radius:0}
+    .bar-prior{fill:#a5b7b3}.bar-current{fill:#196962}.bar:focus{stroke:#0e3130;stroke-width:3}.bar-label,.bar-zero{font:12px Arial,sans-serif;fill:#4c5c5d}.chart-insight{font-size:.9rem;font-weight:650;line-height:1.45}.outlook-summary{border-left:3px solid var(--accent);padding:.15rem 0 .15rem 1rem;margin:1.1rem 0 1.4rem}.outlook-summary h3{margin:.1rem 0 .4rem}.outlook-summary p:last-child{margin-bottom:0}
+    @media(max-width:780px){header .heading-row{gap:.3rem;padding:.8rem 0}.report-layout{grid-template-columns:1fr;gap:.5rem}.report-nav{border-top:0;border-bottom:1px solid var(--line);display:flex;gap:1rem}.report-nav a{border:0}.summary-strip>div{flex:1 1 50%;border-bottom:1px solid #e5e9e8}.panel{padding:1rem 0}.scqr article:nth-child(even){padding-left:0}}
+    /* Digital research report: dark masthead, cool paper and precise teal accents. */
+    :root{--ink:#14283b;--muted:#5a6e7e;--line:#dbe5ed;--accent:#007f80;--paper:#fff;--bg:#edf3f7;--gold:#f3aa56}
+    body{background:radial-gradient(ellipse at 85% 5%,#dceff0 0,transparent 30%),var(--bg);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+    a{color:#08787d}a:hover{color:#075153}header{max-width:none;padding:0 max(1.25rem,calc((100vw - 1160px)/2));background:linear-gradient(112deg,#0b2034 0%,#10364a 58%,#115659 125%);border:0;color:#fff;position:relative;overflow:hidden}
+    header:after{content:'';position:absolute;right:3%;top:-160px;width:380px;height:380px;border:1px solid #a5f5e71c;border-radius:50%;box-shadow:0 0 0 55px #a5f5e708,0 0 0 110px #a5f5e706;pointer-events:none}
+    header .masthead{border-color:#b8e7e735;padding:1rem 0;position:relative;z-index:1}header .brand{color:#d9f5f1;font-size:.69rem;letter-spacing:.16em}header .eyebrow{color:#9ed6d0;letter-spacing:.1em}header .heading-row{position:relative;z-index:1;border:0;padding:1.8rem 0 2.2rem;align-items:center}
+    header h1{font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700;font-size:clamp(2rem,4vw,3rem);letter-spacing:-.045em;color:white}header p{color:#bed2dc;font-size:.84rem}header a,header a:hover{color:#a6e8df}header .pill{padding:.55rem .9rem;border:1px solid #84d9cb77;border-radius:6px;background:#35c9b51c;color:#c8fff5;font-size:.8rem}
+    .wrap{max-width:1200px;padding:0 1.25rem 3rem}.summary-strip{position:relative;z-index:2;margin:-1rem 0 1.8rem;border:1px solid #d8e6eb;border-radius:8px;background:#fff;box-shadow:0 10px 28px #0e354814}.summary-strip>div{padding:1rem 1.2rem;border-right:1px solid #e6eef1}.summary-strip>div:last-child{border-right:0}.summary-strip span{font-size:.67rem;color:#667b88;letter-spacing:.08em;text-transform:uppercase}.summary-strip strong{color:#123047;font-size:1.13rem}
+    .report-layout{grid-template-columns:190px minmax(0,1fr);gap:2rem}.report-nav{border:0;border-left:2px solid #cbdeda;padding:0 0 0 1rem}.report-nav strong{color:#54717a;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;border:0;padding:.2rem 0 .7rem}.report-nav a{color:#45616c;border:0;padding:.46rem .45rem;border-radius:5px}.report-nav a:hover{background:#dbece9;color:#0c635e;text-decoration:none}
+    .panel{border:1px solid var(--line);border-radius:8px;background:#fff;box-shadow:0 5px 22px #183c4c08;padding:1.35rem 1.5rem;margin:0 0 1rem}.panel h2{font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:1.35rem;font-weight:700;letter-spacing:-.025em;color:#163348}.panel h3{color:#183d4c}.section-kicker{font-size:.66rem;letter-spacing:.13em;color:#008579}
+    .analyst-view{border-top:3px solid #12a996;background:linear-gradient(135deg,#fff 62%,#f0faf8)}.analyst-view h2{font-size:1.55rem}.analyst-view article h3{color:#087b74}.analyst-view article p:not(.muted){font-size:1rem;line-height:1.72}
+    .scqr{gap:.7rem;border:0;margin:0 0 1rem}.scqr article,.scqr article:nth-child(even){border:1px solid var(--line);border-top:3px solid #98d9cc;border-radius:7px;background:#fff;padding:1rem 1.15rem;box-shadow:0 3px 14px #183c4c08}.scqr h2{color:#087b74}.outlook-summary{background:#eef9f6;border:1px solid #cdeae2;border-left:3px solid #0eaa95;border-radius:5px;padding:.85rem 1rem;margin:1rem 0 1.4rem}.outlook-block+.outlook-block,.panel article+article{border-color:#e2eaed}
+    .chart-card{border:1px solid #dce9ed;border-radius:7px;padding:.9rem;background:linear-gradient(145deg,#fbfefe,#f6fafb)}.chart-card h3{margin:.1rem 0 .5rem}.chart-insight{color:#1c5154}.bar-prior{fill:#9fb9c4}.bar-current{fill:#079b8b}.bar-label,.bar-zero{fill:#536e78}.chart-card th,.chart-card td{border-color:#dfebed}.chart-card th{color:#526974}.charts{align-items:start}
+    .metrics-grid>div{border:1px solid #d8e8e9;border-radius:6px;background:#f2f9f8}.locked-rec{background:#eaf7f3;border-color:#0b9c88}.slider-row input{accent-color:#078e82}.data-issues{border-left:3px solid #d7a05c;background:#fffcf6}.footer{color:#647987}.source-list a{overflow-wrap:anywhere}
+    .financial-analysis{border-top:3px solid #12a996}.financial-analysis h4{color:#174953}.financial-table,.recommendation-detail{overflow-x:auto}.financial-table table,.recommendation-detail table{border-collapse:collapse;width:100%;font-size:.82rem}.financial-table table{min-width:680px}.financial-table th,.financial-table td,.recommendation-detail th,.recommendation-detail td{padding:.65rem;border-bottom:1px solid #dbe5ed;text-align:left;vertical-align:top;overflow-wrap:anywhere}.financial-table th:nth-child(2),.financial-table td:nth-child(2){white-space:nowrap}
+    .opening-summary{position:relative;margin-top:-.75rem;border-top:3px solid #12a996}.opening-summary p{margin:0 0 .5rem;max-width:90ch}.opening-summary p:has(a){margin:.8rem 0 0}.opening-summary a[href^="#"]{display:inline-block;padding:.55rem .85rem;border-radius:5px;background:#12685f;color:white;font-weight:700;text-decoration:none}.opening-summary a[href^="#"]:hover{background:#0a514b}.opening-summary+.summary-strip{margin-top:0}.recommendation-detail table{min-width:540px}
+    .evidence-group{overflow-wrap:anywhere}#analyst,#financials{scroll-margin-top:1rem}#analyst:focus-visible,#financials:focus-visible{outline:3px solid #08787d;outline-offset:4px}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media(max-width:780px){header .masthead{gap:1rem}header .heading-row{padding:1.1rem 0 1.8rem}.wrap{padding:0 1rem 2rem}.summary-strip{margin-top:-.8rem}.summary-strip>div{padding:.8rem 1rem;border-right:1px solid #e6eef1}.report-layout{grid-template-columns:1fr;gap:.5rem}.report-nav{position:static;border:0;border-bottom:1px solid #d9e8e8;padding:0 0 .35rem;display:flex;overflow:auto;white-space:nowrap}.report-nav a{flex:none}.panel{padding:1.15rem}.scqr article,.scqr article:nth-child(even){padding:.9rem 1rem}.charts,.scqr,.scenario-controls{grid-template-columns:1fr}}
+    .report-layout{grid-template-columns:220px minmax(0,1fr)}
+    .report-nav{padding:0 0 0 .85rem}
+    .report-nav details{border:0;margin:0;padding:0}
+    .report-nav summary{padding:.45rem .5rem;color:#163348;font-size:.95rem}
+    .report-nav .contents-list{max-height:calc(100dvh - 5rem);overflow:auto;padding:.2rem .35rem .4rem}
+    .report-nav p{color:#45616c;font-weight:700;font-size:.73rem;margin:.65rem 0 .2rem}
+    .report-nav ul{list-style:none;margin:0;padding:0}
+    .report-nav a{padding:.42rem .5rem}
+    .report-nav a[aria-current="location"]{background:#dbece9;color:#104d49;font-weight:700}
+    .header-links{display:flex;flex-wrap:wrap;gap:.25rem 1rem}
+    .opening-summary:focus-visible,.report-main [tabindex="-1"]:focus-visible{outline:3px solid #08787d;outline-offset:3px}
+    .report-main [tabindex="-1"],.opening-summary{scroll-margin-top:1rem}
+    @media(max-width:780px){
+        html{scroll-padding-top:3.85rem}
+        .report-layout{grid-template-columns:minmax(0,1fr)}
+        .report-nav{display:block;position:sticky;top:0;z-index:5;overflow:visible;white-space:normal;padding:0;border:1px solid var(--line);border-radius:8px;background:#fff;box-shadow:0 3px 12px #173c4c16}
+        .report-nav summary{padding:.85rem 1rem}
+        .report-nav .contents-list{max-height:50dvh;padding:0 .75rem .75rem}
+        .report-nav a{padding:.6rem .5rem}
+    }
+    @media print{body{background:white}.report-nav{display:none}.report-layout{display:block}.panel,.scqr article{box-shadow:none;break-inside:avoid}header{padding:1rem 0}.wrap{padding:1rem 0}.panel{margin-bottom:.6rem}}
+    
+    .chat-launch{position:fixed;right:24px;bottom:24px;z-index:20;border:0;border-radius:30px;background:#12685f;color:white;font:600 15px system-ui;padding:14px 20px;box-shadow:0 8px 30px #092e3260;cursor:pointer}
+    .chat-panel{position:fixed;z-index:21;right:24px;bottom:85px;width:min(390px,calc(100vw - 32px));height:min(560px,calc(100vh - 115px));background:white;border:1px solid #cbdedb;border-radius:14px;box-shadow:0 15px 50px #17333340;display:flex;flex-direction:column;overflow:hidden}
+    .chat-panel[hidden]{display:none}.chat-header{background:#123c40;color:white;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}.chat-header strong{font-size:16px}.chat-header button{border:0;background:transparent;color:white;font-size:23px;cursor:pointer}.chat-messages{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}.chat-message{max-width:94%;padding:10px 12px;border-radius:10px;background:#eff5f3;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.45}.chat-message.user{align-self:flex-end;background:#dbefea}.chat-message a{display:block;margin-top:6px;font-size:12px}.chat-form{padding:12px;border-top:1px solid #dae5e2;display:flex;gap:8px}.chat-form input{min-width:0;flex:1;border:1px solid #bed2ce;border-radius:8px;padding:10px;font:inherit}.chat-form button{border:0;border-radius:8px;background:#12685f;color:white;padding:0 14px;cursor:pointer}.chat-form button:disabled{opacity:.55}.chat-caption{font-size:12px;color:#617a77;padding:0 14px 8px;margin:0}.chat-error{color:#9a3e35;font-size:13px;padding:0 14px}.chat-panel a{color:#176a60}@media print{.chat-panel,.chat-launch{display:none}}
+    </style></head><body><header><div class="masthead"><span class="brand">Research Desk <span aria-hidden="true"> / </span> AI Insights</span><span class="eyebrow">One Desk report</span></div><div class="heading-row"><div><div class="eyebrow">Company research</div><h1>Salesforce, Inc. (CRM)</h1><p>Analysis date: 2026-12-02</p><div class="header-links"><a class="header-link" href="final_report.md" target="_blank" rel="noopener noreferrer">Read the full research report ↗</a><a class="header-link" href="#report-contents">Browse contents</a></div></div></div></header><main class="wrap"><section class="panel opening-summary" id="at-a-glance" tabindex="-1" aria-label="At a glance"><h2>Investment decision at a glance</h2>
+<p><strong>Analyst recommendation:</strong> Hold</p>
+<p><strong>Why:</strong> Salesforce positions itself as a global leader in CRM with a subscription‑driven model that continues to generate solid revenue growth.</p>
+<p><strong>Another factor:</strong> Management highlights AI‑enabled Agentforce and the scaling of Data 360 as primary sources of growth, and recent acquisitions such as Informatica broaden its data foundation.</p>
+<p><strong>Main risk:</strong> Execution risk in expanding and integrating new service offerings could slow revenue growth.</p>
+<p><strong>What would change it:</strong> The advisor is waiting for clearer evidence on execution and whether margins can hold up.</p>
+<p>This is the advisor’s judgment. The detailed report shows the financial evidence and its limits.</p>
+<p><a href="#analyst">Explore the full analysis</a></p>
+</section><div class="summary-strip"><div><span>Analysis date</span><strong>2026-12-02</strong></div></div><div class="report-layout"><nav class="report-nav" aria-label="Report contents"><details open><summary id="report-contents">In this report</summary><div class="contents-list"><p>Decision and outlook</p><ul><li><a href="#at-a-glance">At a glance</a></li><li><a href="#investment-recommendation">Full investment recommendation</a></li><li><a href="#overview">Report context</a></li><li><a href="#outlook">Outlook and company developments</a></li></ul><p>Financial evidence</p><ul><li><a href="#charts-title">Financial charts and results</a></li><li><a href="#key-evidence">Key findings</a></li><li><a href="#report-risks">Risks and evidence gaps</a></li><li><a href="#worksheet-calculations">Worksheet calculations</a></li><li><a href="#credit-calculations">Credit calculations and flags</a></li></ul><p>Sources and checks</p><ul><li><a href="#report-sources">Source links</a></li><li><a href="#data-issues-title">Missing data and calculations</a></li></ul></div></details></nav><div class="report-main"><section class="panel analyst-view" id="analyst" tabindex="-1" aria-labelledby="analyst-title"><div class="section-kicker">DESK RESEARCH</div><h2 id="analyst-title">Our AI analysts’ views</h2><article class="recommendation-detail" id="investment-recommendation" tabindex="-1" aria-label="Investment recommendation"><p class="muted">This is the advisor’s judgment. Its thesis is not independently checked by the verifier.</p><h3>Investment Recommendation</h3>
+<p><strong>Hold</strong> — Salesforce positions itself as a global leader in CRM with a subscription‑driven model that continues to generate solid top‑line growth. The company reports an operating margin that has expanded to around twenty percent, reflecting improved profitability on its core services. Management highlights AI‑enabled Agentforce and the scaling of Data 360 as primary growth catalysts, and recent acquisitions such as Informatica broaden its data foundation. While the brand and diversified subscription base reduce reliance on any single customer, the firm faces notable execution risks around expanding its service portfolio, intensified competition in a low‑entry‑barrier market, challenges in attracting AI talent, and potential margin pressure from compliance and third‑party AI dependencies. These mixed factors support a neutral stance pending clearer evidence on execution and margin sustainability.
+The advisor's thesis is a judgment and is not independently checked by the verifier.</p>
+<p>Deciding metric selected by the advisor:</p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th style="text-align:right">Result</th>
+<th>Inputs, source and calculation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Operating margin</td>
+<td style="text-align:right">20.06 %</td>
+<td>operating_income current: 8331000000 USD (us-gaap:OperatingIncomeLoss, 2025-02-01 to 2026-01-31, 0001108524-26-000060 filed 2026-03-02); total_revenue current: 41525000000 USD (us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, 2025-02-01 to 2026-01-31, 0001108524-26-000060 filed 2026-03-02); formula: operating income / total revenue × 100</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Risk: Execution risk in expanding and integrating new service offerings could slow revenue growth.</li>
+<li>Risk: Difficulty recruiting and retaining AI‑specialized engineers may hamper product innovation.</li>
+<li>Risk: Reliance on third‑party AI models and datasets introduces performance and licensing uncertainties.</li>
+<li>Risk: Compliance and governance costs associated with emerging AI features could erode margins.</li>
+<li>Risk: Intense and fragmented competition with low barriers to entry may pressure pricing and market share.
+Insight: unsupported numeric claim removed; review the saved filings.</li>
+</ul>
+</article></section><section id="overview" tabindex="-1" aria-labelledby="scqr-title"><div class="panel"><h2 id="scqr-title">Report context</h2></div><section class="scqr" aria-label="Situation, Complication, Question, Resolution"><article><h2>Company and report</h2><p>Salesforce, Inc. (CRM); analysis date 2026-12-02; the brief shows the recommendation saved in the report</p></article><article><h2>Main concern</h2><p>Risk: Execution risk in expanding and integrating new service offerings could slow revenue growth.</p></article><article><h2>Question</h2><p>What evidence in the next filing could change the saved worksheet view? The next filing would need to include depreciation figures and diluted share counts (or other missing inputs) to enable a proper valuation comparison.</p></article></section></section><section class="panel outlook" id="outlook" tabindex="-1" aria-labelledby="outlook-title"><div class="section-kicker">FORWARD VIEW</div><h2 id="outlook-title">Outlook &amp; developments</h2><p class="muted">Analysis and evidence saved by the desk. Macro and news interpretations are AI judgments; source references were checked, but individual claims and their decision impact were not independently verified. Future outcomes are uncertain.</p><div class="outlook-summary"><h3>AI analyst summary</h3><p class="muted">Saved equity advisor’s assessment; this is a judgment, not a verified forecast.</p><p><strong>Hold</strong> — Salesforce positions itself as a global leader in CRM with a subscription‑driven model that continues to generate solid top‑line growth. The company reports an operating margin that has expanded to around twenty percent, reflecting improved profitability on its core services. Management highlights AI‑enabled Agentforce and the scaling of Data 360 as primary growth catalysts, and recent acquisitions such as Informatica broaden its data foundation. While the brand and diversified subscription base reduce reliance on any single customer, the firm faces notable execution risks around expanding its service portfolio, intensified competition in a low‑entry‑barrier market, challenges in attracting AI talent, and potential margin pressure from compliance and third‑party AI dependencies. These mixed factors support a neutral stance pending clearer evidence on execution and margin sustainability.</p>
+</div><article class="outlook-block"><h3>Market Positioning and Growth Outlook</h3><ul>
+<li>Competitors include traditional on‑premises software vendors and cloud service providers. — 10-K line 210: vendors of packaged business software, as well as companies offering enterprise applications delivered through on‑premises offerings from enterprise software application vendors and cloud computing application service providers, either individually or with others;</li>
+<li>Strong brand equity is viewed as a competitive advantage. — 10-K line 426: We believe that the brand identities we have developed, including associations with trust, customer success, innovation, equality and sustainability have significantly contributed to the success of our business.</li>
+</ul>
+</article><article class="outlook-block"><h3>Future Developments and Strategic Recommendations</h3><ul>
+<li>Management identifies AI‑driven agentic applications as a primary growth catalyst. — EX-99.1 line 23: Our momentum is built around three powerful pillars. First, our agentic applications are unlocking trapped value and empowering humans and agents to achieve business outcomes never before possible.</li>
+<li>Acquisition of Informatica is presented as a strategic move to broaden data capabilities. — 10-K line 161: The acquisition of Informatica closed in the fourth quarter of fiscal 2026, significantly expanding our trusted data foundations.</li>
+<li>Quarterly performance exceeded internal growth targets, indicating execution strength. — EX-99.1 line 24: We delivered a record third quarter and the reacceleration in organic growth we committed to last year,</li>
+<li>Management acknowledges execution risk around service‑offering expansion. — 10-K line 418: Our efforts to expand our service offerings and to develop and integrate our existing services in order to keep pace with technological developments may not succeed and may reduce our revenue growth rate and harm our business.</li>
+<li>Talent acquisition for AI expertise is identified as a potential bottleneck. — 10-K line 399: We have experienced challenges with significant competition in talent recruitment and retention, particularly for engineers with experience in AI,</li>
+<li>Third‑party AI dependencies are highlighted as a risk factor. — 10-K line 440: We may rely in part on third‑party models, datasets, cloud infrastructure or other technologies in developing or offering certain AI applications.</li>
+</ul>
+</article></section><section id="financials" tabindex="-1" aria-labelledby="financial-evidence-title"><div class="panel"><div class="section-kicker">SUPPORTING DETAIL</div><h2 id="financial-evidence-title">Financial evidence</h2></div><section class="panel" aria-labelledby="charts-title"><h2 id="charts-title" tabindex="-1">Comparable dated values</h2><p>Compare two reported periods. Bars share a zero baseline within each chart; charts use separate scales. Percentage change is (latest − earlier) ÷ earlier × 100. The tables show the exact dates, values and filing sources.</p><div class="charts"><article class="chart-card"><h3>Revenue</h3><p class="chart-insight">Increased by about USD 3.63 billion. Change from earlier value: +9.6%.</p><svg class="spark comparison-bars" viewBox="0 0 480 115" role="img" aria-label="Revenue: 2024-02-01 to 2025-01-31: 37895000000 USD; 2025-02-01 to 2026-01-31: 41525000000 USD"><title>Revenue: prior and latest reported values</title><line x1="260" y1="12" x2="260" y2="96" class="axis"/><text x="260" y="111" text-anchor="middle" class="bar-zero">0</text><text x="4" y="37" class="bar-label">Earlier</text><rect x="260.00" y="22" width="173.39" height="22" class="bar bar-prior" tabindex="0" aria-label="2024-02-01 to 2025-01-31: 37895000000 USD; filed 2026-03-02"><title>2024-02-01 to 2025-01-31: 37895000000 USD; filed 2026-03-02</title></rect><text x="4" y="79" class="bar-label">Latest</text><rect x="260.00" y="64" width="190.00" height="22" class="bar bar-current" tabindex="0" aria-label="2025-02-01 to 2026-01-31: 41525000000 USD; filed 2026-03-02"><title>2025-02-01 to 2026-01-31: 41525000000 USD; filed 2026-03-02</title></rect></svg><table><caption>Reported values and filing sources</caption><thead><tr><th>Period</th><th>Exact value</th><th>Source</th></tr></thead><tbody><tr><th scope="row">2024-02-01 to 2025-01-31</th><td>37,895,000,000 USD</td><td><a href="https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/000110852426000060-index.htm" target="_blank" rel="noopener noreferrer">10-K, filed 2026-03-02</a></td></tr><tr><th scope="row">2025-02-01 to 2026-01-31</th><td>41,525,000,000 USD</td><td><a href="https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/000110852426000060-index.htm" target="_blank" rel="noopener noreferrer">10-K, filed 2026-03-02</a></td></tr></tbody></table></article><article class="chart-card"><h3>Operating income</h3><p class="chart-insight">Increased by about USD 1.13 billion. Change from earlier value: +15.6%.</p><svg class="spark comparison-bars" viewBox="0 0 480 115" role="img" aria-label="Operating income: 2024-02-01 to 2025-01-31: 7205000000 USD; 2025-02-01 to 2026-01-31: 8331000000 USD"><title>Operating income: prior and latest reported values</title><line x1="260" y1="12" x2="260" y2="96" class="axis"/><text x="260" y="111" text-anchor="middle" class="bar-zero">0</text><text x="4" y="37" class="bar-label">Earlier</text><rect x="260.00" y="22" width="164.32" height="22" class="bar bar-prior" tabindex="0" aria-label="2024-02-01 to 2025-01-31: 7205000000 USD; filed 2026-03-02"><title>2024-02-01 to 2025-01-31: 7205000000 USD; filed 2026-03-02</title></rect><text x="4" y="79" class="bar-label">Latest</text><rect x="260.00" y="64" width="190.00" height="22" class="bar bar-current" tabindex="0" aria-label="2025-02-01 to 2026-01-31: 8331000000 USD; filed 2026-03-02"><title>2025-02-01 to 2026-01-31: 8331000000 USD; filed 2026-03-02</title></rect></svg><table><caption>Reported values and filing sources</caption><thead><tr><th>Period</th><th>Exact value</th><th>Source</th></tr></thead><tbody><tr><th scope="row">2024-02-01 to 2025-01-31</th><td>7,205,000,000 USD</td><td><a href="https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/000110852426000060-index.htm" target="_blank" rel="noopener noreferrer">10-K, filed 2026-03-02</a></td></tr><tr><th scope="row">2025-02-01 to 2026-01-31</th><td>8,331,000,000 USD</td><td><a href="https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/000110852426000060-index.htm" target="_blank" rel="noopener noreferrer">10-K, filed 2026-03-02</a></td></tr></tbody></table></article><article class="chart-card"><h3>Net income</h3><p class="chart-insight">Increased by about USD 1.26 billion. Change from earlier value: +20.3%.</p><svg class="spark comparison-bars" viewBox="0 0 480 115" role="img" aria-label="Net income: 2024-02-01 to 2025-01-31: 6197000000 USD; 2025-02-01 to 2026-01-31: 7457000000 USD"><title>Net income: prior and latest reported values</title><line x1="260" y1="12" x2="260" y2="96" class="axis"/><text x="260" y="111" text-anchor="middle" class="bar-zero">0</text><text x="4" y="37" class="bar-label">Earlier</text><rect x="260.00" y="22" width="157.90" height="22" class="bar bar-prior" tabindex="0" aria-label="2024-02-01 to 2025-01-31: 6197000000 USD; filed 2026-03-02"><title>2024-02-01 to 2025-01-31: 6197000000 USD; filed 2026-03-02</title></rect><text x="4" y="79" class="bar-label">Latest</text><rect x="260.00" y="64" width="190.00" height="22" class="bar bar-current" tabindex="0" aria-label="2025-02-01 to 2026-01-31: 7457000000 USD; filed 2026-03-02"><title>2025-02-01 to 2026-01-31: 7457000000 USD; filed 2026-03-02</title></rect></svg><table><caption>Reported values and filing sources</caption><thead><tr><th>Period</th><th>Exact value</th><th>Source</th></tr></thead><tbody><tr><th scope="row">2024-02-01 to 2025-01-31</th><td>6,197,000,000 USD</td><td><a href="https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/000110852426000060-index.htm" target="_blank" rel="noopener noreferrer">10-K, filed 2026-03-02</a></td></tr><tr><th scope="row">2025-02-01 to 2026-01-31</th><td>7,457,000,000 USD</td><td><a href="https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/000110852426000060-index.htm" target="_blank" rel="noopener noreferrer">10-K, filed 2026-03-02</a></td></tr></tbody></table></article><article class="chart-card"><h3>Cash and cash equivalents</h3><p class="chart-insight">Decreased by about USD 1.52 billion. Change from earlier value: -17.2%.</p><svg class="spark comparison-bars" viewBox="0 0 480 115" role="img" aria-label="Cash and cash equivalents: As of 2025-01-31: 8848000000 USD; As of 2026-01-31: 7327000000 USD"><title>Cash and cash equivalents: prior and latest reported values</title><line x1="260" y1="12" x2="260" y2="96" class="axis"/><text x="260" y="111" text-anchor="middle" class="bar-zero">0</text><text x="4" y="37" class="bar-label">Earlier</text><rect x="260.00" y="22" width="190.00" height="22" class="bar bar-prior" tabindex="0" aria-label="As of 2025-01-31: 8848000000 USD; filed 2026-03-02"><title>As of 2025-01-31: 8848000000 USD; filed 2026-03-02</title></rect><text x="4" y="79" class="bar-label">Latest</text><rect x="260.00" y="64" width="157.34" height="22" class="bar bar-current" tabindex="0" aria-label="As of 2026-01-31: 7327000000 USD; filed 2026-03-02"><title>As of 2026-01-31: 7327000000 USD; filed 2026-03-02</title></rect></svg><table><caption>Reported values and filing sources</caption><thead><tr><th>Period</th><th>Exact value</th><th>Source</th></tr></thead><tbody><tr><th scope="row">As of 2025-01-31</th><td>8,848,000,000 USD</td><td><a href="https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/000110852426000060-index.htm" target="_blank" rel="noopener noreferrer">10-K, filed 2026-03-02</a></td></tr><tr><th scope="row">As of 2026-01-31</th><td>7,327,000,000 USD</td><td><a href="https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/000110852426000060-index.htm" target="_blank" rel="noopener noreferrer">10-K, filed 2026-03-02</a></td></tr></tbody></table></article></div></section><section class="panel"><h2 id="key-evidence" tabindex="-1">Key evidence</h2><section class="evidence-group"><h3>Overview</h3><ul><li><p>The Company positions itself as a worldwide leader in CRM technology that enables organisations of any size to become agentic enterprises. — 10-K line 147: Salesforce, Inc. (“Salesforce,” the “Company,” “we” or “our”) is a global leader in customer relationship management (“CRM”) technology, helping organizations of any size become agentic enterprises.</p>
+</li><li><p>Revenue is generated principally from subscription contracts sold directly and via partner channels. — 10-K line 149: We sell to businesses worldwide, primarily on a subscription basis, through our direct sales efforts and also indirectly through partners.</p>
+</li></ul></section><section class="evidence-group"><h3>Market Positioning and Growth Outlook</h3><ul><li><p>Competitors include traditional on‑premises software vendors and cloud service providers. — 10-K line 210: vendors of packaged business software, as well as companies offering enterprise applications delivered through on‑premises offerings from enterprise software application vendors and cloud computing application service providers, either individually or with others;</p>
+</li><li><p>Strong brand equity is viewed as a competitive advantage. — 10-K line 426: We believe that the brand identities we have developed, including associations with trust, customer success, innovation, equality and sustainability have significantly contributed to the success of our business.</p>
+</li></ul></section><section class="evidence-group"><h3>Future Developments and Strategic Recommendations</h3><ul><li><p>Management identifies AI‑driven agentic applications as a primary growth catalyst. — EX-99.1 line 23: Our momentum is built around three powerful pillars. First, our agentic applications are unlocking trapped value and empowering humans and agents to achieve business outcomes never before possible.</p>
+</li><li><p>Acquisition of Informatica is presented as a strategic move to broaden data capabilities. — 10-K line 161: The acquisition of Informatica closed in the fourth quarter of fiscal 2026, significantly expanding our trusted data foundations.</p>
+</li></ul></section></section><section class="panel"><h2 id="report-risks" tabindex="-1">Risks and evidence gaps</h2><ul><li>Risk: Execution risk in expanding and integrating new service offerings could slow revenue growth.</li><li>Risk: Difficulty recruiting and retaining AI‑specialized engineers may hamper product innovation.</li><li>Risk: Reliance on third‑party AI models and datasets introduces performance and licensing uncertainties.</li><li>Risk: Compliance and governance costs associated with emerging AI features could erode margins.</li><li>Risk: Intense and fragmented competition with low barriers to entry may pressure pricing and market share.</li></ul></section><section class="panel"><h2>Calculation details</h2><details id="worksheet-calculations" tabindex="-1"><summary>Worksheet calculations and inputs</summary><p>Owner cash flow is after-tax earnings plus depreciation minus capital spending. Source amounts use the filing units and the calculation converts them to whole USD.</p>
+<ul>
+<li>
+<p>After-tax earnings: 7457 USD millions | historical | FY2026 ended 2026-01-31 [filing file=&quot;CRM_10-K_0001108524-26-000060.txt&quot; line=1126 section=&quot;Consolidated Statements of Operations&quot; tag=&quot;historical&quot; period=&quot;FY2026 ended 2026-01-31&quot; source_run=target]</p>
+</li>
+<li>
+<p>Depreciation: not known (not established by the automatic reader).</p>
+</li>
+<li>
+<p>Capital spending: 594 USD millions | historical | FY2026 ended 2026-01-31 [filing file=&quot;CRM_10-K_0001108524-26-000060.txt&quot; line=1224 section=&quot;Consolidated Statements of Cash Flows&quot; tag=&quot;historical&quot; period=&quot;FY2026 ended 2026-01-31&quot; source_run=target sign=magnitude]</p>
+</li>
+<li>
+<p>Diluted shares: not known (not established by the automatic reader).</p>
+</li>
+<li>
+<p>Owner cash flow: not computed.</p>
+</li>
+<li>
+<p>Low case discount rate: 0.1 [rule id=low_discount_rate]</p>
+</li>
+<li>
+<p>Low case growth rate: 0.0 [rule id=low_growth_rate]</p>
+</li>
+<li>
+<p>Mid case discount rate: 0.09 [rule id=mid_discount_rate]</p>
+</li>
+<li>
+<p>Mid case growth rate: 0.02 [rule id=mid_growth_rate]</p>
+</li>
+<li>
+<p>Low case equity value: not computed.</p>
+</li>
+<li>
+<p>Low case value per share: not computed.</p>
+</li>
+<li>
+<p>Mid case equity value: not computed.</p>
+</li>
+<li>
+<p>Mid case value per share: not computed.</p>
+</li>
+<li>
+<p>Price against low case: not computed.</p>
+</li>
+<li>
+<p>Debt raised: not known.</p>
+</li>
+<li>
+<p>Cash use: not known.</p>
+</li>
+<li>
+<p>Parent liabilities: not applicable.</p>
+</li>
+<li>
+<p>Parent restrictions: not applicable.</p>
+</li>
+<li>
+<p>Debt covenants: not known (automatic reader coverage is limited).</p>
+</li>
+<li>
+<p>Parent after the spin: not applicable.</p>
+</li>
+<li>
+<p>Client purchase: 1000000 USD [rule id=purchase_size_usd]</p>
+</li>
+<li>
+<p>Median daily dollar volume: not known (insufficient reader data).</p>
+</li>
+<li>
+<p>Company: CRM | release accession 000110852426000258 | acceptance 2026-12-02T21:06:37+00:00.</p>
+</li>
+<li>
+<p>Release revenue: not known (not established by the automatic reader).</p>
+</li>
+<li>
+<p>Live dated market price: not computed (reader price not available).</p>
+</li>
+<li>
+<p>Live After-tax earnings: 7457 USD millions | historical | FY2026 ended 2026-01-31 [filing file=&quot;CRM_10-K_0001108524-26-000060.txt&quot; line=1126 section=&quot;Consolidated Statements of Operations&quot; tag=&quot;historical&quot; period=&quot;FY2026 ended 2026-01-31&quot; source_run=live]</p>
+</li>
+<li>
+<p>Live Depreciation: not known (not established by the automatic reader).</p>
+</li>
+<li>
+<p>Live Capital spending: 594 USD millions | historical | FY2026 ended 2026-01-31 [filing file=&quot;CRM_10-K_0001108524-26-000060.txt&quot; line=1224 section=&quot;Consolidated Statements of Cash Flows&quot; tag=&quot;historical&quot; period=&quot;FY2026 ended 2026-01-31&quot; source_run=live sign=magnitude]</p>
+</li>
+<li>
+<p>Live Diluted shares: not known (not established by the automatic reader).</p>
+</li>
+<li>
+<p>Live Owner cash flow: not computed.</p>
+</li>
+<li>
+<p>Live Low case equity value: not computed.</p>
+</li>
+<li>
+<p>Live Low case value per share: not computed.</p>
+</li>
+<li>
+<p>Live Mid case equity value: not computed.</p>
+</li>
+<li>
+<p>Live Mid case value per share: not computed.</p>
+</li>
+<li>
+<p>Live margin of safety: not computed.</p>
+</li>
+<li>
+<p>View: not computed.</p>
+</li>
+<li>
+<p>Conviction: not computed | market price is not available from the closes reader.</p>
+</li>
+<li>
+<p>depreciation is not known</p>
+</li>
+<li>
+<p>diluted_shares is not known</p>
+</li>
+<li>
+<p>market price is not available from the closes reader</p>
+</li>
+<li>
+<p>debt covenants</p>
+</li>
+<li>
+<p>Target liquidity lookback required: 20 trading days [rule id=lookback_days]</p>
+</li>
+<li>
+<p>Live liquidity lookback required: 20 trading days [rule id=lookback_days]</p>
+</li>
+<li>
+<p>Automatic filing extraction may miss debt, restrictions, parent facts, insider purchases, or release facts.</p>
+</li>
+</ul>
+</details><details id="credit-calculations" tabindex="-1"><summary>Credit calculations and reported flags</summary><p>Investigation flags only: they do not prove financial distress or imply Buy/Sell. No flag applies only to the checked metric and dates. This is distinct from bond repayment risk and is not model verification.
+Deterministic saved-fact calculations, added after model verification; original Verifier marks do not cover this section.
+Analysis date: 2026-12-02. Balance comparisons use the dates below, not an assumed live balance.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Status</th>
+<th>Calculation and evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Negative free cash flow</td>
+<td>No flag on checked metric</td>
+<td>operating cash flow - normalized capex outflow; 14996000000 - 594000000 = 14402000000 USD; Investigate operating cash flow, working capital, and capex; no cause has been established.; cash_from_operations.current = 14996000000 USD, 2025-02-01 to 2026-01-31; us-gaap:NetCashProvidedByUsedInOperatingActivities; definition us-gaap:NetCashProvidedByUsedInOperatingActivities; coverage consolidated; accession 0001108524-26-000060, filed 2026-03-02; additions_to_property_and_equipment.current = 594000000 USD, 2025-02-01 to 2026-01-31; us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; definition us-gaap:PaymentsToAcquirePropertyPlantAndEquipment; coverage consolidated; accession 0001108524-26-000060, filed 2026-03-02; positive_outflow -&gt; capex outflow 594000000 USD <a href="team/facts.json" target="_blank" rel="noopener noreferrer">Saved structured facts</a></td>
+</tr>
+<tr>
+<td>Declining cash</td>
+<td>Triggered</td>
+<td>current cash - prior cash; 7327000000 - 8848000000 = -1521000000 USD; Cash and cash equivalents only; restricted cash and investments are excluded.; cash_and_cash_equivalents.prior = 8848000000 USD, as of 2025-01-31; us-gaap:CashAndCashEquivalentsAtCarryingValue; definition us-gaap:CashAndCashEquivalentsAtCarryingValue; coverage consolidated; accession 0001108524-26-000060, filed 2026-03-02; cash_and_cash_equivalents.current = 7327000000 USD, as of 2026-01-31; us-gaap:CashAndCashEquivalentsAtCarryingValue; definition us-gaap:CashAndCashEquivalentsAtCarryingValue; coverage consolidated; accession 0001108524-26-000060, filed 2026-03-02 <a href="team/facts.json" target="_blank" rel="noopener noreferrer">Saved structured facts</a></td>
+</tr>
+<tr>
+<td>Rising debt (defined coverage)</td>
+<td>Triggered</td>
+<td>current (noncurrent + current debt) - prior (noncurrent + current debt); (current noncurrent + current portion) - (prior noncurrent + current portion): 14439000000 - 8433000000 = 6006000000 USD; Current plus noncurrent long-term debt only; excludes other short-term borrowings, leases, guarantees, and other obligations.; long_term_debt_noncurrent.prior = 8433000000 USD, as of 2025-01-31; us-gaap:LongTermDebtNoncurrent; definition us-gaap:LongTermDebtNoncurrent; coverage consolidated; accession 0001108524-26-000060, filed 2026-03-02; long_term_debt_current.prior = 0 USD, as of 2025-01-31; us-gaap:LongTermDebtCurrent; definition us-gaap:LongTermDebtCurrent; coverage consolidated; accession 0001108524-26-000060, filed 2026-03-02; long_term_debt_noncurrent.current = 10439000000 USD, as of 2026-01-31; us-gaap:LongTermDebtNoncurrent; definition us-gaap:LongTermDebtNoncurrent; coverage consolidated; accession 0001108524-26-000060, filed 2026-03-02; long_term_debt_current.current = 4000000000 USD, as of 2026-01-31; us-gaap:LongTermDebtCurrent; definition us-gaap:LongTermDebtCurrent; coverage consolidated; accession 0001108524-26-000060, filed 2026-03-02 <a href="team/facts.json" target="_blank" rel="noopener noreferrer">Saved structured facts</a></td>
+</tr>
+</tbody>
+</table>
+</details></section><section class="panel"><h2 id="report-sources" tabindex="-1">Source links</h2><ul class="source-list"><li><a href="https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/0001108524-26-000060-index.htm" target="_blank" rel="noopener noreferrer">www.sec.gov/Archives/edgar/data/1108524/000110852426000060/00</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/0001108524-26-000190-index.htm" target="_blank" rel="noopener noreferrer">www.sec.gov/Archives/edgar/data/1108524/000110852426000190/00</a></li><li><a href="https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/0001108524-26-000258-index.htm" target="_blank" rel="noopener noreferrer">www.sec.gov/Archives/edgar/data/1108524/000110852426000258/00</a></li></ul></section></section><section class="panel data-issues" aria-labelledby="data-issues-title"><h2 id="data-issues-title" tabindex="-1">Appendix: Items not computed</h2><p>The following items need more information or review before they can be shown reliably.</p><ul><li>Share price scenario: the saved worksheet did not include both a dated market price and a low-case value per share.</li><li>Credit stress scenario: the saved report did not contain a usable cash or defined-debt baseline.</li><li>Credit analyst view: the saved report did not contain an extractable Credit Review Judge assessment.</li></ul></section><p class="footer">This brief summarizes the saved report. Read the Markdown appendix for verification tables, source logs, and unresolved evidence.</p></div></div></main><button class="chat-launch" id="chat-open" type="button" aria-controls="report-chat" aria-expanded="false">Ask about this report</button>
+    <aside class="chat-panel" id="report-chat" hidden aria-label="Report chat"><div class="chat-header"><strong>Ask about this report</strong><button id="chat-close" type="button" aria-label="Close chat">×</button></div>
+    <div class="chat-messages" id="chat-messages" role="log" aria-live="polite"><div class="chat-message">Ask me to explain the recommendation, evidence, risks, or a calculation in this saved report.</div></div>
+    <p class="chat-error" id="chat-error" role="status"></p><form class="chat-form" id="chat-form"><input id="chat-question" aria-label="Your question" placeholder="Ask a question…" maxlength="1200" required><button type="submit">Send</button></form><p class="chat-caption">Answers use the saved report. Check cited sections for context.</p></aside><script id="brief-data" type="application/json">{"priceScenario":null,"creditScenario":null}</script><script>(() => {
+const data=JSON.parse(document.getElementById('brief-data').textContent);
+const fmtUsd=value=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(value);
+const fmtPct=value=>Number.isFinite(value)?value.toFixed(2)+'%':'';
+const fmtMillions=value=>Number.isFinite(value)?(value/1000000).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' million':'';
+const setText=(id,value)=>{const node=document.getElementById(id);if(node)node.textContent=value;};
+const renderPrice=()=>{const s=data.priceScenario,slider=document.getElementById('share-price');if(!s||!slider)return;const price=Number(slider.value),low=Number(s.low_case_value_per_share_usd);setText('share-price-output',fmtUsd(price));const valid=Number.isFinite(price)&&price>0&&Number.isFinite(low),margin=valid?(low-price)/price*100:NaN,view=valid?(margin>0?'more than price':'less than price'):'',pricePass=valid?price<=Number(s.safety_price_multiple)*low:null,states=[pricePass,s.liquidity_supported,s.no_material_unknowns],conviction=states.includes(false)?'low':states.every(value=>value===true)?'high':'';setText('mos-output',fmtPct(margin));setText('view-output',view);setText('conviction-output',conviction);};
+const renderCredit=()=>{const s=data.creditScenario;if(!s)return;const cashSlider=document.getElementById('cash-decline'),debtSlider=document.getElementById('debt-increase'),cashPct=cashSlider?Number(cashSlider.value):0,debtPct=debtSlider?Number(debtSlider.value):0,cash=s.cash_usd===null?NaN:Number(s.cash_usd)*(1-cashPct/100),debt=s.defined_debt_usd===null?NaN:Number(s.defined_debt_usd)*(1+debtPct/100);setText('cash-decline-output',cashPct+'%');setText('debt-increase-output',debtPct+'%');setText('stressed-cash',fmtMillions(cash));setText('stressed-debt',fmtMillions(debt));setText('stressed-net-debt',Number.isFinite(cash)&&Number.isFinite(debt)?fmtMillions(debt-cash):'');const priorCash=s.prior_cash_usd===null?NaN:Number(s.prior_cash_usd),priorDebt=s.prior_defined_debt_usd===null?NaN:Number(s.prior_defined_debt_usd);if(s.cash_flag_available&&Number.isFinite(cash)&&Number.isFinite(priorCash))setText('cash-flag',cash<priorCash?'triggered: stressed cash is below the prior reported balance':'no flag: stressed cash is not below the prior reported balance');if(s.debt_flag_available&&Number.isFinite(debt)&&Number.isFinite(priorDebt))setText('debt-flag',debt>priorDebt?'triggered: stressed defined debt is above the prior reported balance':'no flag: stressed defined debt is not above the prior reported balance');};
+['share-price','cash-decline','debt-increase'].forEach(id=>{const node=document.getElementById(id);if(node)node.addEventListener('input',id==='share-price'?renderPrice:renderCredit);});renderPrice();renderCredit();
+})();</script><script>(() => {
+    const nav = document.querySelector('.report-nav');
+    const menu = nav.querySelector('details');
+    const summary = menu.querySelector('summary');
+    const narrow = matchMedia('(max-width:780px)');
+    const syncMenu = () => { menu.open = !narrow.matches; };
+    const syncLocation = () => {
+        for (const link of nav.querySelectorAll('a')) {
+            if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+        }
+        const destination = document.getElementById(location.hash.slice(1));
+        if (destination === summary) menu.open = true;
+        if (destination instanceof HTMLDetailsElement) destination.open = true;
+    };
+    syncMenu();
+    syncLocation();
+    narrow.addEventListener('change', syncMenu);
+    window.addEventListener('hashchange', syncLocation);
+    document.querySelector('.header-links a[href="#report-contents"]').addEventListener('click', () => { menu.open = true; });
+    nav.addEventListener('click', event => {
+        const link = event.target.closest('a');
+        if (!link) return;
+        if (narrow.matches) menu.open = false;
+        const destination = document.getElementById(link.hash.slice(1));
+        if (destination instanceof HTMLDetailsElement) destination.open = true;
+    });
+})();</script><script>(()=>{const open=document.getElementById('chat-open'),panel=document.getElementById('report-chat'),close=document.getElementById('chat-close'),form=document.getElementById('chat-form'),input=document.getElementById('chat-question'),messages=document.getElementById('chat-messages'),error=document.getElementById('chat-error'),send=form.querySelector('button');let history=[];
+    open.addEventListener('click',()=>{panel.hidden=false;open.setAttribute('aria-expanded','true');input.focus()});close.addEventListener('click',()=>{panel.hidden=true;open.setAttribute('aria-expanded','false');open.focus()});
+    function add(text,role){const item=document.createElement('div');item.className='chat-message '+role;item.textContent=text;messages.appendChild(item);messages.scrollTop=messages.scrollHeight;return item}
+    form.addEventListener('submit',async e=>{e.preventDefault();const question=input.value.trim();if(!question)return;error.textContent='';if(!location.pathname.startsWith('/api/run-files/')){error.textContent='Open this report from the running One Desk web app to use chat.';return}const reportUrl=new URL(document.querySelector('.header-link').getAttribute('href'),location.href);if(reportUrl.origin!==location.origin||!reportUrl.pathname.startsWith('/api/run-files/')){error.textContent='This report could not be found. Open it from the One Desk web app.';return}let report;try{report=decodeURIComponent(reportUrl.pathname.slice('/api/run-files/'.length))}catch{error.textContent='This report address could not be read.';return}add(question,'user');input.value='';send.disabled=true;send.textContent='Thinking…';try{const response=await fetch('/api/report-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({report,question,history:history.slice(-8)})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Chat is unavailable. Please try again.');const item=add(data.answer,'assistant');if(data.sources&&data.sources.length){for(const source of data.sources){const link=document.createElement('a');link.href=reportUrl.href;link.target='_blank';link.rel='noopener noreferrer';link.textContent=source.id+' · '+source.heading+' — open report';item.appendChild(link)}}else{const note=document.createElement('small');note.textContent=' No report section was cited; check the report before relying on this answer.';item.appendChild(note)}history.push({role:'user',content:question},{role:'assistant',content:data.answer.slice(0,3000)})}catch(err){error.textContent=err.message||'Chat is unavailable. Please try again.'}finally{send.disabled=false;send.textContent='Send';input.focus()}})})();</script></body></html>

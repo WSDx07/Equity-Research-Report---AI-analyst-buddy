@@ -11,6 +11,10 @@
 .report .valuation-table th:first-child,.report .valuation-table td:first-child{min-width:155px}
 .report .valuation-table th:nth-child(2),.report .valuation-table td:nth-child(2){min-width:150px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .report .valuation-table th:nth-child(3),.report .valuation-table td:nth-child(3){min-width:380px;overflow-wrap:anywhere}
+.report .report-jump{display:inline-block;padding:8px 13px;border-radius:5px;background:var(--green);color:white;font-weight:700;text-decoration:none}
+.report .report-jump:hover{background:#245548}
+.report .report-jump:focus-visible,.report [tabindex="-1"]:focus-visible,#report-title:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+.report [tabindex="-1"]{scroll-margin-top:18px}
 .grid{grid-template-columns:300px minmax(0,1fr) 260px}.intro{padding-right:282px}.attention-panel{padding:22px;margin-top:-125px}@media(max-width:1050px){.intro{padding-right:0}.attention-panel{margin-top:0}}.attention-panel h2{margin:0 0 18px}.running-gifs{width:100%}.running-gifs figure{margin:0 0 14px}.running-gifs figcaption{font-size:12px;font-weight:700;margin-bottom:5px}.running-gifs img{display:block;width:100%;height:auto;border-radius:6px}@media(max-width:1050px){.grid{grid-template-columns:1fr}.attention-panel{max-width:500px}}
 </style>
 </head>
@@ -28,15 +32,25 @@
 <script>
 const form=document.querySelector('#run-form'), button=document.querySelector('#run-button'), statusTag=document.querySelector('#status'), events=document.querySelector('#events');
 const $=s=>document.querySelector(s);
+function showReport(data,title){
+  $('#report').innerHTML=data.report_html;
+  $('#report-path').textContent='Saved: '+data.report_path;
+  const heading=$('#report-title');
+  if(title)heading.textContent=title;
+  $('#report-card').classList.remove('hide');
+  heading.tabIndex=-1;
+  heading.focus({preventScroll:true});
+  heading.scrollIntoView({block:'start'});
+}
 fetch('/api/saved-worksheets').then(r=>r.json()).then(data=>{for(const run of data.runs){const option=document.createElement('option');option.value=run.id;option.textContent=run.id;$('#saved-run').append(option);}}).catch(()=>{});
 fetch('/api/saved-credit-reports').then(r=>r.json()).then(data=>{for(const run of data.runs){const option=document.createElement('option');option.value=run.id;option.textContent=run.id;$('#saved-credit-run').append(option);}}).catch(()=>{});
-$('#open-saved-credit').addEventListener('click',async()=>{try{const id=$('#saved-credit-run').value;if(!id)throw new Error('Select a saved credit report.');const response=await fetch('/api/saved-credit-reports/'+encodeURIComponent(id));const data=await response.json();if(!response.ok)throw new Error(data.error);$('#report').innerHTML=data.report_html;$('#report-path').textContent='Saved: '+data.report_path;$('#report-title').textContent='Credit Desk report';$('#report-card').classList.remove('hide');$('#worksheet-card').classList.add('hide');$('#run-error').classList.add('hide');}catch(error){showError(error.message);}});
+$('#open-saved-credit').addEventListener('click',async()=>{try{const id=$('#saved-credit-run').value;if(!id)throw new Error('Select a saved credit report.');const response=await fetch('/api/saved-credit-reports/'+encodeURIComponent(id));const data=await response.json();if(!response.ok)throw new Error(data.error);$('#worksheet-card').classList.add('hide');$('#run-error').classList.add('hide');showReport(data,'Credit Desk report');}catch(error){showError(error.message);}});
 $('#mode').addEventListener('change',()=>{const mode=$('#mode').value;$('#run-label').textContent=mode==='credit'?'Run the credit desk':mode==='equity_credit'?'Run equity and credit':'Run the equity desk';$('#mode-hint').textContent=mode==='credit'?'Runs the complete Credit Desk, including financial evidence, macro and news, and three credit perspectives.':mode==='equity_credit'?'Runs the equity desk and includes the complete Credit Desk in the final report.':'Equity research runs the analyst team, worksheet, and report checks. Enter screen to run the spinoff seeker.';});
-$('#open-saved').addEventListener('click',async()=>{try{const id=$('#saved-run').value;if(!id)throw new Error('Select a saved run.');const response=await fetch('/api/saved-worksheets/'+encodeURIComponent(id));const data=await response.json();if(!response.ok)throw new Error(data.error);$('#report').innerHTML=data.report_html;$('#report-path').textContent='Saved: '+data.report_path;$('#report-title').textContent='Research report';$('#worksheet').innerHTML=data.worksheet_html;$('#worksheet-path').textContent='Saved: '+data.worksheet_path;$('#report-card').classList.remove('hide');$('#worksheet-card').classList.remove('hide');$('#run-error').classList.add('hide');}catch(error){showError(error.message);}});
+$('#open-saved').addEventListener('click',async()=>{try{const id=$('#saved-run').value;if(!id)throw new Error('Select a saved run.');const response=await fetch('/api/saved-worksheets/'+encodeURIComponent(id));const data=await response.json();if(!response.ok)throw new Error(data.error);$('#worksheet').innerHTML=data.worksheet_html;$('#worksheet-path').textContent='Saved: '+data.worksheet_path;$('#worksheet-card').classList.remove('hide');$('#run-error').classList.add('hide');showReport(data,'Research report');}catch(error){showError(error.message);}});
 function setStatus(text,kind=''){statusTag.textContent=text;statusTag.className='pill '+kind;if(kind==='running')$('#worksheet-card').classList.add('hide');}
 function enableButtons(){button.disabled=false;}
 function showError(text){$('#run-error').textContent=text;$('#run-error').classList.remove('hide');setStatus('Run stopped','error');enableButtons();}
-async function watch(id){try{const response=await fetch('/api/jobs/'+encodeURIComponent(id),{cache:'no-store'});const data=await response.json();if(!response.ok)throw new Error(data.error||'Could not read the run status.');events.replaceChildren(...data.events.map(event=>{const li=document.createElement('li');li.textContent=event;return li;}));events.scrollTop=events.scrollHeight;if(data.status==='complete'){$('#report').innerHTML=data.report_html;$('#report-path').textContent='Saved: '+data.report_path;$('#report-card').classList.remove('hide');setStatus('Complete','complete');enableButtons();return;}if(data.status==='error'){showError(data.error);return;}setTimeout(()=>watch(id),1000);}catch(error){showError(error.message);}}
+async function watch(id){try{const response=await fetch('/api/jobs/'+encodeURIComponent(id),{cache:'no-store'});const data=await response.json();if(!response.ok)throw new Error(data.error||'Could not read the run status.');events.replaceChildren(...data.events.map(event=>{const li=document.createElement('li');li.textContent=event;return li;}));events.scrollTop=events.scrollHeight;if(data.status==='complete'){showReport(data);setStatus('Complete','complete');enableButtons();return;}if(data.status==='error'){showError(data.error);return;}setTimeout(()=>watch(id),1000);}catch(error){showError(error.message);}}
 form.addEventListener('submit',async event=>{event.preventDefault();$('#form-error').classList.add('hide');$('#run-error').classList.add('hide');$('#report-card').classList.add('hide');$('#worksheet-card').classList.add('hide');$('#empty').classList.add('hide');$('#progress').classList.remove('hide');events.replaceChildren();button.disabled=true;$('#report-title').textContent=$('#mode').value==='credit'?'Credit Desk report':'Final desk report';setStatus('Running','running');try{const response=await fetch('/api/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ticker:$('#ticker').value,mode:$('#mode').value})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Could not start the run.');watch(data.job_id);}catch(error){showError(error.message);}});
 </script>
 </body></html>
