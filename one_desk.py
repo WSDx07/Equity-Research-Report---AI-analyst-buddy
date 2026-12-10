@@ -346,7 +346,7 @@ def model_in_use() -> str:
     return (dotenv_values(ROOT / ".env").get("PURDUE_MODEL") or "").strip() or "gpt-oss:120b"
 
 
-def run(ticker_arg: str, screen_start: str | None, include_credit: bool = False, credit_rating_file: str | None = None, competitor: str | None = None) -> Path:
+def run(ticker_arg: str, screen_start: str | None, include_credit: bool = False, credit_rating_file: str | None = None, competitor: str | None = None, *, option2_context: dict | None = None) -> Path:
     started_at = datetime.now().astimezone()
     stamp = started_at.strftime(STAMP)
     screen = ticker_arg.casefold() == "screen"
@@ -456,6 +456,8 @@ def run(ticker_arg: str, screen_start: str | None, include_credit: bool = False,
         part_started = time.perf_counter()
         env = os.environ.copy(); env.update(PYTHONUTF8="1", PYTHONUNBUFFERED="1")
         team_args = [sys.executable, "-u", str(ROOT / "desk_flow.py"), ticker, "--run-dir", str(team)]
+        if option2_context and option2_context.get("price"):
+            team_args += ["--price", str(option2_context["price"]), "--price-date", option2_context["price_date"], "--price-source", option2_context["price_source"]]
         team_output, elapsed = run_command("agent team", team_args, env=env)
         metadata["parts"].append({"part": "agent team", "seconds": round(elapsed, 2)})
         verified_matches = re.findall(r"^Verified report:\s*(.+?)\s*$", team_output, re.M)
@@ -471,8 +473,20 @@ def run(ticker_arg: str, screen_start: str | None, include_credit: bool = False,
         part_started = time.perf_counter()
         saved_facts = json.loads((team / 'facts.json').read_text(encoding='utf-8'))
         company = saved_facts.get('company') or {}
-        price_file = (get_bars(ROOT, ticker, str(company['cik']), saved_facts['as_of'])
-                      if company.get('cik') and saved_facts.get('as_of') else None)
+        if option2_context is not None:
+            # The opt-in wrapper already made its one market attempt. Reuse it,
+            # including a failed result, rather than retrying a blocked source.
+            price_file = None
+            if option2_context.get("bars_file") and company.get("cik"):
+                candidate = Path(option2_context["bars_file"])
+                payload = json.loads(candidate.read_text(encoding="utf-8"))
+                from option2_sources import worksheet_price_payload
+                payload = worksheet_price_payload(payload, ticker, company["cik"])
+                price_file = candidate.with_name("worksheet_bars.json")
+                price_file.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+        else:
+            price_file = (get_bars(ROOT, ticker, str(company['cik']), saved_facts['as_of'])
+                          if company.get('cik') and saved_facts.get('as_of') else None)
         worksheet_args = [sys.executable, "-u", str(WORKSHEET), "--run", str(team),
             "--registry", str(registry), "--env", str(ROOT / ".env"),
             "--rules", str(ROOT / "docs" / "lab07_worksheet_rules.md"), '--shares-fallback']

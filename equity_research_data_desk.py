@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import time
@@ -98,17 +99,28 @@ class SecClient:
         self.last_request = 0.0
 
     def get(self, url: str) -> bytes:
+        cache = None
+        if os.environ.get("OPTION2_SOURCE_CACHE"):
+            from option2_sources import SecCapture
+            cache = SecCapture(os.environ["OPTION2_SOURCE_CACHE"])
+            saved = cache.get(url)
+            if saved is not None:
+                return saved
         # Keep a margin below the SEC limit of 10 requests per second.
         delay = 0.2 - (time.monotonic() - self.last_request)
         if delay > 0:
             time.sleep(delay)
-        for attempt in range(3):
+        for attempt in range(1 if cache else 3):
             response = self.session.get(url, timeout=45)
             self.last_request = time.monotonic()
-            if response.status_code in {429, 500, 502, 503, 504} and attempt < 2:
+            if response.status_code in {429, 500, 502, 503, 504} and attempt < 2 and not cache:
                 time.sleep(2 ** attempt)
                 continue
+            if cache and response.status_code >= 400:
+                cache.failure(url, response.status_code)
             response.raise_for_status()
+            if cache:
+                cache.put(url, response.content)
             return response.content
         raise RuntimeError(f"Could not download {url}")
 

@@ -1,0 +1,29 @@
+{
+  "ticker": "SNOW",
+  "saved_analysis_timestamp": "2026-12-08T08:14:26.702317-05:00",
+  "yahoo_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/SNOW?period1=1765170000&period2=1796735666&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+  "yahoo_price_definition": "Yahoo indicators.quote[0].close: adjusted for splits, not dividend/capital-gain distributions. Adj Close is retained separately, not plotted.",
+  "yahoo_final_close": {
+    "date": "2026-12-07",
+    "currency": "USD",
+    "close": "282.53"
+  },
+  "zacks_source_url": "https://www.zacks.com/stock/quote/SNOW",
+  "zacks_retrieved_at_utc": "2026-12-08T22:37:28.992442+00:00",
+  "independent_check_status": "unavailable",
+  "reason": "Zacks quote request ended in an HTTP 302 redirect loop and returned only a Loading page. No historical series, dated closing quote or compatible price definition obtained. No further Zacks request or access-control bypass attempted.",
+  "zacks_observations": 0,
+  "matching_compatible_dates": 0,
+  "daily_comparisons": [],
+  "final_displayed_close_independent_check": "unavailable",
+  "discrepancies": "Not assessable between Yahoo and Zacks; no agreement claimed. No averaging or replacement performed.",
+  "worksheet_comparison": {
+    "source": "saved final_report.md worksheet target price",
+    "date": "2026-12-07",
+    "saved_close_usd": "282.53",
+    "yahoo_close_usd": "282.53",
+    "difference_yahoo_minus_worksheet_usd": "0.00",
+    "independent": false,
+    "note": "Worksheet also used Yahoo/yfinance; this is internal consistency, not an independent check."
+  }
+}

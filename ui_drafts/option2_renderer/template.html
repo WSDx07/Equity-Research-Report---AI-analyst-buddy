@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>{{NAME}} ({{TICKER}}) · Option 2 · {{DATE}}</title>
+<style>{{STYLE}}</style>
+</head>
+<body data-view="summary">
+<div class="topbar"><div class="brand">ONE DESK</div><label class="search"><span aria-hidden="true">⌕</span><input id="report-search" type="search" placeholder="Search this saved report" aria-label="Search this snapshot’s saved-run entry"></label><div class="actions"><button id="saved-toggle" aria-expanded="false" aria-controls="saved-reports">Saved Reports</button><button class="download-button" id="download"><span aria-hidden="true">↓ </span>Download</button></div></div>
+<header class="shell">
+<div id="saved-reports" hidden><h2>Saved Report</h2><p>This offline HTML contains one completed run. It does not start or load another run.</p><p id="search-result" role="status"></p><div id="saved-entry"><strong>{{NAME}} ({{TICKER}})</strong> · {{DATE}}<p>{{RUN}}</p></div></div>
+<div class="desk-context"><div class="company-row"><div class="company-title"><h1>{{NAME}}</h1><span class="ticker">{{TICKER}}</span><span class="analysis-date">Analysis date: {{DATE}}</span></div><span class="draft">{{DRAFT_STATUS}}</span></div><div class="header-grid"><div class="recommendation"><strong class="{{RATING_CLASS}}">{{RATING}}</strong><span class="rating-status">Analyst Recommendation · Review Verification</span></div><div class="metric-strip"><div class="metrics">{{METRICS}}</div><p class="metric-note">Saved analysis cutoff · {{DATE}} · Worksheet Valuation: {{WORKSHEET_STATUS}} · No live refresh</p></div></div></div>
+<nav class="tabs" role="tablist" aria-label="Report sections"><button role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" tabindex="0">Summary</button><button role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1">Financials &amp; Risks</button><button role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">Sources &amp; Verification</button><button role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">Full Report</button></nav>
+</header>
+<main>
+<section class="panel" role="tabpanel" id="panel-0" aria-labelledby="tab-0" tabindex="0"><div class="summary-grid">
+<article class="summary-card chart-card"><div class="card-heading"><h2>12-Month Price Snapshot</h2><p>Dated daily closes · USD per share</p></div><div class="price-chart-wrap">{{CHART_LABEL}}{{CHART}}</div><div class="card-foot">{{CHART_NOTE}}</div></article>
+<article class="summary-card news-card"><div class="card-heading"><h2>Company News</h2></div><div class="news-list">{{NEWS}}</div></article>
+<article class="summary-card earnings-card"><div class="card-heading"><h2>Latest Earnings Snapshot</h2><p>{{RELEASE_DATE}}</p></div>{{SNAPSHOT}}<p class="filing-links">Source Filings: {{SOURCE_LINKS}}</p><p class="brief-footnote">EPS change is absolute. pp = percentage points. <a href="#display-provenance" data-source-jump>Sources &amp; Verification</a></p></article>
+<article class="summary-card arguments-card"><div class="card-heading"><h2>Bulls Say / Bears Say</h2></div>{{ARGUMENTS}}</article>
+</div></section>
+<section class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0" hidden><h2 class="page-title">Financials &amp; Risks</h2><p class="page-intro">Saved financial inputs and analyst risks. Periods stay attached to each observation.</p><div class="financial-grid"><div class="financial-tables"><h2>Reported Annual Financials</h2><p class="period-note">USD millions, except EPS in USD/share. Parentheses indicate negative values.</p>{{FINANCIALS}}</div><aside class="risk-column"><h2>Saved Analyst Risks</h2>{{RISKS}}</aside></div></section>
+<section class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden><h2 class="page-title">Sources &amp; Verification</h2><p class="page-intro">Original verifier findings remain unchanged. New display selections and calculations are separate.</p><h2>SEC Filings Used</h2>{{FILINGS}}<h2>Original Verifier Ledger · {{VERIFICATION_COUNT}} Entries</h2>{{VERIFICATION}}<h2 id="display-provenance">Display Selections and Calculations</h2><pre>{{PROVENANCE}}</pre><h2>Saved Financial Definitions and Periods</h2><pre>{{FACTS}}</pre><h2 id="analyst-evidence">Original Research Claims and Source Lines</h2><pre>{{RESEARCH}}</pre><h2>Other Original Review Records</h2>{{EXTRA_RECORDS}}<h2>Original Report Source URLs</h2>{{SOURCE_URLS}}<h2 id="report-unresolved-links">Original Report Text</h2><p>HTTP(S) source URLs remain clickable. Unsupported local links and raw HTML are inert. The exact UTF-8 report text is retained below and in the embedded snapshot data.</p><details><summary>Original Report Markdown</summary><pre>{{RAW_REPORT}}</pre></details></section>
+<section class="panel report" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden><h2 class="page-title">Full Report</h2><p class="report-intro">{{REPORT_QUALIFICATION}} Report for {{NAME}} ({{TICKER}}), analysis date {{DATE}}. Original research wording and verification warnings are retained; HTML is escaped for safe display.</p><div class="rendered-report">{{FULL_REPORT}}</div></section>
+<footer>Option 2 · Local draft · Saved {{TICKER}} analysis · {{DATE}} · No live refresh</footer>
+</main>
+<script id="option2-data" type="application/json">{{DATA}}</script>
+<script>
+(()=>{
+const tabs=[...document.querySelectorAll('[role=tab]')],modes=['summary','financial','sources','report'];
+function select(index,focus=false){tabs.forEach((tab,i)=>{const selected=i===index;tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;document.getElementById(tab.getAttribute('aria-controls')).hidden=!selected});document.body.dataset.view=modes[index];if(focus)tabs[index].focus()}
+tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>select(i));tab.addEventListener('keydown',e=>{let n;if(e.key==='ArrowRight')n=(i+1)%tabs.length;if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;if(e.key==='Home')n=0;if(e.key==='End')n=tabs.length-1;if(n!==undefined){e.preventDefault();select(n,true)}})});
+const box=document.getElementById('saved-reports'),toggle=document.getElementById('saved-toggle');toggle.addEventListener('click',()=>{box.hidden=!box.hidden;toggle.setAttribute('aria-expanded',String(!box.hidden))});
+document.getElementById('report-search').addEventListener('input',e=>{box.hidden=false;toggle.setAttribute('aria-expanded','true');const entry=document.getElementById('saved-entry'),match=entry.textContent.toLowerCase().includes(e.target.value.trim().toLowerCase());entry.hidden=!match;document.getElementById('search-result').textContent=match?'1 saved run matches.':'No matching run in this snapshot.'});
+document.querySelectorAll('[data-source-jump]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();select(2);requestAnimationFrame(()=>document.getElementById(a.hash.slice(1)).scrollIntoView({block:'start'}))}));
+document.getElementById('download').addEventListener('click',()=>{const blob=new Blob(['<!doctype html>\n'+document.documentElement.outerHTML],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='option2-{{TICKER}}-{{DATE}}.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+})();
+</script>
+</body></html>

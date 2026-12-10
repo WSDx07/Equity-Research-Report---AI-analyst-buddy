@@ -1,0 +1,81 @@
+{
+  "ticker": "SNOW",
+  "company": "Snowflake Inc.",
+  "saved_analysis_timestamp": "2026-12-08T08:14:26.702317-05:00",
+  "requested_window_start": "2025-12-08",
+  "requested_last_session_date": "2026-12-07",
+  "retrieval_requests": [
+    {
+      "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/SNOW?period1=1765170000&period2=1796735666&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "started_at_utc": "2026-12-08T22:37:28.479402+00:00",
+      "timeout_seconds": 20,
+      "automatic_retries": 0,
+      "http_status": 200,
+      "final_url": "https://query1.finance.yahoo.com/v8/finance/chart/SNOW?period1=1765170000&period2=1796735666&interval=1d&events=div%2Csplits&includeAdjustedClose=true",
+      "content_type": "application/json;charset=utf-8",
+      "server_date": "Tue, 08 Dec 2026 22:37:28 GMT",
+      "completed_at_utc": "2026-12-08T22:37:28.787867+00:00",
+      "saved_response": "yahoo_snow_daily_raw_20261208.json",
+      "bytes": 27213,
+      "sha256": "d5da3cac63eace2487b49a72d17666410aa0957431b2bcc4410fcd1235933df6"
+    },
+    {
+      "source_url": "https://finance.yahoo.com/quote/SNOW/history/",
+      "started_at_utc": "2026-12-08T22:37:28.479402+00:00",
+      "timeout_seconds": 20,
+      "automatic_retries": 0,
+      "http_status": 200,
+      "final_url": "https://finance.yahoo.com/quote/SNOW/history/",
+      "content_type": "text/html; charset=utf-8",
+      "server_date": "Tue, 08 Dec 2026 22:37:28 GMT",
+      "completed_at_utc": "2026-12-08T22:37:29.120990+00:00",
+      "saved_response": "yahoo_snow_history_page_20261208.txt",
+      "bytes": 992304,
+      "sha256": "4674c7d2c9c09f1b2066c60e8d15c2fc4931860ba45d5e379ee64f34e24efbee"
+    },
+    {
+      "source_url": "https://www.zacks.com/stock/quote/SNOW",
+      "started_at_utc": "2026-12-08T22:37:28.485112+00:00",
+      "timeout_seconds": 20,
+      "automatic_retries": 0,
+      "http_status": 302,
+      "error": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound",
+      "content_type": "text/html",
+      "completed_at_utc": "2026-12-08T22:37:28.992442+00:00",
+      "saved_response": "zacks_snow_quote_20261208.txt",
+      "bytes": 122,
+      "sha256": "6cc120b593014e69127b195267e0f185fcb643aba49be1eb87c58f15fd1bdb10"
+    }
+  ],
+  "access_policy": "No automatic retries; no authentication, cookie harvesting, proxy rotation or access-control bypass.",
+  "schema_version": 1,
+  "cutoff_policy": "Use the saved run start timestamp as the conservative analysis cutoff, not today or a guessed run completion time. Cutoff is 08:14:26 EST before the 09:30 regular open; exclude all 2026-12-08 bars. Dates use America/New_York. UTC-5 conversion is used only for daily session dates, whose NYSE open timestamps remain on the same local date during DST.",
+  "source_definitions": {
+    "source_url": "https://finance.yahoo.com/quote/SNOW/history/",
+    "retrieved_at_utc": "2026-12-08T22:37:29.120990+00:00",
+    "saved_page": "yahoo_snow_history_page_20261208.txt",
+    "close_tooltip": "Close price adjusted for splits.",
+    "adjusted_close_tooltip": "Adjusted close price adjusted for splits and dividend and/or capital gain distributions."
+  },
+  "coverage": {
+    "first_session": "2025-12-08",
+    "last_session": "2026-12-07",
+    "observations": 251,
+    "requested_calendar_window": "2025-12-08 through completed sessions before 2026-12-08T08:14:26.702317-05:00",
+    "completeness": "All 251 returned non-null daily closes are included. No independent exchange-calendar completeness audit was performed. No missing session values are invented.",
+    "excluded_daily_bars": []
+  },
+  "post_cutoff_metadata_exclusion": "Raw API metadata and public history page were retrieved after analysis and can contain a 2026-12-08 quote/current market time. Those fields and page quotes are not used as analysis prices. Only filtered timestamp/quote.close arrays supply the chart.",
+  "adjustment_revision_limit": "This is historical data retrieved on 2026-12-08 after the analysis timestamp, not a timestamp-frozen vendor archive. Provider revisions or retrospective adjustments cannot be ruled out. No split/dividend events were returned in this requested window. Close equals Adj Close for all returned observations; that is within-provider consistency, not independent agreement.",
+  "display_rounding": "Preserve raw floating-point values; round to two USD decimals with Decimal ROUND_HALF_UP for chart/card/CSV close_usd.",
+  "normalised_data_json": "snow_daily_closes_yahoo_20251208_20261207.json",
+  "normalised_data_csv": "snow_daily_closes_yahoo_20251208_20261207.csv",
+  "independent_comparison_file": "snow_yahoo_zacks_comparison_20261208.json",
+  "independent_check_status": "unavailable",
+  "pre_enhancement_index_sha256": "964793af6f46a64fae2f3f6c622e4791378722defe69c26b7ea4251d5c0f8deb",
+  "artifact_sha256": {
+    "snow_daily_closes_yahoo_20251208_20261207.csv": "b3e0b69b459e6aea4c1ec8876aa0bce07335ca6fe9a82f228354810a0e594335",
+    "snow_daily_closes_yahoo_20251208_20261207.json": "42af22accf73b20080a5f2044d620144b44fb0d349d6237f54e323144b3d6b5b",
+    "snow_yahoo_zacks_comparison_20261208.json": "dc23bc89c7744832546becbff7ba7d3efcc4bbe1fe2675ad391feb9c7c5cc85b"
+  }
+}

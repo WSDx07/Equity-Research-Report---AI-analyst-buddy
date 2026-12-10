@@ -1,0 +1,74 @@
+{
+  "scope": "Summary display only; original evidence and 117 verifier entries unchanged",
+  "updated": "2026-12-09",
+  "company": "Snowflake Inc.",
+  "ticker": "SNOW",
+  "analysis_cutoff": "2026-12-08T08:14:26.702317-05:00",
+  "sources": [
+    "data_completeness_saved_statement_excerpts.json (10-K filed2026-03-20; 10-Q filed2026-12-04)",
+    "data_completeness_field_checks.json",
+    "yahoo_snow_history_page_20261208.txt",
+    "yahoo_reported_market_cap_selection.json"
+  ],
+  "revenue_ttm": {
+    "period": "2025-11-01/2026-10-31",
+    "currency": "USD",
+    "input_units": "thousands",
+    "formula": "4683946 + 4673119 - 3399952 = 5957113",
+    "display": "$5,957.1 million",
+    "source_lines": [
+      "10-K1296-1299",
+      "10-Q197-201"
+    ],
+    "prior_ttm": "Unavailable: matching prior YTD not established"
+  },
+  "pe": {
+    "trailingPE": "absent",
+    "trailingEps": "absent",
+    "forwardPE": 94.82934,
+    "forward_pe_used": false,
+    "selection": "Not Meaningful",
+    "ttm_income_formula_usd_thousands": "-1331616 + (-716080) - (-1022066) = -1025630",
+    "source_lines": [
+      "10-K1315",
+      "10-Q217"
+    ]
+  },
+  "dividend": {
+    "display": "No Dividend",
+    "source": "10-Q2017-2018; future payments at board discretion"
+  },
+  "market_cap": {
+    "raw_usd": 106247331840,
+    "formula": "raw / 1e9, one decimal",
+    "display": "$106.2B",
+    "quote_time_utc": "2026-12-08T21:00:03+00:00",
+    "after_analysis_cutoff": true
+  },
+  "quarterly_growth": {
+    "formula": "(1735375 -1212909)/1212909*100",
+    "display": "43.1%",
+    "period": "Q3 FY2027 vs Q3 FY2026",
+    "source": "10-Q201"
+  },
+  "snapshot": {
+    "release_date": "2026-12-02",
+    "quarterly": [
+      "GAAP diluted EPS",
+      "Operating margin",
+      "Operating cash flow"
+    ],
+    "units_and_rounding": "USD millions:1 decimal; EPS USD/share:2 decimals; % and pp:1 decimal",
+    "calculations": "See embedded Summary Display Notes in Sources & Verification"
+  },
+  "analyst_commentary": {
+    "search_scope": [
+      "draft JSON records",
+      "selected team/*output.json",
+      "README source inventory"
+    ],
+    "suitable_lseg_argus_commentary_found": false,
+    "selection": "Existing sourced paraphrases retained"
+  },
+  "external_requests": 0
+}
