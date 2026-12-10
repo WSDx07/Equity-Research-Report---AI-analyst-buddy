@@ -119,7 +119,7 @@ class Option2Tests(unittest.TestCase):
             eps = {"basis": "GAAP diluted", "price_basis": "split-adjusted close", "unit": "USD/share", "value": -2, "start": "2025-11-01", "end": "2026-10-31", "filed": "2026-11-15", "source_url": "https://example.com/earnings"}
             self.evidence(root, prices=prices, trailing_eps=eps)
             page, provenance = renderer.build_html(renderer.SavedRun(root))
-            self.assertIn("(50.0×)", page)
+            self.assertIn("(50.00x)", page)
             self.assertIn("GAAP Loss", page)
             self.assertEqual(provenance["market_selection"]["pe"]["value"], "-50")
             eps["basis"] = "adjusted forward"

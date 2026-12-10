@@ -33,3 +33,25 @@ body[data-view="summary"] .summary-gaap-loss{display:block;font-size:clamp(17px,
 .rendered-report p,.rendered-report li{font-size:18px;line-height:1.4;overflow-wrap:anywhere}.rendered-report table{width:100%;border-collapse:collapse}.rendered-report td,.rendered-report th{padding:8px;border-bottom:1px solid #bdc8da}.rendered-report th{background:#dfe7f2}
 #panel-2 details{margin:12px 0;border:1px solid #bdc8da;padding:10px}#panel-2 summary{cursor:pointer;font-weight:bold}.metric .no-dividend{color:#535962}
 @media(max-width:800px){.missing-chart{min-height:220px}.rendered-report p,.rendered-report li{font-size:16px}}
+
+/* Sourced cases retain the blueprint columns without long provenance text. */
+.case-source{font-size:12px;white-space:nowrap}.news-description{margin:4px 0;font-size:15px}.summary-card{min-width:0}.chart-close{flex-wrap:wrap}
+
+.metric strong.market-cap{font-size:clamp(20px,2.2vw,32px);white-space:nowrap}.statement-table td:first-child{width:60%}.statement-period{font-size:14px;color:#465164}.financial-tables .statement-table{font-size:15px}
+
+.financial-tables td small,.financial-tables th small{display:block;font-size:11px;color:#465164}.financial-tables h2{margin-top:20px}.financial-tables .table-wrap{max-width:100%}
+
+/* Shared header: consistent centered labels, values and observation dates. */
+.metric{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}.metric .label,.metric strong,.metric small{width:100%;text-align:center}.metric .label{min-height:34px}.metric strong{margin:6px 0}.metric small{line-height:1.35}.metric{min-width:0}
+
+/* Summary-only metric simplification; full evidence stays in embedded Sources. */
+body[data-view="summary"] .metric small{display:none}
+body[data-view="summary"] .metric strong{font-size:32px!important;font-weight:700;line-height:1.2;color:#111;white-space:nowrap;text-align:center}
+body[data-view="summary"] .metric strong.growth{color:#008719}
+body[data-view="summary"] .metric strong.no-dividend{color:#535962;white-space:normal}
+body[data-view="summary"] .metric .label{min-height:34px;text-align:center}
+body[data-view="summary"] .metric{justify-content:flex-start}
+@media(max-width:800px){body[data-view="summary"] .metric strong{font-size:29px!important}}
+
+/* Summary cutoff/worksheet details remain in Sources and embedded provenance. */
+body[data-view="summary"] .metric-note{display:none}

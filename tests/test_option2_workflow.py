@@ -39,7 +39,7 @@ class WorkflowRegressionTests(unittest.TestCase):
         news = view.saved_news(run, {})
         self.assertIn("Saved company article", [n["title"] for n in news])
         arguments = view.analyst_arguments(run)
-        self.assertIn(run.advisor["risks"][0], arguments)
+        self.assertIn("Azure faces diverse competition", arguments)  # Cited filing risk, not a positive growth claim.
         self.assertIn('href="#analyst-evidence"', arguments)
 
     def test_sec_cache_reuses_response_and_stops_restricted_host(self):
@@ -75,6 +75,13 @@ class WorkflowRegressionTests(unittest.TestCase):
         self.assertEqual(result["quarter"]["ytd_months"], 3)
         self.assertEqual(result["revenue_ttm_prior"]["value"], "320")
         self.assertEqual(result["dividend"]["status"], "payer")
+
+    def test_saved_msft_statements_preserve_comparative_periods_and_signs(self):
+        run = view.SavedRun(MSFT)
+        html = view.statement_sections(run)
+        for text in ["Income Statement", "Balance Sheet", "Statement of Cash Flows", "September 30", "June 30", "2025", "Total assets", "Net cash from operations", "58,000.0", "45,057.0", "($39,367.0)"]:
+            self.assertIn(text, html)
+        self.assertIn("Flows cover the stated duration", html)
 
     def test_missing_q4_eps_is_not_annual_minus_ytd_or_forward(self):
         raw, run = self.synthetic_raw()

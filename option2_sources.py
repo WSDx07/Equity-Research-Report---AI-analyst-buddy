@@ -295,6 +295,18 @@ def supplement(run_folder, folder, *, allow_partial=False, offline=False, output
                 rate = number(quote.get("dividendRate"))
                 if rate is not None and rate >= 0:
                     evidence["dividend"] = {"status": "payer" if rate > 0 else "zero_rate", "annual_rate": str(rate), "date": quoted.date().isoformat(), "quote_time": quoted.isoformat(), "source_url": f"https://finance.yahoo.com/quote/{run.ticker}/", "evidence_text": "Yahoo indicated annual dividendRate; zero is not a confirmed nonpayer policy"}
+            indicated = number(quote.get("dividendYield"))
+            if evidence.get("dividend", {}).get("status") == "payer" and indicated is not None and 0 <= indicated <= 100:
+                evidence["dividend"].update(indicated_yield_percent=str(indicated), yield_field="dividendYield", yield_definition="Yahoo indicated annual dividend yield, percentage units; not trailingAnnualDividendYield")
+            trailing = number(quote.get("trailingPE"))
+            if trailing is not None and trailing != 0 and isinstance(stamp, (int, float)):
+                evidence["provider_trailing_pe"] = {"value": str(trailing), "provider": "Yahoo Finance", "field": "trailingPE", "retrieval_date": "Saved session date; exact quote retrieval timestamp not retained", "ticker": run.ticker, "date": quoted.date().isoformat(), "quote_time": quoted.isoformat(), "source_url": f"https://finance.yahoo.com/quote/{run.ticker}/", "definition": "Provider-reported trailing P/E; GAAP/adjustment basis and precise trailing period not independently established. Not forwardPE and not independently verified."}
+            evidence["source_selections"]["price_fields"] = {"quote_time": evidence.get("market_cap", {}).get("quote_time"), "current_regular_price": quote.get("regularMarketPrice"), "previous_session_close": quote.get("regularMarketPreviousClose"), "currentPrice": quote.get("currentPrice"), "policy": "Current/regular price and previous-session close are distinct. Display uses eligible dated history close; quote previousClose is not silently substituted."}
+            eps_fields = {key: quote.get(key) for key in ("trailingEps", "epsTrailingTwelveMonths")}
+            usable = [(key, number(value)) for key, value in eps_fields.items() if number(value) is not None]
+            if usable and isinstance(stamp, (int, float)):
+                field, eps = usable[0]
+                evidence["provider_trailing_eps"] = {"value": str(eps), "provider": "Yahoo Finance", "field": field, "cached_fields": eps_fields, "ticker": run.ticker, "currency": "USD", "date": quoted.date().isoformat(), "quote_time": quoted.isoformat(), "source_url": f"https://finance.yahoo.com/quote/{run.ticker}/", "retrieval_date": "Saved session date; exact retrieval timestamp not retained", "definition": "Provider-reported trailing EPS in USD/share; GAAP/adjustment basis and exact earnings periods not independently established. Not forward EPS and not derived from price/P/E.", "field_disagreement": len({value for key, value in usable}) > 1}
             evidence["source_selections"]["Yahoo_PE_fields"] = {k: quote.get(k) for k in ["trailingPE", "trailingEps", "forwardPE", "forwardEps", "mostRecentQuarter", "regularMarketTime"]}
             evidence["source_selections"]["PE_policy"] = "Forward/adjusted PE is not used under trailing GAAP. Prefer dated close divided by sum of four compatible SEC GAAP diluted EPS quarters. Quote PE uses a potentially different price timestamp."
     close_date = max((iso(r["date"]) for r in evidence.get("prices", {}).get("observations", []) if iso(r["date"]) <= run.as_of), default=None)
@@ -322,6 +334,10 @@ def supplement(run_folder, folder, *, allow_partial=False, offline=False, output
         evidence["source_selections"]["SEC_companyfacts"] = record
     else:
         evidence["limitations"].append("Original desk did not retain a successful companyfacts response; no supplemental repeat lookup was made.")
+    from option2_news import collect_news
+    news, audit = collect_news(run, folder, offline=offline)
+    evidence["news"] = news
+    evidence["source_selections"]["company_news"] = audit
     evidence["source_selections"]["offline_recovery"] = offline
     save(output_folder/"option2_evidence.json", evidence)
     return output_folder/"option2_evidence.json"

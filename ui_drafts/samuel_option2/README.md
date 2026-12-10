@@ -1,3 +1,19 @@
+> **EXPERIMENTAL — NOT FOR SUBMISSION**
+
+## Checkpoint: December 10, 2026
+
+Open `ui_drafts/samuel_option2/shareable/index.html` from the repository root in your browser. This self-contained, sanitized MSFT snapshot needs no run files or network service. The sibling `ui_drafts/samuel_option2/index.html` remains the original static SNOW design reference. This snapshot is for teammate review and contributions only; merging requires team agreement.
+
+Current features: four Summary panels; centered price, compact market cap, provider P/E and EPS, indicated dividend yield; three saved news announcements; sourced bull/bear cases; consolidated statements and annual/quarter comparisons; full report and original verification ledger. Sources retains dates, field definitions and calculation qualifications.
+
+MSFT completed through resumed recovery. A fresh uninterrupted live pass remains unproven. Worksheet valuation remains not computed: the reader did not establish depreciation or diluted shares, and debt covenants remain unknown. All 63 verifier findings are retained, including 16 Unsupported. Provider-reported Yahoo trailing P/E/EPS are not independently verified GAAP calculations; the independent trailing calculation still lacks June-quarter EPS.
+
+There is no browser ticker submission wired to Option 2. The opt-in command is `python -X utf8 -B option2_run.py MSFT --env <existing-settings-file>` using the project's existing environment. Opening this HTML is instant saved-report viewing; that command starts a fresh desk analysis and may incur provider usage. Do not start it merely to inspect this checkpoint.
+
+Checkpoint checks: all 20 focused renderer/workflow tests passed, including the statement regression. The stale P/E format and saved-risk fixture assertions were updated; financial safeguards remain covered. Shareable preview dependencies, anchors, metrics and exact verifier records were checked. News collection is bounded but not proven in a fresh live pass; source restrictions, missing publication metadata and unavailable issuer website mapping can cause shortfalls. Statement extraction supports bounded saved layouts and reports gaps rather than claiming full filing coverage.
+
+Smallest next integration step: add an explicit opt-in Option 2 action to the existing browser ticker/run UI, invoke the wrapper and expose its output/status. Then validate one uninterrupted run when authorized; no new browser UI rebuild is required.
+
 > **EXPERIMENTAL OPTION 2 ? NOT FOR SUBMISSION**
 > Static SNOW design reference only. Not integrated into the team application. Live ticker workflow and generated reports remain experimental; the MSFT preview is excluded from this package. Some source evidence is available only through public links.
 

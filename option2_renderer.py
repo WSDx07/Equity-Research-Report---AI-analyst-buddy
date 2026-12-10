@@ -12,7 +12,7 @@ import json
 import re
 import sys
 from datetime import date, datetime, timedelta
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -120,9 +120,26 @@ def fmt(value, decimals=1, prefix="", suffix=""):
     return f"({absolute})" if value < 0 else absolute
 
 
+def compact_market_cap(value):
+    value = number(value)
+    if value is None:
+        return MISSING
+    for scale, suffix in [(12, "T"), (9, "B"), (6, "M")]:
+        if abs(value) >= Decimal(10)**scale:
+            return fmt(value / Decimal(10)**scale, 2, "$", suffix)
+    return fmt(value, 2, "$")
+
+
+def pe_multiple(value):
+    value = number(value)
+    if value is None:
+        return MISSING
+    return fmt(value.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP), 2, suffix="x")
+
+
 def money(value, millions=True, eps=False):
     value = number(value)
-    return fmt(value / (Decimal(10) ** 6) if value is not None and millions and not eps else value, 2 if eps else 1, "$")
+    return fmt(value / (Decimal(10) ** 6) if value is not None and millions and not eps else value, 2 if eps or not millions else 1, "$")
 
 
 def table(headers, rows, cls=""):
@@ -468,6 +485,12 @@ def saved_market(run, evidence):
         pe = number(close["close_usd"])/value if value != 0 else None
         market["pe"] = {"value": str(pe) if pe is not None else None, "qualification": "GAAP Loss" if value < 0 else "Zero GAAP TTM EPS" if value == 0 else "GAAP TTM · "+eps["end"], "price_date": close["date"], "eps": eps}
         run.calculation("trailing_gaap_pe", pe, "dated close / GAAP diluted trailing12-month EPS; zero earnings has no finite ratio", [close["close_usd"], str(value)], [eps["start"], eps["end"]], [close, eps])
+    provider = evidence.get("provider_trailing_pe", {})
+    if provider.get("ticker") == run.ticker and provider.get("field") == "trailingPE" and eligible_record(run, provider) and known_quote(provider) and number(provider.get("value")) not in {None, Decimal(0)}:
+        market["provider_pe"] = provider
+    provider_eps = evidence.get("provider_trailing_eps", {})
+    if provider_eps.get("ticker") == run.ticker and provider_eps.get("currency") == "USD" and provider_eps.get("field") in {"trailingEps", "epsTrailingTwelveMonths"} and eligible_record(run, provider_eps) and known_quote(provider_eps) and number(provider_eps.get("value")) is not None:
+        market["provider_eps"] = provider_eps
     return market
 
 
@@ -486,6 +509,11 @@ def saved_news(run, evidence):
     for doc in run.documents:
         if doc["form"] == "EX-99.1" and doc["text"]:
             result.append({"date": doc["filed"], "title": f"{run.name}: Saved Earnings Release", "source_url": doc["url"], "publisher": run.name, "category": "Earnings", "label": "Issuer filing"})
+    for item in result:
+        if item.get("label") == "Issuer filing" and not item.get("summary"):
+            claim = next((c for c in run.research.get("claims", []) if c.get("document") == "EX-99.1" and "revenue" in c.get("claim", "").lower() and c.get("quote")), None)
+            if claim:
+                item["summary"] = claim["claim"]
     return sorted(result, key=lambda x: x["date"], reverse=True)
 
 
@@ -517,6 +545,77 @@ def financial_table(run):
     return table(["Measure", "Current Saved Period", "Prior Saved Period", "Units"], rows)
 
 
+def statement_sections(run):
+    """Render saved statement bodies; use tables only for reliable two-column layouts."""
+    definitions = [("Income Statement / Statement of Operations", ["INCOME STATEMENTS", "CONSOLIDATED STATEMENTS OF OPERATIONS", "CONSOLIDATED STATEMENTS OF INCOME"]), ("Balance Sheet", ["BALANCE SHEETS", "CONSOLIDATED BALANCE SHEETS"]), ("Statement of Cash Flows", ["CASH FLOWS STATEMENTS", "CONSOLIDATED STATEMENTS OF CASH FLOWS"])]
+    output = []
+    for title, headings in definitions:
+        chosen = None
+        for doc in sorted(run.documents, key=lambda d: (d["form"] != "10-Q", d["filed"]), reverse=False):
+            if doc["form"] not in {"10-Q", "10-K"}:
+                continue
+            lines = (doc.get("text") or "").splitlines()
+            start = next((i for i,l in enumerate(lines) if l.strip().upper() in headings), None)
+            if start is None:
+                continue
+            end = next((i for i in range(start+1,len(lines)) if "Refer to accompanying notes" in lines[i] or "See accompanying notes" in lines[i]), None)
+            if end is None or end-start > 650:
+                continue
+            body = [x.strip() for x in lines[start+1:end] if x.strip()]
+            chosen = doc, body
+            break
+        output.append('<h2>'+esc(title)+'</h2>')
+        if not chosen:
+            output.append('<p>No reliably bounded saved statement body found. See source filings; no completeness claimed.</p>')
+            continue
+        doc, body = chosen
+        output.append('<p class="period-note">'+link(doc['url'], doc['form']+' filed '+doc['filed'])+' - Saved consolidated statement (unaudited if marked below). Notes remain in the filing.</p>')
+        # Retain reported captions, units and dates verbatim above the first row.
+        first = next((i for i,l in enumerate(body) if l in {"Revenue:","Assets","Operations"}), None)
+        if first is None:
+            output.append('<pre>'+esc('\n'.join(body))+'</pre>')
+            continue
+        header, body = body[:first], body[first:]
+        output.append('<p class="statement-period">'+esc(' / '.join(header))+'</p>')
+        if title == "Statement of Cash Flows":
+            output.append('<p class="period-note">Flows cover the stated duration, not a balance-sheet date. Three months are also fiscal YTD only when this is the first fiscal quarter.</p>')
+        rows=[]; i=0; share_rows=False; eps_rows=False
+        while i < len(body):
+            label=body[i];i+=1
+            if label == '$' or label == ')':
+                continue
+            values=[]
+            while i<len(body):
+                token=body[i]
+                if token in {'$',')'}: i+=1;continue
+                if not re.fullmatch(r'\(?-?[\d,]+(?:\.\d+)?\)?|[\u2014\u2013-]',token):break
+                negative=token.startswith('(') or token.startswith('-')
+                n=number(token.strip('()').lstrip('-'))
+                values.append(-n if n is not None and negative else n);i+=1
+            if 'Weighted average shares' in label:share_rows=True;eps_rows=False
+            if 'Earnings per share' in label:eps_rows=True
+            if len(values)==2:
+                cells=[fmt(v,2 if eps_rows else 1,'' if share_rows else '$') for v in values]
+                rows.append([esc(label),*cells])
+            elif not values:
+                rows.append(['<strong>'+esc(label)+'</strong>','',''])
+            else:
+                # Preserve ambiguous rows rather than silently dropping columns.
+                rows.append([esc(label),esc(' / '.join(str(v) for v in values)), 'Column mapping not established'])
+        years = [v for v in header if re.fullmatch(r"20\d{2}",v)]
+        captions = [v for v in header if re.search(r"January|February|March|April|May|June|July|August|September|October|November|December",v)]
+        if len(years)==2 and captions:
+            columns = [(captions[min(i,len(captions)-1)]+' '+years[i]) for i in range(2)]
+        else:
+            columns = ['First Reported Column', 'Comparative Column']
+        output.append(table(['Reported Line Item', *[esc(c) for c in columns]], rows, 'statement-table'))
+        run.notes.append(title+': saved '+doc['form']+' statement body rendered; original captions/units retained. Accompanying notes remain in source filing.')
+    flags=run.read_json('team/financial_flags.json')
+    output.append('<h2>Financial Flags</h2>')
+    output.append('<pre>'+esc(json.dumps(flags,ensure_ascii=False,indent=2))+'</pre>' if flags else '<p>No separate financial-flags record saved. Original verifier findings remain in Sources &amp; Verification.</p>')
+    return ''.join(output)
+
+
 def plot_chart(market):
     rows = market["prices"]
     if len(rows) < 2:
@@ -535,7 +634,7 @@ def plot_chart(market):
         d = dates[0]+timedelta(days=round((dates[-1]-dates[0]).days*i/4))
         anchor = "end" if i == 4 else "middle"
         ticks.append(f'<text x="{x(d):.3f}" y="308" text-anchor="{anchor}">{esc(d.isoformat())}</text>')
-    return ('<svg class="price-chart" viewBox="0 0 984 352" role="img" aria-label="Dated closing prices"><g font-family="Arial, sans-serif" font-size="17" fill="#334155">'+grid+''.join(ticks)+'</g><polygon points="68,280 '+points+' 968,280" fill="#d7e5ff"/><polyline id="close-line" points="'+points+'" fill="none" stroke="#184bc3" stroke-width="3" stroke-linejoin="round"/><circle cx="968" cy="'+f'{y(values[-1]):.3f}'+'" r="4" fill="#184bc3"/><text x="68" y="344" font-size="17" fill="#4b5563">USD/share · '+esc(market["basis"])+'</text></svg>')
+    return ('<svg class="price-chart" viewBox="0 0 984 352" role="img" aria-label="Dated closing prices"><g font-family="Arial, sans-serif" font-size="17" fill="#334155">'+grid+''.join(ticks)+'</g><polygon points="68,280 '+points+' 968,280" fill="#d7e5ff"/><polyline id="close-line" points="'+points+'" fill="none" stroke="#184bc3" stroke-width="3" stroke-linejoin="round"/><circle cx="968" cy="'+f'{y(values[-1]):.3f}'+'" r="4" fill="#184bc3"/><text x="68" y="344" font-size="17" fill="#4b5563">Per share · '+esc(market["basis"])+'</text></svg>')
 
 
 def snapshot(run, quarter, ttm, prior_ttm=None):
@@ -551,7 +650,7 @@ def snapshot(run, quarter, ttm, prior_ttm=None):
     cf, cf_prior = (quarter.get("cash_flow"), quarter.get("cash_flow_prior")) if quarter else (None, None)
     ttm_change = (ttm-prior_ttm)/prior_ttm*100 if ttm is not None and prior_ttm is not None and prior_ttm > 0 else None
     cf_change = (cf-cf_prior)/cf_prior*100 if cf is not None and cf_prior is not None and cf_prior > 0 else None
-    rows = [["Revenue (TTM)", money(ttm), money(prior_ttm), fmt(ttm_change, suffix="%") if ttm_change is not None else "—"], ["GAAP Diluted EPS<small>Quarter</small>", money(eps, eps=True), money(eps_prior, eps=True), money(eps-eps_prior, eps=True) if eps is not None and eps_prior is not None else "—"], ["Operating Margin<small>Quarter</small>", fmt(margin, suffix="%"), fmt(margin_prior, suffix="%"), fmt(margin-margin_prior, suffix=" pp") if margin is not None and margin_prior is not None else "—"], ["Operating Cash Flow<small>Quarter</small>", money(cf), money(cf_prior), fmt(cf_change, suffix="%") if cf_change is not None else "—"]]
+    rows = [["Revenue (TTM)", money(ttm), money(prior_ttm), fmt(ttm_change, suffix="%") if ttm_change is not None else "—"], ["GAAP Diluted EPS<small>Quarter</small>", money(eps, eps=True), money(eps_prior, eps=True), money(eps-eps_prior, eps=True) if eps is not None and eps_prior is not None else "—"], ["Operating Margin<small>Quarter</small>", fmt(margin, suffix="%"), fmt(margin_prior, suffix="%"), "—"], ["Operating Cash Flow<small>Quarter</small>", money(cf), money(cf_prior), fmt(cf_change, suffix="%") if cf_change is not None else "—"]]
     if prior_ttm is None:
         run.notes.append("Prior TTM revenue is unavailable without matching prior TTM evidence; no quarter is used as a TTM comparator.")
     if cf is None:
@@ -574,18 +673,38 @@ def verification_table(run):
 
 
 def analyst_arguments(run):
-    claims = run.research.get("claims", [])
-    bulls = [c for c in claims if re.search(r"bull|market positioning", str(c.get("section", "")), re.I)]
-    bears = [c for c in claims if re.search(r"bear|risk", str(c.get("section", "")), re.I)]
-    if not bears:
-        bears = [{"claim": x, "source": "Saved advisor risk judgment"} for x in run.advisor.get("risks", [])]
-    if not bears:
-        bears = [{"claim": x, "source": "Saved report risk judgment"} for x in re.findall(r"^- Risk:\s*(.+)$", run.report, re.M)]
+    # Only exact saved filing anchors qualify; categories keep repeated developments out.
+    supported=[]
+    for claim in run.research.get("claims", []):
+        doc=next((d for d in run.documents if d["form"] == claim.get("document")), None)
+        line=claim.get("line"); quote=claim.get("quote", "")
+        lines=(doc.get("text") or "").splitlines() if doc else []
+        if isinstance(line,int) and 0 < line <= len(lines) and quote and quote in lines[line-1]:
+            supported.append((claim,doc))
+    risk=lambda c: bool(re.search(r"risk|competition|constraints|uncertainty", str(c.get("claim", "")), re.I))
+    def select(bear):
+        chosen=[];seen=set()
+        patterns = [r"competition",r"strategy.*investment|investment.*risk",r"supply.chain|capacity|infrastructure"] if bear else [r"performance obligation|backlog",r"cloud revenue|azure revenue",r"integration|market position|product"]
+        for pattern in patterns:
+            match=next(((c,d) for c,d in supported if risk(c)==bear and (bear or re.search(r"bull|market positioning|growth", c.get("section", ""), re.I)) and re.search(pattern,c.get("claim", "")+' '+c.get("quote", ""),re.I) and c.get("quote") not in seen),None)
+            if match:
+                chosen.append(match);seen.add(match[0]["quote"])
+        for c,d in supported:
+            if len(chosen)>=3:break
+            if risk(c)==bear and (bear or re.search(r'bull|market positioning|growth', c.get('section',''),re.I)) and c['quote'] not in seen and not any(c['line']==x[0]['line'] for x in chosen):
+                chosen.append((c,d));seen.add(c['quote'])
+        return chosen[:3]
     def items(group):
-        if not group:
-            return '<p class="brief-footnote">No separate sourced case saved. See Full Report.</p>'
-        return '<ul>'+''.join('<li>'+esc(c.get("claim", ""))+'</li>' for c in group[:2])+'</ul>'
-    return '<div class="arguments-grid"><div class="bull"><h3>Bulls Say</h3>'+items(bulls)+'</div><div class="bear"><h3>Bears Say</h3>'+items(bears)+'</div></div><p class="brief-footnote">Saved analyst views · <a href="#analyst-evidence" data-source-jump>Sources &amp; Verification</a></p>'
+        html='<ul>'
+        for c,d in group:
+            text=re.sub(r'^(?:Management statement|Management.reported|Management.disclosed|Risk factor|Quarterly)\s*[-\u2013\u2014]?\s*', '', c.get('claim',''), flags=re.I)
+            html+='<li>'+esc(text[:1].upper()+text[1:])+' '+link(d['url'],d['form']+' L'+str(c['line']))+'</li>'
+        html+='</ul>'
+        if len(group)<3:html+='<p class="brief-footnote">Only '+str(len(group))+' distinct filing-supported points saved.</p>'
+        return html
+    bulls,bears=select(False),select(True)
+    run.calculations.append({'key':'summary_bull_bear_selection','basis':'Exact saved quote and line match; distinct topics preferred; issuer facts/risks, not external analyst quotations','bulls':[c for c,d in bulls],'bears':[c for c,d in bears]})
+    return '<div class="arguments-grid"><div class="bull"><h3>Bulls Say</h3>'+items(bulls)+'</div><div class="bear"><h3>Bears Say</h3>'+items(bears)+'</div></div><p class="brief-footnote">Saved issuer evidence selected for each case. <a href="#analyst-evidence" data-source-jump>References</a></p>'
 
 
 def build_html(run, evidence=None):
@@ -631,7 +750,7 @@ def build_html(run, evidence=None):
     cap = market["market_cap"]
     pe = market["pe"]
     if not pe:
-        run.notes.append("Trailing P/E unavailable: no compatible directly sourced GAAP diluted TTM EPS and dated price pair. Annual or YTD EPS and net income are not substituted; forward P/E is not relabeled.")
+        run.notes.append("Independent GAAP trailing P/E calculation unavailable: no compatible directly sourced GAAP diluted TTM EPS and dated price pair. Annual or YTD EPS and net income are not substituted; forward P/E is not relabeled.")
     if not cap:
         run.notes.append("Market cap unavailable: no compatible dated provider observation. Shares are not multiplied by a differently dated price.")
     if not market["dividend"]:
@@ -648,20 +767,34 @@ def build_html(run, evidence=None):
     def metric(label, value, note, cls=""):
         metrics.append('<article class="metric"><span class="label">'+label+'</span><strong class="'+cls+'">'+value+'</strong><small>'+esc(note)+'</small></article>')
     metric("LAST CLOSE", money(close["close_usd"], millions=False) if close else MISSING, "Close · "+close["date"] if close else "No compatible saved close", "" if close else "unavailable")
-    metric("MARKET CAP", fmt(number(cap["value"])/Decimal(10)**9, prefix="$", suffix="B") if cap else MISSING, "Observed · "+cap["date"] if cap else "Dated observation missing", "market-cap" if cap else "unavailable")
-    metric("TRAILING GAAP P/E", (fmt(pe["value"], suffix="×") if pe["value"] is not None else "N/A — Zero EPS") if pe else MISSING, pe["qualification"]+" · Price "+pe["price_date"] if pe else "Compatible trailing EPS/price missing", "unavailable")
-    metric("QUARTERLY REVENUE GROWTH", fmt(growth, suffix="%"), "Quarter Ended "+quarter["end"]+" · YoY" if quarter else "Quarter period unavailable", "growth" if growth is not None and growth >= 0 else "unavailable")
+    metric("MARKET CAP", compact_market_cap(cap["value"]) if cap else MISSING, "Observed · "+cap["date"] if cap else "Dated observation missing", "market-cap" if cap else "unavailable")
+    provider_pe = market.get("provider_pe")
+    metric("P/E (TTM)", pe_multiple(provider_pe["value"]) if provider_pe else (pe_multiple(pe["value"]) if pe and pe["value"] is not None else MISSING), "Yahoo Finance | "+provider_pe["date"] if provider_pe else "GAAP calculation" if pe else "Compatible trailing P/E missing", "" if provider_pe or pe else "unavailable")
+    # The existing GAAP trailing calculation validates basis, period, filing and price dates.
+    provider_eps = market.get("provider_eps")
+    trailing_eps = provider_eps or (pe.get("eps") if pe else None)
+    eps_ttm = number(trailing_eps.get("value")) if trailing_eps else None
+    metric("EPS (TTM)", money(eps_ttm, eps=True) if eps_ttm is not None else "N/A", "Yahoo provider-reported | "+provider_eps["date"] if provider_eps else "GAAP diluted TTM | "+trailing_eps["end"] if trailing_eps else "Compatible trailing EPS unavailable", "")
+    if eps_ttm is None:
+        run.notes.append("EPS (TTM) unavailable: no compatible provider trailing EPS or independently supported GAAP trailing EPS. Annual, quarterly and forward EPS are not substituted.")
     dividend = market["dividend"]
     div_text = {"confirmed_nonpayer": "No Dividend", "payer": "Dividend Payer", "zero_rate": "$0.00 Indicated"}.get(dividend.get("status"), MISSING) if dividend else MISSING
-    metric("DIVIDEND", div_text, "Evidence · "+dividend["date"] if dividend else "Yield/status not established", "no-dividend unavailable")
+    yield_value = number(dividend.get("indicated_yield_percent")) if dividend else None
+    if dividend and dividend.get("status") == "payer" and yield_value is not None:
+        div_text = fmt(yield_value, 2, suffix="%")
+    metric("DIVIDEND YIELD", div_text, "Evidence · "+dividend["date"] if dividend else "Yield/status not established", "growth" if dividend and dividend.get("status") == "payer" and yield_value is not None else "no-dividend unavailable")
     chart_label = ('<p class="chart-close"><strong>'+money(close["close_usd"], millions=False)+'</strong><span>Close · '+esc(close["date"])+'</span></p>') if close else ''
-    news_html = ''.join('<article class="news-item"><span class="news-category">'+esc(item.get("category", "Company"))+'</span><div><h3>'+link(item["source_url"], item["title"])+'</h3><p class="news-meta">'+esc(item.get("publisher", "Saved source"))+' · '+esc(item["date"])+' · '+esc(item.get("label", "Saved evidence"))+'</p></div></article>' for item in news[:3])
+    news_html = ''.join('<article class="news-item"><span class="news-category">'+esc(item.get("category", "Company"))+'</span><div><h3>'+link(item["source_url"], item["title"])+'</h3><p class="news-meta">'+esc(item.get("publisher", "Saved source"))+' · '+esc(item["date"])+' · '+esc(item.get("label", "Saved evidence"))+'</p>'+('<p class="news-description">'+esc(item.get('summary') or item.get('description'))+'</p>' if item.get('summary') or item.get('description') else '')+'</div></article>' for item in news[:3])
     if not news_html:
         news_html = '<p class="brief-footnote">No eligible dated company news was saved for this run.</p>'
     source_links = ' · '.join(link(d["url"], d["form"]) for d in run.documents if d["form"] in {"10-Q", "8-K", "EX-99.1"}) or MISSING
     snapshot_html = snapshot(run, quarter, ttm, prior_ttm)
-    annual_html = financial_table(run)
+    arguments_html = analyst_arguments(run)
+    annual_html = financial_table(run) + '<h2>Latest Quarter and TTM Comparison</h2>' + snapshot_html + statement_sections(run)
     risk_lines = re.findall(r"^- Risk:\s*(.+)$", run.report, re.M)
+    saved_risks = [c.get("claim", "") for c in run.research.get("claims", []) if re.search(r"^risk factor|^risk:", c.get("claim", ""), re.I)]
+    if saved_risks:
+        risk_lines = saved_risks
     risks = ''.join('<div class="risk-item">'+markdown(text)+'</div>' for text in risk_lines) or '<p>No separately labeled risks saved. See Full Report.</p>'
     doc_rows = [[esc(d["form"]), esc(d["accession"]), esc(d["filed"]), link(d["url"], "SEC Original")] for d in run.documents]
     # Missing document metadata is listed as missing, never inferred from unrelated manifest accessions.
@@ -685,7 +818,7 @@ def build_html(run, evidence=None):
     data = {"company": run.company, "analysis_date": run.as_of.isoformat(), "rating": recommendation, "worksheet_valuation": worksheet_status, "annual_facts": run.facts, "quarter": quarter, "revenue_ttm_usd": str(ttm) if ttm is not None else None, "revenue_ttm_prior_usd": str(prior_ttm) if prior_ttm is not None else None, "market": market, "news": news, "verifier_records": run.ledger, "research": run.research, "advisor": run.advisor, "provenance": provenance, "report_text": run.report}
     original_report = markdown(run.report)
     original_report = re.sub(r"(<table>.*?</table>)", r'<div class="table-wrap">\1</div>', original_report, flags=re.S)
-    parts = {"STYLE": (ASSETS/"option2.css").read_text(encoding="utf-8-sig"), "NAME": esc(run.name), "TICKER": esc(run.ticker), "DATE": run.as_of.isoformat(), "RUN": esc(run.root.name), "RATING": esc(recommendation), "METRICS": ''.join(metrics), "CHART_LABEL": chart_label, "CHART": plot_chart(market), "CHART_NOTE": str(len(market["prices"]))+" saved observations · No live refresh" if market["prices"] else "No daily series saved · No live refresh", "NEWS": news_html, "RELEASE_DATE": "Earnings Released · "+release_date if release_date else "Release Date Unavailable", "SNAPSHOT": snapshot_html, "SOURCE_LINKS": source_links, "ARGUMENTS": analyst_arguments(run), "FINANCIALS": annual_html, "RISKS": risks, "FILINGS": filing_table, "VERIFICATION_COUNT": str(len(run.ledger)), "VERIFICATION": verifier_table, "EXTRA_RECORDS": extra_html, "SOURCE_URLS": '<ul>'+''.join('<li>'+link(url, url)+'</li>' for url in urls)+'</ul>', "PROVENANCE": esc(json.dumps(provenance, ensure_ascii=False, indent=2, default=str)), "FACTS": esc(json.dumps(run.facts, ensure_ascii=False, indent=2)), "RESEARCH": esc(json.dumps(run.research, ensure_ascii=False, indent=2)), "FULL_REPORT": original_report, "RAW_REPORT": esc(run.report), "DATA": json_script(data)}
+    parts = {"STYLE": (ASSETS/"option2.css").read_text(encoding="utf-8-sig"), "NAME": esc(run.name), "TICKER": esc(run.ticker), "DATE": run.as_of.isoformat(), "RUN": esc(run.root.name), "RATING": esc(recommendation), "METRICS": ''.join(metrics), "CHART_LABEL": chart_label, "CHART": plot_chart(market), "CHART_NOTE": str(len(market["prices"]))+" daily closes · "+esc(market["basis"])+" · "+link(close.get("source_url"), "Price Source") if market["prices"] else "No daily series saved · No live refresh", "NEWS": news_html, "RELEASE_DATE": "Earnings Released · "+release_date if release_date else "Release Date Unavailable", "SNAPSHOT": snapshot_html, "SOURCE_LINKS": source_links, "ARGUMENTS": arguments_html, "FINANCIALS": annual_html, "RISKS": risks, "FILINGS": filing_table, "VERIFICATION_COUNT": str(len(run.ledger)), "VERIFICATION": verifier_table, "EXTRA_RECORDS": extra_html, "SOURCE_URLS": '<ul>'+''.join('<li>'+link(url, url)+'</li>' for url in urls)+'</ul>', "PROVENANCE": esc(json.dumps(provenance, ensure_ascii=False, indent=2, default=str)), "FACTS": esc(json.dumps(run.facts, ensure_ascii=False, indent=2)), "RESEARCH": esc(json.dumps(run.research, ensure_ascii=False, indent=2)), "FULL_REPORT": original_report, "RAW_REPORT": esc(run.report), "DATA": json_script(data)}
     template = (ASSETS/"template.html").read_text(encoding="utf-8-sig")
     parts["WORKSHEET_STATUS"] = esc(worksheet_status)
     parts["DRAFT_STATUS"] = "OPTION 2 — PARTIAL REPORT — WORKSHEET INCOMPLETE" if run.partial else "OPTION 2 — RESUMED RECOVERY — WORKSHEET COMPLETE" if resumed else "OPTION 2 — LOCAL DRAFT — SAVED-RUN PREVIEW."
