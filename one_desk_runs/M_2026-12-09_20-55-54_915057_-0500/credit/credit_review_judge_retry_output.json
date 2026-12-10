@@ -1,0 +1,102 @@
+{
+  "takeaway": {
+    "kind": "fact",
+    "text": "Macy’s generates a sizable operating‑cash surplus (>$1 bn annually) that still leaves a comfortable liquidity cushion, but ongoing cash outflows and falling cash balances mean future cash‑generation must remain strong to meet obligations.",
+    "source_file": "financial_flags.json",
+    "quote": "        }\n      ],\n      \"value\": \"1057000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"1430000000 - 373000000 = 1057000000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+    "evidence_id": "E028",
+    "evidence_ids": [
+      "E003",
+      "E008"
+    ]
+  },
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Operating income of $1,030 million covered interest expense of $139 million for FY 2025‑02‑02 to 2026‑01‑31, giving an interest‑coverage ratio of 7.41×.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"7.410071942446043165467625899\",\n",
+      "evidence_id": "E020",
+      "evidence_ids": [
+        "E004",
+        "E011"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Operating cash flow of $1,430 million exceeded capital expenditures of $373 million in the same year, leaving an operating‑cash‑flow surplus of $1.057 billion.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"1057000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"1430000000 - 373000000 = 1057000000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+      "evidence_id": "E028",
+      "evidence_ids": [
+        "E005",
+        "E006"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "From 2026‑02‑01 to 2026‑10‑31, operating cash flow of $586 million beat capex of $260 million, providing a $326 million surplus.",
+      "source_file": "calculations.json",
+      "quote": "    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": null,\n    \"operating_cash_flow_less_capex_usd\": \"326000000\"\n  }\n",
+      "evidence_id": "E022",
+      "evidence_ids": [
+        "E014",
+        "E015"
+      ]
+    },
+    {
+      "kind": "fact",
+      "text": "Cash balances fell $60 million year‑over‑year (from $1.306 bn on 2025‑02‑01 to $1.246 bn on 2026‑01‑31) and a further $26 million to $1.220 bn by 2026‑10‑31.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-60000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"1246000000 - 1306000000 = -60000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E034",
+      "evidence_ids": [
+        "E041"
+      ]
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The CFO’s statement that the operating‑cash‑flow surplus fully offsets the falling cash balance is overstated; financing cash flow was negative $‑852 million in FY 2025‑02‑02 to 2026‑01‑31 and debt repayments of $844 million far exceeded debt‑issuance proceeds of $500 million, draining cash despite the operating surplus.",
+      "source_file": "facts.json",
+      "quote": "      \"financing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInFinancingActivities\",\n        \"value\": \"-852000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-02-02\",\n        \"end\": \"2026-01-31\",\n        \"filed\": \"2026-03-27\",\n",
+      "evidence_id": "E008",
+      "evidence_ids": [
+        "E009",
+        "E010"
+      ]
+    },
+    {
+      "kind": "judgment",
+      "text": "The rival CFO’s claim that net debt increased by $344 million is not supported – the filing provides only debt proceeds ($500 million) and repayments ($844 million) without a prior‑period debt balance, so the net‑debt change cannot be calculated; the “rising debt” flag itself is flagged as insufficient evidence.",
+      "source_file": "financial_flags.json",
+      "quote": "      \"label\": \"Rising debt (defined coverage)\",\n      \"formula\": \"current (noncurrent + current debt) - prior (noncurrent + current debt)\",\n      \"unit\": \"USD\",\n      \"inputs\": [],\n      \"value\": null,\n      \"status\": \"insufficient_evidence\",\n      \"note\": \"Missing long_term_debt_noncurrent.prior; missing values are not zero.\"\n",
+      "evidence_id": "E035",
+      "evidence_ids": []
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "Refinancing risk: a portion of Macy’s debt will mature in 2027; higher Treasury yields (10‑yr ~5 %) and the current BBB spread (~1.2 pp) could raise borrowing costs, squeezing cash flow.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "Elevated consumer prices (CPI index 337.5) may curb discretionary spending, limiting upside from the luxury‑pivot strategy and pressuring operating cash generation.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What is the total defined debt (principal) outstanding as of 2026‑10‑31, given the missing long‑term debt components in the filed data?",
+    "When are the principal amounts of Macy’s existing debt scheduled to mature, and what portion is due in 2027‑2028?",
+    "What amount of cash does Macy’s plan to allocate to its “Bold New Chapter” luxury‑store upgrade program during fiscal 2027?"
+  ]
+}

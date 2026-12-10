@@ -1,0 +1,96 @@
+{
+  "takeaway": null,
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Cash balances fell $60 m from $1.306 bn (2025‑02‑01) to $1.246 bn (2026‑01‑31), and a further $26 m to $1.220 bn (2026‑10‑31).",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"-60000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"1246000000 - 1306000000 = -60000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+      "evidence_id": "E034",
+      "evidence_ids": []
+    },
+    {
+      "kind": "calculation",
+      "text": "Net debt increased by $344 m in FY 2026 (debt repayments $844 m minus proceeds $500 m).",
+      "source_file": "facts.json",
+      "quote": "      \"debt_proceeds\": {\n        \"tag\": \"us-gaap:ProceedsFromIssuanceOfDebt\",\n        \"value\": \"500000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-02-02\",\n        \"end\": \"2026-01-31\",\n        \"filed\": \"2026-03-27\",\n",
+      "evidence_id": "E009",
+      "evidence_ids": [
+        "E010"
+      ]
+    },
+    {
+      "kind": "judgment",
+      "text": "Operating income dropped sharply to $30 m in the quarter ending 2026‑10‑31, eroding the cushion behind the 7.4× interest‑coverage ratio reported for the prior year.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"30000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-08-02\",\n        \"end\": \"2026-10-31\",\n        \"filed\": \"2026-12-02\",\n",
+      "evidence_id": "E013",
+      "evidence_ids": []
+    },
+    {
+      "kind": "judgment",
+      "text": "Macy’s “Bold New Chapter” luxury turnaround faces sector‑wide headwinds, as peer Dillard’s modest sales growth shows limited room for expansion in a shrinking department‑store market.",
+      "source_file": "calculations.json",
+      "quote": "    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"7.410071942446043165467625899\",\n    \"operating_cash_flow_less_capex_usd\": \"1057000000\"\n  },\n  \"10-Q\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n",
+      "evidence_id": "E021",
+      "evidence_ids": []
+    },
+    {
+      "kind": "judgment",
+      "text": "The company’s financing cash flow was –$852 m in FY 2026, indicating substantial outflows (e.g., debt repayments) that offset operating cash flow surplus.",
+      "source_file": "facts.json",
+      "quote": "      \"financing_cash_flow\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInFinancingActivities\",\n        \"value\": \"-852000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-02-02\",\n        \"end\": \"2026-01-31\",\n        \"filed\": \"2026-03-27\",\n",
+      "evidence_id": "E008",
+      "evidence_ids": []
+    },
+    {
+      "kind": "judgment",
+      "text": "Debt issuance was zero in the latest quarter, suggesting no new financing to replenish cash or refinance existing obligations.",
+      "source_file": "facts.json",
+      "quote": "      \"debt_proceeds\": {\n        \"tag\": \"us-gaap:ProceedsFromIssuanceOfDebt\",\n        \"value\": \"0\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-02-01\",\n        \"end\": \"2026-10-31\",\n        \"filed\": \"2026-12-02\",\n",
+      "evidence_id": "E018",
+      "evidence_ids": []
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The headline operating cash‑flow‑minus‑capex of $1.057 bn (2025‑02‑02 to 2026‑01‑31) suggests ample liquidity, but cash balances have fallen $60 m year‑over‑year and $26 m since the last 10‑K, indicating the excess cash flow is being consumed elsewhere (e.g., debt repayments, dividends, working‑capital outflows).",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"1057000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"1430000000 - 373000000 = 1057000000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+      "evidence_id": "E028",
+      "evidence_ids": []
+    },
+    {
+      "kind": "judgment",
+      "text": "An interest‑coverage ratio of 7.41× (operating income $1.030 bn ÷ interest expense $139 m) looks comfortable, yet quarterly operating income plummeted to $30 m in the latest 10‑Q, which would reduce coverage dramatically if the trend continues.",
+      "source_file": "calculations.json",
+      "quote": "{\n  \"10-K\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n    \"notes_and_loans_usd\": null,\n    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"7.410071942446043165467625899\",\n",
+      "evidence_id": "E020",
+      "evidence_ids": []
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "Refinancing risk: Macy’s will need to roll over a portion of its debt in 2027; higher Treasury yields (10‑yr 5.01 %) and a BBB spread of 1.2 pp could increase borrowing costs, squeezing cash flow.",
+      "source_file": "calculations.json",
+      "quote": "    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"7.410071942446043165467625899\",\n    \"operating_cash_flow_less_capex_usd\": \"1057000000\"\n  },\n  \"10-Q\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n",
+      "evidence_id": "E021",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "Consumer‑price pressure: CPI remains elevated (337.5 index) and core inflation is sticky, which may curb discretionary spending and limit the upside from the luxury‑pivot strategy.",
+      "source_file": "calculations.json",
+      "quote": "    \"notes_and_loans_less_cash_usd\": null,\n    \"interest_coverage_x\": \"7.410071942446043165467625899\",\n    \"operating_cash_flow_less_capex_usd\": \"1057000000\"\n  },\n  \"10-Q\": {\n    \"defined_debt_usd\": null,\n    \"net_debt_usd\": null,\n",
+      "evidence_id": "E021",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What is the current total defined debt balance (including current and non‑current portions) as of 2026‑10‑31?",
+    "How much restricted cash and short‑term investments are offsetting the declining cash‑and‑cash‑equivalents figure?",
+    "What are the specific maturities and covenant terms of the debt that will need refinancing in 2027?"
+  ]
+}

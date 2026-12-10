@@ -6,6 +6,14 @@
 
 **Model:** gpt-oss:120b (Purdue GenAI Studio)
 
+## Credit assessment
+
+Strengths: operating income covered interest expense 7.4 times in the latest annual filing; operating cash flow exceeded capital spending by $1,057 million in the latest annual filing. Watch: declining cash; declining cash since the last 10-K. Our automatic review could not establish: rising debt; rising notes and loans since the last 10-K.
+
+This is a desk interpretation, not an agency rating or a prediction of default. See the filing measures and evidence gaps below.
+
+When the automatic review cannot establish a debt figure, that is a limitation of the review. It does not establish that the company omitted the information from its filings.
+
 > **The question:** What do the available filings suggest about this company’s financial cushion and potential pressure on its ability to meet obligations?
 
 ## A quick guide
@@ -320,7 +328,7 @@ Macy’s generated $1.03 billion of operating income for the fiscal year endin
 
 ### What we still need to know
 
-- What is the total amount of long‑term debt (current + non‑current) as of 2026‑01‑31 and 2026‑10‑31? The filings do not disclose a complete debt schedule (see missing values in E035/E042).
+- What is the total amount of long‑term debt (current + non‑current) as of 2026‑01‑31 and 2026‑10‑31? The automatic review did not establish all debt components from the available filing data (see E035/E042).
 - When do the next significant debt maturities occur, and what covenant thresholds could be breached given the declining cash balances?
 - How much of the reported cash ($1.220 bn at 2026‑10‑31) is restricted or earmarked for non‑debt purposes, which is not captured by the cash‑and‑cash‑equivalents flag (E029‑E033)?
 

@@ -1,0 +1,93 @@
+{
+  "takeaway": {
+    "kind": "fact",
+    "text": "Macy’s cash has fallen $86 million since the start of 2025 while net debt grew $344 million, shrinking the company’s liquidity cushion and raising the risk that cash‑flow shortfalls could strain its ability to meet obligations.",
+    "source_file": "financial_flags.json",
+    "quote": "        }\n      ],\n      \"value\": \"-60000000\",\n      \"status\": \"triggered\",\n      \"calculation\": \"1246000000 - 1306000000 = -60000000 USD\",\n      \"note\": \"Cash and cash equivalents only; restricted cash and investments are excluded.\"\n    },\n",
+    "evidence_id": "E034",
+    "evidence_ids": []
+  },
+  "findings": [
+    {
+      "kind": "fact",
+      "text": "Cash balances dropped from $1.306 bn on 2025‑02‑01 to $1.246 bn on 2026‑01‑31 (‑$60 m) and then to $1.220 bn on 2026‑10‑31 (‑$26 m).",
+      "source_file": "financial_flags.json",
+      "quote": "          \"concept\": \"cash_and_cash_equivalents\",\n          \"slot\": \"current\",\n          \"value\": \"1246000000\",\n          \"unit\": \"USD\",\n          \"tag\": \"us-gaap:CashAndCashEquivalentsAtCarryingValue\",\n          \"start\": null,\n          \"end\": \"2026-01-31\",\n",
+      "evidence_id": "E032",
+      "evidence_ids": []
+    },
+    {
+      "kind": "calculation",
+      "text": "Operating cash flow exceeded capital spending by $1.057 bn for FY 2025‑02‑02 to 2026‑01‑31 ( $1.430 bn – $0.373 bn ).",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"1430000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-02-02\",\n        \"end\": \"2026-01-31\",\n        \"filed\": \"2026-03-27\",\n",
+      "evidence_id": "E005",
+      "evidence_ids": []
+    },
+    {
+      "kind": "calculation",
+      "text": "Operating cash flow exceeded capital spending by $326 m for the nine‑month period 2026‑02‑01 to 2026‑10‑31 ( $0.586 bn – $0.260 bn ).",
+      "source_file": "facts.json",
+      "quote": "      \"cash_from_operations\": {\n        \"tag\": \"us-gaap:NetCashProvidedByUsedInOperatingActivities\",\n        \"value\": \"586000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-02-01\",\n        \"end\": \"2026-10-31\",\n        \"filed\": \"2026-12-02\",\n",
+      "evidence_id": "E014",
+      "evidence_ids": []
+    },
+    {
+      "kind": "calculation",
+      "text": "Net debt increased by $344 m in FY 2025‑02‑02 to 2026‑01‑31 (debt repayments $844 m minus debt proceeds $500 m).",
+      "source_file": "facts.json",
+      "quote": "      \"debt_proceeds\": {\n        \"tag\": \"us-gaap:ProceedsFromIssuanceOfDebt\",\n        \"value\": \"500000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-02-02\",\n        \"end\": \"2026-01-31\",\n        \"filed\": \"2026-03-27\",\n",
+      "evidence_id": "E009",
+      "evidence_ids": []
+    },
+    {
+      "kind": "judgment",
+      "text": "The FY interest‑coverage ratio of 7.41× (operating income $1.030 bn ÷ interest expense $139 m) looks comfortable, but quarterly operating income fell to $30 m in the latest 10‑Q, implying coverage would collapse if the trend continues.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"1030000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2025-02-02\",\n        \"end\": \"2026-01-31\",\n        \"filed\": \"2026-03-27\",\n",
+      "evidence_id": "E004",
+      "evidence_ids": []
+    }
+  ],
+  "challenge": [
+    {
+      "kind": "judgment",
+      "text": "The FY operating‑cash‑flow‑minus‑capex surplus ($1.057 bn) does not translate into a stronger cash position because cash balances are still falling (‑$60 m Y/Y, ‑$26 m Q/Q) and financing activities drained $852 m, leaving the source of the surplus unclear.",
+      "source_file": "financial_flags.json",
+      "quote": "        }\n      ],\n      \"value\": \"1057000000\",\n      \"status\": \"no_flag\",\n      \"calculation\": \"1430000000 - 373000000 = 1057000000 USD\",\n      \"note\": \"Investigate operating cash flow, working capital, and capex; no cause has been established.\"\n    },\n",
+      "evidence_id": "E028",
+      "evidence_ids": []
+    },
+    {
+      "kind": "judgment",
+      "text": "The FY interest‑coverage ratio is based on full‑year operating income; the quarter’s operating income of $30 m (with no disclosed quarterly interest expense) suggests the coverage metric may be misleading and could be far lower in the current period.",
+      "source_file": "facts.json",
+      "quote": "      \"operating_income\": {\n        \"tag\": \"us-gaap:OperatingIncomeLoss\",\n        \"value\": \"30000000\",\n        \"unit\": \"USD\",\n        \"start\": \"2026-08-02\",\n        \"end\": \"2026-10-31\",\n        \"filed\": \"2026-12-02\",\n",
+      "evidence_id": "E013",
+      "evidence_ids": []
+    }
+  ],
+  "future_pressure": [
+    {
+      "kind": "scenario",
+      "text": "Refinancing risk: a portion of the increased net debt will need to be rolled over in 2027, and higher Treasury yields could raise borrowing costs, putting pressure on cash flow.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    },
+    {
+      "kind": "scenario",
+      "text": "Consumer‑price pressure: elevated CPI and sticky core inflation may curb discretionary spending, limiting the upside from the luxury‑pivot strategy.",
+      "source_file": "",
+      "quote": "",
+      "evidence_id": "",
+      "evidence_ids": []
+    }
+  ],
+  "unresolved_questions": [
+    "What is the total defined debt balance (current + non‑current) as of 2026‑10‑31?",
+    "How much restricted cash and short‑term investments offset the reported decline in cash‑and‑cash‑equivalents?",
+    "What are the maturities and covenant terms of the debt that must be refinanced in 2027?"
+  ]
+}

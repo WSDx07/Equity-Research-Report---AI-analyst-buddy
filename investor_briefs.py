@@ -69,7 +69,7 @@ def _prepare_credit_source_checks(report: 'str') -> 'tuple[str, list[dict]]':
         references = line[match.end():].strip()
         checks.append({'number': number, 'section': section, 'claim': claim,
                        'reason': reason, 'references': references})
-        cleaned.append(line[:match.start()] + f' [Unverified {number}](#source-check-{number})' + line[match.end():])
+        # Keep claims that failed verification in the appendix, with the reason.
     if introductory_warning and not checks:
         checks.append({'number': 1, 'section': 'Credit review', 'claim': 'Some claims require source checks.',
                        'reason': 'The saved report does not identify the affected claims in its text; review the original source-check details.', 'references': ''})
@@ -192,10 +192,10 @@ def credit_bottom_line(calculations: 'dict | None', flags: 'dict | None') -> 'st
     strengths, watch, unknown = [], [], []
     coverage = _decimal(annual.get('interest_coverage_x'))
     if coverage is not None and coverage > 1:
-        strengths.append(f'operating income covered interest expense {coverage:.1f} times')
+        strengths.append(f'operating income covered interest expense {coverage:.1f} times in the latest annual filing')
     surplus = _decimal(annual.get('operating_cash_flow_less_capex_usd'))
     if surplus is not None and surplus > 0:
-        strengths.append(f'operating cash flow exceeded capital spending by ${surplus / 1000000:,.0f} million')
+        strengths.append(f'operating cash flow exceeded capital spending by ${surplus / 1000000:,.0f} million in the latest annual filing')
     elif surplus is not None and surplus < 0:
         watch.append(f'capital spending exceeded operating cash flow by ${-surplus / 1000000:,.0f} million')
     for flag in (flags or {}).get('flags', []):
@@ -214,7 +214,7 @@ def credit_bottom_line(calculations: 'dict | None', flags: 'dict | None') -> 'st
     if watch:
         parts.append('Watch: ' + '; '.join(dict.fromkeys(watch)) + '.')
     if unknown:
-        parts.append('Not established from the filings: ' + '; '.join(dict.fromkeys(unknown)) + '.')
+        parts.append('Our automatic review could not establish: ' + '; '.join(dict.fromkeys(unknown)) + '.')
     return 'Credit bottom line (not a rating): ' + ' '.join(parts)
 
 
@@ -276,7 +276,9 @@ def _price_inputs(worksheet: 'str', rules: 'dict') -> 'dict | None':
         no_material_unknowns = _status_bool(no_unknowns_rule.group(1)) if no_unknowns_rule else None
     multiple = _decimal(rules.get('safety_price_multiple')) or Decimal('0.85')
     participation = _decimal(rules.get('max_volume_participation'))
-    return {'baseline_price_usd': str(price), 'price_date': date_match.group(1) if date_match else None, 'low_case_value_per_share_usd': str(low_case), 'safety_price_multiple': str(multiple), 'max_volume_participation': str(participation) if participation is not None else None, 'median_daily_dollar_volume_usd': str(median) if median is not None else None, 'client_purchase_size_usd': str(purchase) if purchase is not None else None, 'liquidity_supported': liquidity_supported, 'no_material_unknowns': no_material_unknowns, 'baseline_calculation': price_scenario(price, low_case, liquidity_supported, no_material_unknowns, multiple)}
+    proxy = bool(re.search(r'weighted.average diluted EPS shares|fallback proxy', target, re.I))
+    conflict = bool(re.search(r'(?:do not provide|no|not)\s+(?:a\s+)?computed low[\u2011\u2013-]case', _section_text(_sections(target), 'Judgment'), re.I))
+    return {'baseline_price_usd': str(price), 'price_date': date_match.group(1) if date_match else None, 'low_case_value_per_share_usd': str(low_case), 'share_proxy': proxy, 'judgment_conflict': conflict, 'safety_price_multiple': str(multiple), 'max_volume_participation': str(participation) if participation is not None else None, 'median_daily_dollar_volume_usd': str(median) if median is not None else None, 'client_purchase_size_usd': str(purchase) if purchase is not None else None, 'liquidity_supported': liquidity_supported, 'no_material_unknowns': no_material_unknowns, 'baseline_calculation': price_scenario(price, low_case, liquidity_supported, no_material_unknowns, multiple)}
 
 def _accession_url(cik, accession) -> 'str | None':
     if cik is None or accession is None:
@@ -489,6 +491,8 @@ def at_a_glance(report: 'str') -> 'list[tuple[str, str]]':
 
 
 def _question(report: 'str', worksheet: 'str', kind: 'str', recommendation: 'str') -> 'str':
+    if kind in {'equity', 'one-desk'} and (_price_inputs(worksheet, _worksheet_rules()) or {}).get('judgment_conflict'):
+        return 'What evidence would clarify the valuation and the risks in the saved worksheet?'
     match = re.search('(?im)^\\s*>?\\s*\\*\\*The question:\\*\\*\\s*(.+)$', report)
     if match and kind == 'credit':
         return _plain(match.group(1))
@@ -718,7 +722,7 @@ def _analyst_outlook(report: 'str') -> 'str':
         if not re.search(r'^(Future Developments and Strategic Recommendations|Business Strategy & Outlook|Market Positioning and Growth Outlook|Possible future pressure|Effect on the overall decision|Company developments and implications|Macro transmission|Industry and competitive dynamics|Bull and bear cases|Catalysts, risks, and scenarios|What could change the view)$', heading, re.I):
             continue
         lines = [line for line in body.splitlines()
-                 if line.strip() and not re.search(r'unsupported (?:numeric )?claim removed|^\s*<!--', line, re.I)
+                 if line.strip() and not re.search(r'unsupported (?:numeric )?claim removed|^\s*<!--|regional anecdote', line, re.I)
                  and line.strip() not in (selected.get(index, ('', []))[1])]
         if re.fullmatch(r'Effect on the overall decision', heading, re.I) and summary:
             lines = [line for line in lines if line.strip() not in summary.splitlines()]
@@ -756,6 +760,10 @@ def _json_for_script(data: 'dict') -> 'str':
     return json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026').replace(' ', '\\u2028').replace(' ', '\\u2029')
 
 def _render_markdown(markdown: 'str') -> 'str':
+    markdown = re.sub(r'(?s)<!--.*?-->', '', markdown)
+    markdown = re.sub(r'(?i)The filings do not disclose a complete debt schedule\s*\(see missing values in E\d+/E\d+\)',
+                      'The automatic review did not establish all debt components from the available filing data', markdown)
+    markdown = re.sub(r'(?i)Insight:\s*unavailable; no sourced (?:financial|investment) insight was supplied\.?', '', markdown)
     markdown = re.sub('!\\[([^\\]]*)\\]\\([^)]*\\)', '\\1', markdown)
     tokens = MARKDOWN.parse(markdown)
     for token in tokens:
@@ -852,7 +860,7 @@ def _data_issue_appendix(issues: 'list[str]') -> 'str':
     return (
         '<section class="panel data-issues" aria-labelledby="data-issues-title">'
         '<h2 id="data-issues-title">Appendix: Items not computed</h2>'
-        '<p>The following items could not be computed or shown because required data was missing.</p>'
+        '<p>The following items need more information or review before they can be shown reliably.</p>'
         f'<ul>{items}</ul></section>'
     )
 
@@ -902,6 +910,7 @@ def _price_section(data: 'dict | None', recommendation: 'str', issues: 'list[str
         '<section class="panel" aria-labelledby="price-title"><h2 id="price-title">Share price scenario</h2>'
         '<p><strong>Try a different share price:</strong> Move the slider to see how the worksheet’s low-case value compares with the price you choose. The low-case value stays fixed. The saved analyst recommendation does not change.</p>'
         '<p><strong>How to read the results:</strong> Margin of safety is the percentage difference between the low-case value and your chosen price, divided by your chosen price. A positive number means the low-case value is above that price; a negative number means it is below. Worksheet conviction applies the saved price, liquidity and uncertainty rules; it is not a prediction of returns.</p>'
+        + ('<p>The valuation uses a historical weighted-average diluted share count as a proxy. It may omit securities and later share-count changes, so the result is an estimate.</p>' if data.get('share_proxy') else '')
         + locked
         + '<label for="share-price">Assumed share price (USD per share)</label>'
         + '<div class="slider-row"><input id="share-price" type="range" min="' + f'{low:.2f}' + '" max="' + f'{high:.2f}' + '" step="0.01" value="' + f'{baseline:.2f}' + '" aria-describedby="price-help">'
@@ -1271,13 +1280,24 @@ const renderCredit=()=>{const s=data.creditScenario;if(!s)return;const cashSlide
     if price_data:
         strip.append('<div><span>Saved share price · ' + html.escape(price_data['price_date']) + '</span><strong>'
                      + html.escape(_money(price_data['baseline_price_usd'])) + '</strong></div>')
-        strip.append('<div><span>Worksheet low-case value / share</span><strong>'
-                     + html.escape(_money(price_data['low_case_value_per_share_usd'])) + '</strong></div>')
+        if not price_data.get('judgment_conflict'):
+            strip.append('<div><span>Worksheet low-case estimate / share</span><strong>'
+                         + html.escape(_money(price_data['low_case_value_per_share_usd'])) + '</strong>'
+                         + ('<span>Uses a historical share-count proxy</span>' if price_data.get('share_proxy') else '') + '</div>')
+        else:
+            _add_data_issue(issues, 'Worksheet valuation', 'the saved judgment conflicts with the calculated estimate. Review the worksheet before relying on it.')
     strip_html = '<div class="summary-strip">' + ''.join(strip) + '</div>' if strip else ''
     if kind == 'credit' and bottom_line:
         # The answer first: a reader sees the credit bottom line before any detail.
-        strip_html += ('<section class="panel bottom-line"><h2>Bottom line · not a rating</h2><p>'
+        strip_html += ('<section class="panel bottom-line"><h2>Credit assessment</h2><p>'
                        + html.escape(bottom_line.removeprefix('Credit bottom line (not a rating): ')) + '</p></section>')
+    if kind == 'credit' and credit_dir:
+        rating = _load_json(credit_dir, 'agency_ratings.json') or {}
+        if rating.get('status') != 'unavailable' and all(rating.get(k) for k in ('agency', 'rating', 'rating_date')):
+            description = f"{rating['agency']}: {rating['rating']} as of {rating['rating_date']}"
+            if rating.get('outlook'):
+                description += f"; outlook {rating['outlook']}"
+            strip_html += '<section class="panel"><strong>Agency rating:</strong> ' + html.escape(description) + '. This is the agency’s dated rating; the desk does not assign a rating.</section>'
     cards = []
     for label, content in (('Company and report', situation), ('Main concern', complication), ('Question', question), ('What the report concludes', resolution)):
         if content:
@@ -1291,7 +1311,7 @@ const renderCredit=()=>{const s=data.creditScenario;if(!s)return;const cashSlide
     analyst_html = _analyst_views(report, kind, issues)
     outlook_html = _analyst_outlook(report)
     scenario_html = ''
-    if kind in {'equity', 'one-desk'} and price_data:
+    if kind in {'equity', 'one-desk'} and price_data and not price_data.get('judgment_conflict'):
         scenario_html += _price_section(price_data, recommendation, issues)
     if kind in {'credit', 'one-desk'} and stress_data:
         scenario_html += _credit_section(stress_data, issues)

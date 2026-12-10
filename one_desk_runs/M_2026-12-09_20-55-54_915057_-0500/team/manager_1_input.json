@@ -1,0 +1,918 @@
+{
+  "task": "Check all five sections for completeness and consistency; assign issues to each specialist. For each role independently inspect its Insight and the supplied release first paragraph. Fail if the Insight is missing or its claim only restates a figure from that paragraph; consider metric, period, and meaning, not just matching numbers. Use unassessed if the paragraph or evidence is insufficient.",
+  "context": {
+    "sections": [
+      "Overview",
+      "Market Positioning and Growth Outlook",
+      "Valuation Insights",
+      "Future Developments and Strategic Recommendations",
+      "Investment Recommendation"
+    ],
+    "research": {
+      "claims": [
+        {
+          "section": "Overview",
+          "claim": "Macy’s, Inc. is a premier omnichannel retail organization operating 665 stores, websites and mobile applications under the Macy’s, Bloomingdale’s and Bluemercury nameplates.",
+          "document": "10-K",
+          "line": 146,
+          "quote": "Macy’s, Inc. (the “Company”, “we”, “us” or “our”) is a premier omnichannel retail organization that operates 665 stores, websites and mobile applications under three iconic brands: Macy's, Bloomingdale's and Bluemercury."
+        },
+        {
+          "section": "Overview",
+          "claim": "The Company’s business is seasonal, with a high proportion of revenues and cash flows generated in the second half of the year, including the holiday period.",
+          "document": "10-K",
+          "line": 208,
+          "quote": "The Company’s business is seasonal, with a high proportion of revenues and operating cash flows generated during the second half of the year, which includes the fall and the months of November and December."
+        },
+        {
+          "section": "Overview",
+          "claim": "Macy’s reports additional revenue streams from its credit‑card program and Macy’s Media Network, which expand customer loyalty and advertising reach.",
+          "document": "10-K",
+          "line": 201,
+          "quote": "We generate revenue beyond merchandise sales, including through our credit card program, a profit sharing portfolio that is an integral part of our broader retail ecosystem that enhances customer loyalty and engagement, and Macy’s Media Network, our retail media business that enables brand partners to advertise across our platforms and leverage our customer reach."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Macy’s, Inc. raised its full‑year 2026 outlook for comparable sales growth to 1.2%‑1.6% and Adjusted EBITDA to 7.9%‑8.1% of revenue.",
+          "document": "EX-99.1",
+          "line": 20,
+          "quote": "Macy’s, Inc. raised its full year 2026 outlook for comparable sales growth to 1.2% - 1.6% and Adjusted EBITDA as a percentage of revenue to 7.9% - 8.1%."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "In Q3 2026, comparable sales rose 1.0% overall, driven by digital growth, while Bloomingdale’s comparable sales increased 5.8% and Bluemercury 2.1%.",
+          "document": "EX-99.1",
+          "line": 15,
+          "quote": "Macy’s, Inc. comparable sales1 rose 1.0% exceeding guidance, with go-forward1,2 comparable sales up 1.1%."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Gross margin rate improved to 39.6%, reflecting favorable brand mix, Reimagine expansion and lower supply‑chain costs.",
+          "document": "EX-99.1",
+          "line": 34,
+          "quote": "Gross margin rate of 39.6% increased 20 basis points. Underlying gross margin rate was up approximately 40 basis points when excluding a 20 basis point headwind from incremental fuel costs and tariffs. Gross margin expansion reflects favorable brand mix, continued benefits of Reimagine expansion and lower supply chain costs."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Bold New Chapter strategy aims to improve the customer experience, elevate product relevance, evolve the store and digital footprint, invest in growth areas and modernize the operating model.",
+          "document": "10-K",
+          "line": 152,
+          "quote": "Our multi‑year enterprise strategy, Bold New Chapter, is designed to help the Company return to sustainable, profitable growth by improving the customer experience, elevating product relevance, evolving our store and digital footprint, investing in the growth areas of our business and modernizing our operating model."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Management plans to simplify and modernize end‑to‑end operations to reduce complexity, improve speed, reliability and inventory productivity, and fund customer‑facing investments with cost‑savings.",
+          "document": "10-K",
+          "line": 155,
+          "quote": "Simplify and Modernize End-to-End Operations: We are modernizing our operating model to reduce complexity, improve speed, reliability and inventory productivity and self‑fund customer‑facing investments with cost savings driven by operational efficiencies."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "The Company opened a new state‑of‑the‑art fulfillment and store‑replenishment center in China Grove, incorporating automation, robotics and artificial intelligence.",
+          "document": "10-K",
+          "line": 274,
+          "quote": "opened new state-of-the-art fulfillment and store replenishment center, China Grove, helping to modernize our supply chain and providing the opportunity to increase accuracy and timeliness of deliveries, reduce delivery costs, invest in growth ambitions and simplify our business model."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Risk statements highlight that successful implementation of strategic plans and realization of anticipated benefits are required for sustainable, profitable growth.",
+          "document": "10-K",
+          "line": 275,
+          "quote": "Our ability to achieve sustainable, profitable growth is subject to the successful implementation of our strategic plans and realization of anticipated benefits and savings."
+        }
+      ],
+      "gaps": [
+        "Business section – net‑sale figures for 2025 (lines 163‑167) are forward‑looking forecasts; the filing does not provide a source confirming they are actual results, so the accuracy of the 2025 numbers is uncertain.",
+        "Business section – management statements about strategy, competitive positioning, and compliance (lines 152‑155, 215‑217) are forward‑looking or opinion‑based and lack external verification within this excerpt.",
+        "Business section – claim of a B score on the 2025 CDP Climate Change Report (line 243) references a third‑party rating but the filing excerpt does not include the CDP report itself; verification would require the external CDP document.",
+        "Risk Factors – several forward‑looking risk statements (e.g., lines 275, 285, 299‑301) are presented without supporting quantitative evidence in this excerpt.",
+        "Risk Factors – description of AI‑driven initiatives (lines 285, 329) lacks quantitative data on performance or outcomes.",
+        "Risk Factors – tariff impact assertions (lines 350‑353) are presented without specific financial impact figures.",
+        "Risk Factors – climate‑related regulatory risk statements (lines 383‑386) do not include concrete cost estimates.",
+        "MD&A – claims of outperformance for Reimagine 125 locations (line 509) and best net‑promoter score (line 511) provide no quantitative NPS or comparative sales data within this excerpt.",
+        "MD&A – Bloomingdale’s highest comparable‑sales growth in 14 quarters and best holiday on record (line 513) lack the specific holiday‑period comparable‑sales figure in this excerpt.",
+        "MD&A – summarized statement of operations for a different reporting segment (lines 670‑671) is presented without context; relevance to overall results is unclear.",
+        "10-K Item 1: The net‑sale figures for 2025 (lines 163‑167) are forward‑looking forecasts; the filing does not provide a source confirming they are actual results, so the accuracy of the 2025 numbers is uncertain.",
+        "10-K Item 1: Management statements about strategy, competitive positioning, and compliance (lines 152‑155, 215‑217) are forward‑looking or opinion‑based and lack external verification within this excerpt.",
+        "10-K Item 1: The claim of a B score on the 2025 CDP Climate Change Report (line 243) references a third‑party rating but the filing excerpt does not include the CDP report itself; verification would require the external CDP document.",
+        "10-K Item 1: 2 source line numbers corrected using unique exact quotations in this item; claim meaning still requires review.",
+        "10-K Item 1: 6 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 1A: Lines referencing future strategic success (e.g., line 275, 285, 299‑301) are forward‑looking statements without supporting evidence in this excerpt.",
+        "10-K Item 1A: The description of AI‑driven initiatives (lines 285, 329) lacks quantitative data on performance or outcomes.",
+        "10-K Item 1A: Tariff impact assertions (lines 350‑353) are presented without specific financial impact figures.",
+        "10-K Item 1A: Risk statements about climate‑related regulations (lines 383‑386) do not include concrete cost estimates.",
+        "10-K Item 1A: 7 source line numbers corrected using unique exact quotations in this item; claim meaning still requires review.",
+        "10-K Item 1A: 20 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 7: Lines 509 and 511 claim superior performance (outperformance of Reimagine 125 locations and best net promoter score) but provide no quantitative NPS or comparative sales figures within this excerpt; the supporting data is not shown.",
+        "10-K Item 7: Line 513 mentions Bloomingdale's highest comparable‑sales growth in 14 quarters and best holiday on record, but the specific comparable‑sales growth figure for the holiday period is not provided in this excerpt.",
+        "10-K Item 7: Line 670‑671 present summarized statement of operations for a different reporting segment (net sales $1,098 million etc.) without context; the relevance to overall company results is unclear.",
+        "10-K Item 7: 4 source line numbers corrected using unique exact quotations in this item; claim meaning still requires review.",
+        "10-K Item 7: 30 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 8: No direct line provides a quantitative breakdown of the $102 million credit‑card settlement receivable mentioned in line 1003; the figure is stated but its classification within the balance sheet is not shown in the excerpt.",
+        "10-K Item 8: Lines referencing future lease payments (e.g., lines 1191‑1195) give aggregate lease liability amounts but do not specify the portion attributable to operating vs finance leases for each future year; detailed breakdown is missing.",
+        "10-K Item 8: 3 source line numbers corrected using unique exact quotations in this item; claim meaning still requires review.",
+        "10-K Item 8: 9 claims omitted because their source line or quotation did not match this item."
+      ],
+      "insight": "Insight: Our team delivered results ahead of guidance this quarter and continued to make steady progress on the Bold New Chapter — EX-99.1 line 21: Our team delivered results ahead of guidance this quarter and continued to make steady progress on the Bold New Chapter"
+    },
+    "financial": {
+      "observations": [
+        "Net sales for the third quarter 2026 were $4.7 billion — EX-99.1 line 16: \"Macy’s, Inc. net sales of $4.7 billion decreased 0.3% versus last year, and increased 0.4% excluding the impact of fiscal 2025 store closures.\"",
+        "Comparable sales increased 1.0% in the third quarter 2026 — EX-99.1 line 15: \"Macy’s, Inc. comparable sales1 rose 1.0% exceeding guidance, with go-forward1,2 comparable sales up 1.1%.\"",
+        "SG&A expense for the third quarter 2026 was $2.1 billion — EX-99.1 line 35: \"Selling, general and administrative (“SG&A”) expense of $2.1 billion increased $70 million, reflecting the timing of planned investments heading into the holiday season.\"",
+        "GAAP net income for the third quarter 2026 was $16 million — EX-99.1 line 36: \"GAAP net income was $16 million, or 0.3% of total revenue, and Adjusted net loss was $15 million, or (0.3)% of total revenue.\"",
+        "Adjusted EBITDA for the third quarter 2026 was $238 million — EX-99.1 line 38: \"Adjusted earnings before interest, taxes, and depreciation and amortization (“EBITDA”) was $238 million, or 4.8% of total revenue.\"",
+        "Cash and cash equivalents at quarter‑end were $1.2 billion — EX-99.1 line 41: \"The company ended the third quarter of 2026 with cash and cash equivalents of $1.2 billion versus $0.4 billion last year and had $2.0 billion of available borrowing capacity under its asset‑based credit facility.\"",
+        "Total debt at quarter‑end was $2.4 billion — EX-99.1 line 42: \"As of the end of the third quarter of 2026, total debt was $2.4 billion. The company has no material debt maturities until 2030.\"",
+        "Quarterly dividend declared was 19.15 cents per share — EX-99.1 line 44: \"board of directors declared a regular quarterly dividend of 19.15 cents per share on Macy’s, Inc.’s common stock, payable on January 4, 2027.\"",
+        "Share repurchases in the quarter amounted to $50 million — EX-99.1 line 45: \"During the third quarter of 2026, the company repurchased 2.2 million of its shares for $50 million, bringing total year‑to‑date repurchases to 7.0 million shares for $150 million.\"",
+        "FY 2025 net income was $642 million — 10-K line 828: \"Net income | $ | 642\"",
+        "FY 2025 basic earnings per share was $2.37 — 10-K line 829: \"Basic earnings per share | $ | 2.37\"",
+        "FY 2025 cash and cash equivalents were $1,246 million — 10-K line 855: \"Cash and cash equivalents | $ | 1,246\"",
+        "FY 2025 long‑term debt was $2,432 million — 10-K line 874: \"Long‑Term Debt | 2,432\"",
+        "FY 2025 merchandise inventories were $4,412 million — 10-K line 800: \"The Company’s merchandise inventories were $4,412 as of January 31, 2026.\"",
+        "FY 2025 total shareholders’ equity was $4,860 million — 10-K line 884: \"Total Shareholders' Equity | 4,860\"",
+        "FY 2025 total assets were $16,238 million — 10-K line 866: \"Total Assets | $ | 16,238\"",
+        "FY 2025 goodwill was $828 million — 10-K line 863: \"Goodwill | 828\"",
+        "2026 net‑sales guidance range was $21.725 billion to $21.825 billion — EX-99.1 line 60: \"Net sales1 $21.725 billion to $21.825 billion\"",
+        "2026 adjusted diluted EPS guidance range was $2.20 to $2.35 — EX-99.1 line 72: \"Adjusted diluted EPS3,4 $2.20 to $2.35\"",
+        "FY 2025 operating income was $1,030 million — 10‑K line 114: \"Operating income | $ | 1,030\"",
+        "FY 2025 cash provided by operating activities was $1,430 million — 10‑K line 225: \"Net cash provided by operating activities | $ | 1,430\"",
+        "FY 2025 capital expenditures (additions to property & equipment) were $373 million — 10‑K line 373: \"Additions to property and equipment | $ | 373\"",
+        "FY 2025 stockholders’ equity increased to $4,860 million — 10‑K line 884: \"Total Shareholders' Equity | 4,860\"",
+        "FY 2025 diluted EPS was $2.32 — 10‑K line 122: \"Diluted earnings per share | $ | 2.32\"",
+        "FY 2025 total revenue was $22,621 million — 10‑K line 226: \"Total revenue | $ | 22,621\"",
+        "FY 2025 operating income was $1,030 million — 10‑K line 114: \"Operating income | $ | 1,030\"",
+        "FY 2025 net cash from operations was $1,430 million — 10‑K line 225: \"Net cash provided by operating activities | $ | 1,430\"",
+        "FY 2025 earnings per diluted share was $2.32 — 10‑K line 122: \"Diluted earnings per share | $ | 2.32\"",
+        "FY 2025 cash and cash equivalents decreased to $1,246 million — 10‑K line 855: \"Cash and cash equivalents | $ | 1,246\"",
+        "FY 2025 long‑term debt decreased to $2,432 million — 10‑K line 874: \"Long‑Term Debt | 2,432\"",
+        "FY 2025 short‑term debt was $0 — 10‑K line 869: \"Short‑term debt | $ | —\"",
+        "FY 2025 total liabilities were $??? (not directly quoted); missing line for total liabilities."
+      ],
+      "gaps": [
+        "Valuation cannot be calculated because the share price, price date, and price source are missing; therefore a price‑earnings multiple or other valuation multiple cannot be formed.",
+        "Peer comparative analysis is not possible because no peer financial inputs (sales, earnings, etc.) for matching reporting periods are supplied."
+      ],
+      "insight": ""
+    },
+    "advisor": {
+      "recommendation": "Hold",
+      "thesis": "The operating margin percent indicates that the company is maintaining a healthy profitability cushion despite a dip in revenue growth percent. This margin strength is reinforced by a solid free cash flow figure, which shows the business can generate cash to fund investments and service debt. In contrast, the revenue growth percent is negative, reflecting a contraction in top‑line momentum, and comparable sales growth remains modest. While the return on average equity percent suggests efficient use of capital, the mixed picture of stable margins, cash generation, and weakening sales leads to a neutral stance.",
+      "deciding_metric": "operating_margin_percent",
+      "risks": [
+        "Continued contraction in top‑line sales could erode profitability — EX-99.1 line 16: Macy’s, Inc. net sales of $4.7 billion decreased 0.3% versus last year, and increased 0.4% excluding the impact of fiscal 2025 store closures."
+      ],
+      "insight": "",
+      "why_this_rating": "The recommendation is Hold because the operating margin and cash generation provide a buffer that prevents a sell call, yet the negative revenue growth and limited comparable‑sales acceleration keep the outlook from justifying a buy. The firm’s debt level is manageable, but the revenue headwind tempers enthusiasm for a higher rating. Conversely, the margin and cash strength avert a downgrade to sell, as they indicate resilience in profitability and liquidity despite sales pressure. This balance of strengths and weaknesses supports a neutral position rather than a more aggressive stance either way.",
+      "rating_triggers": [
+        "Upgrade to Buy if revenue_growth_percent turns positive while operating_margin_percent stays robust",
+        "Downgrade to Sell if free_cash_flow_usd becomes negative or operating_margin_percent falls sharply"
+      ]
+    },
+    "release_first_paragraph": {
+      "status": "candidate",
+      "document": "EX-99.1",
+      "line": 13,
+      "text": "NEW YORK—December 2, 2026— Macy’s, Inc. (NYSE: M) today reported financial results for the third quarter 2026 and updated its annual guidance.",
+      "limitation": "Saved text has no original HTML paragraph boundaries; confirm this is the release's first paragraph."
+    },
+    "facts": {
+      "company": {
+        "ticker": "M",
+        "name": "Macy's, Inc.",
+        "cik": 794367,
+        "source": "https://www.sec.gov/files/company_tickers.json"
+      },
+      "as_of": "2026-12-09",
+      "retrieved_at": "2026-12-09T20:56:41.467131-05:00",
+      "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000794367.json",
+      "fiscal_year_end": "2026-01-31",
+      "prior_fiscal_year_end": "2025-02-01",
+      "preferred_10k_accession": "0001628280-26-021721",
+      "concepts": {
+        "total_revenue": {
+          "tag": "us-gaap:Revenues",
+          "unit": "USD",
+          "current": {
+            "val": 22621000000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 23006000000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "operating_income": {
+          "tag": "us-gaap:OperatingIncomeLoss",
+          "unit": "USD",
+          "current": {
+            "val": 1030000000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 909000000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "net_income": {
+          "tag": "us-gaap:NetIncomeLoss",
+          "unit": "USD",
+          "current": {
+            "val": 642000000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 582000000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "diluted_eps": {
+          "tag": "us-gaap:EarningsPerShareDiluted",
+          "unit": "USD/shares",
+          "current": {
+            "val": 2.32,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 2.07,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "stockholders_equity": {
+          "tag": "us-gaap:StockholdersEquity",
+          "unit": "USD",
+          "current": {
+            "val": 4860000000,
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 4552000000,
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "cash_and_cash_equivalents": {
+          "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "unit": "USD",
+          "current": {
+            "val": 1246000000,
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 1306000000,
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "long_term_debt_noncurrent": {
+          "tag": "us-gaap:LongTermDebtAndCapitalLeaseObligations",
+          "unit": "USD",
+          "current": {
+            "val": 2432000000,
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 2773000000,
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "long_term_debt_current": {
+          "tag": "us-gaap:DebtCurrent",
+          "unit": "USD",
+          "current": {
+            "val": 0,
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 6000000,
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "cash_from_operations": {
+          "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "unit": "USD",
+          "current": {
+            "val": 1430000000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 1278000000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        },
+        "additions_to_property_and_equipment": {
+          "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "unit": "USD",
+          "current": {
+            "val": 373000000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "prior": {
+            "val": 518000000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          }
+        }
+      }
+    },
+    "calculator_results": {
+      "revenue_growth_percent": "-1.673476484395375119534034600",
+      "operating_margin_percent": "4.553291189602581671897794085",
+      "return_on_average_equity_percent": "13.64215894602634934126646834",
+      "debt_to_equity": "0.5004115226337448559670781893",
+      "free_cash_flow_usd": "1057000000",
+      "price_to_earnings": null,
+      "inputs": {
+        "price_usd_per_share": null,
+        "price_date": null,
+        "price_source": null,
+        "debt_tag": "us-gaap:LongTermDebtAndCapitalLeaseObligations"
+      }
+    },
+    "financialdatasets_crosscheck": {
+      "source": "https://api.financialdatasets.ai/financials/",
+      "retrieved_at": "2026-12-09T20:56:42.311588-05:00",
+      "analysis_date": "2026-12-09",
+      "basis": "Both sources derive from SEC filings; numeric agreement does not independently establish correctness or definition equivalence.",
+      "rows": [
+        {
+          "concept": "total_revenue",
+          "period_label": "current",
+          "sec_tag": "us-gaap:Revenues",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 22621000000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "revenue",
+          "provider_fact": {
+            "ticker": "M",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-27",
+            "accession_number": "0001628280-26-021721",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/794367/000162828026021721/0001628280-26-021721-index.htm",
+            "value": "22621000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "total_revenue",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:Revenues",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 23006000000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "revenue"
+        },
+        {
+          "concept": "operating_income",
+          "period_label": "current",
+          "sec_tag": "us-gaap:OperatingIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 1030000000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "operating_income",
+          "provider_fact": {
+            "ticker": "M",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-27",
+            "accession_number": "0001628280-26-021721",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/794367/000162828026021721/0001628280-26-021721-index.htm",
+            "value": "1030000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "operating_income",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:OperatingIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 909000000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "operating_income"
+        },
+        {
+          "concept": "net_income",
+          "period_label": "current",
+          "sec_tag": "us-gaap:NetIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 642000000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "net_income",
+          "provider_fact": {
+            "ticker": "M",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-27",
+            "accession_number": "0001628280-26-021721",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/794367/000162828026021721/0001628280-26-021721-index.htm",
+            "value": "642000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "net_income",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:NetIncomeLoss",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 582000000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "net_income"
+        },
+        {
+          "concept": "diluted_eps",
+          "period_label": "current",
+          "sec_tag": "us-gaap:EarningsPerShareDiluted",
+          "sec_unit": "USD/shares",
+          "sec_fact": {
+            "val": 2.32,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "income_statements",
+          "provider_field": "earnings_per_share_diluted",
+          "provider_fact": {
+            "ticker": "M",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-27",
+            "accession_number": "0001628280-26-021721",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/794367/000162828026021721/0001628280-26-021721-index.htm",
+            "value": "2.32"
+          },
+          "difference_provider_minus_sec": "0.00"
+        },
+        {
+          "concept": "diluted_eps",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:EarningsPerShareDiluted",
+          "sec_unit": "USD/shares",
+          "sec_fact": {
+            "val": 2.07,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "income_statements",
+          "provider_field": "earnings_per_share_diluted"
+        },
+        {
+          "concept": "stockholders_equity",
+          "period_label": "current",
+          "sec_tag": "us-gaap:StockholdersEquity",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 4860000000,
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "balance_sheets",
+          "provider_field": "shareholders_equity",
+          "provider_fact": {
+            "ticker": "M",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-27",
+            "accession_number": "0001628280-26-021721",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/794367/000162828026021721/0001628280-26-021721-index.htm",
+            "value": "4860000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "stockholders_equity",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:StockholdersEquity",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 4552000000,
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "balance_sheets",
+          "provider_field": "shareholders_equity"
+        },
+        {
+          "concept": "cash_and_cash_equivalents",
+          "period_label": "current",
+          "sec_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 1246000000,
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "cash_and_cash_equivalents",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 1306000000,
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_noncurrent",
+          "period_label": "current",
+          "sec_tag": "us-gaap:LongTermDebtAndCapitalLeaseObligations",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 2432000000,
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_noncurrent",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:LongTermDebtAndCapitalLeaseObligations",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 2773000000,
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_current",
+          "period_label": "current",
+          "sec_tag": "us-gaap:DebtCurrent",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 0,
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "long_term_debt_current",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:DebtCurrent",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 6000000,
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "cash_from_operations",
+          "period_label": "current",
+          "sec_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 1430000000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "numeric_match",
+          "reason": "Exact numeric comparison; normalized definitions and possible restatements still require review.",
+          "provider_statement": "cash_flow_statements",
+          "provider_field": "net_cash_flow_from_operations",
+          "provider_fact": {
+            "ticker": "M",
+            "report_period": "2026-01-31",
+            "period": "annual",
+            "currency": "USD",
+            "filing_date": "2026-03-27",
+            "accession_number": "0001628280-26-021721",
+            "filing_url": "https://www.sec.gov/Archives/edgar/data/794367/000162828026021721/0001628280-26-021721-index.htm",
+            "value": "1430000000.0"
+          },
+          "difference_provider_minus_sec": "0.0"
+        },
+        {
+          "concept": "cash_from_operations",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 1278000000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No unique annual USD statement with the same period and filing accession, filed by the analysis date.",
+          "provider_statement": "cash_flow_statements",
+          "provider_field": "net_cash_flow_from_operations"
+        },
+        {
+          "concept": "additions_to_property_and_equipment",
+          "period_label": "current",
+          "sec_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 373000000,
+            "start": "2025-02-02",
+            "end": "2026-01-31",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        },
+        {
+          "concept": "additions_to_property_and_equipment",
+          "period_label": "prior",
+          "sec_tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+          "sec_unit": "USD",
+          "sec_fact": {
+            "val": 518000000,
+            "start": "2024-02-04",
+            "end": "2025-02-01",
+            "accn": "0001628280-26-021721",
+            "filed": "2026-03-27",
+            "form": "10-K",
+            "fy": 2025,
+            "fp": "FY"
+          },
+          "status": "not_comparable",
+          "reason": "No safe mapping for this SEC tag and provider field."
+        }
+      ],
+      "status": "completed"
+    },
+    "automatic_checks": {
+      "research_issues": [
+        "Claim 2 has an invalid or non-verbatim document line and quote.",
+        "Claim 5 includes a number that is not present in its quoted line."
+      ],
+      "financial_issues": [
+        "No Insight line was supplied.",
+        "Observation 18: states 3 numbers (2026, 21.725, 21.825); state one number per observation and name programs without digits.",
+        "Observation 19: states 3 numbers (2026, 2.20, 2.35); state one number per observation and name programs without digits.",
+        "Observation 20: 1,030: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+        "Observation 21: 1,430: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+        "Observation 22: 373: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+        "Observation 24: 2.32: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+        "Observation 25: 22,621: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+        "Observation 26: 1,030: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+        "Observation 27: 1,430: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+        "Observation 28: 2.32: Quoted text does not match the cited filing line; the claim cannot be checked against this quotation.",
+        "Observation 31: 0: The cited line does not contain this number."
+      ],
+      "advisor_issues": [
+        "No Insight line was supplied."
+      ]
+    }
+  },
+  "expected_output": "Return issue lists by role and unresolved overall issues. Set research_insight, financial_insight and advisor_insight to objects with status pass, fail or unassessed and a reason."
+}

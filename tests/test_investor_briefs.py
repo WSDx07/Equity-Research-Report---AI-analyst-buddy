@@ -8,6 +8,17 @@ import investor_briefs as briefs
 
 
 class InvestorBriefTests(unittest.TestCase):
+    def test_valuation_conflict_is_explained_and_scenario_suppressed(self):
+        worksheet = ('## Judgment\nThe available data do not provide a computed low‑case per‑share valuation.\n'
+                     '## Owner cash flow and value range\n'
+                     '- Dated market price: 19.51 USD per share on 2026-12-08\n'
+                     '- Diluted shares: fallback proxy: historical weighted-average diluted EPS shares\n'
+                     '- Low case value per share: 43.03 USD per share\n')
+        data = briefs._price_inputs(worksheet, {})
+        self.assertTrue(data['judgment_conflict'])
+        self.assertTrue(data['share_proxy'])
+        self.assertIn('clarify the valuation', briefs._question('', worksheet, 'equity', 'Hold'))
+
     def test_credit_source_warnings_move_to_appendix_with_linked_claims(self):
         report = ('# Example (EXM)\nAnalysis date: 2026-12-06\n'
                   '## Credit Review Judge\n**Some claims in this perspective need source checks. Treat marked claims as unverified.**\n'
@@ -17,9 +28,10 @@ class InvestorBriefTests(unittest.TestCase):
         main, appendix = page.split('<h2 id="source-check-title">', 1)
         self.assertNotIn('Source-check warning:', main)
         self.assertNotIn('Source check failed; unverified.', main)
-        self.assertIn('Unverified 1', main)
-        self.assertIn('href="#source-check-1"', main)
+        self.assertNotIn('Debt is manageable.', main)
+        self.assertNotIn('Cash is high.', main)
         self.assertIn('id="source-check-1"', appendix)
+        self.assertIn('Debt is manageable.', appendix)
         self.assertIn('Amount not found.', appendix)
         self.assertIn('Amount not supported.', appendix)
         self.assertIn('https://example.com/cash', appendix)

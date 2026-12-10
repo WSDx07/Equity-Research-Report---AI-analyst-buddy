@@ -1,0 +1,30 @@
+{
+  "research_issues": [
+    "Automatic check: Claim 2 has an invalid or non‑verbatim document line and quote.",
+    "Automatic check: Claim 5 includes a number that is not present in its quoted line."
+  ],
+  "financial_issues": [
+    "No Insight line was supplied for the Valuation Insights section.",
+    "Valuation Insights section is missing required price inputs (share price, price date, price source) – valuation multiples cannot be calculated."
+  ],
+  "advisor_issues": [
+    "No Insight line was supplied for the Investment Recommendation section."
+  ],
+  "overall_issues": [
+    "Valuation Insights section incomplete – no claims or price data provided.",
+    "Research section complete but contains two claim‑level issues (see research_issues).",
+    "Financial and Advisor sections lack required Insight statements."
+  ],
+  "research_insight": {
+    "status": "pass",
+    "reason": "Insight supplied and adds information (results ahead of guidance, Bold New Chapter) beyond the first paragraph, which only states results were reported."
+  },
+  "financial_insight": {
+    "status": "fail",
+    "reason": "Insight missing for Valuation Insights."
+  },
+  "advisor_insight": {
+    "status": "fail",
+    "reason": "Insight missing for Investment Recommendation."
+  }
+}

@@ -2,6 +2,15 @@
 
 Filings read: 10-K 000162828026021721, 10-Q 000162828026076721, 8-K 000162828026076604, SEC filing 000119312526129178, SEC filing 000119312526288697, SEC filing 000119312526352605, SEC filing 000119312526391356, SEC filing 000119312526396054, SEC filing 000119312526417083, SEC filing 000147793225006721, SEC filing 000147793225007317
 
+## Investment decision at a glance
+
+- **Rating:** Hold
+- **Why:** A Hold is chosen because the operating margin’s strength prevents a sell call, while the ongoing revenue decline and flat comparable sales stop a buy call.
+- **Deciding metric:** Operating margin: 4.55 %
+- **What would change it:** Upgrade to Buy if revenue growth turns positive while operating margin remains strong. Downgrade to Sell if operating margin erodes sharply or turns negative.
+
+The recommendation and reasons are the advisor's judgment. See the verified report and evidence below.
+
 # Verified agent-team report
 
 <a href="team/investor_brief.html" target="_blank" rel="noopener noreferrer">Open interactive investor brief</a> <!-- INVESTOR_BRIEF_LINK -->
@@ -304,6 +313,10 @@ Analysis date: 2026-12-08. Rates and credit spreads are US-wide context; company
 - News discovery is a bounded sample, not a complete review; publication dates and issuer matching do not verify article claims.
 
 [Saved evidence and assessment](macro_news_evidence.json).
+
+## Worksheet valuation needs review
+
+The worksheet judgment says a low-case value was not computed, but the calculations show an estimate. The estimate uses a historical share-count proxy. Review this conflict before relying on the value.
 
 ## Worksheet view
 

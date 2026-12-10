@@ -276,11 +276,11 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Cache-Control", "no-store")
             self.end_headers()
             self.wfile.write(data)
-        elif path in {"/desk-running.gif", "/desk-spiderman.gif", "/desk-cat.gif"}:
-            filename = {"/desk-running.gif": "claude-claude-code.gif", "/desk-spiderman.gif": "spider-man-spider-man-2.gif", "/desk-cat.gif": "cat-clapping-ai-cat-clapping.gif"}[path]
-            data = (ROOT / filename).read_bytes()
+        elif path in {"/desk-running.gif", "/desk-spiderman.gif", "/desk-cat.gif", "/desk-panel.png"}:
+            filename = {"/desk-running.gif": "claude-claude-code.gif", "/desk-spiderman.gif": "spider-man-spider-man-2.gif", "/desk-cat.gif": "cat-clapping-ai-cat-clapping.gif", "/desk-panel.png": "image.png"}[path]
+            data = (ROOT / "panel" / filename).read_bytes()
             self.send_response(200)
-            self.send_header("Content-Type", "image/gif")
+            self.send_header("Content-Type", "image/png" if path.endswith(".png") else "image/gif")
             self.send_header("Content-Length", str(len(data)))
             self.end_headers()
             self.wfile.write(data)
