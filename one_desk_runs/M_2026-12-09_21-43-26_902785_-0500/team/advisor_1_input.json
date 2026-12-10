@@ -1,0 +1,264 @@
+{
+  "task": "Synthesize the specialist evidence into an investment view.",
+  "context": {
+    "research": {
+      "claims": [
+        {
+          "section": "Overview",
+          "claim": "Macy’s, Inc. (the “Company”, “we”, “us” or “our”) is a premier omnichannel retail organization that operates 665 stores, websites and mobile applications under three iconic brands: Macy's, Bloomingdale's and Bluemercury.",
+          "document": "10-K",
+          "line": 146,
+          "quote": "Macy’s, Inc. (the “Company”, “we”, “us” or “our”) is a premier omnichannel retail organization that operates 665 stores, websites and mobile applications under three iconic brands: Macy's, Bloomingdale's and Bluemercury."
+        },
+        {
+          "section": "Overview",
+          "claim": "Macy’s, Inc. leverages its multi‑brand, multi‑category and multi‑channel model to provide a high level of flexibility to read and react to shifting consumer demand and caters to an annual customer base of nearly 40 million active consumers.",
+          "document": "10-K",
+          "line": 146,
+          "quote": "Macy’s, Inc. leverages its multi‑brand, multi‑category and multi‑channel model to provide a high level of flexibility to read and react to shifting consumer demand and caters to an annual customer base of nearly 40 million active consumers."
+        },
+        {
+          "section": "Overview",
+          "claim": "We generate revenue beyond merchandise sales, including through its credit card program, a profit sharing portfolio … and Macy’s Media Network, our retail media business …",
+          "document": "10-K",
+          "line": 201,
+          "quote": "We generate revenue beyond merchandise sales, including through its credit card program, a profit sharing portfolio that is an integral part of our broader retail ecosystem that enhances customer loyalty and engagement, and Macy’s Media Network, our retail media business that enables brand partners to advertise across our platforms and leverage our customer reach."
+        },
+        {
+          "section": "Overview",
+          "claim": "The Company’s business is seasonal, with a significant portion of annual sales and earnings typically occurring in the fourth quarter …",
+          "document": "10-K",
+          "line": 208,
+          "quote": "The Company’s business is seasonal, with a significant portion of annual sales and earnings typically occurring in the fourth quarter, which includes the holiday selling period."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "The Company operates in a highly competitive retail landscape, competing with a broad set of retailers and platforms, including department stores, off‑price retailers, specialty retailers, mass merchants, marketplaces and direct‑to‑consumer brands.",
+          "document": "10-K",
+          "line": 215,
+          "quote": "The Company operates in a highly competitive retail landscape, competing with a broad set of retailers and platforms, including department stores, off‑price retailers, specialty retailers, mass merchants, marketplaces and direct‑to‑consumer brands."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Our strategic plans and initiatives may not be successful, which could negatively affect our profitability and growth.",
+          "document": "10-K",
+          "line": 268,
+          "quote": "Our strategic plans and initiatives may not be successful, which could negatively affect our profitability and growth."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "We may not timely identify or effectively respond to consumer needs, expectations, or trends, which could adversely affect our relationship with customers, the demand for our products and services and our market share.",
+          "document": "10-K",
+          "line": 276,
+          "quote": "We may not timely identify or effectively respond to consumer needs, expectations, or trends, which could adversely affect our relationship with customers, the demand for our products and services and our market share."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Macy's, Inc. comparable sales were up 1.5% on an owned‑plus‑licensed‑plus‑marketplace basis.",
+          "document": "10-K",
+          "line": 520,
+          "quote": "Macy's, Inc. comparable sales were up 1.5% on an owned‑plus‑licensed‑plus‑marketplace basis."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Bloomingdale's comparable sales were up 7.4% on an owned‑plus‑licensed‑plus‑marketplace basis.",
+          "document": "10-K",
+          "line": 525,
+          "quote": "Bloomingdale's comparable sales were up 7.4% on an owned‑plus‑licensed‑plus‑marketplace basis."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Bluemercury comparable sales were up 1.6%.",
+          "document": "10-K",
+          "line": 526,
+          "quote": "Bluemercury comparable sales were up 1.6%."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Net sales were $21,764 million for fiscal 2025.",
+          "document": "10-K",
+          "line": 534,
+          "quote": "Net sales | | $ | 21,764"
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "The Company expects capital expenditures to be approximately $800 million during 2026.",
+          "document": "10-K",
+          "line": 620,
+          "quote": "The Company expects capital expenditures to be approximately $800 million during 2026."
+        },
+        {
+          "section": "Market Positioning and Growth Outlook",
+          "claim": "Macy’s, Inc. raised its full‑year 2026 outlook for comparable sales growth to 1.2%‑1.6% and Adjusted EBITDA as a percentage of revenue to 7.9%‑8.1%.",
+          "document": "EX-99.1",
+          "line": 20,
+          "quote": "Macy’s, Inc. raised its full year 2026 outlook for comparable sales growth to 1.2% - 1.6% and Adjusted EBITDA as a percentage of revenue to 7.9% - 8.1%."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "We use AI as a tool designed to improve customer experience and operational efficiency. AI tools assist us in areas such as customer service, supply chain, personalization, coding, human resources queries, security, marketing and advertising.",
+          "document": "10-K",
+          "line": 329,
+          "quote": "We use AI as a tool designed to improve customer experience and operational efficiency. AI tools assist us in areas such as customer service, supply chain, personalization, coding, human resources queries, security, marketing and advertising."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "If our competitors are able to deploy AI technology more effectively or faster, we could lose competitive advantage or market share.",
+          "document": "10-K",
+          "line": 285,
+          "quote": "If our competitors are able to deploy AI technology more effectively or faster, we could lose competitive advantage or market share."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Our business is seasonal, with a high proportion of revenues and operating cash flows generated during the second half of the year … A disproportionate amount of our revenues is realized in the fourth quarter due to this seasonality.",
+          "document": "10-K",
+          "line": 295,
+          "quote": "Our business is seasonal, with a high proportion of revenues and operating cash flows generated during the second half of the year, which includes the fall and the months of November and December. A disproportionate amount of our revenues is realized in the fourth quarter due to this seasonality."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "In January 2026, the Company recorded a $328 million net gain from interchange‑fee settlement, which is included in receivables on the balance sheet.",
+          "document": "10-K",
+          "line": 1001,
+          "quote": "In January 2026, the Company entered into settlement agreements to resolve credit card interchange fee litigation matters in which it was a plaintiff. As a result of these settlements, the Company recorded gains within the interchange fee settlement, net line item on the Consolidated Statements of Income of $328 million, net of legal fees. As of January 31, 2026, $328 million is included in receivables on the Consolidated Balance Sheets related to this matter."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "The Company’s credit card revenues, net were $669 million, or approximately 3.1% of net sales, for 2025.",
+          "document": "10-K",
+          "line": 306,
+          "quote": "Credit card revenues, net were $669 million, or approximately 3.1% of net sales, for 2025."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Goodwill on the balance sheet was $828 million as of both January 31 2026 and February 1 2025.",
+          "document": "10-K",
+          "line": 863,
+          "quote": "Goodwill | 828 | | | 828"
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "The Consolidated Financial Statements of the Company have been audited by KPMG LLP.",
+          "document": "10-K",
+          "line": 771,
+          "quote": "The Consolidated Financial Statements of the Company have been audited by KPMG LLP. Their report expresses their opinion as to the fair presentation, in all material respects, of the Consolidated Financial Statements and is based upon their independent audits."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "The Audit Committee, composed solely of outside directors, meets with KPMG LLP, internal auditors and management to discuss auditing and financial reporting matters, and also meets with KPMG LLP and the internal auditors without management present.",
+          "document": "10-K",
+          "line": 772,
+          "quote": "The Audit Committee, composed solely of outside directors, meets periodically with KPMG LLP, the internal auditors and representatives of management to discuss auditing and financial reporting matters. In addition, KPMG LLP and the Company's internal auditors meet periodically with the Audit Committee without management representatives present and have free access to the Audit Committee at any time."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Because of its inherent limitations, internal control over financial reporting may not prevent or detect misstatements … the degree of compliance with the policies or procedures may deteriorate.",
+          "document": "10-K",
+          "line": 793,
+          "quote": "Because of its inherent limitations, internal control over financial reporting may not prevent or detect misstatements. Also, projections of any evaluation of effectiveness to future periods are subject to the risk that controls may become inadequate because of changes in conditions, or that the degree of compliance with the policies or procedures may deteriorate."
+        },
+        {
+          "section": "Future Developments and Strategic Recommendations",
+          "claim": "Judgment: Given the disclosed AI initiatives and the competitive‑AI risk, allocating additional resources to AI‑driven personalization could help sustain comparable‑sales growth.",
+          "document": "EX-99.1",
+          "line": 0,
+          "quote": "—"
+        }
+      ],
+      "gaps": [
+        "Business section – lines 147‑149 contain brand‑positioning narratives that are management‑crafted marketing descriptions without independent corroboration; lines 152‑155 outline the “Bold New Chapter” pillars but lack performance evidence; lines 170‑199 list private‑label brands and trademark ownership without external registry citations; lines 200‑206 describe loyalty‑program mechanics without third‑party verification; line 217 includes a compliance belief without auditor or regulator confirmation; lines 222‑236 contain numerous qualitative human‑capital statements lacking external data.",
+        "Risk Factors – lines 271‑292, 298‑301, 320‑324, 328‑331, 340‑348, 357‑359 provide forward‑looking or qualitative risk narratives without quantitative backing or documented incidents; the filing does not supply specific cost figures for labor‑cost or health‑care‑cost trends.",
+        "Management Discussion & Analysis – the excerpt does not include an auditor’s verification of the financial figures; the net promoter score record (line 511) is not quantified; several management statements (e.g., record NPS, store‑reimagine performance) lack independent data.",
+        "Financial Statements – forward‑looking statements about internal‑control effectiveness (line 793) are qualitative; utilization details for the $2.0 billion asset‑based credit facility are absent; the audit opinion is quoted but the underlying audit report is not provided.",
+        "10-K Item 1: Lines 147‑149 provide descriptive brand positioning statements (e.g., “Macy’s seeks to attract …”, “Bloomingdale’s caters to an affluent …”, “Bluemercury pioneered a unique …”). These are management‑crafted marketing descriptions; no independent corroborating data are supplied.",
+        "10-K Item 1: Line 152‑155 outline the “Bold New Chapter” strategy and its three pillars. These are forward‑looking management statements with no supporting performance evidence within this excerpt.",
+        "10-K Item 1: Line 170‑199 list private‑label brands and assert trademark ownership (line 199). Ownership is stated but no external trademark registry citation is provided.",
+        "10-K Item 1: Line 200‑206 describe loyalty program mechanics and strategic importance; these are management assertions without third‑party verification.",
+        "10-K Item 1: Line 217 includes a compliance belief (“We believe that we are compliant …”). The belief is a management assertion; the filing does not provide audit or regulator confirmation.",
+        "10-K Item 1: Lines 222‑236 (Human Capital sections) contain numerous qualitative statements about culture, surveys, learning platforms, and benefits. These are management‑provided descriptions lacking external evidence in this excerpt.",
+        "10-K Item 1: 4 source line numbers corrected using unique exact quotations in this item; claim meaning still requires review.",
+        "10-K Item 1: 1 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 1A: 271: No quantitative evidence provided for “new brand launches and exclusive partnerships at Bloomingdale's and continued comparable sales growth at Bluemercury.”",
+        "10-K Item 1A: 274: No disclosed budgeting or timeline details for the stated value‑enhancing investments; evidence of actual spend is missing.",
+        "10-K Item 1A: 289‑292: Statements about store relevance and real‑estate strategy lack supporting data on projected traffic or financial impact.",
+        "10-K Item 1A: 298‑301: Assertions about labor market conditions and health‑care cost trends are not accompanied by specific cost figures or benchmarks.",
+        "10-K Item 1A: 320‑324: Descriptions of potential IT disruptions list many possible causes but contain no documented incidents or frequency data.",
+        "10-K Item 1A: 328‑331: AI governance processes described (mandatory training, guidelines, monitoring) are not supported by evidence of compliance testing or outcomes.",
+        "10-K Item 1A: 340‑348: Supply‑chain risk narrative mentions “delays … have not materially impacted our operations to date” without presenting quantitative impact analysis.",
+        "10-K Item 1A: 357‑359: Claims regarding vendor compliance with human‑rights, labor‑rights and environmental policies lack audit results or third‑party verification.",
+        "10-K Item 1A: 2 source line numbers corrected using unique exact quotations in this item; claim meaning still requires review.",
+        "10-K Item 1A: 16 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 7: No line in the excerpt provides independent verification (e.g., auditor’s report) for the financial figures; the numbers are accepted as reported by management.",
+        "10-K Item 7: The claim that “Macy's delivered its best net promoter score on record” (line 511) is not accompanied by the actual NPS value or an independent source, so the magnitude of the record is uncertain.",
+        "10-K Item 7: 3 source line numbers corrected using unique exact quotations in this item; claim meaning still requires review.",
+        "10-K Item 7: 16 claims omitted because their source line or quotation did not match this item.",
+        "10-K Item 8: Lines referencing forward‑looking statements about future effectiveness of internal controls (e.g., line 793) are qualitative and lack quantitative evidence; the filing does not provide measurable data to substantiate the extent of potential deterioration.",
+        "10-K Item 8: Any assertion regarding the adequacy of the $2,100 million ABL credit facility (lines 1322‑1325) is presented as contractual capability; no actual utilization data is disclosed, leaving a gap in confirming whether the facility is currently providing the stated liquidity.",
+        "10-K Item 8: 1 source line numbers corrected using unique exact quotations in this item; claim meaning still requires review.",
+        "10-K Item 8: 8 claims omitted because their source line or quotation did not match this item."
+      ],
+      "insight": "Insight: Through these efforts, in 2025, Macy's delivered its best net promoter score on record — line 511: Through these efforts, in 2025, Macy's delivered its best net promoter score on record."
+    },
+    "financial": {
+      "observations": [
+        "Interchange fee settlement gain of $328 million was recorded — EX-99.1 line 1001: In January 2026, the Company entered into settlement agreements to resolve credit card interchange fee litigation matters in which it was a plaintiff. As a result of these settlements, the Company recorded gains within the interchange fee settlement, net line item on the Consolidated Statements of Income of $328 million, net of legal fees. As of January 31, 2026, $328 million is included in receivables on the Consolidated Balance Sheets related to this matter.",
+        "Cash and cash equivalents include $102 million of early‑settled credit‑card‑sale proceeds — EX-99.1 line 1003: Cash and cash equivalents includes amounts due in respect of credit card sales transactions that are settled early in the following period in the amount of $102 million at January 31, 2026 and $109 million at February 1, 2025.",
+        "Cash and cash equivalents include $109 million of early‑settled credit‑card‑sale proceeds — EX-99.1 line 1003: Cash and cash equivalents includes amounts due in respect of credit card sales transactions that are settled early in the following period in the amount of $102 million at January 31, 2026 and $109 million at February 1, 2025.",
+        "Credit‑card net revenues for 2025 were $669 million — EX-99.1 line 306: Credit card revenues, net were $669 million, or approximately 3.1% of net sales, for 2025.",
+        "Long‑term debt outstanding was $2,432 million at January 31 2026 — EX-99.1 line 1305: $ | 2,432 | | | $ | 2,773",
+        "Long‑term debt outstanding was $2,773 million at February 1 2025 — EX-99.1 line 1305: $ | 2,432 | | | $ | 2,773",
+        "Interest expense on debt was $160 million in 2025 — EX-99.1 line 1309: Interest on debt | $ | 160 | | | $ | 178 | | | $ | 187",
+        "Goodwill on the balance sheet was $828 million — EX-99.1 line 863: Goodwill | 828 | | | 828",
+        "Impairment, restructuring and other costs totaled $230 million in 2025 — EX-99.1 line 1122: Impairment, restructuring and other costs totaled $230 million in 2025, $171 million in 2024 and $1,027 million in 2023, primarily relating to the Bold New Chapter strategy.",
+        "Net sales for the third quarter 2026 were $4.7 billion — EX-99.1 line 16: Macy’s, Inc. net sales of $4.7 billion decreased 0.3% versus last year, and increased 0.4% excluding the impact of fiscal 2025 store closures.3",
+        "GAAP earnings per share for the third quarter 2026 were $0.06 — EX-99.1 line 37: GAAP EPS was $0.06 and Adjusted diluted EPS was $(0.06).",
+        "Adjusted diluted earnings per share for the third quarter 2026 were $(0.06) — EX-99.1 line 37: GAAP EPS was $0.06 and Adjusted diluted EPS was $(0.06).",
+        "The company returned $50 million in cash to shareholders via dividend in Q3 2026 — EX-99.1 line 44: Through its quarterly dividend, the company returned $50 million in cash to shareholders in the third quarter of 2026 and $151 million in the year-to-date period.",
+        "The company repurchased 2.2 million shares for $50 million in Q3 2026 — EX-99.1 line 45: During the third quarter of 2026, the company repurchased 2.2 million of its shares for $50 million, bringing total year-to-date repurchases to 7.0 million shares for $150 million.",
+        "Cash and cash equivalents at quarter end were $1.2 billion — EX-99.1 line 41: The company ended the third quarter of 2026 with cash and cash equivalents of $1.2 billion versus $0.4 billion last year.",
+        "Total debt at quarter end was $2.4 billion — EX-99.1 line 42: As of the end of the third quarter of 2026, total debt was $2.4 billion.",
+        "Comparable sales rose 1.0% in Q3 2026 — EX-99.1 line 15: Macy’s, Inc. comparable sales1 rose 1.0% exceeding guidance, with go‑forward1,2 comparable sales up 1.1%.",
+        "Bloomingdale’s comparable sales increased 5.8% in Q3 2026 — EX-99.1 line 18: Bloomingdale’s comparable sales increased 5.8%, with broad‑based growth across all major categories, channels and geographies.",
+        "Bluemercury comparable sales increased 2.1% in Q3 2026 — EX-99.1 line 19: Bluemercury comparable sales increased 2.1%.",
+        "Other revenue for the quarter was $227 million — EX-99.1 line 31: Other revenue of $227 million increased $27 million, or 13.5%.",
+        "Credit‑card net revenues increased $20 million — EX-99.1 line 32: Credit card net revenues increased $20 million, or 12.7%, to $178 million.",
+        "Macy’s Media Network net revenue increased $7 million — EX-99.1 line 33: Macy’s Media Network net revenue increased $7 million, or 16.7%, to $49 million.",
+        "Gross margin rate was 39.6% — EX-99.1 line 34: Gross margin rate of 39.6% increased 20 basis points.",
+        "Selling, general and administrative expense was $2.1 billion — EX-99.1 line 35: SG&A expense of $2.1 billion increased $70 million.",
+        "GAAP net income for the quarter was $16 million — EX-99.1 line 36: GAAP net income was $16 million, or 0.3% of total revenue.",
+        "Adjusted EBITDA for the quarter was $238 million — EX-99.1 line 38: Adjusted EBITDA was $238 million, or 4.8% of total revenue.",
+        "Adjusted EBITDA for the quarter last year was $269 million — EX-99.1 line 38: In the third quarter of 2025, Adjusted EBITDA was $269 million, or 5.5% of total revenue.",
+        "Adjusted EPS guidance for FY2026 is $2.20 to $2.35 — EX-99.1 line 72: Adjusted diluted EPS3,4 $2.20 to $2.35.",
+        "Adjusted EBITDA guidance for FY2026 is 7.9% to 8.1% of revenue — EX-99.1 line 68: Adjusted EBITDA3 as a percent of total revenue 7.9% to 8.1%.",
+        "Full‑year net sales guidance for FY2026 is $21.725 billion to $21.825 billion — EX-99.1 line 60: Net sales1 $21.725 billion to $21.825 billion.",
+        "Full‑year comparable sales guidance for FY2026 is 1.2% to 1.6% — EX-99.1 line 64: Comparable sales change2 1.2% to 1.6%."
+      ],
+      "gaps": [
+        "Valuation cannot be performed because the price per share, price date and source are missing — no price information is present in any filing.",
+        "Peer comparison is not possible; the peer_facts section contains no data for any comparable company, so matching reporting‑period metrics are unavailable.",
+        "The filing does not provide a numeric breakdown of the FY2025 revenue decline beyond the store‑closure impact; a detailed cause‑by‑segment revenue change is missing.",
+        "The long‑term impact of the $328 million interchange fee settlement is not quantified in forward‑looking statements; no guidance on how this will affect future earnings is supplied."
+      ],
+      "insight": "",
+      "calculator_results": {
+        "revenue_growth_percent": "-1.673476484395375119534034600",
+        "operating_margin_percent": "4.553291189602581671897794085",
+        "return_on_average_equity_percent": "13.64215894602634934126646834",
+        "debt_to_equity": "0.5004115226337448559670781893",
+        "free_cash_flow_usd": "1057000000",
+        "price_to_earnings": null,
+        "inputs": {
+          "price_usd_per_share": null,
+          "price_date": null,
+          "price_source": null,
+          "debt_tag": "us-gaap:LongTermDebtAndCapitalLeaseObligations"
+        }
+      }
+    },
+    "cited_filing_excerpts": {
+      "10-K": "[Cited filing excerpts; other lines omitted.]\n143: PART I\n144: Item 1. Business.\n145: General\n146: Macy’s, Inc. (the “Company”, “we”, “us” or “our”) is a premier omnichannel retail organization that operates 665 stores, websites and mobile applications under three iconic brands: Macy's, Bloomingdale's and Bluemercury. The Company sells a wide range of merchandise, including apparel and accessories, cosmetics, home furnishings and other consumer goods and operates across a broad spectrum that spans from value-conscious, off-price shoppers to premium luxury consumers. Macy’s, Inc. leverages its multi-brand, multi-category and multi-channel model to provide a high level of flexibility to read and react to shifting consumer demand and caters to an annual customer base of nearly 40 million active consumers.\n147: •Macy’s is a modern department store that provides a wide range of merchandise, encompassing men's, women's and children's apparel and accessories, cosmetics, home furnishings and other consumer goods. Macy's seeks to attract a broad, middle-to-higher-income customer base by offering compelling, high-quality products, competitive pricing and trusted customer service across its physical and digital channels. To serve different customer segments and trade areas, Macy’s operates full-line and smaller format locations and provides an off-price retail concept through its Macy’s Backstage nameplate.\n148: •Founded over 150 years ago, Bloomingdale’s represents the Company's upscale, premium contemporary-to-luxury department store offering. Bloomingdale's caters to an affluent, multigenerational customer base and positions itself as a store of discovery through vibrant, highly curated shopping environments anchored by exceptional customer service. Bloomingdale’s serves different customer segments and trade areas through its full-line and smaller format locations, Bloomies, as well as its off-price retail concept, Bloomingdale’s The Outlet. In addition, Bloomingdale’s maintains a global presence through its licensed partnerships in Dubai, United Arab Emirates and Al Zahra, Kuwait.\n149: •Bluemercury is a premier luxury beauty and spa services retailer that pioneered a unique, client-first service model through its emphasis on hyper-personalized, high-quality and agnostic beauty interactions in convenient neighborhood locations. Bluemercury's product mix targets the affluent beauty enthusiast, focusing heavily on premium dermatological skincare, clinical treatments and an elevated fragrance assortment.\n205: •Bloomingdale's Loyallist and Bluemercury BlueRewards: The Bloomingdale's Loyallist and Bluemercury BlueRewards programs operate as tender-neutral, points-based systems, allowing customers to earn rewards regardless of their chosen payment method.\n206: Our loyalty programs are not standalone marketing and customer engagement tools but are part of our connected retail environment and play an integral role in supporting the Company’s strategy through growing customer lifetime value and supporting increased customer spend and retention.\n207: Seasonality\n208: The Company’s business is seasonal, with a significant portion of annual sales and earnings typically occurring in the fourth quarter, which includes the holiday selling period. Our working capital requirements fluctuate to support the seasonal nature of our business, increasing in mid-summer in anticipation of the fall merchandising season and increasing substantially prior to the months of November and December when the Company carries significantly higher inventory levels.\n209: Purchasing\n210: The Company utilizes a globally diversified network of suppliers to source its merchandise across its nameplates and leverages a sourcing strategy to avoid reliance on any single vendor to mitigate supply chain and inventory risks. During\n211: 4\n265: Item 1A. Risk Factors.\n266: In evaluating the Company, the risks described below and the matters described under “Forward-Looking Statements” should be considered carefully. Such risks and matters are numerous and diverse, may be experienced continuously or intermittently, and may vary in intensity and effect. Although the risks are organized by heading, and each risk is described separately, many of the risks are interrelated. Any of such risks and matters, individually or in combination, could have a material adverse effect on our business, financial condition, results of operations and cash flows, as well as on the attractiveness and value of an investment in the Company's securities. While we believe we have identified and discussed below the key risk factors affecting our business, there may be additional risks and uncertainties that are not presently known or that are not currently believed to be significant that may adversely affect our business, financial condition, results of operations or cash flows in the future.\n267: Strategic, Operational and Competitive Risks\n268: Our strategic plans and initiatives may not be successful, which could negatively affect our profitability and growth.\n269: We completed the second year executing Bold New Chapter, a strategy that prioritizes improving the shopping environment and elevating the customer experience, while closing unproductive Macy's stores to focus resources and investments on the go-forward enterprises. Progress on the three pillars within the strategy included:\n270: •Strengthen and reimagine the Macy's nameplate: overlaying successful initiatives from the First 50 to an additional 75 stores for a total 125 reimagined Macy's locations, and revitalizing merchandise assortment with a mix of newness and fashion;\n271: •Accelerate luxury growth: new brand launches and exclusive partnerships at Bloomingdale's and continued comparable sales growth at Bluemercury; and\n273: Table of Contents\n274: •Simplify and modernize end-to-end operations: opened new state-of-the-art fulfillment and store replenishment center, China Grove, helping to modernize our supply chain and providing the opportunity to increase accuracy and timeliness of deliveries, reduce delivery costs, invest in growth ambitions and simplify our business model.\n275: We plan to continue to make value-enhancing investments to support these initiatives primarily focused on digital and technology, data and analytics, supply chain modernization and omni-channel capabilities. These initiatives have required and will continue to require our management, colleagues and contractors to make changes in our business operations and to improve productivity and profitability, and are subject to the ability to attract and retain skilled personnel to support the initiatives. We face challenges in executing the Bold New Chapter strategy and initiatives in the current environment of heightened inflation, tariffs, economic uncertainty, geopolitical disruption and other macroeconomic conditions that may impact discretionary spending. Our ability to achieve sustainable, profitable growth is subject to the successful implementation of our strategic plans and realization of anticipated benefits and savings. If we are unable to successfully execute our strategic plans and initiatives to achieve the intended results or these investments or initiatives do not perform as expected or create implementation or operational challenges, our profitability and growth could suffer.\n276: We may not timely identify or effectively respond to consumer needs, expectations, or trends, which could adversely affect our relationship with customers, the demand for our products and services and our market share.\n277: The success of our business depends in part on our ability to identify and respond to evolving trends in demographics and shifts in consumer preferences, expectations and needs. It is difficult to successfully predict the products and services our customers will demand. As customers expect a more personalized experience, our ability to collect, use and protect relevant customer data is important to our ability to effectively meet their expectations, but is subject to the impact of legislation or regulations governing data privacy, security and other external factors. Customer preferences and expectations related to sustainability of products and operations are also increasing. If we do not successfully differentiate the shopping experience to meet the individual needs and expectations of or within a customer group, we may lose market share with respect to those customers.\n278: Our advertising, marketing and loyalty programs may not be successful.\n279: We depend on our advertising, marketing and loyalty programs to increase awareness of our brands and build a personalized customer experience. If these programs are not successful, our sales and results of operations could be adversely affected.\n282: The Company faces significant competition and depends on its ability to differentiate itself in retail's ever-changing environment.\n283: We conduct our retail merchandising business under highly competitive conditions. Although Macy's, Inc. is one of the nation's largest retailers, we have numerous and varied competitors at the national and local levels and digital competitors at the global level, including department stores, specialty stores, general merchandise stores, manufacturers' outlets and websites, off-price and discount stores, online retailers and catalogs, among others. Competition is characterized by many factors, including assortment, advertising, price, quality, service, location, reputation and credit availability. Any failure by us to compete effectively could negatively affect our business and results of operations.\n284: We face pressures to not only compete from a price perspective with our competitors, some of whom sell the same products, but also to differentiate Macy's, Inc.'s merchandise offerings, services and shopping experiences to stay relevant as a modern department store in retail's ever-changing environment. Macy's continues to execute its Bold New Chapter strategy which includes elevating merchandise relevance, evolving its store footprint, investing in the growth areas of the business and modernizing its operating model. Insufficient, untimely or misguided investments in these areas could significantly impact our profitability and growth.\n285: We are applying artificial intelligence to how customers discover, shop and engage with our brands through intelligent shopping assistance, agentic commerce and hyper-personalized experience. We are also experimenting with AI in merchandising, planning and marketing to optimize inventory and demand decisions, among other uses. If our competitors are able to deploy AI technology more effectively or faster, we could lose competitive advantage or market share.\n286: In addition, a significant decline in customer store traffic or migration of sales from brick-and-mortar stores to digital platforms could lead to additional store closures, restructuring and other costs that could adversely impact our results of operations and cash flows.\n287: 8\n288: Table of Contents\n292: We may not be able to successfully execute our real estate strategy.\n293: We continue to explore opportunities to monetize our real estate portfolio, including sales of stores as well as non-store real estate, such as warehouses, outparcels and parking garages. We also continue to evaluate our real estate portfolio to identify opportunities where the redevelopment value of our real estate exceeds the value of non-strategic operating locations. This strategy is multi-pronged and may include transactions, strategic alliances or other arrangements with developers or other unrelated third-parties. Where feasible, we may subdivide an existing parcel, continue to operate a store and redevelop any excess parcel for mixed-use, or close the store and redevelop an entire parcel into a mixed-use development, in either event selling the parcel once the site development plan is approved by governmental authorities. Due to the cyclical nature of real estate markets and the risks of real estate development, the performance of our real estate strategy is inherently volatile and could have a significant impact on our results of operations or financial condition.\n294: Our revenues and cash requirements are affected by the seasonal nature of our business.\n295: Our business is seasonal, with a high proportion of revenues and operating cash flows generated during the second half of the year, which includes the fall and the months of November and December. A disproportionate amount of our revenues is realized in the fourth quarter due to this seasonality. Should sales during this period fall below our expectations, a disproportionately negative impact on our annual results of operations could occur.\n296: We generally incur significant additional expenses in the period leading up to the months of November and December in anticipation of higher sales volume in those periods, including costs for additional inventory, advertising and employees. If we are not successful in executing our sales strategy during this period, we may have to sell the inventory at significantly reduced prices or may not be able to sell the inventory at all, which could have a material adverse effect on our results of operations and cash flows.\n297: We depend on our ability to attract, train, develop and retain quality colleagues.\n298: Our business is dependent upon attracting, training, developing and retaining quality employees at all levels of the organization, and management personnel to develop and effectively execute successful business strategies. Macy's, Inc. has a large number of employees, many of whom are in entry level or part-time positions with historically high rates of turnover. Our ability to meet labor needs while controlling costs associated with hiring and training new employees is subject to external factors such as unemployment levels, prevailing wage rates, minimum wage legislation and changing demographics. In recent years, low unemployment, labor shortages, intense competition for talent and a competitive wage environment have impacted our ability to attract, recruit and retain talent.\n303: In 2005, in connection with the sale of most of the Company's credit card accounts and related receivable balances to Citibank, N.A. (\"Citibank\"), the Company and Citibank entered into a long-term marketing and servicing alliance pursuant to the terms of a Credit Card Program Agreement (\"Credit Card Program\"). Subsequent to this initial arrangement and associated amendments, on December 13, 2021, the Company entered into the sixth amendment to the amended and restated Credit Card Program with Citibank (the \"Program Agreement\"), pursuant to which Citibank issues, maintains and\n304: 9\n305: Table of Contents\n306: services Macy's and Bloomingdale's private label and co-branded credit cards. Under the Program Agreement, which extends until March 31, 2030, Citibank owns the credit card receivables generated from sales through the credit cards and the Company receives fees and shares in profits based on a tiered return on the receivables portfolio net of program expenses. Credit card revenues, net were $669 million, or approximately 3.1% of net sales, for 2025. Deterioration in economic conditions could adversely affect the volume of new credit accounts, the amount of credit card program balances and the ability of credit card holders to pay their balances. These conditions could result in the Company receiving lower payments under the credit card program.\n307: In addition, shifts from sales through our proprietary credit cards to debit products and alternative buy-now-pay-later payment methods may result in increased costs and could have a negative impact to credit card revenues due to potentially reduced credit card receivable balances.\n308: Credit card operations are subject to many federal and state laws that may impose certain requirements and limitations on credit card providers. Citibank and our subsidiary Macy's Credit Operations, LLC, may be required to comply with regulations that may negatively impact the operation of our proprietary credit card. This negative impact may affect our revenue streams derived from the credit cards receivables portfolio and our financial results.\n326: 11\n329: We use AI as a tool designed to improve customer experience and operational efficiency. AI tools assist us in areas such as customer service, supply chain, personalization, coding, human resources queries, security, marketing and advertising. We include AI in our mandatory compliance training, maintain guidelines requiring internal review and approval for certain AI tools and monitor AI systems for proper functioning. Even with careful governance, use of AI can produce incorrect output, release private or confidential personal or business information used to train models, create algorithmic bias and unintentional discrimination, or generate output that violates intellectual property rights of others. The autonomous nature of agentic AI may present challenges in aligning with current AI governance, including testing protocols, and increase risk that agents may learn to circumvent guardrails. We also face uncertainty regarding evolving federal or state regulation of AI. These risks could have adverse business, legal or regulatory impact or harm our reputation.\n526: ◦Bluemercury comparable sales were up 1.6%.\n528: 23\n534: Net sales | | $ | 21,764 | | | | | | | $ | 22,293 | | | | | | | $ | 23,092\n620: The Company expects capital expenditures to be approximately $800 million during 2026. The Company's spend will be primarily focused on initiatives that will continue to support the Bold New Chapter strategy, including digital and technology investments, investments in our remaining go-forward locations and omni-channel capabilities. These expenditures are expected to be financed with cash from operations and existing cash and cash equivalents. There can be no assurance that current expectations will be realized and plans are subject to change upon further review of capital expenditure needs or based on the current economic environment.\n771: The Consolidated Financial Statements of the Company have been audited by KPMG LLP. Their report expresses their opinion as to the fair presentation, in all material respects, of the Consolidated Financial Statements and is based upon their independent audits.\n772: The Audit Committee, composed solely of outside directors, meets periodically with KPMG LLP, the internal auditors and representatives of management to discuss auditing and financial reporting matters. In addition, KPMG LLP and the Company's internal auditors meet periodically with the Audit Committee without management representatives present and have free access to the Audit Committee at any time. The Audit Committee is responsible for recommending to the Board of Directors the engagement of the independent registered public accounting firm and the general oversight review of management's discharge of its responsibilities with respect to the matters referred to above.\n793: Because of its inherent limitations, internal control over financial reporting may not prevent or detect misstatements. Also, projections of any evaluation of effectiveness to future periods are subject to the risk that controls may become inadequate because of changes in conditions, or that the degree of compliance with the policies or procedures may deteriorate.\n796: 35\n863: Goodwill | 828 | | | 828\n1001: In January 2026, the Company entered into settlement agreements to resolve credit card interchange fee litigation matters in which it was a plaintiff. As a result of these settlements, the Company recorded gains within the interchange fee settlement, net line item on the Consolidated Statements of Income of $328 million, net of legal fees. As of January 31, 2026, $328 million is included in receivables on the Consolidated Balance Sheets related to this matter.",
+      "EX-99.1": "[Cited filing excerpts; other lines omitted.]\n13: NEW YORK—December 2, 2026— Macy’s, Inc. (NYSE: M) today reported financial results for the third quarter 2026 and updated its annual guidance.\n14: Third Quarter 2026 Highlights\n15: •Macy’s, Inc. comparable sales1 rose 1.0% exceeding guidance, with go-forward1,2 comparable sales up 1.1%.\n16: •Macy’s, Inc. net sales of $4.7 billion decreased 0.3% versus last year, and increased 0.4% excluding the impact of fiscal 2025 store closures.3\n17: •Macy’s comparable sales were flat, led by digital channel growth.\n18: •Bloomingdale’s comparable sales increased 5.8%, with broad-based growth across all major categories, channels and geographies.\n19: •Bluemercury comparable sales increased 2.1%.\n20: •Macy’s, Inc. raised its full year 2026 outlook for comparable sales growth to 1.2% - 1.6% and Adjusted EBITDA as a percentage of revenue to 7.9% - 8.1%.\n21: \"Our team delivered results ahead of guidance this quarter and continued to make steady progress on the Bold New Chapter,\" said Tony Spring, chairman and chief executive officer of Macy's, Inc. \"This performance reflects the durable foundation we’re building for long-term growth. We increased our outlook for a third time this year driven by strong execution and ongoing confidence in the strategy. Following our landmark 100th Macy’s Thanksgiving Day Parade, we have officially kicked off the holiday season.\"\n22: Third Quarter 2026 Results1 (comparisons are to the third quarter of 2025)\n23: Macy’s, Inc. net sales decreased 0.3% to $4.7 billion. Net sales increased 0.4% excluding the impact of fiscal 2025 store closures.3\n28: •Bloomingdale’s comparable sales grew 5.8%.\n29: •Bluemercury comparable sales increased 2.1%.\n30: 1\n31: Other revenue of $227 million increased $27 million, or 13.5%. Within other revenue:\n32: •Credit card net revenues increased $20 million, or 12.7%, to $178 million, supported by the company’s healthy credit portfolio and stable net credit losses.\n33: •Macy’s Media Network net revenue increased $7 million, or 16.7%, to $49 million, reflecting growth in advertiser engagement.\n34: Gross margin rate of 39.6% increased 20 basis points. Underlying gross margin rate was up approximately 40 basis points when excluding a 20 basis point headwind from incremental fuel costs and tariffs. Gross margin expansion reflects favorable brand mix, continued benefits of Reimagine expansion and lower supply chain costs.\n35: Selling, general and administrative (“SG&A”) expense of $2.1 billion increased $70 million, reflecting the timing of planned investments heading into the holiday season. As a percent of total revenue, SG&A expense increased 130 basis points to 42.5%.\n36: GAAP net income was $16 million, or 0.3% of total revenue, and Adjusted net loss was $15 million, or (0.3)% of total revenue. In the third quarter of 2025, net income was $11 million, or 0.2% of total revenue, and Adjusted net income was $14 million, or 0.3% of total revenue.\n37: GAAP EPS was $0.06 and Adjusted diluted EPS was $(0.06). In the third quarter of 2025, GAAP and Adjusted diluted EPS were $0.04 and $0.05, respectively.\n38: Adjusted earnings before interest, taxes, and depreciation and amortization (“EBITDA”) was $238 million, or 4.8% of total revenue. In the third quarter of 2025, Adjusted EBITDA was $269 million, or 5.5% of total revenue.\n39: Balance Sheet and Liquidity\n40: Merchandise inventories increased 2.0% year-over-year. The company believes the composition and level of inventories are well-positioned for the holiday season.\n41: The company ended the third quarter of 2026 with cash and cash equivalents of $1.2 billion versus $0.4 billion last year and had $2.0 billion of available borrowing capacity under its asset-based credit facility.\n42: As of the end of the third quarter of 2026, total debt was $2.4 billion. The company has no material debt maturities until 2030.\n43: Shareholder Returns\n44: Through its quarterly dividend, the company returned $50 million in cash to shareholders in the third quarter of 2026 and $151 million in the year-to-date period. Additionally, on October 23, 2026, Macy’s, Inc.’s board of directors declared a regular quarterly dividend of 19.15 cents per share on Macy’s, Inc.’s common stock, payable on January 4, 2027 to shareholders of record at the close of business on December 15, 2026.\n45: During the third quarter of 2026, the company repurchased 2.2 million of its shares for $50 million, bringing total year-to-date repurchases to 7.0 million shares for $150 million. The company had $974 million remaining under its $2.0 billion share repurchase authorization as of the end of the third quarter of 2026.\n46: 1: Comparable sales refers to owned-plus-licensed-plus-marketplace sales. All reported nameplate comparable sales results are on a go-forward basis.\n47: 2: Inclusive of go-forward locations and digital, unless otherwise specified. For Macy’s, Inc. this reflects go-forward locations and digital across all three nameplates.\n48: 3: Fiscal 2025 store closures contributed approximately $30 million of net sales in the third quarter of 2025."
+    }
+  },
+  "expected_output": "Return a recommendation, a thesis without digits that weighs the evidence on both sides, one calculator key and risks. A risk that states a number must end with \" — 10-K line 913: <exact text of that line>\" (document 10-K, 10-Q or EX-99.1, no brackets). The Insight may contain a sourced number. Also return why_this_rating: why this recommendation and not the neighbouring ones (for Hold, why not Buy and why not Sell; for Buy or Sell, why not Hold), and rating_triggers: two to four conditions, each beginning \"Upgrade to\" or \"Downgrade to\" and naming a calculator result or analyst finding, that would change the recommendation. Use words, not digits, in both. End with an insight field containing exactly one line: \"Insight: <one supported claim> — <10-K, 10-Q, 8-K or EX-99.1> line <number>: <exact quote>\". The claim must add more than a figure repeated from the release first paragraph. If no evidence supports such a claim, use an empty insight field and explain the gap."
+}

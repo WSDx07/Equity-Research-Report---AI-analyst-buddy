@@ -1250,7 +1250,11 @@ def _brief_html(report: 'str', report_path: 'Path', kind: 'str', directories: 'l
     type_label = {'equity': 'Equity report', 'credit': 'Credit report', 'one-desk': 'One Desk report'}.get(kind, 'Investor report')
     appendix = quote(report_path.name, safe='._-')
     script_data = _json_for_script({'priceScenario': price_data, 'creditScenario': stress_data})
-    css = _brief_css()
+    css = _brief_css() + '''
+    .chat-launch{position:fixed;right:24px;bottom:24px;z-index:20;border:0;border-radius:30px;background:#12685f;color:white;font:600 15px system-ui;padding:14px 20px;box-shadow:0 8px 30px #092e3260;cursor:pointer}
+    .chat-panel{position:fixed;z-index:21;right:24px;bottom:85px;width:min(390px,calc(100vw - 32px));height:min(560px,calc(100vh - 115px));background:white;border:1px solid #cbdedb;border-radius:14px;box-shadow:0 15px 50px #17333340;display:flex;flex-direction:column;overflow:hidden}
+    .chat-panel[hidden]{display:none}.chat-header{background:#123c40;color:white;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}.chat-header strong{font-size:16px}.chat-header button{border:0;background:transparent;color:white;font-size:23px;cursor:pointer}.chat-messages{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}.chat-message{max-width:94%;padding:10px 12px;border-radius:10px;background:#eff5f3;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.45}.chat-message.user{align-self:flex-end;background:#dbefea}.chat-message a{display:block;margin-top:6px;font-size:12px}.chat-form{padding:12px;border-top:1px solid #dae5e2;display:flex;gap:8px}.chat-form input{min-width:0;flex:1;border:1px solid #bed2ce;border-radius:8px;padding:10px;font:inherit}.chat-form button{border:0;border-radius:8px;background:#12685f;color:white;padding:0 14px;cursor:pointer}.chat-form button:disabled{opacity:.55}.chat-caption{font-size:12px;color:#617a77;padding:0 14px 8px;margin:0}.chat-error{color:#9a3e35;font-size:13px;padding:0 14px}.chat-panel a{color:#176a60}@media print{.chat-panel,.chat-launch{display:none}}
+    '''
     js = r"""(() => {
 const data=JSON.parse(document.getElementById('brief-data').textContent);
 const fmtUsd=value=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(value);
@@ -1328,9 +1332,17 @@ const renderCredit=()=>{const s=data.creditScenario;if(!s)return;const cashSlide
     if outlook_html:
         nav += '<a href="#outlook">Outlook</a>'
     nav += '<a href="#financials">Financial evidence</a></nav>'
+    chat = '''<button class="chat-launch" id="chat-open" type="button" aria-controls="report-chat" aria-expanded="false">Ask about this report</button>
+    <aside class="chat-panel" id="report-chat" hidden aria-label="Report chat"><div class="chat-header"><strong>Ask about this report</strong><button id="chat-close" type="button" aria-label="Close chat">×</button></div>
+    <div class="chat-messages" id="chat-messages" role="log" aria-live="polite"><div class="chat-message">Ask me to explain the recommendation, evidence, risks, or a calculation in this saved report.</div></div>
+    <p class="chat-error" id="chat-error" role="status"></p><form class="chat-form" id="chat-form"><input id="chat-question" aria-label="Your question" placeholder="Ask a question…" maxlength="1200" required><button type="submit">Send</button></form><p class="chat-caption">Answers use the saved report. Check cited sections for context.</p></aside>'''
+    chat_js = r'''(()=>{const open=document.getElementById('chat-open'),panel=document.getElementById('report-chat'),close=document.getElementById('chat-close'),form=document.getElementById('chat-form'),input=document.getElementById('chat-question'),messages=document.getElementById('chat-messages'),error=document.getElementById('chat-error'),send=form.querySelector('button');let history=[];
+    open.addEventListener('click',()=>{panel.hidden=false;open.setAttribute('aria-expanded','true');input.focus()});close.addEventListener('click',()=>{panel.hidden=true;open.setAttribute('aria-expanded','false');open.focus()});
+    function add(text,role){const item=document.createElement('div');item.className='chat-message '+role;item.textContent=text;messages.appendChild(item);messages.scrollTop=messages.scrollHeight;return item}
+    form.addEventListener('submit',async e=>{e.preventDefault();const question=input.value.trim();if(!question)return;error.textContent='';if(!location.pathname.startsWith('/api/run-files/')){error.textContent='Open this report from the running One Desk web app to use chat.';return}const reportUrl=new URL(document.querySelector('.header-link').getAttribute('href'),location.href);if(reportUrl.origin!==location.origin||!reportUrl.pathname.startsWith('/api/run-files/')){error.textContent='This report could not be found. Open it from the One Desk web app.';return}let report;try{report=decodeURIComponent(reportUrl.pathname.slice('/api/run-files/'.length))}catch{error.textContent='This report address could not be read.';return}add(question,'user');input.value='';send.disabled=true;send.textContent='Thinking…';try{const response=await fetch('/api/report-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({report,question,history:history.slice(-8)})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Chat is unavailable. Please try again.');const item=add(data.answer,'assistant');if(data.sources&&data.sources.length){for(const source of data.sources){const link=document.createElement('a');link.href=reportUrl.href;link.target='_blank';link.rel='noopener noreferrer';link.textContent=source.id+' · '+source.heading+' — open report';item.appendChild(link)}}else{const note=document.createElement('small');note.textContent=' No report section was cited; check the report before relying on this answer.';item.appendChild(note)}history.push({role:'user',content:question},{role:'assistant',content:data.answer.slice(0,3000)})}catch(err){error.textContent=err.message||'Chat is unavailable. Please try again.'}finally{send.disabled=false;send.textContent='Send';input.focus()}})})();'''
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-        '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; img-src \'none\'; connect-src \'none\'; object-src \'none\'; base-uri \'none\'">'
+        '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; img-src \'none\'; connect-src \'self\'; object-src \'none\'; base-uri \'none\'">'
         '<title>' + html.escape(h1 + ' investor brief') + '</title><style>' + css + '</style></head><body>'
         + header + '<main class="wrap">' + strip_html + glance_html + '<div class="report-layout">' + nav
         + '<div class="report-main">' + analyst_html
@@ -1339,8 +1351,8 @@ const renderCredit=()=>{const s=data.creditScenario;if(!s)return;const cashSlide
         + '<section id="financials" aria-labelledby="financial-evidence-title"><div class="panel"><div class="section-kicker">SUPPORTING DETAIL</div><h2 id="financial-evidence-title">Financial evidence</h2></div>'
         + financial_analysis_html + scenario_html + charts_html + evidence_section + risk_html + calc_html + source_html + '</section>'
         + _data_issue_appendix(issues) + _source_check_appendix(source_checks) + footer + '</div></div>'
-        + '</main><script id="brief-data" type="application/json">' + script_data
-        + '</script><script>' + js + '</script></body></html>\n'
+        + '</main>' + chat + '<script id="brief-data" type="application/json">' + script_data
+        + '</script><script>' + js + '</script><script>' + chat_js + '</script></body></html>\n'
     )
 
 def generate_investor_brief(report_path: 'str | Path', *, kind: 'str', data_dirs: 'list[str | Path] | None'=None, html_path: 'str | Path | None'=None) -> 'Path':

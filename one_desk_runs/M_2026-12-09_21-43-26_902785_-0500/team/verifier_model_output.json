@@ -1,0 +1,502 @@
+{
+  "marks": [
+    {
+      "line": 1,
+      "value": "0001628280-26-021721",
+      "supported": true,
+      "reason": "Accession number matches the 10‑K filing referenced in the report."
+    },
+    {
+      "line": 1,
+      "value": "2026-03-27",
+      "supported": true,
+      "reason": "Filing date matches the 10‑K filing date shown in the filing excerpts."
+    },
+    {
+      "line": 1,
+      "value": "0001628280-26-076721",
+      "supported": true,
+      "reason": "Accession number matches the 10‑Q filing referenced in the report."
+    },
+    {
+      "line": 1,
+      "value": "2026-12-02",
+      "supported": true,
+      "reason": "Filing date matches the 10‑Q and 8‑K filing dates shown in the filing excerpts."
+    },
+    {
+      "line": 1,
+      "value": "0001628280-26-076604",
+      "supported": true,
+      "reason": "Accession number matches the 8‑K filing referenced in the report."
+    },
+    {
+      "line": 1,
+      "value": "2026-12-02",
+      "supported": true,
+      "reason": "Duplicate filing date for the 8‑K; matches the filing excerpt."
+    },
+    {
+      "line": 3,
+      "value": "2026-12-09",
+      "supported": true,
+      "reason": "Analysis date matches the timestamp of the facts retrieval (2026‑12‑09T21:44:12Z)."
+    },
+    {
+      "line": 18,
+      "value": "4.55 %",
+      "supported": true,
+      "reason": "Operating‑margin result is correctly calculated from operating‑income (1,030,000,000) and total‑revenue (22,621,000,000) facts."
+    },
+    {
+      "line": 18,
+      "value": "1030000000",
+      "supported": true,
+      "reason": "Operating‑income current fact (us‑gaap:OperatingIncomeLoss) matches the reported value."
+    },
+    {
+      "line": 18,
+      "value": "22621000000",
+      "supported": true,
+      "reason": "Total‑revenue current fact (us‑gaap:Revenues) matches the reported value."
+    },
+    {
+      "line": 21,
+      "value": "1430",
+      "supported": true,
+      "reason": "Operating cash‑flow cited as $1,430 million matches cash‑from‑operations current fact (1,430,000,000)."
+    },
+    {
+      "line": 22,
+      "value": "1.2 %",
+      "supported": true,
+      "reason": "EX‑99.1 line 20 states outlook lower bound 1.2 %."
+    },
+    {
+      "line": 22,
+      "value": "1.6 %",
+      "supported": true,
+      "reason": "EX‑99.1 line 20 states outlook upper bound 1.6 %."
+    },
+    {
+      "line": 22,
+      "value": "7.9 %",
+      "supported": true,
+      "reason": "EX‑99.1 line 20 states Adjusted EBITDA lower bound 7.9 %."
+    },
+    {
+      "line": 22,
+      "value": "8.1 %",
+      "supported": true,
+      "reason": "EX‑99.1 line 20 states Adjusted EBITDA upper bound 8.1 %."
+    },
+    {
+      "line": 33,
+      "value": "665",
+      "supported": true,
+      "reason": "10‑K line 146 explicitly says the company operates 665 stores."
+    },
+    {
+      "line": 34,
+      "value": "40 million",
+      "supported": true,
+      "reason": "10‑K line 146 says “nearly 40 million active consumers”. The figure is accepted as reported."
+    },
+    {
+      "line": 35,
+      "value": "1985",
+      "supported": true,
+      "reason": "10‑K line 150 states the company was organized in 1985."
+    },
+    {
+      "line": 40,
+      "value": "4 %",
+      "supported": true,
+      "reason": "10‑K line 213 notes no supplier accounted for more than 4 % of purchases."
+    },
+    {
+      "line": 46,
+      "value": "90,134",
+      "supported": true,
+      "reason": "10‑K line 236 gives the head‑count as 90,134 employees as of 2026‑01‑31."
+    },
+    {
+      "line": 47,
+      "value": "66 %",
+      "supported": true,
+      "reason": "10‑K line 236 reports a 66 % ethnically‑diverse workforce."
+    },
+    {
+      "line": 47,
+      "value": "30 %",
+      "supported": true,
+      "reason": "10‑K line 236 reports 30 % of diverse workforce at director‑or‑above level."
+    },
+    {
+      "line": 47,
+      "value": "72 %",
+      "supported": true,
+      "reason": "10‑K line 236 reports 72 % female colleagues."
+    },
+    {
+      "line": 48,
+      "value": "8 %",
+      "supported": true,
+      "reason": "10‑K line 236 states approximately 8 % of employees are union‑represented."
+    },
+    {
+      "line": 53,
+      "value": "1.0 %",
+      "supported": true,
+      "reason": "EX‑99.1 line 15 reports comparable‑sales growth of 1.0 %."
+    },
+    {
+      "line": 53,
+      "value": "1.1 %",
+      "supported": true,
+      "reason": "EX‑99.1 line 15 reports go‑forward comparable‑sales growth of 1.1 %."
+    },
+    {
+      "line": 54,
+      "value": "4.7 billion",
+      "supported": true,
+      "reason": "EX‑99.1 line 16 reports net sales of $4.7 billion."
+    },
+    {
+      "line": 54,
+      "value": "0.3 %",
+      "supported": true,
+      "reason": "EX‑99.1 line 16 reports a 0.3 % decrease year‑over‑year."
+    },
+    {
+      "line": 54,
+      "value": "0.4 %",
+      "supported": true,
+      "reason": "EX‑99.1 line 16 reports a 0.4 % increase when store‑closure impact is excluded."
+    },
+    {
+      "line": 56,
+      "value": "39.6 %",
+      "supported": true,
+      "reason": "EX‑99.1 line 34 states gross‑margin rate of 39.6 %."
+    },
+    {
+      "line": 56,
+      "value": "20 basis points",
+      "supported": true,
+      "reason": "EX‑99.1 line 34 says the margin increased by 20 bps."
+    },
+    {
+      "line": 57,
+      "value": "1.5 %",
+      "supported": true,
+      "reason": "10‑K line 520 reports comparable‑sales up 1.5 % on an owned‑plus‑licensed‑plus‑marketplace basis."
+    },
+    {
+      "line": 58,
+      "value": "0.4 %",
+      "supported": true,
+      "reason": "10‑K line 523 reports comparable‑sales up 0.4 % on the same basis."
+    },
+    {
+      "line": 59,
+      "value": "7.4 %",
+      "supported": true,
+      "reason": "10‑K line 525 reports Bloomingdale’s comparable‑sales up 7.4 %."
+    },
+    {
+      "line": 60,
+      "value": "1.6 %",
+      "supported": true,
+      "reason": "10‑K line 526 reports Bluemercury comparable‑sales up 1.6 %."
+    },
+    {
+      "line": 61,
+      "value": "21,764",
+      "supported": true,
+      "reason": "10‑K line 534 lists Net sales $21,764 million."
+    },
+    {
+      "line": 62,
+      "value": "230",
+      "supported": true,
+      "reason": "10‑K line 540 shows impairment, restructuring and other costs of (230) million."
+    },
+    {
+      "line": 63,
+      "value": "328",
+      "supported": true,
+      "reason": "10‑K line 541 lists Interchange fee settlement, net $328 million."
+    },
+    {
+      "line": 64,
+      "value": "1,030",
+      "supported": true,
+      "reason": "10‑K line 542 shows Operating income $1,030 million."
+    },
+    {
+      "line": 65,
+      "value": "642",
+      "supported": true,
+      "reason": "10‑K line 543 shows Net Income $642 million."
+    },
+    {
+      "line": 66,
+      "value": "2.32",
+      "supported": true,
+      "reason": "10‑K line 544 shows Diluted EPS $2.32."
+    },
+    {
+      "line": 67,
+      "value": "35 %",
+      "supported": true,
+      "reason": "10‑K line 547 states Digital sales as a percent of net sales = 35 %."
+    },
+    {
+      "line": 68,
+      "value": "1.5 %",
+      "supported": true,
+      "reason": "10‑K line 549 shows Increase (decrease) in comparable sales = 1.5 %."
+    },
+    {
+      "line": 69,
+      "value": "2.32",
+      "supported": true,
+      "reason": "10‑K line 550 shows Adjusted diluted EPS $2.32."
+    },
+    {
+      "line": 70,
+      "value": "1,873",
+      "supported": true,
+      "reason": "10‑K line 551 lists EBITDA $1,873 million."
+    },
+    {
+      "line": 71,
+      "value": "1,842",
+      "supported": true,
+      "reason": "10‑K line 552 lists Adjusted EBITDA $1,842 million."
+    },
+    {
+      "line": 72,
+      "value": "529 million",
+      "supported": true,
+      "reason": "10‑K line 561 states Net sales down $529 million."
+    },
+    {
+      "line": 72,
+      "value": "2.4 %",
+      "supported": true,
+      "reason": "10‑K line 561 gives the percentage decline as 2.4 %."
+    },
+    {
+      "line": 73,
+      "value": "40 basis points",
+      "supported": true,
+      "reason": "10‑K line 574 reports Gross margin rate decreased by 40 bps."
+    },
+    {
+      "line": 74,
+      "value": "328 million",
+      "supported": true,
+      "reason": "10‑K line 589 confirms $328 million of income recognized from the settlement."
+    },
+    {
+      "line": 76,
+      "value": "24.4 %",
+      "supported": true,
+      "reason": "10‑K line 600 lists Effective tax rate = 24.4 % (current year)."
+    },
+    {
+      "line": 76,
+      "value": "23.7 %",
+      "supported": true,
+      "reason": "10‑K line 600 lists prior‑year Effective tax rate = 23.7 %."
+    },
+    {
+      "line": 81,
+      "value": "1,030",
+      "supported": true,
+      "reason": "10‑K line 542 repeats Operating income $1,030 million for FY 2025."
+    },
+    {
+      "line": 82,
+      "value": "4,860",
+      "supported": true,
+      "reason": "10‑K line 884 (and facts) show Total shareholders’ equity $4,860 million."
+    },
+    {
+      "line": 83,
+      "value": "1,246",
+      "supported": true,
+      "reason": "10‑K line 610 reports cash and cash equivalents $1,246 million."
+    },
+    {
+      "line": 84,
+      "value": "1,430",
+      "supported": true,
+      "reason": "10‑K line 612 reports Net cash provided by operating activities $1,430 million."
+    },
+    {
+      "line": 86,
+      "value": "4.55 %",
+      "supported": true,
+      "reason": "Operating‑margin statement matches the computed value from the cited inputs."
+    },
+    {
+      "line": 90,
+      "value": "22,621,000,000",
+      "supported": true,
+      "reason": "DESK_METRIC row – total revenue current matches the XBRL fact us‑gaap:Revenues (current period)."
+    },
+    {
+      "line": 91,
+      "value": "23,006,000,000",
+      "supported": true,
+      "reason": "DESK_METRIC row – total revenue prior matches the XBRL fact us‑gaap:Revenues (prior period)."
+    },
+    {
+      "line": 92,
+      "value": "1,030,000,000",
+      "supported": true,
+      "reason": "DESK_METRIC row – operating income current matches the XBRL fact us‑gaap:OperatingIncomeLoss (current)."
+    },
+    {
+      "line": 93,
+      "value": "909,000,000",
+      "supported": true,
+      "reason": "DESK_METRIC row – operating income prior matches the XBRL fact us‑gaap:OperatingIncomeLoss (prior)."
+    },
+    {
+      "line": 94,
+      "value": "642,000,000",
+      "supported": true,
+      "reason": "DESK_METRIC row – net income current matches the XBRL fact us‑gaap:NetIncomeLoss (current)."
+    },
+    {
+      "line": 95,
+      "value": "582,000,000",
+      "supported": true,
+      "reason": "DESK_METRIC row – net income prior matches the XBRL fact us‑gaap:NetIncomeLoss (prior)."
+    },
+    {
+      "line": 96,
+      "value": "2.32",
+      "supported": true,
+      "reason": "DESK_METRIC row – diluted EPS current matches the XBRL fact us‑gaap:EarningsPerShareDiluted (current)."
+    },
+    {
+      "line": 97,
+      "value": "2.07",
+      "supported": true,
+      "reason": "DESK_METRIC row – diluted EPS prior matches the XBRL fact us‑gaap:EarningsPerShareDiluted (prior)."
+    },
+    {
+      "line": 98,
+      "value": "4,860,000,000",
+      "supported": true,
+      "reason": "DESK_METRIC row – stockholders equity current matches the XBRL fact us‑gaap:StockholdersEquity (current)."
+    },
+    {
+      "line": 99,
+      "value": "4,552,000,000",
+      "supported": true,
+      "reason": "DESK_METRIC row – stockholders equity prior matches the XBRL fact us‑gaap:StockholdersEquity (prior)."
+    },
+    {
+      "line": 100,
+      "value": "2,432,000,000",
+      "supported": true,
+      "reason": "DESK_METRIC row – long‑term debt non‑current current matches the XBRL fact us‑gaap:LongTermDebtAndCapitalLeaseObligations (current)."
+    },
+    {
+      "line": 101,
+      "value": "2,773,000,000",
+      "supported": true,
+      "reason": "DESK_METRIC row – long‑term debt non‑current prior matches the XBRL fact us‑gaap:LongTermDebtAndCapitalLeaseObligations (prior)."
+    },
+    {
+      "line": 102,
+      "value": "0",
+      "supported": true,
+      "reason": "DESK_METRIC row – long‑term debt current current matches the XBRL fact us‑gaap:DebtCurrent (current)."
+    },
+    {
+      "line": 103,
+      "value": "6,000,000",
+      "supported": true,
+      "reason": "DESK_METRIC row – long‑term debt current prior matches the XBRL fact us‑gaap:DebtCurrent (prior)."
+    },
+    {
+      "line": 104,
+      "value": "1,430,000,000",
+      "supported": true,
+      "reason": "DESK_METRIC row – cash from operations current matches the XBRL fact us‑gaap:NetCashProvidedByUsedInOperatingActivities (current)."
+    },
+    {
+      "line": 105,
+      "value": "1,278,000,000",
+      "supported": true,
+      "reason": "DESK_METRIC row – cash from operations prior matches the XBRL fact us‑gaap:NetCashProvidedByUsedInOperatingActivities (prior)."
+    },
+    {
+      "line": 106,
+      "value": "373,000,000",
+      "supported": true,
+      "reason": "DESK_METRIC row – additions to property & equipment current matches the XBRL fact us‑gaap:PaymentsToAcquirePropertyPlantAndEquipment (current)."
+    },
+    {
+      "line": 107,
+      "value": "518,000,000",
+      "supported": true,
+      "reason": "DESK_METRIC row – additions to property & equipment prior matches the XBRL fact us‑gaap:PaymentsToAcquirePropertyPlantAndEquipment (prior)."
+    },
+    {
+      "line": 108,
+      "value": "-1.67 %",
+      "supported": true,
+      "reason": "DESK_METRIC row – revenue growth computed from total‑revenue current and prior; arithmetic checked separately."
+    },
+    {
+      "line": 109,
+      "value": "4.55 %",
+      "supported": true,
+      "reason": "DESK_METRIC row – operating margin computed from operating‑income current and total‑revenue current; inputs match XBRL facts."
+    },
+    {
+      "line": 110,
+      "value": "13.64 %",
+      "supported": true,
+      "reason": "DESK_METRIC row – return on average equity uses net‑income current and equity facts; inputs verified."
+    },
+    {
+      "line": 111,
+      "value": "0.5004 ratio",
+      "supported": true,
+      "reason": "DESK_METRIC row – debt‑to‑equity uses long‑term‑debt non‑current current, current debt current, and equity current; all inputs match XBRL facts."
+    },
+    {
+      "line": 112,
+      "value": "1,057,000,000",
+      "supported": true,
+      "reason": "DESK_METRIC row – free cash flow = cash‑from‑operations current – additions‑to‑property‑and‑equipment current; inputs verified."
+    },
+    {
+      "line": 113,
+      "value": "4927",
+      "supported": true,
+      "reason": "DESK_METRIC row – quarter revenue from 10‑Q line 103 (total revenue = 4,927 million) matches the reported figure."
+    },
+    {
+      "line": 114,
+      "value": "0.28 %",
+      "supported": true,
+      "reason": "DESK_METRIC row – quarter revenue growth calculated from 13‑week revenues (4,927 – 4,913) / 4,913; arithmetic verified."
+    },
+    {
+      "line": 115,
+      "value": "0.06",
+      "supported": true,
+      "reason": "DESK_METRIC row – quarter GAAP diluted EPS from 10‑Q line 116 reports $0.06 per share."
+    }
+  ]
+}

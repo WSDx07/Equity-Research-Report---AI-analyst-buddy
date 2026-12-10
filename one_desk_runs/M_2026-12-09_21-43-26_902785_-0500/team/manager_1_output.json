@@ -1,0 +1,54 @@
+{
+  "research_issues": [
+    "Claim 2 – invalid or non‑verbatim document line and quote (10‑K line 146).",
+    "Claim 3 – invalid or non‑verbatim document line and quote (10‑K line 146).",
+    "Claim 5 – invalid or non‑verbatim document line and quote (10‑K line 215).",
+    "Claim 8 – invalid or non‑verbatim document line and quote (10‑K line 520).",
+    "Claim 9 – invalid or non‑verbatim document line and quote (10‑K line 525).",
+    "Claim 11 – number not present in quoted line (10‑K line 534).",
+    "Claim 19 – number not present in quoted line (EX‑99.1 line 20).",
+    "Claim 23 – invalid or non‑verbatim document line and quote (10‑K line 268).",
+    "Research Insight – missing exact quoted text from filing (line 511)."
+  ],
+  "financial_issues": [
+    "No Insight line was supplied (financial_insight missing).",
+    "Observation 1 – filing line for $328 million interchange‑fee gain unavailable.",
+    "Observation 2 – filing line for $102 million early‑settled credit‑card proceeds unavailable.",
+    "Observation 3 – filing line for $109 million early‑settled credit‑card proceeds unavailable.",
+    "Observation 4 – contains two numbers (2025, $669 M); each observation must state a single number and name the program without digits.",
+    "Observation 5 – filing line for $2,432 M long‑term debt unavailable.",
+    "Observation 6 – filing line for $2,773 M long‑term debt unavailable.",
+    "Observation 7 – contains two numbers (interest $160 M, FY 2025); each observation must state a single number and name the program without digits.",
+    "Observation 8 – filing line for $828 M goodwill unavailable.",
+    "Observation 9 – contains two numbers (2025, $230 M); each observation must state a single number and name the program without digits.",
+    "Observation 14 – contains two numbers (2.2 M shares, $50 M); each observation must state a single number and name the program without digits.",
+    "Observation 23 – metric row not identified; must name the metrics‑table row.",
+    "Observation 24 – $2.1 B figure mismatch with quoted line; number is present but quote not exact.",
+    "Observation 26 – $238 M figure mismatch with quoted line; number is present but quote not exact.",
+    "Observation 28 – contains two numbers ($2.20, $2.35); each observation must state a single number and name the program without digits.",
+    "Observation 29 – contains two percentages (7.9 %, 8.1 %); each observation must state a single number and name the program without digits.",
+    "Observation 30 – contains two numbers ($21.725 B, $21.825 B); each observation must state a single number and name the program without digits.",
+    "Observation 31 – contains two percentages (1.2 %, 1.6 %); each observation must state a single number and name the program without digits.",
+    "Valuation Insights section – no content or claims provided; completeness missing."
+  ],
+  "advisor_issues": [
+    "Advisor Insight – missing filing, line number, and exact quote from that line.",
+    "Investment Recommendation section – absent; completeness missing."
+  ],
+  "overall_issues": [
+    "Valuation Insights section missing entirely (affects financial specialist).",
+    "Investment Recommendation section missing entirely (affects advisor specialist)."
+  ],
+  "research_insight": {
+    "status": "fail",
+    "reason": "Insight lacks exact quoted text and proper filing reference."
+  },
+  "financial_insight": {
+    "status": "fail",
+    "reason": "No insight supplied for financial section."
+  },
+  "advisor_insight": {
+    "status": "fail",
+    "reason": "Insight missing filing, line number, and exact quote; also Investment Recommendation section absent."
+  }
+}

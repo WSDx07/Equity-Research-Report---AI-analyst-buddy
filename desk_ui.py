@@ -325,7 +325,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_header(
                     "Content-Security-Policy",
                     "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; "
-                    "img-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+                    "img-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
                 )
             self.send_header("Content-Length", str(len(data)))
             self.end_headers()
@@ -339,7 +339,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error(404)
 
     def do_POST(self):
-        if self.path != "/api/jobs":
+        if self.path not in {"/api/jobs", "/api/report-chat"}:
             self.send_error(404)
             return
         origin = self.headers.get("Origin", "")
@@ -349,6 +349,22 @@ class Handler(BaseHTTPRequestHandler):
             return
         if self.headers.get_content_type() != "application/json":
             self.send_json(415, {"error": "Expected JSON."})
+            return
+        if self.path == "/api/report-chat":
+            try:
+                size = int(self.headers.get("Content-Length", "0"))
+                if size <= 0 or size > 35000:
+                    raise ValueError('The chat request is too large.')
+                payload = json.loads(self.rfile.read(size))
+                if not isinstance(payload, dict):
+                    raise ValueError('The chat request could not be read.')
+                from equity_desk.report_chat import answer_report
+                result = answer_report(RUNS, ROOT, payload.get('report'), payload.get('question'), payload.get('history'))
+                self.send_json(200, result)
+            except (ValueError, UnicodeError, json.JSONDecodeError) as exc:
+                self.send_json(400, {'error': str(exc)})
+            except (RuntimeError, OSError):
+                self.send_json(503, {'error': 'The report chat is unavailable. Please try again.'})
             return
         try:
             size = int(self.headers.get("Content-Length", "0"))
