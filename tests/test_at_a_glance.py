@@ -40,6 +40,11 @@ class AtAGlanceTest(unittest.TestCase):
         self.assertEqual(rows['Deciding metric'], 'Operating margin: 4.55 %')
         self.assertEqual(rows['What would change it'], 'Upgrade to Buy if revenue growth turns positive. Downgrade to Sell if the operating margin turns negative.')
 
+    def test_triggers_without_periods_are_separate_sentences(self):
+        saved = REPORT.replace('turns positive.', 'turns positive').replace('turns negative.', 'turns negative')
+        rows = dict(at_a_glance(saved))
+        self.assertEqual(rows['What would change it'], 'Upgrade to Buy if revenue growth turns positive. Downgrade to Sell if the operating margin turns negative.')
+
     def test_no_rating_gives_nothing(self):
         self.assertEqual(at_a_glance('# Example\n\n## Overview\n\nText.'), [])
 

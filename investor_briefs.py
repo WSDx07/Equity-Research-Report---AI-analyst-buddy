@@ -511,7 +511,8 @@ def at_a_glance(report: 'str') -> 'list[tuple[str, str]]':
                 if line.strip().startswith(('- ', '* '))]
     picked = [next((x for x in triggers if x.startswith(word)), '') for word in ('Upgrade', 'Downgrade')]
     if any(picked):
-        rows.append(('What would change it', ' '.join(x for x in picked if x)))
+        rows.append(('What would change it', ' '.join(x if x.endswith(('.', '!', '?')) else x + '.'
+                                                      for x in picked if x)))
     elif triggers:
         rows.append(('What would change it', triggers[0]))
     elif sentences:
