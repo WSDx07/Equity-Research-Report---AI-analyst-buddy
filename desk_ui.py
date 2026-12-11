@@ -54,16 +54,26 @@ def render_report(text: str, report_path: Path) -> str:
     text = BRIEF_ANCHOR.sub(lambda match: f"[Open interactive investor brief]({match.group(1)})", text)
     text = re.sub(r'<!--\s*METRIC_COMMENTARY\b.*?-->', '', text, flags=re.DOTALL)
     text = re.sub(r'(?im)^\s*(?:[-*]\s*)?(?:Insight:\s*)?Unsupported (?:numeric )?claim removed;[^\r\n]*(?:\r?\n|$)', '', text)
+    from investor_briefs import heading_below_label, more_below_html
     tokens = renderer.parse(text)
     section_ids = {'investment-recommendation', 'verified-agent-team-report', 'evidence-gaps',
                    'one-desk-report', 'credit-interpretation', 'what-the-filings-show'}
+    below, below_labels = [], set()
     for index, token in enumerate(tokens):
         if token.type == 'heading_open':
-            slug = tokens[index + 1].content.casefold().replace(' ', '-')
+            heading = tokens[index + 1].content
+            slug = heading.casefold().replace(' ', '-')
             if slug in section_ids:
                 token.attrSet('id', slug)
                 token.attrSet('tabindex', '-1')
                 section_ids.remove(slug)
+            label = heading_below_label(heading) if token.tag in {'h1', 'h2'} else ''
+            if label and label not in below_labels:
+                below_labels.add(label)
+                if not token.attrGet('id'):
+                    token.attrSet('id', 'part-' + re.sub(r'[^a-z0-9]+', '-', heading.casefold()).strip('-'))
+                    token.attrSet('tabindex', '-1')
+                below.append((token.attrGet('id'), label))
         if token.type != 'table_open':
             continue
         headers = []
@@ -96,7 +106,13 @@ def render_report(text: str, report_path: Path) -> str:
             if len(relative.parts) < 2:
                 continue
             child.attrSet('href', '/api/run-files/' + '/'.join(quote(part, safe='') for part in relative.parts))
-    return renderer.renderer.render(tokens, renderer.options, {})
+    rendered = renderer.renderer.render(tokens, renderer.options, {})
+    opening = re.search(r'<h2>(?:Investment decision|Credit assessment) at a glance</h2>', rendered)
+    if opening and below:
+        following = re.compile(r'<h[12][ >]').search(rendered, opening.end())
+        at = following.start() if following else len(rendered)
+        rendered = rendered[:at] + more_below_html(below) + rendered[at:]
+    return rendered
 
 
 def saved_worksheets() -> list[dict]:

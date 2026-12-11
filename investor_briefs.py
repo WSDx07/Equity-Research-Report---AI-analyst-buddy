@@ -531,6 +531,65 @@ OPENING_BLOCK = re.compile(
 )
 
 
+# Report headings (level 1 or 2) that the "more below" row links to, with a short client label.
+MORE_BELOW_HEADINGS = (
+    (r'Investment Recommendation', 'Full recommendation'),
+    (r'Credit interpretation', 'Credit interpretation'),
+    (r'Overview', 'Company overview'),
+    (r'What the filings show', 'What the filings show'),
+    (r'Verification table', 'Numbers checked against the filings'),
+    (r'Financial flags', 'Financial red flags'),
+    (r'Macro conditions\b.*', 'Macro and news'),
+    (r'Credit Challenge Desk', 'Credit desk'),
+    (r'Three perspectives on credit risk', 'Three credit perspectives'),
+    (r'Worksheet view', 'Valuation worksheet'),
+    (r'Evidence gaps|Evidence and limits', 'Evidence gaps and limits'),
+)
+
+# Brief sections (element ids) that the "more below" row links to, in page order.
+MORE_BELOW_BRIEF = (
+    ('analyst', 'Our AI analysts’ views'),
+    ('overview', 'Report context'),
+    ('outlook', 'Outlook and company developments'),
+    ('price-title', 'Share price scenario'),
+    ('credit-title', 'Credit stress scenarios'),
+    ('charts-title', 'Financial charts'),
+    ('key-evidence', 'Key evidence'),
+    ('report-risks', 'Risks and evidence gaps'),
+    ('worksheet-calculations', 'Worksheet calculations'),
+    ('credit-calculations', 'Credit calculations and flags'),
+    ('report-sources', 'Source links'),
+)
+
+MORE_BELOW_CSS = (
+    '.more-below{margin:1.1rem 0 0;padding:.85rem 0 0;border-top:1px solid #dce4e5}'
+    '.more-below .more-below-title{margin:0 0 .5rem;font-size:.95rem}'
+    '.more-below ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}'
+    '.more-below li{margin:0}'
+    '.more-below li a[href]{display:inline-block;padding:.3rem .7rem;border:1px solid #9cc3bb;border-radius:999px;'
+    'background:#f3f8f6;color:#174f47;font-size:.88rem;font-weight:600;text-decoration:none;line-height:1.4}'
+    '.more-below li a[href]:hover{background:#e3f0ec;color:#174f47}'
+    '.more-below li a[href]:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}'
+)
+
+
+def heading_below_label(heading: str) -> str:
+    """The client label for a report heading, or '' when the row does not list it."""
+    return next((label for pattern, label in MORE_BELOW_HEADINGS
+                 if re.fullmatch(pattern, heading.strip(), re.I)), '')
+
+
+def more_below_html(links: list[tuple[str, str]]) -> str:
+    """A row under the summary that shows what is further down the page, with a link to each part."""
+    if not links:
+        return ''
+    count = len(links)
+    items = ''.join(f'<li><a href="#{html.escape(target)}">{html.escape(label)}</a></li>' for target, label in links)
+    return ('<nav class="more-below" aria-label="More in this report"><p class="more-below-title">'
+            f'<strong>{count} more {"part" if count == 1 else "parts"} below this summary</strong> '
+            '<span aria-hidden="true">↓</span> Pick one, or scroll down.</p><ul>' + items + '</ul></nav>')
+
+
 def credit_assessment_text(report: str, calculations: dict | None, flags: dict | None) -> str:
     saved = _section_text(_sections(report), r'^Credit assessment(?: at a glance)?$')
     return (_plain(saved.split('\n', 1)[0]) or
@@ -1440,7 +1499,7 @@ def _brief_html(report: 'str', report_path: 'Path', kind: 'str', directories: 'l
     .chat-launch{position:fixed;right:24px;bottom:24px;z-index:20;border:0;border-radius:30px;background:#12685f;color:white;font:600 15px system-ui;padding:14px 20px;box-shadow:0 8px 30px #092e3260;cursor:pointer}
     .chat-panel{position:fixed;z-index:21;right:24px;bottom:85px;width:min(390px,calc(100vw - 32px));height:min(560px,calc(100vh - 115px));background:white;border:1px solid #cbdedb;border-radius:14px;box-shadow:0 15px 50px #17333340;display:flex;flex-direction:column;overflow:hidden}
     .chat-panel[hidden]{display:none}.chat-header{background:#123c40;color:white;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}.chat-header strong{font-size:16px}.chat-header button{border:0;background:transparent;color:white;font-size:23px;cursor:pointer}.chat-messages{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}.chat-message{max-width:94%;padding:10px 12px;border-radius:10px;background:#eff5f3;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.45}.chat-message.user{align-self:flex-end;background:#dbefea}.chat-message a{display:block;margin-top:6px;font-size:12px}.chat-form{padding:12px;border-top:1px solid #dae5e2;display:flex;gap:8px}.chat-form input{min-width:0;flex:1;border:1px solid #bed2ce;border-radius:8px;padding:10px;font:inherit}.chat-form button{border:0;border-radius:8px;background:#12685f;color:white;padding:0 14px;cursor:pointer}.chat-form button:disabled{opacity:.55}.chat-caption{font-size:12px;color:#617a77;padding:0 14px 8px;margin:0}.chat-error{color:#9a3e35;font-size:13px;padding:0 14px}.chat-panel a{color:#176a60}@media print{.chat-panel,.chat-launch{display:none}}
-    '''
+    ''' + MORE_BELOW_CSS
     js = r"""(() => {
 const data=JSON.parse(document.getElementById('brief-data').textContent);
 const fmtUsd=value=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(value);
@@ -1491,7 +1550,7 @@ const renderCredit=()=>{const s=data.creditScenario;if(!s)return;const cashSlide
     analyst_html = _analyst_views(report, kind, issues)
     target = 'analyst' if analyst_html and (kind == 'credit' or recommendation_section(report)) else 'financials'
     opening = report_opening(report, kind, target=target, credit_assessment=bottom_line)
-    glance_html = '<section class="panel opening-summary" id="at-a-glance" tabindex="-1" aria-label="At a glance">' + _render_markdown(opening) + '</section>'
+    glance_start = '<section class="panel opening-summary" id="at-a-glance" tabindex="-1" aria-label="At a glance">' + _render_markdown(opening)
     outlook_html = _analyst_outlook(report)
     scenario_html = ''
     if kind in {'equity', 'one-desk'} and price_data and not price_data.get('judgment_conflict'):
@@ -1513,6 +1572,9 @@ const renderCredit=()=>{const s=data.creditScenario;if(!s)return;const cashSlide
         + agency_html + financial_analysis_html + scenario_html + charts_html + evidence_section + risk_html + calc_html + source_html + '</section>'
         + _data_issue_appendix(issues) + _source_check_appendix(source_checks)
     )
+    available = set(re.findall(r'<[a-z][^>]*?\sid="([^"]+)"', main_sections))
+    glance_html = glance_start + more_below_html([(target, label) for target, label in MORE_BELOW_BRIEF
+                                                  if target in available]) + '</section>'
     nav = _report_contents(glance_html + main_sections)
     chat = '''<button class="chat-launch" id="chat-open" type="button" aria-controls="report-chat" aria-expanded="false">Ask about this report</button>
     <aside class="chat-panel" id="report-chat" hidden aria-label="Report chat"><div class="chat-header"><strong>Ask about this report</strong><button id="chat-close" type="button" aria-label="Close chat">×</button></div>
