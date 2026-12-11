@@ -15,6 +15,14 @@ class PlainMeasuresTest(unittest.TestCase):
         self.assertEqual(plain_measures("Upgrade to Buy if operating margin turns positive — operating_margin_percent"),
                          "Upgrade to Buy if operating margin turns positive")
 
+    def test_a_trailing_list_of_keys_and_lines_is_removed(self):
+        # Dec 11 CRM run: "... — operating margin and revenue growth and. Downgrade ..." on the first screen
+        self.assertEqual(plain_measures("Upgrade to Buy if margin improves — operating_margin_percent and revenue_growth_percent and EX-99.1 line 27"),
+                         "Upgrade to Buy if margin improves")
+        self.assertEqual(plain_measures("Downgrade to Sell if leverage rises — free_cash_flow_usd and debt_to_equity"),
+                         "Downgrade to Sell if leverage rises")
+        self.assertEqual(plain_measures("Upgrade to Buy if sales rise and"), "Upgrade to Buy if sales rise")
+
     def test_unit_words_after_a_measure_are_removed(self):
         self.assertEqual(plain_measures("if free cash flow usd turns negative while operating margin percent falls"),
                          "if free cash flow turns negative while operating margin falls")

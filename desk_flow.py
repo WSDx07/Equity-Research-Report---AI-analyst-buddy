@@ -134,7 +134,8 @@ MEASURE_TAILS = {"margin", "growth", "equity", "retention", "rate", "flow", "ret
 
 def plain_measures(text: str) -> str:
     """Write calculator keys and unit words in rating reasons as plain measure names, and drop bare line references."""
-    text = re.sub(r"\s*[—–-]\s*[a-z]+(?:_[a-z]+)+\s*\.?\s*$", "", text)
+    source = r"(?:[a-z]+(?:_[a-z]+)+|(?:10-K|10-Q|EX-99\.1)\s+line\s+\d+)"
+    text = re.sub(rf"\s*[—–-]\s*{source}(?:\s*(?:,|and|&)\s*{source})*\s*\.?\s*$", "", text)
     text = re.sub(r"\b[a-z]+(?:_[a-z]+)+\b", lambda m: re.sub(r"_(?:percent|usd|ratio)$", "", m.group(0)).replace("_", " "), text)
 
     def unit(match):
@@ -145,7 +146,8 @@ def plain_measures(text: str) -> str:
 
     text = re.sub(r"\b([A-Za-z]+(?:[-‐‑][A-Za-z]+)*)\s+(?:percent|usd|ratio)\b", unit, text)
     text = re.sub(r"\s*\(?\b(?:(?:10-K|10-Q|EX-99\.1)\s+)?line\s+\d+\)?", "", text)
-    return re.sub(r"\s{2,}", " ", text).strip()
+    text = re.sub(r"(?:\s+(?:and|or)|\s*[,—–])\s*$", "", re.sub(r"\s{2,}", " ", text).strip())
+    return text.strip()
 
 
 RATING_ALTERNATIVES = {"Hold": "Buy or Sell", "Buy": "Hold", "Sell": "Hold"}
