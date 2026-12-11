@@ -523,10 +523,19 @@ def run(ticker_arg: str, screen_start: str | None, include_credit: bool = False,
         five_year_section = ""
         if (team / "five_year.json").is_file():
             from equity_desk.five_year import render_markdown as render_five_year
+            five_year_data = None
             try:
-                five_year_section = render_five_year(json.loads((team / "five_year.json").read_text(encoding="utf-8"))) + "\n"
+                five_year_data = json.loads((team / "five_year.json").read_text(encoding="utf-8"))
+                five_year_section = render_five_year(five_year_data) + "\n"
             except (ValueError, KeyError, TypeError) as exc:
+                five_year_data = None
                 five_year_section = f"## Five-year history\n\nUnavailable: the saved table could not be read ({type(exc).__name__}).\n\n"
+            if five_year_data and five_year_data.get("fiscal_year_ends"):
+                print("Writing the five-year trend note...", flush=True)
+                from dotenv import dotenv_values
+                from equity_desk.five_year_note import render_markdown as render_note, write_note
+                note = write_note(five_year_data, dotenv_values(ROOT / ".env"), team)
+                five_year_section = five_year_section.replace("## Five-year history\n\n", "## Five-year history\n\n" + render_note(note), 1)
         from equity_desk.macro_news import build as build_macro_news
         company_facts = json.loads((team / "facts.json").read_text(encoding="utf-8"))
         company = company_facts.get("company") or {}

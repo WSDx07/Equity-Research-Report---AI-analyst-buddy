@@ -924,7 +924,9 @@ def _five_year_section(directories: 'list[Path]') -> 'str':
     if not data:
         return ''
     from equity_desk.five_year import HEADING, render_markdown
-    body = render_markdown(data).removeprefix(HEADING).strip()
+    from equity_desk.five_year_note import render_markdown as render_note
+    note_log, _ = _find_json(directories, 'five_year_note.json')
+    body = render_note((note_log or {}).get('result')) + render_markdown(data).removeprefix(HEADING).strip()
     return ('<section class="panel five-year" aria-labelledby="five-year-title"><h2 id="five-year-title" tabindex="-1">'
             'Five-year history</h2><div class="table-scroll">' + _render_markdown(body) + '</div></section>')
 
