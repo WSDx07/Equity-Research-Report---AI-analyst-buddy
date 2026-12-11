@@ -340,6 +340,11 @@ class Desk:
                 periods[label] = None if record is None else {key: record.get(key) for key in ("val", "start", "end", "accn", "filed", "form", "fy", "fp") if key in record}
             concepts[name] = {"tag": f"us-gaap:{tag}" if tag else None, "unit": unit, **periods}
         result = {"company": company, "as_of": AS_OF, "retrieved_at": datetime.now().astimezone().isoformat(), "source": url, "fiscal_year_end": fiscal_end, "prior_fiscal_year_end": prior_end, "preferred_10k_accession": preferred, "concepts": concepts}
+        try:
+            from equity_desk.five_year import build as build_five_year
+            self.five_year = build_five_year(raw["facts"], fiscal_end, CONCEPTS, AS_OF, url)
+        except Exception as exc:  # the table is supporting detail; it never stops a run
+            self.five_year = {"error": f"the five-year table could not be built ({type(exc).__name__})"}
         return result
 
     def fact_data(self) -> dict:
@@ -444,6 +449,8 @@ class Desk:
             facts = self.fact_data()
             self.show_facts(facts)
             self.save_json("facts.json", facts)
+            if getattr(self, "five_year", None) is not None:
+                self.save_json("five_year.json", self.five_year)
         if self.selected(5):
             self.announce(5, "Calculate ratios and free cash flow")
             self.save_json("calculations.json", self.calculate(self.fact_data()))

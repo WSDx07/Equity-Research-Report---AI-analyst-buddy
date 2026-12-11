@@ -539,6 +539,7 @@ MORE_BELOW_HEADINGS = (
     (r'What the filings show', 'What the filings show'),
     (r'Verification table', 'Numbers checked against the filings'),
     (r'Financial flags', 'Financial red flags'),
+    (r'Five-year history', 'Five-year history'),
     (r'Macro conditions\b.*', 'Macro and news'),
     (r'Credit Challenge Desk', 'Credit desk'),
     (r'Three perspectives on credit risk', 'Three credit perspectives'),
@@ -554,6 +555,7 @@ MORE_BELOW_BRIEF = (
     ('price-title', 'Share price scenario'),
     ('credit-title', 'Credit stress scenarios'),
     ('charts-title', 'Financial charts'),
+    ('five-year-title', 'Five-year history'),
     ('key-evidence', 'Key evidence'),
     ('report-risks', 'Risks and evidence gaps'),
     ('worksheet-calculations', 'Worksheet calculations'),
@@ -570,6 +572,10 @@ MORE_BELOW_CSS = (
     'background:#f3f8f6;color:#174f47;font-size:.88rem;font-weight:600;text-decoration:none;line-height:1.4}'
     '.more-below li a[href]:hover{background:#e3f0ec;color:#174f47}'
     '.more-below li a[href]:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}'
+    '.five-year .table-scroll{overflow-x:auto}.five-year table{border-collapse:collapse;width:100%;min-width:720px;font-size:.9rem}'
+    '.five-year th,.five-year td{border-bottom:1px solid #dce4e5;padding:.45rem .55rem;text-align:right;white-space:nowrap}'
+    '.five-year th{white-space:normal;vertical-align:bottom}'
+    '.five-year th:first-child,.five-year td:first-child{text-align:left;white-space:normal;min-width:15rem}'
 )
 
 
@@ -911,6 +917,17 @@ def _source_links(report: 'str') -> 'list[tuple[str, str]]':
 
 def _json_for_script(data: 'dict') -> 'str':
     return json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026').replace(' ', '\\u2028').replace(' ', '\\u2029')
+
+def _five_year_section(directories: 'list[Path]') -> 'str':
+    """The five-year table that code built from SEC company facts, when the run saved one."""
+    data, _ = _find_json(directories, 'five_year.json')
+    if not data:
+        return ''
+    from equity_desk.five_year import HEADING, render_markdown
+    body = render_markdown(data).removeprefix(HEADING).strip()
+    return ('<section class="panel five-year" aria-labelledby="five-year-title"><h2 id="five-year-title" tabindex="-1">'
+            'Five-year history</h2><div class="table-scroll">' + _render_markdown(body) + '</div></section>')
+
 
 def _render_markdown(markdown: 'str') -> 'str':
     markdown = re.sub(r'(?s)<!--.*?-->', '', markdown)
@@ -1313,6 +1330,7 @@ def _report_contents(content: str) -> str:
             ('price-title', 'Share price scenario'),
             ('credit-title', 'Credit stress scenarios'),
             ('charts-title', 'Financial charts and results'),
+            ('five-year-title', 'Five-year history'),
             ('key-evidence', 'Key findings'),
             ('report-risks', 'Risks and evidence gaps'),
             ('worksheet-calculations', 'Worksheet calculations'),
@@ -1557,7 +1575,7 @@ const renderCredit=()=>{const s=data.creditScenario;if(!s)return;const cashSlide
         scenario_html += _price_section(price_data, recommendation, issues)
     if kind in {'credit', 'one-desk'} and stress_data:
         scenario_html += _credit_section(stress_data, issues)
-    charts_html = _chart_cards(charts)
+    charts_html = _chart_cards(charts) + _five_year_section(directories)
     financial_analysis_html = (_financial_analyst_analysis(report, kind, issues, include_equity=False)
                                if kind == 'credit' or credit_facts else '')
     evidence_section = '<section class="panel"><h2 id="key-evidence" tabindex="-1">Key evidence</h2>' + evidence_html + '</section>' if evidence_html else ''

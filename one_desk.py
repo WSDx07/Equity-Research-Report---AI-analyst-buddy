@@ -520,6 +520,13 @@ def run(ticker_arg: str, screen_start: str | None, include_credit: bool = False,
         report_path = run_dir / "final_report.md"
         financial_flags = from_saved_facts(team / "facts.json", source_file="team/facts.json")
         (team / "financial_flags.json").write_text(json.dumps(financial_flags, indent=2) + "\n", encoding="utf-8")
+        five_year_section = ""
+        if (team / "five_year.json").is_file():
+            from equity_desk.five_year import render_markdown as render_five_year
+            try:
+                five_year_section = render_five_year(json.loads((team / "five_year.json").read_text(encoding="utf-8"))) + "\n"
+            except (ValueError, KeyError, TypeError) as exc:
+                five_year_section = f"## Five-year history\n\nUnavailable: the saved table could not be read ({type(exc).__name__}).\n\n"
         from equity_desk.macro_news import build as build_macro_news
         company_facts = json.loads((team / "facts.json").read_text(encoding="utf-8"))
         company = company_facts.get("company") or {}
@@ -551,7 +558,7 @@ def run(ticker_arg: str, screen_start: str | None, include_credit: bool = False,
         worksheet_text = worksheet.read_text(encoding="utf-8")
         price_data = _price_inputs(worksheet_text, _worksheet_rules()) or {}
         worksheet_notice = ("\n## Worksheet valuation needs review\n\nThe worksheet judgment says a low-case value was not computed, but the calculations show an estimate. The estimate uses a historical share-count proxy. Review this conflict before relying on the value.\n" if price_data.get('judgment_conflict') else "")
-        final_text = first_line + "\n\n# Verified agent-team report\n\n" + verified_text.rstrip() + "\n\n" + render_financial_flags(financial_flags) + "\n" + macro_section + credit_section + worksheet_notice + "\n## Worksheet view\n\n" + worksheet_text
+        final_text = first_line + "\n\n# Verified agent-team report\n\n" + verified_text.rstrip() + "\n\n" + render_financial_flags(financial_flags) + "\n" + five_year_section + macro_section + credit_section + worksheet_notice + "\n## Worksheet view\n\n" + worksheet_text
         report_path.write_text(with_equity_opening(final_text), encoding="utf-8")
         current_part = "hook"
         hook_started = time.perf_counter()
