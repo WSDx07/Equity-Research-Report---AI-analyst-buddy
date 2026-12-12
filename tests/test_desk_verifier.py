@@ -56,7 +56,7 @@ class VerifierTest(unittest.TestCase):
             self.assertNotIn("Filing text, 10-K line 1: Unresolved staff comments", verified)
             self.assertIn("unsupported", verified)
 
-    def test_repeated_invalid_quotes_have_one_notice_and_separate_marks(self):
+    def test_repeated_invalid_quotes_are_removed_with_separate_marks(self):
         class Model:
             def generate_content(self, **kwargs):
                 return SimpleNamespace(parsed=SemanticReview(marks=[]), text=None)
@@ -71,7 +71,7 @@ class VerifierTest(unittest.TestCase):
                 (folder / f"TEST_{form}_id.txt").write_text("Actual text.\n", encoding="utf-8")
             result = verify(folder, folder, SimpleNamespace(models=Model()), "fake").read_text(encoding="utf-8")
             marks = json.loads((folder / "verifier_output.json").read_text(encoding="utf-8"))
-            self.assertEqual(result.count("Unsupported claim removed;"), 1)
+            self.assertNotIn("invented", result.split("## Verification table")[0])
             self.assertEqual([m["report_line"] for m in marks], [3, 4])
 
     def test_omitted_structured_mark_gets_one_retry_without_guessing(self):
@@ -144,7 +144,8 @@ class VerifierTest(unittest.TestCase):
             verify(folder, folder, SimpleNamespace(models=Model()), "fake")
             marks = json.loads((folder / "verifier_output.json").read_text(encoding="utf-8"))
             self.assertTrue(any(mark["report_line"] == 4 and mark["number"] == "5%" for mark in marks))
-            self.assertTrue(any(line.startswith("Insight:") for line in (folder / "verified_report.md").read_text(encoding="utf-8").splitlines()))
+            # An unchecked ratio is removed from the delivered report, with no notice line (Dec 8, 78d9fc9).
+            self.assertNotIn("Margin rose 5%", (folder / "verified_report.md").read_text(encoding="utf-8").split("## Verification table")[0])
 
     def test_checks_qualitative_quotes_against_cited_line(self):
         filing = {"10-K": "Heading\nThe company sells products.\n"}
@@ -207,7 +208,7 @@ class VerifierTest(unittest.TestCase):
             verified = path.read_text(encoding="utf-8")
             self.assertTrue(verified.startswith("Filings: sample\n"))
             self.assertIn("unsupported", verified)
-            self.assertIn("Unsupported numeric claim removed", verified)
+            self.assertNotIn("Sales were 1,200 USD", verified.split("## Verification table")[0])
 
     def test_citations_filing_names_and_period_years_are_not_claims(self):
         self.assertEqual(numbers(claim_numbers_text("- HPE is a technology leader (line 145).")), [])
