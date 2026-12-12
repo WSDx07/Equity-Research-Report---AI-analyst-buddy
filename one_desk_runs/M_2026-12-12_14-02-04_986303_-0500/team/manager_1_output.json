@@ -1,0 +1,38 @@
+{
+  "research_issues": [
+    "Missing claims for the required “Valuation Insights” section.",
+    "Missing claims for the required “Investment Recommendation” section.",
+    "Claim 15: invalid or non‑verbatim document line and quote.",
+    "Claim 17: invalid or non‑verbatim document line and quote.",
+    "Claim 22: invalid or non‑verbatim document line and quote.",
+    "Claim 25: invalid or non‑verbatim document line and quote.",
+    "Claim 30: invalid or non‑verbatim document line and quote.",
+    "Claim 38: invalid or non‑verbatim document line and quote.",
+    "Claim 42: invalid or non‑verbatim document line and quote.",
+    "Claim 45: invalid or non‑verbatim document line and quote."
+  ],
+  "financial_issues": [
+    "Observation 11: quoted text does not match the cited filing line; claim cannot be verified.",
+    "Observation 12: quoted text does not match the cited filing line; claim cannot be verified."
+  ],
+  "advisor_issues": [],
+  "overall_issues": [
+    "Sections “Valuation Insights” and “Investment Recommendation” contain no claims – incomplete research sections.",
+    "Research claims contain numerous invalid or non‑verbatim source line/quote pairs (claims 15, 17, 22, 25, 30, 38, 42, 45).",
+    "Financial observations 11 and 12 have quoted text that does not match the cited filing line – cannot verify those figures.",
+    "Research Insight field is empty – missing insight for the research specialist.",
+    "Valuation cannot be performed because share‑price, price‑date and price‑source are absent."
+  ],
+  "research_insight": {
+    "status": "fail",
+    "reason": "Insight field is empty (\"insight\": \"\"). No insight statement was supplied for the research role."
+  },
+  "financial_insight": {
+    "status": "pass",
+    "reason": "Insight provided (guidance uplift to 1.2‑1.6% comparable‑sales) adds information beyond the release’s first paragraph and does not merely restate it."
+  },
+  "advisor_insight": {
+    "status": "pass",
+    "reason": "Insight supplied (guidance uplift to 1.2‑1.6% comparable‑sales) is substantive and not a simple restatement of the first paragraph."
+  }
+}
