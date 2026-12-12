@@ -104,10 +104,11 @@ The virtual environment keeps this project's packages separate from other Python
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m playwright install chromium
 .\.venv\Scripts\python.exe --version
 ~~~
 
-The last command should show Python 3.12. Use .\.venv\Scripts\python.exe for the commands in this README. You do not need to activate the environment.
+The playwright command downloads the browser that draws each run's report card picture (report_card.png). If it is missing, the run still finishes and says that the picture was not made. The last command should show Python 3.12. Use .\.venv\Scripts\python.exe for the commands in this README. You do not need to activate the environment.
 
 If py is unavailable but the full path worked in Step 2, create the environment with that same interpreter instead:
 
@@ -353,6 +354,7 @@ python3.12 --version
 python3.12 -m venv .venv
 .venv/bin/python -m pip install --upgrade pip
 .venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m playwright install chromium
 cp .env.example .env
 nano .env
 ~~~
