@@ -14,10 +14,10 @@ FLAGS = {'flags': [
 class CreditBottomLineTest(unittest.TestCase):
     def test_strengths_watch_and_unknowns_from_saved_data(self):
         line = credit_bottom_line(CALCS, FLAGS)
-        self.assertTrue(line.startswith('Credit bottom line (not a rating): Strengths: operating income covered interest expense 7.4 times; '
-                                        'operating cash flow exceeded capital spending by $1,057 million.'))
+        self.assertTrue(line.startswith('Credit bottom line (not a rating): Strengths: operating income covered interest expense 7.4 times in the latest annual filing; '
+                                        'operating cash flow exceeded capital spending by $1,057 million in the latest annual filing.'))
         self.assertIn('Watch: declining cash; declining cash since the last 10-K.', line)
-        self.assertIn('Not established from the filings: rising debt.', line)
+        self.assertIn('Our automatic review could not establish: rising debt.', line)
         self.assertNotIn('negative free cash flow', line)
 
     def test_cash_shortfall_is_a_watch_item(self):
