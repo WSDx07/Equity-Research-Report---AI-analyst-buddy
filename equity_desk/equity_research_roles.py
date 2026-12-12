@@ -99,6 +99,11 @@ class ProviderRouter:
                     except (ValueError, TypeError):
                         pass
                 raise ValueError(f"Purdue API HTTP {status}" + (f": {detail}" if detail else ". Check the key, model and connection.")) from None
+            except (requests.Timeout, requests.ConnectionError) as exc:
+                if attempt == 0:
+                    print(f"  Purdue request failed ({type(exc).__name__}); trying once more.", flush=True)
+                    continue
+                raise ValueError(f"Purdue API request failed: {type(exc).__name__}. Check the key, model and connection.") from exc
             except (requests.RequestException, ValueError) as exc:
                 raise ValueError(f"Purdue API request failed: {type(exc).__name__}. Check the key, model and connection.") from exc
             if data is not None:
