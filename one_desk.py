@@ -314,9 +314,8 @@ def finish_empty_screen_run(run_dir: Path, metadata: dict | None = None) -> Path
         metadata.pop(key, None)
     try:
         write_report_card(run_dir, metadata)
-    except Exception:
-        run_json.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
-        raise
+    except Exception as exc:
+        print(f"Report card: not made ({type(exc).__name__}: {exc}). The report is complete.", flush=True)
     run_json.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
     print("Hook: passed on saved seeker output and final report", flush=True)
     print(f"Final report: {final_report.resolve()}", flush=True)
@@ -590,7 +589,11 @@ def run(ticker_arg: str, screen_start: str | None, include_credit: bool = False,
         metadata.update(ticker=ticker, report=str(report_path.resolve()), verified_report=str(verified), worksheet=str(worksheet),
                         seeker_report=str(seeker_report) if seeker_report else None, filings_read=filing_list,
                         investor_brief=str(brief.resolve()))
-        write_report_card(run_dir, metadata)
+        try:
+            write_report_card(run_dir, metadata)
+        except Exception as exc:
+            # The picture is optional: the report and the brief are already complete.
+            print(f"Report card: not made ({type(exc).__name__}: {exc}). The report and the brief are complete.", flush=True)
         (run_dir / "run.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
         return report_path
     except Exception as exc:
